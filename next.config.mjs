@@ -44,7 +44,7 @@ const nextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           {
             key: 'Content-Security-Policy',
-            value: "frame-ancestors 'self' https://carxen.in https://www.carxen.in https://*.carxen.in https://carxen-veda.vercel.app https://*.vercel.app http://localhost:* http://127.0.0.1:*",
+            value: "frame-ancestors 'self' https://carxen.in https://www.carxen.in https://*.carxen.in https://carxen.vedahub.co.in https://*.vedahub.co.in https://carxen-veda.vercel.app https://*.vercel.app http://localhost:* http://127.0.0.1:*",
           },
           {
             key: 'Permissions-Policy',
