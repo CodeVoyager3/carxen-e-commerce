@@ -137,6 +137,8 @@ export function HeroFrameSection({ heroConfig }: HeroSectionProps = {}) {
 
   const [isMobileMode, setIsMobileMode] = useState(false);
   const [mobileVideoFailed, setMobileVideoFailed] = useState(false);
+  const [isMobileEnded, setIsMobileEnded] = useState(false);
+  const restartHeroRef = useRef<(() => void) | null>(null);
 
   const useNativeMobileVideo = isMobileMode && !mobileVideoFailed;
 
@@ -292,13 +294,17 @@ export function HeroFrameSection({ heroConfig }: HeroSectionProps = {}) {
       }
     };
 
-    const onPlay = () => startSyncLoop();
+    const onPlay = () => {
+      setIsMobileEnded(false);
+      startSyncLoop();
+    };
     const onTimeUpdate = () => {
       const progress = video.duration > 0 ? Math.min(1, video.currentTime / video.duration) : 0;
       updateOverlays(video.ended ? 1 : progress);
     };
     const onEnded = () => {
       updateOverlays(1);
+      setIsMobileEnded(true);
       if (overlayRafId) {
         cancelAnimationFrame(overlayRafId);
         overlayRafId = 0;
@@ -306,6 +312,20 @@ export function HeroFrameSection({ heroConfig }: HeroSectionProps = {}) {
     };
     const onError = () => {
       if (!disposed) setMobileVideoFailed(true);
+    };
+
+    restartHeroRef.current = () => {
+      if (disposed || !video) return;
+      setIsMobileEnded(false);
+      try {
+        video.currentTime = 0;
+      } catch {}
+      updateOverlays(0);
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+      startSyncLoop();
     };
 
     updateOverlays(0);
@@ -340,6 +360,7 @@ export function HeroFrameSection({ heroConfig }: HeroSectionProps = {}) {
 
     return () => {
       disposed = true;
+      restartHeroRef.current = null;
       window.clearTimeout(readySafetyTimer);
       bodyObserver.disconnect();
       visibilityObserver.disconnect();
@@ -688,6 +709,8 @@ export function HeroFrameSection({ heroConfig }: HeroSectionProps = {}) {
       renderAtProgress(mobileProgress);
       if (mobileProgress < 1) {
         mobileRafId = requestAnimationFrame(mobileFallbackTick);
+      } else {
+        setIsMobileEnded(true);
       }
     };
 
@@ -696,6 +719,18 @@ export function HeroFrameSection({ heroConfig }: HeroSectionProps = {}) {
       mobileLastTickAt = performance.now();
       mobileRafId = requestAnimationFrame(mobileFallbackTick);
     };
+
+    if (isMobileMode) {
+      restartHeroRef.current = () => {
+        if (disposed) return;
+        setIsMobileEnded(false);
+        mobileProgress = 0;
+        currentProgress = 0;
+        targetProgress = 0;
+        renderAtProgress(0, true);
+        startMobileFallback();
+      };
+    }
 
     const stopMobileFallback = () => {
       if (mobileRafId) {
@@ -741,6 +776,7 @@ export function HeroFrameSection({ heroConfig }: HeroSectionProps = {}) {
 
     return () => {
       disposed = true;
+      restartHeroRef.current = null;
       fetchAbort.abort();
       window.removeEventListener('scroll', onScroll);
       resizeObserver.disconnect();
@@ -760,7 +796,15 @@ export function HeroFrameSection({ heroConfig }: HeroSectionProps = {}) {
 
   return (
     <section className="hero-video-section" ref={sectionRef} aria-label="Hero">
-      <div className="hero-video-sticky">
+      <div
+        className="hero-video-sticky"
+        onClick={() => {
+          if (isMobileMode && isMobileEnded) {
+            restartHeroRef.current?.();
+          }
+        }}
+        style={isMobileMode && isMobileEnded ? { cursor: 'pointer' } : undefined}
+      >
         {/* Immediate crisp first-frame fallback (never flashes black while canvas/video buffers) */}
         <img
           src={HERO_FRAMES[0]}
@@ -828,6 +872,27 @@ export function HeroFrameSection({ heroConfig }: HeroSectionProps = {}) {
             <p className="hv-finale-slogan">{heroConfig?.slogan || 'Engineered for every drive.'}</p>
             <div className="hv-finale-line" />
             <p className="hv-finale-sub mono">{heroConfig?.sub || '100+ Vehicle Models · 2-Year Warranty · Free Shipping'}</p>
+            {isMobileMode && isMobileEnded && (
+              <p
+                className="mono"
+                style={{
+                  marginTop: '18px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '6px 14px',
+                  borderRadius: '999px',
+                  border: '1px solid rgba(255,255,255,0.22)',
+                  background: 'rgba(255,255,255,0.08)',
+                  color: 'rgba(255,255,255,0.85)',
+                  fontSize: '10px',
+                  letterSpacing: '0.14em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                ↻ Tap to replay
+              </p>
+            )}
           </div>
         </div>
 
@@ -838,7 +903,8 @@ export function HeroFrameSection({ heroConfig }: HeroSectionProps = {}) {
             role="button"
             tabIndex={0}
             aria-label="Scroll down to explore products"
-            onClick={() => {
+            onClick={(e) => {
+              e.stopPropagation();
               const target = document.getElementById('shop') || document.querySelector('.sec');
               if (target) {
                 target.scrollIntoView({ behavior: 'smooth' });

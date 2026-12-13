@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CarFront, Globe, RotateCcw, Sparkles } from 'lucide-react';
+import { CarFront, ChevronDown, ChevronUp, Globe, RotateCcw, Sparkles } from 'lucide-react';
 import {
   VehicleMakeAutocomplete,
   VehicleModelAutocomplete,
@@ -35,8 +35,13 @@ export function VehicleFilterBar({
   title = 'Filter by Vehicle',
 }: VehicleFilterBarProps) {
   const [modelMeta, setModelMeta] = useState<VehicleCatalogModelOption | null>(null);
+  const [isMobileExpanded, setIsMobileExpanded] = useState(false);
 
   const hasSelection = Boolean(value.brand || value.model || value.year || value.fuel);
+  const activeSummary = [value.brand, value.model, value.year].filter(Boolean).join(' ');
+  const garageSummary = activeGarageCar
+    ? [activeGarageCar.b, activeGarageCar.m].filter(Boolean).join(' ')
+    : '';
   const years = getYearsForRange(modelMeta?.yearFrom, modelMeta?.yearTo);
   const fuels = modelMeta?.fuels?.length
     ? modelMeta.fuels
@@ -55,30 +60,45 @@ export function VehicleFilterBar({
   };
 
   return (
-    <div
-      style={{
-        background: '#ffffff',
-        border: '1px solid #e4e4e7',
-        borderRadius: '12px',
-        padding: '12px 14px',
-        marginBottom: '14px',
-        boxShadow: '0 1px 4px rgba(15, 23, 42, 0.04)',
-      }}
-    >
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '8px',
-          marginBottom: '10px',
-        }}
+    <div className={`vfb-card ${isMobileExpanded ? 'vfb-expanded' : ''}`}>
+      {/* Mobile compact 1-line trigger (hidden on desktop > 768px) */}
+      <button
+        type="button"
+        className="vfb-mobile-trigger"
+        onClick={() => setIsMobileExpanded((prev) => !prev)}
+        aria-expanded={isMobileExpanded}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '12.5px', fontWeight: 700, color: '#18181b' }}>
-          <CarFront size={15} style={{ color: '#e11d48' }} />
-          <span>{title}</span>
-        </div>
+        <span className="vfb-mobile-trigger-left">
+          <CarFront size={15} style={{ color: '#e11d48', flexShrink: 0 }} />
+          <span className="vfb-mobile-trigger-label">
+            {hasSelection ? activeSummary : title}
+          </span>
+          {!hasSelection && garageSummary && (
+            <span className="vfb-mobile-garage-pill">{garageSummary}</span>
+          )}
+        </span>
+        <span className="vfb-mobile-trigger-right">
+          <span>{isMobileExpanded ? 'Hide' : hasSelection ? 'Change' : 'Select'}</span>
+          {isMobileExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+        </span>
+      </button>
+
+      <div className="vfb-body">
+        <div
+          className="vfb-header-row"
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '8px',
+            marginBottom: '10px',
+          }}
+        >
+          <div className="vfb-desktop-title" style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '12.5px', fontWeight: 700, color: '#18181b' }}>
+            <CarFront size={15} style={{ color: '#e11d48' }} />
+            <span>{title}</span>
+          </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
           {activeGarageCar && (activeGarageCar.b || activeGarageCar.m) && (
@@ -225,6 +245,7 @@ export function VehicleFilterBar({
             </option>
           ))}
         </select>
+      </div>
       </div>
     </div>
   );

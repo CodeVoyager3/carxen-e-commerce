@@ -9,7 +9,7 @@ import {
   LandingCategoriesDropdown,
   StorefrontCategoryBar,
 } from '@/components/storefront/CategoryNavBar';
-import { RefreshCw, ChevronLeft, ChevronRight } from 'lucide-react';
+import { RefreshCw, ChevronLeft, ChevronRight, Copy, Check, X, ArrowRight } from 'lucide-react';
 
 function HeaderContent() {
   const {
@@ -50,6 +50,38 @@ function HeaderContent() {
   const [favBump, setFavBump] = useState(false);
   const [checkingWholesaleStatus, setCheckingWholesaleStatus] = useState(false);
   const [isWholesaleSidebarCollapsed, setIsWholesaleSidebarCollapsed] = useState(false);
+  const [isAnnouncementDismissed, setIsAnnouncementDismissed] = useState(false);
+  const [copiedAnnCoupon, setCopiedAnnCoupon] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem('cx_ann_dismissed') === 'true') {
+        setIsAnnouncementDismissed(true);
+      }
+    } catch {}
+  }, []);
+
+  const handleDismissAnnouncement = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsAnnouncementDismissed(true);
+    try {
+      sessionStorage.setItem('cx_ann_dismissed', 'true');
+    } catch {}
+  };
+
+  const handleCopyAnnouncementCoupon = async (e: React.MouseEvent, code: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedAnnCoupon(true);
+      showToast(`Coupon ${code} copied! Apply it at checkout.`);
+      setTimeout(() => setCopiedAnnCoupon(false), 2000);
+    } catch {
+      showToast(`Use coupon code: ${code} at checkout.`);
+    }
+  };
 
   useEffect(() => {
     try {
@@ -234,7 +266,23 @@ function HeaderContent() {
     router.push(`/shop${qs ? `?${qs}` : ''}`, { scroll: !isShopPage });
   };
 
-  const showAnnouncement = announcementConfig ? announcementConfig.enabled !== false : true;
+  const showAnnouncement =
+    !isAnnouncementDismissed && (announcementConfig ? announcementConfig.enabled !== false : true);
+  const b2cShippingCfg = storefrontConfig?.shipping?.b2c;
+  const annFreeThreshold =
+    typeof b2cShippingCfg?.freeDeliveryThreshold === 'number'
+      ? b2cShippingCfg.freeDeliveryThreshold
+      : 1499;
+  const fallbackAnnText =
+    annFreeThreshold > 0
+      ? `Free Shipping across India on orders over ₹${annFreeThreshold.toLocaleString('en-IN')}`
+      : 'Free Shipping across India on all orders';
+  const announcementText = (announcementConfig?.text || '').trim() || fallbackAnnText;
+  const announcementBadge = (announcementConfig?.badge || 'LIMITED OFFER').trim();
+  const announcementLink = (announcementConfig?.linkUrl || '').trim() || '/shop';
+  const announcementCta = (announcementConfig?.ctaText || 'Shop Now').trim();
+  const announcementCoupon = (announcementConfig?.couponCode || '').trim().toUpperCase();
+  const isExternalAnnLink = /^https?:\/\//i.test(announcementLink);
   const isWholesaleMode = pathname.startsWith('/wholesale');
 
   useEffect(() => {
@@ -519,22 +567,57 @@ function HeaderContent() {
       {showAnnouncement && (
         <div className={`ann ${isRibbonHidden ? 'ann-hidden' : ''}`}>
           <div className="ann-inner">
-            {announcementConfig?.badge ? (
-              <span className="ann-badge">{announcementConfig.badge}</span>
+            {isExternalAnnLink ? (
+              <a
+                href={announcementLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ann-clickable-body"
+              >
+                {announcementBadge && <span className="ann-badge">{announcementBadge}</span>}
+                <span className="ann-text">{announcementText}</span>
+                {announcementCta && (
+                  <span className="ann-cta-pill">
+                    <span>{announcementCta}</span>
+                    <ArrowRight size={11} className="ann-cta-arrow" aria-hidden="true" />
+                  </span>
+                )}
+              </a>
             ) : (
-              <span className="ann-badge">LIMITED OFFER</span>
-            )}
-            <span className="ann-text">
-              {announcementConfig?.text ||
-                '2-Year Warranty & Free Express Shipping Across India on all orders'}
-            </span>
-            {announcementConfig?.linkUrl && (
-              <Link href={announcementConfig.linkUrl} className="ann-link">
-                <span>Explore</span>
-                <span aria-hidden="true">&rarr;</span>
+              <Link href={announcementLink} className="ann-clickable-body">
+                {announcementBadge && <span className="ann-badge">{announcementBadge}</span>}
+                <span className="ann-text">{announcementText}</span>
+                {announcementCta && (
+                  <span className="ann-cta-pill">
+                    <span>{announcementCta}</span>
+                    <ArrowRight size={11} className="ann-cta-arrow" aria-hidden="true" />
+                  </span>
+                )}
               </Link>
             )}
+
+            {announcementCoupon && (
+              <button
+                type="button"
+                className={`ann-coupon-btn ${copiedAnnCoupon ? 'copied' : ''}`}
+                onClick={(e) => handleCopyAnnouncementCoupon(e, announcementCoupon)}
+                title={`Click to copy coupon code ${announcementCoupon}`}
+              >
+                <span>{copiedAnnCoupon ? 'COPIED' : `CODE: ${announcementCoupon}`}</span>
+                {copiedAnnCoupon ? <Check size={10} /> : <Copy size={10} />}
+              </button>
+            )}
           </div>
+
+          <button
+            type="button"
+            className="ann-dismiss"
+            onClick={handleDismissAnnouncement}
+            aria-label="Dismiss announcement"
+            title="Dismiss"
+          >
+            <X size={13} />
+          </button>
         </div>
       )}
 

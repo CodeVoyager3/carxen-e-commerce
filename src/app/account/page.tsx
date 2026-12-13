@@ -2177,7 +2177,7 @@ function AccountContent() {
                       </div>
 
                       <form onSubmit={handleSaveVehicle}>
-                        <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: '14px', marginBottom: '14px' }}>
+                        <div className="ac-form-grid" style={{ marginBottom: '14px' }}>
                           <div>
                             <label style={{ fontSize: '12px', fontWeight: 600, color: '#3f3f46', display: 'block', marginBottom: '5px' }}>
                               Make / Brand *
@@ -2243,7 +2243,7 @@ function AccountContent() {
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: '14px', marginBottom: '16px' }}>
+                        <div className="ac-form-grid" style={{ marginBottom: '16px' }}>
                           <div>
                             <label style={{ fontSize: '12px', fontWeight: 600, color: '#3f3f46', display: 'block', marginBottom: '5px' }}>
                               Model Year *

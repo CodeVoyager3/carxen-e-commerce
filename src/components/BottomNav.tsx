@@ -14,7 +14,7 @@ const b2cItems = [
 
 export function BottomNav() {
   const pathname = usePathname();
-  const { fav, cartCount, car, user, wholesaleBasketSkuCount } = useApp();
+  const { fav, cartCount, car, user, wholesaleBasketSkuCount, isWholesaleApproved } = useApp();
 
   // Retail checkout and auth pages have dedicated fixed actions
   if (pathname === '/checkout' || pathname.startsWith('/login') || pathname.startsWith('/auth')) return null;
@@ -22,6 +22,8 @@ export function BottomNav() {
   const isWholesaleMode = pathname.startsWith('/wholesale') || pathname.startsWith('/b2b');
 
   if (isWholesaleMode) {
+    // Do not show locked dealer portal tabs while user is on the application / verification gate
+    if (!isWholesaleApproved) return null;
     const isAccountActive = pathname.startsWith('/wholesale/account');
     const isOrdersActive = pathname.startsWith('/wholesale/orders') || pathname.startsWith('/wholesale/quotes');
 

@@ -74,23 +74,33 @@ export default function GaragePage() {
     router.push('/shop');
   };
 
+  const handleClear = () => {
+    setBrand('');
+    setModel('');
+    setYear('');
+    setFuel('Petrol');
+    setSelectedModelMeta(null);
+    setVehicle({ b: '', m: '', y: '', f: '' });
+  };
+
   return (
     <div className="gr-w">
       <div className="gr-p">
         <div className="gr-top">
+          <div className="gr-top-heading">
+            <h2 className="disp">
+              What do you drive<span className="red">?</span>
+            </h2>
+            <p className="gr-s">
+              Pick your car once to see exact-fit parts.
+            </p>
+          </div>
           <button className="xb" onClick={() => router.back()} aria-label="Close">
             <svg viewBox="0 0 24 24">
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
         </div>
-
-        <h2 className="disp">
-          What do you drive<span className="red">?</span>
-        </h2>
-        <p className="gr-s">
-          Pick your car once. We&apos;ll only show parts that fit it.
-        </p>
 
         <div className="gr-steps">
           <i className={stepCount >= 1 ? 'on' : ''} />
@@ -185,6 +195,40 @@ export default function GaragePage() {
               {f}
             </button>
           ))}
+        </div>
+
+        {/* Mobile inline match summary + primary CTA (replaces tall decorative dark card on <=768px) */}
+        <div className="gr-mobile-footer">
+          <div className="gr-mobile-summary">
+            <span className="gr-mobile-summary-count">{matchingStats.total}</span>
+            <span className="gr-mobile-summary-text">
+              {model
+                ? `compatible ${matchingStats.total === 1 ? 'part' : 'parts'} for ${brand} ${model}`
+                : 'Select brand, model & year to match parts'}
+            </span>
+          </div>
+          <div className="gr-mobile-actions">
+            <button
+              type="button"
+              className="btn mag gr-cta-btn"
+              disabled={!isComplete}
+              onClick={handleSave}
+            >
+              <span>Show my accessories</span>
+              <svg viewBox="0 0 24 24">
+                <path d="M4 12h16M13 5l7 7-7 7" />
+              </svg>
+            </button>
+            {(brand || model || car?.b) && (
+              <button
+                type="button"
+                className="gr-mobile-clear-btn"
+                onClick={handleClear}
+              >
+                Clear saved vehicle
+              </button>
+            )}
+          </div>
         </div>
       </div>
 

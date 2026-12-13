@@ -8947,41 +8947,107 @@ textarea.ws-form-control {
 
 @media (max-width: 640px) {
   .ws-gate-wrapper {
-    margin: 10px auto 14px;
+    margin: 8px auto 28px;
+    padding: 0 2px;
+  }
+
+  .ws-gate-topbar {
+    margin-bottom: 12px;
+    gap: 8px;
   }
 
   .ws-gate-card {
-    padding: 24px 18px 20px;
+    padding: 20px 16px 18px;
     border-radius: 16px;
+    box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+  }
+
+  .ws-gate-header {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
   }
 
   .ws-gate-header h1 {
-    font-size: 20px;
+    font-size: 19px;
+    line-height: 1.25;
+    margin-bottom: 6px;
   }
 
-  .ws-gate-consumer-callout {
-    flex-direction: column;
-    align-items: flex-start;
+  .ws-gate-header p {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .ws-gate-requirements {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .ws-gate-req-item {
+    padding: 11px 12px;
     gap: 10px;
+    border-radius: 12px;
   }
 
-  .ws-gate-consumer-pill-btn {
-    align-self: flex-start;
+  .ws-gate-req-icon-wrap {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .ws-gate-req-header {
+    gap: 5px;
+    margin-bottom: 3px;
+  }
+
+  .ws-gate-req-header strong {
+    font-size: 13px;
+  }
+
+  .ws-req-chip {
+    display: none;
+  }
+
+  .ws-gate-req-text p {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  /* Avoid duplicate retail prompt on mobile (secondary button below CTA handles this cleanly) */
+  .ws-gate-consumer-callout {
+    display: none;
   }
 
   .ws-gate-confirm-btn {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 14px 16px;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    padding: 13px 16px;
+    border-radius: 12px;
+  }
+
+  .ws-gate-btn-left {
+    font-size: 13px;
+    justify-content: center;
+    text-align: center;
   }
 
   .ws-gate-btn-arrow {
-    align-self: flex-end;
+    align-self: center;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+
+  .ws-gate-retail-btn {
+    padding: 11px 14px;
+    font-size: 12px;
+    border-radius: 12px;
   }
 
   .ws-gate-footer-trust {
     font-size: 10px;
     gap: 6px;
+    margin-top: 14px;
   }
 }

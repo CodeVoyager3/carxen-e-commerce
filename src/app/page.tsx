@@ -16,6 +16,7 @@ import {
   normalizeCategoryKey,
 } from '@/lib/storefront/categories';
 import { ProductArt } from '@/components/ProductArt';
+import { normalizeHostedImageUrl } from '@/lib/image-url';
 import { Footer } from '@/components/Footer';
 import AppleCardsCarouselDemo from '@/components/ui/apple-cards-carousel-demo';
 import AccordionGallery from '@/components/ui/AccordionGallery';
@@ -199,6 +200,42 @@ export default function HomePage() {
     Array.isArray(supportConfig?.topics) && supportConfig.topics.length > 0
       ? supportConfig.topics
       : ['Fitment help for your car', 'Order & delivery questions', 'We reply to your email'];
+
+  const defaultSupportFaqs = [
+    {
+      id: 'faq-fitment',
+      category: 'Fitment',
+      question: 'Will this fit my exact car model and year?',
+      answer:
+        'Yes. Every custom-fit CarXen product is patterned for specific vehicle models and generations. Select your car in the Vehicle Filter or Garage to see guaranteed-fit parts.',
+    },
+    {
+      id: 'faq-delivery',
+      category: 'Delivery',
+      question: 'How long does shipping take across India?',
+      answer:
+        'Most orders are dispatched within 24–48 hours and delivered in 3–5 business days across India with live docket tracking.',
+    },
+    {
+      id: 'faq-install',
+      category: 'Install',
+      question: 'Can I install seat covers or mats myself?',
+      answer:
+        'Floor mats, steering covers, and cabin accessories are quick DIY installs. Custom-fit seat covers can be installed at any local car accessory shop in 25–40 minutes.',
+    },
+    {
+      id: 'faq-warranty',
+      category: 'Warranty',
+      question: 'What does the CarXen warranty cover?',
+      answer:
+        "Manufacturing defects including stitching, seam integrity, and material peeling are covered as per the product's listed warranty period.",
+    },
+  ];
+
+  const supportFaqs: Array<{ id: string; category?: string; question: string; answer: string; image?: string }> =
+    Array.isArray(supportConfig?.faqs) && supportConfig.faqs.length > 0
+      ? supportConfig.faqs.filter((f: any) => f && String(f.question || '').trim())
+      : defaultSupportFaqs;
 
   // Reveal observer
   useEffect(() => {
@@ -622,9 +659,9 @@ export default function HomePage() {
                 Engineering Standard
               </Badge>
               <h2 className="craft-title disp rv" style={{ ['--d' as any]: '.1s' }}>
-                Built in
+                Built in{' '}
                 <br />
-                four
+                four{' '}
                 <br />
                 layers<span className="red">.</span>
               </h2>
@@ -1479,12 +1516,18 @@ export default function HomePage() {
 
             <div className="cta-right-col">
               <div className="craft-cards-hint mono rv in">
-                <span>✦ {supportConfig?.hint || 'Common support topics'}</span>
+                <span>✦ {supportConfig?.hint || 'Frequently Asked Questions'}</span>
               </div>
               <Cards
-                customCards={SUPPORT_TOPICS.map((topic, index) => ({
-                  ...topic,
-                  image: craftConfig?.cards?.[index]?.image || SUPPORT_CARD_FALLBACK_IMAGE,
+                customCards={supportFaqs.map((faq, index) => ({
+                  title: faq.question,
+                  badge: faq.category || 'FAQ',
+                  tag: `${String(index + 1).padStart(2, '0')} — ${faq.category || 'FAQ'}`,
+                  description: faq.answer,
+                  image:
+                    normalizeHostedImageUrl(faq.image || '') ||
+                    craftConfig?.cards?.[index]?.image ||
+                    SUPPORT_CARD_FALLBACK_IMAGE,
                 }))}
               />
               <div className="news rv in">

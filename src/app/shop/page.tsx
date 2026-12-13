@@ -1098,11 +1098,22 @@ function ShopContent() {
             </div>
 
             <div className="mobile-filter-drawer-actions">
-              <button type="button" className="btn dark" onClick={() => setIsFilterOpen(false)}>
-                Apply filters
-              </button>
-              <button type="button" className="mobile-filter-reset-action" onClick={resetAllFilters}>
+              <button
+                type="button"
+                className="mobile-filter-reset-action"
+                onClick={resetAllFilters}
+                disabled={!hasActiveFilters}
+              >
                 Reset
+              </button>
+              <button
+                type="button"
+                className="mobile-filter-apply-action"
+                onClick={() => setIsFilterOpen(false)}
+              >
+                {catalogStatus === 'ready'
+                  ? `Show ${filteredProducts.length} ${filteredProducts.length === 1 ? 'Result' : 'Results'}`
+                  : 'Apply Filters'}
               </button>
             </div>
           </aside>
@@ -1242,6 +1253,43 @@ function ShopContent() {
                 </div>
               </div>
             </div>
+
+            {/* MOBILE QUICK CATEGORY CHIPS (1-thumb horizontal scroll, hidden on desktop) */}
+            {!showSiblingSubcats && (
+              <div className="shop-mobile-cat-strip" aria-label="Quick categories">
+                <button
+                  type="button"
+                  className={`shop-mobile-cat-chip ${collection === 'all' && groupSlug === 'all' && category === 'all' ? 'active' : ''}`}
+                  onClick={() => handleGroupSelect('all')}
+                >
+                  All
+                </button>
+                <button
+                  type="button"
+                  className={`shop-mobile-cat-chip ${collection === 'new' ? 'active' : ''}`}
+                  onClick={() => handleCollectionSelect('new')}
+                >
+                  New
+                </button>
+                <button
+                  type="button"
+                  className={`shop-mobile-cat-chip ${collection === 'bestsellers' ? 'active' : ''}`}
+                  onClick={() => handleCollectionSelect('bestsellers')}
+                >
+                  Best Sellers
+                </button>
+                {categoryTree.map((group) => (
+                  <button
+                    key={group.id}
+                    type="button"
+                    className={`shop-mobile-cat-chip ${activeMasterGroupObj?.id === group.id ? 'active' : ''}`}
+                    onClick={() => handleGroupSelect(group.slug)}
+                  >
+                    {group.name}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* CONTEXTUAL SIBLING SUBCATEGORIES (Only shown when drilled into a Master Group) */}
             {showSiblingSubcats && activeMasterGroupObj && (
