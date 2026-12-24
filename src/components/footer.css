@@ -1,0 +1,315 @@
+﻿/* =========================================================================
+   CarXen — CarXen Editorial Editorial Footer
+   ========================================================================= */
+
+.sv-ft-outer {
+  padding: clamp(16px, 2vw, 28px) clamp(10px, 1.4vw, 20px) clamp(12px, 1.6vw, 22px);
+  background: transparent;
+  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.sv-ft {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(22px, 2.4vw, 34px);
+  background: #0e0f12;
+  color: #ffffff;
+  padding: clamp(42px, 5vw, 76px) clamp(22px, 3.6vw, 56px) clamp(24px, 2.8vw, 36px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sv-ft-glow {
+  position: absolute;
+  right: -120px;
+  top: -160px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(226, 35, 26, 0.22) 0%,
+    rgba(226, 35, 26, 0.06) 42%,
+    rgba(14, 15, 18, 0) 72%
+  );
+  pointer-events: none;
+}
+
+.sv-ft-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+/* ── Top Editorial Statement Row ────────────────────────── */
+.sv-ft-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding-bottom: clamp(32px, 4vw, 52px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-wrap: wrap;
+}
+
+.sv-ft-brand-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 520px;
+}
+
+.sv-ft-logo {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  text-decoration: none;
+}
+
+.sv-ft-logo img {
+  height: clamp(38px, 3.4vw, 48px);
+  width: auto;
+  display: block;
+}
+
+.sv-ft-headline {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+.sv-ft-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 44ch;
+}
+
+.sv-ft-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sv-ft-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 100px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+}
+
+.sv-ft-btn:active {
+  transform: scale(0.97);
+}
+
+.sv-ft-btn--white {
+  background: #ffffff;
+  color: #0e0f12;
+}
+
+.sv-ft-btn--white:hover {
+  background: #e2231a;
+  color: #ffffff;
+}
+
+.sv-ft-btn--glass {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.sv-ft-btn--glass:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* ── Middle Links Grid ──────────────────────────────────── */
+.sv-ft-mid {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.15fr) repeat(var(--sv-ft-cols, 3), minmax(140px, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+  padding: clamp(32px, 3.8vw, 52px) 0 clamp(24px, 3vw, 40px);
+}
+
+.sv-ft-soc-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sv-ft-col-title {
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.sv-ft-soc-col .sv-ft-col-title {
+  margin-bottom: 0;
+}
+
+.sv-ft-soc-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sv-ft-soc-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.sv-ft-soc-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.sv-ft-soc-btn:hover {
+  background: #e2231a;
+  border-color: #e2231a;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.sv-ft-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sv-ft-col a {
+  width: fit-content;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: rgba(255, 255, 255, 0.74);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.sv-ft-col a:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* ── Signature Oversized Editorial Wordmark ─────────────── */
+.sv-ft-wordmark {
+  margin: clamp(8px, 1.5vw, 18px) 0 clamp(18px, 2.2vw, 28px);
+  font-size: clamp(3.8rem, 15.5vw, 14.5rem);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  text-align: center;
+  user-select: none;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Bottom Legal Strip ─────────────────────────────────── */
+.sv-ft-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.48);
+  flex-wrap: wrap;
+}
+
+.sv-ft-legal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.sv-ft-legal a {
+  color: rgba(255, 255, 255, 0.62);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.sv-ft-legal a:hover {
+  color: #ffffff;
+}
+
+.sv-ft-dot {
+  opacity: 0.35;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 991px) {
+  .sv-ft-mid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sv-ft-soc-col {
+    grid-column: 1 / -1;
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sv-ft-outer {
+    padding: 12px 10px 84px;
+  }
+
+  .sv-ft {
+    border-radius: 22px;
+    padding: 34px 20px 24px;
+  }
+
+  .sv-ft-mid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+  }
+
+  .sv-ft-btn {
+    height: 42px;
+    padding: 0 18px;
+    font-size: 13.5px;
+  }
+
+  .sv-ft-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}

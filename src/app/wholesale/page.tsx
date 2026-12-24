@@ -1,9 +1,12 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
+import { formatINR } from '@/data/products';
+import { isWholesaleBuyerMatch } from '@/lib/storefront/coupons';
+import { HERO_FRAMES } from '@/data/heroFrames';
 import { WholesaleIcon } from '@/components/wholesale/WholesaleIcon';
 import {
   IndianPhoneInput,
@@ -13,17 +16,17 @@ import {
 import { CityAutocomplete } from '@/components/ui/CityAutocomplete';
 import { StateAutocomplete } from '@/components/ui/StateAutocomplete';
 import { PincodeAutocomplete } from '@/components/ui/PincodeAutocomplete';
-import { 
-  ArrowRight, 
-  AlertCircle, 
-  Send, 
-  Clock, 
-  Check, 
-  CheckCircle2, 
-  Building2, 
-  ShieldCheck, 
-  Sparkles, 
-  Lock, 
+import {
+  ArrowRight,
+  AlertCircle,
+  Send,
+  Clock,
+  Check,
+  CheckCircle2,
+  Building2,
+  ShieldCheck,
+  Sparkles,
+  Lock,
   ExternalLink,
   BadgeCheck,
   MessageSquare,
@@ -40,7 +43,9 @@ import {
   FileText,
   ShoppingBag,
   Store,
-  ChevronRight
+  ChevronRight,
+  Copy,
+  Tag
 } from 'lucide-react';
 import './wholesale.css';
 import { formatUserFriendlyB2BError } from '@/lib/format-b2b-error';
@@ -168,13 +173,70 @@ export default function WholesaleDashboardPage() {
     isWholesaleInquiry,
     isWholesaleRejected,
     applyForWholesale,
+    products,
+    coupons,
     wholesaleBasketSkuCount,
+    wholesaleBasketCount,
+    wholesaleBasketSubtotal,
     setWorkspaceMode,
     logout,
     showToast,
     refreshCustomerProfile,
     openSupportModal,
   } = useApp();
+
+  // Friendly time-of-day greeting (computed client-side to avoid SSR mismatch)
+  const [timeGreeting, setTimeGreeting] = useState<{
+    headline: string;
+    subline: string;
+    dateLabel: string;
+    dispatchSlot: string;
+  }>({
+    headline: 'Welcome back',
+    subline: 'Your wholesale catalogue, tiered pricing, and direct factory dispatch are ready.',
+    dateLabel: '',
+    dispatchSlot: '24–48 hrs',
+  });
+
+  useEffect(() => {
+    const now = new Date();
+    const hour = now.getHours();
+    const dateLabel = now.toLocaleDateString('en-IN', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+    });
+
+    if (hour >= 5 && hour < 12) {
+      setTimeGreeting({
+        headline: 'Good morning',
+        subline: "Fresh factory stock is ready for today's dispatch. Orders placed before 4 PM ship same day.",
+        dateLabel,
+        dispatchSlot: 'Same-day slot open',
+      });
+    } else if (hour >= 12 && hour < 17) {
+      setTimeGreeting({
+        headline: 'Good afternoon',
+        subline: 'Hope showroom floor traffic is picking up. Need quick replenishment for this week?',
+        dateLabel,
+        dispatchSlot: hour < 16 ? 'Same-day slot open' : 'Next-morning dispatch',
+      });
+    } else if (hour >= 17 && hour < 21) {
+      setTimeGreeting({
+        headline: 'Good evening',
+        subline: "Wrapping up for the day? Queue tonight's batch now for first-slot morning dispatch.",
+        dateLabel,
+        dispatchSlot: 'First-slot morning',
+      });
+    } else {
+      setTimeGreeting({
+        headline: 'Working late',
+        subline: "Your wholesale desk is open 24/7. Draft your basket anytime and we'll dispatch first thing tomorrow.",
+        dateLabel,
+        dispatchSlot: 'Morning factory queue',
+      });
+    }
+  }, []);
 
   const [formData, setFormData] = useState({
     name: user?.name || '',
@@ -354,155 +416,144 @@ export default function WholesaleDashboardPage() {
     !isEditingApplication
   ) {
     return (
-      <div className="ws-page-container">
-        <div className="ws-gate-wrapper">
-          {/* Header Bar with Commercial Badge and Sign Out */}
-          <div className="ws-gate-topbar">
-            <div className="ws-gate-badge">
-              <ShieldCheck size={13} color="#e2231a" />
-              <span>CARXEN COMMERCIAL PARTNER NETWORK</span>
+      <div className="sv-b2b-gate-canvas">
+        <div className="sv-b2b-gate-grid">
+          {/* LEFT: Sculpted Obsidian Editorial Visual Card */}
+          <div className="sv-b2b-gate-visual">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={HERO_FRAMES[0]}
+              alt=""
+              aria-hidden="true"
+              className="sv-b2b-gate-video"
+            />
+            <video
+              className="sv-b2b-gate-video"
+              src="/hero-desktop.mp4"
+              poster={HERO_FRAMES[0]}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              disablePictureInPicture
+              disableRemotePlayback
+              controlsList="nodownload noplaybackrate noremoteplayback"
+              onContextMenu={(e) => e.preventDefault()}
+              aria-hidden="true"
+            />
+            <div className="sv-b2b-gate-shade" />
+
+            <div className="sv-b2b-gate-vtop">
+              <Link href="/" className="sv-b2b-gate-logo" aria-label="CARXEN Homepage">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo.png" alt="CARXEN" />
+              </Link>
+              <span className="sv-b2b-gate-pill">
+                <i />
+                <span>B2B Trade Network</span>
+              </span>
             </div>
 
-            <button
-              type="button"
-              className="ws-gate-signout-btn"
-              onClick={async () => {
-                await logout();
-                router.push('/login');
-              }}
-              title="Sign out of account"
-            >
-              <span>Sign out</span>
-            </button>
+            <div className="sv-b2b-gate-vfoot">
+              <h2>
+                Built for authorized dealers<span style={{ color: '#e2231a' }}>.</span>
+              </h2>
+              <p>
+                Factory-direct wholesale supply for automotive showrooms, detailing studios, and accessory retailers across India.
+              </p>
+              <div className="sv-b2b-gate-stats">
+                <div className="sv-b2b-gate-stat">
+                  <strong>&lt; 4h</strong>
+                  <span>Approval SLA</span>
+                </div>
+                <div className="sv-b2b-gate-stat">
+                  <strong>MOQ</strong>
+                  <span>Trade Packs</span>
+                </div>
+                <div className="sv-b2b-gate-stat">
+                  <strong>GST</strong>
+                  <span>ITC Invoicing</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Main Elevated Glass Card */}
-          <div className="ws-gate-card">
-            <div className="ws-gate-card-stripe" />
+          {/* RIGHT: Sculpted White Editorial Access Card */}
+          <div className="sv-b2b-gate-panel">
+            <div className="sv-b2b-gate-ptop">
+              <span className="sv-b2b-gate-eyebrow">Commercial Access Gate</span>
+              <button
+                type="button"
+                className="sv-b2b-gate-signout"
+                onClick={async () => {
+                  await logout();
+                  router.push('/login?redirect=/wholesale');
+                }}
+              >
+                Sign out
+              </button>
+            </div>
 
-            <div className="ws-gate-header">
-              <div className="ws-gate-badge-row">
-                <span className="ws-gate-kicker">
-                  <span className="ws-gate-kicker-dot" />
-                  Commercial Access Gate
-                </span>
-                <span className="ws-gate-tag">B2B Trade Only</span>
-              </div>
-
-              <h1>Authorized Dealership Application</h1>
+            <div className="sv-b2b-gate-phead">
+              <h1>Apply for trade access.</h1>
               <p>
-                This commercial procurement portal is strictly reserved for verified automotive retail shops, distributors, detailing studios, and workshop owners.
+                Reserved exclusively for verified automotive retailers, distributors, detailing studios, and multi-brand workshops.
               </p>
             </div>
 
-            {/* Structured Criteria Checklist */}
-            <div className="ws-gate-requirements">
-              {/* Req 1: Business Type */}
-              <div className="ws-gate-req-item">
-                <div className="ws-gate-req-icon-wrap emerald">
-                  <Building2 size={18} />
-                </div>
-                <div className="ws-gate-req-text">
-                  <div className="ws-gate-req-header">
-                    <strong>Registered Automotive Businesses Only</strong>
-                    <span className="ws-req-chip emerald">Verified Trade</span>
-                  </div>
-                  <p>Open strictly to automotive accessory retailers, multi-brand garages, detailing studios, and spare parts distributors.</p>
-                </div>
-              </div>
-
-              {/* Req 2: MOQ */}
-              <div className="ws-gate-req-item">
-                <div className="ws-gate-req-icon-wrap amber">
-                  <ShoppingBag size={18} />
-                </div>
-                <div className="ws-gate-req-text">
-                  <div className="ws-gate-req-header">
-                    <strong>Per-Item Minimum Order Quantities (MOQ)</strong>
-                    <span className="ws-req-chip amber">Trade Packs Only</span>
-                  </div>
-                  <p>All items carry wholesale pack minimums (MOQ per SKU). Single-piece retail purchases are not accepted in the dealer portal.</p>
-                </div>
-              </div>
-
-              {/* Req 3: Documents */}
-              <div className="ws-gate-req-item">
-                <div className="ws-gate-req-icon-wrap blue">
-                  <CreditCard size={18} />
-                </div>
-                <div className="ws-gate-req-text">
-                  <div className="ws-gate-req-header">
-                    <strong>Business Documentation</strong>
-                    <span className="ws-req-chip blue">Business Card + GSTIN (Optional)</span>
-                  </div>
-                  <p>Upload a genuine Visiting / Business Card (and your GSTIN if registered) for commercial underwriting approval.</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Consumer Redirection Callout */}
-            <div className="ws-gate-consumer-callout">
-              <div className="ws-gate-consumer-left">
-                <div className="ws-gate-consumer-icon">
-                  <Store size={18} />
-                </div>
+            <div className="sv-b2b-gate-list">
+              <div className="sv-b2b-gate-row">
+                <span className="sv-b2b-gate-num">01</span>
                 <div>
-                  <strong>Looking for accessories for your personal car?</strong>
-                  <p>Individual consumer orders can be placed directly through our standard Retail Store.</p>
+                  <strong>Registered Automotive Businesses Only</strong>
+                  <p>Open strictly to automotive accessory shops, garages, detailing studios, and parts distributors.</p>
                 </div>
               </div>
-              <button
-                type="button"
-                className="ws-gate-consumer-pill-btn"
-                onClick={() => router.push('/shop')}
-              >
-                <span>Shop Retail</span>
-                <ChevronRight size={14} />
-              </button>
+
+              <div className="sv-b2b-gate-row">
+                <span className="sv-b2b-gate-num">02</span>
+                <div>
+                  <strong>Wholesale Minimum Order Quantities (MOQ)</strong>
+                  <p>Every SKU carries commercial pack minimums. Single-piece retail orders belong in the Retail Store.</p>
+                </div>
+              </div>
+
+              <div className="sv-b2b-gate-row">
+                <span className="sv-b2b-gate-num">03</span>
+                <div>
+                  <strong>Business Card &amp; GSTIN Verification</strong>
+                  <p>Upload your visiting card (plus optional GSTIN) for fast underwriting and direct GST ITC invoicing.</p>
+                </div>
+              </div>
             </div>
 
-            {/* Primary Action Button */}
-            <div className="ws-gate-actions">
+            <div className="sv-b2b-gate-actions">
               <button
                 type="button"
-                className="ws-gate-confirm-btn"
+                className="sv-b2b-gate-primary"
                 onClick={() => setHasConfirmedTradeEligibility(true)}
               >
-                <div className="ws-gate-btn-left">
-                  <CheckCircle2 size={18} className="ws-gate-btn-check" />
-                  <span>I am an Automotive Business Owner / Dealer</span>
-                </div>
-                <span className="ws-gate-btn-arrow">
-                  Continue to Application <ArrowRight size={15} />
-                </span>
+                <span>Continue to Application</span>
+                <ArrowRight size={16} />
               </button>
 
               <button
                 type="button"
-                className="ws-gate-retail-btn"
+                className="sv-b2b-gate-secondary"
                 onClick={() => router.push('/shop')}
               >
-                <span>I am shopping for my personal vehicle — Browse Retail Store</span>
-                <ExternalLink size={13} style={{ opacity: 0.6 }} />
+                <span>Shopping for your personal car? Browse Retail</span>
+                <ExternalLink size={14} />
               </button>
             </div>
 
-            {/* Discrete Trust Micro-Footer */}
-            <div className="ws-gate-footer-trust">
-              <div className="ws-gate-trust-item">
-                <Lock size={12} />
-                <span>256-Bit Encrypted Review</span>
-              </div>
-              <span className="ws-gate-trust-sep">•</span>
-              <div className="ws-gate-trust-item">
-                <Clock size={12} />
-                <span>&lt; 4-Hour SLA</span>
-              </div>
-              <span className="ws-gate-trust-sep">•</span>
-              <div className="ws-gate-trust-item">
-                <FileText size={12} />
-                <span>Direct GST Input Invoicing</span>
-              </div>
+            <div className="sv-b2b-gate-trust">
+              <span>256-Bit Encrypted</span>
+              <span>·</span>
+              <span>&lt; 4-Hour Review</span>
+              <span>·</span>
+              <span>Direct GST Invoicing</span>
             </div>
           </div>
         </div>
@@ -534,7 +585,7 @@ export default function WholesaleDashboardPage() {
               className="ws-btn-secondary"
               onClick={async () => {
                 await logout();
-                router.push('/login');
+                router.push('/login?redirect=/wholesale');
               }}
             >
               <span>Sign out</span>
@@ -677,7 +728,7 @@ export default function WholesaleDashboardPage() {
                 <div className="ws-field-group">
                   <div className="ws-field-header">
                     <label className="ws-field-label">
-                      GSTIN Number <span className="ws-field-subtext">(Optional — for Tax Invoice &amp; ITC)</span>
+                      GSTIN Number <span className="ws-field-subtext">(Optional, for Tax Invoice &amp; ITC)</span>
                     </label>
                     {formData.gstin ? (
                       <span style={{ fontSize: '11px', color: formData.gstin.length === 15 ? '#059669' : '#d97706', fontWeight: 600 }}>
@@ -1470,7 +1521,7 @@ export default function WholesaleDashboardPage() {
 
                   <div className="ws-data-tile">
                     <span className="ws-data-tile-label">Assigned Desk</span>
-                    <span className="ws-data-tile-value">Commercial Ops — Kashmere Gate Hub, Delhi</span>
+                    <span className="ws-data-tile-value">Commercial Ops, Kashmere Gate Hub, Delhi</span>
                   </div>
 
                   <div className="ws-data-tile">
@@ -1710,20 +1761,95 @@ export default function WholesaleDashboardPage() {
     },
   ];
 
+  const [copiedPromoCode, setCopiedPromoCode] = useState<string | null>(null);
+
+  const dealerFirstName = (user?.name || '').trim().split(/\s+/)[0] || businessName;
+  const greetingLine =
+    timeGreeting.headline === 'Working late'
+      ? `Working late, ${dealerFirstName}?`
+      : `${timeGreeting.headline}, ${dealerFirstName}.`;
+
+  // Filter active B2B promotions specifically eligible for this signed-in dealer (individual + dealer-wide)
+  const dealerPromotions = React.useMemo(() => {
+    const buyerCtx = {
+      isWholesaleApproved: true,
+      businessName: b2bProfile?.businessName || null,
+      tradeName: b2bProfile?.tradeName || null,
+      name: user?.name || null,
+      email: user?.email || null,
+      userId: user?.id || null,
+    };
+
+    return (Array.isArray(coupons) ? coupons : [])
+      .filter((c) => {
+        if (!c || c.status !== 'Active') return false;
+        const isB2bAudience =
+          c.audience === 'Wholesale buyers' ||
+          c.audience === 'Individual Wholesale Buyer' ||
+          c.audience === 'Dealer accounts';
+        if (!isB2bAudience) return false;
+        const isTargeted = Boolean(
+          c.targetWholesaleBuyerEmail ||
+            c.targetWholesaleBuyerName ||
+            c.targetWholesaleBuyerId ||
+            c.audience === 'Individual Wholesale Buyer',
+        );
+        if (isTargeted) {
+          return isWholesaleBuyerMatch(c, buyerCtx);
+        }
+        return true;
+      })
+      .map((c) => ({
+        ...c,
+        isPersonal: Boolean(
+          c.targetWholesaleBuyerEmail ||
+            c.targetWholesaleBuyerName ||
+            c.targetWholesaleBuyerId ||
+            c.audience === 'Individual Wholesale Buyer',
+        ),
+      }))
+      .sort((a, b) => Number(b.isPersonal) - Number(a.isPersonal));
+  }, [coupons, b2bProfile?.businessName, b2bProfile?.tradeName, user?.name, user?.email, user?.id]);
+
+  const handleCopyDealerPromo = async (code: string) => {
+    try {
+      window.sessionStorage.setItem('cx_pending_b2b_coupon', code.toUpperCase());
+    } catch {}
+    try {
+      await navigator.clipboard.writeText(code.toUpperCase());
+    } catch {}
+    setCopiedPromoCode(code);
+    showToast(`Coupon ${code.toUpperCase()} copied and queued for your Order Basket.`);
+    setTimeout(() => setCopiedPromoCode((prev) => (prev === code ? null : prev)), 2200);
+  };
+
+  const handleApplyDealerPromoInBasket = (code: string) => {
+    try {
+      window.sessionStorage.setItem('cx_pending_b2b_coupon', code.toUpperCase());
+    } catch {}
+    router.push('/wholesale/order-basket');
+  };
+
   return (
     <div className="ws-page-container">
-      {/* Top Welcome Bento */}
+      {/* Top Welcome Bento (CarXen Editorial Live Procurement Pulse) */}
       <div className="ws-bento-grid">
-        <div className="ws-hero-card-clean">
-          <div>
-            <span className="ws-hero-badge">
-              <span className="ws-hero-badge-dot" />
-              <span>Verified Partner</span>
-            </span>
-            <h2>{businessName}</h2>
-            <p>
-              Welcome back to the CarXen B2B Procurement Workspace. Bulk catalog access, volume margins, and CarXen factory fulfillment are active.
-            </p>
+        <div className="ws-hero-card-clean ws-hero-pulse-card">
+          <div className="ws-hero-greeting-col">
+            <div className="ws-hero-eyebrow-row">
+              <span className="ws-hero-badge">
+                <span className="ws-hero-badge-dot" />
+                <span>Verified Partner</span>
+              </span>
+              <span className="ws-hero-meta-chip">{businessName}</span>
+              {timeGreeting.dateLabel && (
+                <span className="ws-hero-date-chip">{timeGreeting.dateLabel}</span>
+              )}
+            </div>
+
+            <h2 className="ws-hero-greeting-title">{greetingLine}</h2>
+            <p className="ws-hero-greeting-sub">{timeGreeting.subline}</p>
+
             <div className="ws-hero-actions">
               <Link href="/wholesale/quick-order" className="ws-hero-btn-primary">
                 <WholesaleIcon name="quick-order" size={16} />
@@ -1735,8 +1861,40 @@ export default function WholesaleDashboardPage() {
               </Link>
             </div>
           </div>
-          <div className="ws-hero-logo-showcase">
-            <img src="/logo.png" alt="CARXEN" className="ws-hero-logo-img" />
+
+          <div className="ws-hero-pulse-stack" aria-label="Live procurement summary">
+            <Link href="/wholesale/order-basket" className="ws-pulse-tile">
+              <div className="ws-pulse-tile-top">
+                <span className="ws-pulse-label">Active Basket</span>
+                <ArrowRight size={13} className="ws-pulse-arrow" />
+              </div>
+              <div className="ws-pulse-val">
+                {wholesaleBasketSkuCount > 0 ? formatINR(wholesaleBasketSubtotal) : 'Empty'}
+              </div>
+              <div className="ws-pulse-sub">
+                {wholesaleBasketSkuCount > 0
+                  ? `${wholesaleBasketSkuCount} SKU${wholesaleBasketSkuCount > 1 ? 's' : ''} · ${wholesaleBasketCount} units`
+                  : 'Start a new batch'}
+              </div>
+            </Link>
+
+            <Link href="/wholesale/catalog" className="ws-pulse-tile">
+              <div className="ws-pulse-tile-top">
+                <span className="ws-pulse-label">Catalogue Live</span>
+                <ArrowRight size={13} className="ws-pulse-arrow" />
+              </div>
+              <div className="ws-pulse-val">{products.length} SKUs</div>
+              <div className="ws-pulse-sub">Direct factory stock</div>
+            </Link>
+
+            <div className="ws-pulse-tile static">
+              <div className="ws-pulse-tile-top">
+                <span className="ws-pulse-label">Factory Dispatch</span>
+                <span className="ws-pulse-live-dot" />
+              </div>
+              <div className="ws-pulse-val">24–48 hrs</div>
+              <div className="ws-pulse-sub">{timeGreeting.dispatchSlot}</div>
+            </div>
           </div>
         </div>
 
@@ -1778,6 +1936,75 @@ export default function WholesaleDashboardPage() {
       </div>
 
 
+
+      {/* Exclusive B2B & Individual Dealer Promotions (live from Veda Promotions) */}
+      {dealerPromotions.length > 0 && (
+        <section className="ws-dealer-promos-section" aria-label="Exclusive Dealer Promotions">
+          <div className="ws-dealer-promos-head">
+            <div>
+              <span className="ws-dealer-promos-kicker">
+                Active Trade Offers ({dealerPromotions.length})
+              </span>
+              <h3>Exclusive Dealer Promotions</h3>
+            </div>
+          </div>
+
+          <div className="ws-dealer-promos-grid">
+            {dealerPromotions.map((promo) => {
+              const discountLabel =
+                promo.type === 'Percentage'
+                  ? `${promo.value}% OFF`
+                  : `${formatINR(promo.value)} OFF`;
+              const isCopied = copiedPromoCode === promo.code;
+
+              return (
+                <div
+                  key={promo.code}
+                  className={`ws-dealer-promo-card ${promo.isPersonal ? 'is-personal' : ''}`}
+                >
+                  <div className="ws-dealer-promo-top">
+                    <span className={`ws-dealer-promo-pill ${promo.isPersonal ? 'personal' : ''}`}>
+                      <Tag size={11} />
+                      <span>
+                        {promo.isPersonal ? `Exclusive for ${businessName}` : 'Dealer Promotion'}
+                      </span>
+                    </span>
+                    <span className="ws-dealer-promo-discount">{discountLabel}</span>
+                  </div>
+
+                  <div className="ws-dealer-promo-title">{promo.name || discountLabel}</div>
+                  <p className="ws-dealer-promo-desc">
+                    {(promo.description || '').trim() ||
+                      (promo.minimumOrder && promo.minimumOrder > 0
+                        ? `Valid on wholesale orders above ${formatINR(promo.minimumOrder)}.`
+                        : 'Valid on your next CarXen wholesale consignment.')}
+                  </p>
+
+                  <div className="ws-dealer-promo-actions">
+                    <button
+                      type="button"
+                      className={`ws-dealer-promo-code-btn ${isCopied ? 'copied' : ''}`}
+                      onClick={() => handleCopyDealerPromo(promo.code)}
+                    >
+                      {isCopied ? <Check size={13} /> : <Copy size={13} />}
+                      <span>{isCopied ? 'Copied!' : promo.code.toUpperCase()}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="ws-dealer-promo-apply-btn"
+                      onClick={() => handleApplyDealerPromoInBasket(promo.code)}
+                    >
+                      <span>Apply in Basket</span>
+                      <ArrowRight size={13} />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Workspace Shortcuts */}
       <div style={{ marginBottom: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>

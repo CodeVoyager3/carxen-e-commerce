@@ -1,6 +1,9 @@
-import type { Metadata, Viewport } from 'next';
+﻿import type { Metadata, Viewport } from 'next';
+import { Figtree, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import '@/components/storefront/category-nav.css';
+import '@/components/storefront/header-editorial.css';
+import '@/components/storefront/mobile-editorial.css';
 import { AppProvider } from '@/context/AppContext';
 import { SvgDefs } from '@/components/SvgDefs';
 import { Header } from '@/components/Header';
@@ -23,7 +26,7 @@ const SITE_URL =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Carxen — Premium Car Accessories Online | Seat Covers, Floor Mats & More',
+    default: 'Carxen | Premium Car Accessories Online | Seat Covers, Floor Mats & More',
     template: '%s | Carxen',
   },
   description:
@@ -50,7 +53,7 @@ export const metadata: Metadata = {
     siteName: 'Carxen',
     locale: 'en_IN',
     url: '/',
-    title: 'Carxen — Premium Car Accessories Online',
+    title: 'Carxen | Premium Car Accessories Online',
     description:
       'Premium seat covers, all-weather floor mats, steering covers and cabin comfort. Precision fit for 100+ vehicle models.',
     images: [
@@ -58,13 +61,13 @@ export const metadata: Metadata = {
         url: '/og-image.jpg',
         width: 1200,
         height: 675,
-        alt: 'Carxen — Premium Car Accessories',
+        alt: 'Carxen Premium Car Accessories',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Carxen — Premium Car Accessories Online',
+    title: 'Carxen | Premium Car Accessories Online',
     description:
       'Premium seat covers, all-weather floor mats, steering covers and cabin comfort. Precision fit for 100+ vehicle models.',
     images: ['/og-image.jpg'],
@@ -115,13 +118,34 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const figtree = Figtree({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-figtree',
+  display: 'swap',
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-mono',
+  display: 'swap',
+});
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${figtree.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

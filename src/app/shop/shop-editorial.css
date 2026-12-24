@@ -1,0 +1,397 @@
+﻿/* =========================================================================
+   CarXen — CarXen Editorial Editorial Retail Shop Page (/shop)
+   Tokens: #FFFFFF · #F5F5F7 · #0E0F12 · #E2231A · Figtree · Pill Controls
+   ========================================================================= */
+
+.in-shop {
+  background: #f5f5f7 !important;
+  color: #0e0f12;
+  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  padding-top: 16px;
+}
+
+/* ── 1. Sculpted Rounded Obsidian Hero Banner ───────────── */
+.in-shop .shop-hero-banner {
+  position: relative;
+  width: calc(100% - clamp(24px, 4vw, 56px));
+  max-width: 1384px;
+  margin: 0 auto !important;
+  border-radius: clamp(20px, 2.2vw, 30px);
+  min-height: clamp(180px, 22vw, 240px);
+  overflow: hidden;
+  background: #0e0f12 !important;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(24px, 3vw, 44px) clamp(22px, 3.2vw, 48px);
+  border: 1px solid rgba(14, 15, 18, 0.08);
+}
+
+.in-shop .shop-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.42;
+  transform: scale(1.02);
+}
+
+.in-shop .shop-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(620px 340px at 88% 12%, rgba(226, 35, 26, 0.28) 0%, rgba(14, 15, 18, 0) 70%),
+    linear-gradient(180deg, rgba(14, 15, 18, 0.35) 0%, rgba(14, 15, 18, 0.88) 100%);
+}
+
+.in-shop .shop-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.in-shop .shop-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.in-shop .shop-hero-title {
+  margin: 4px 0 0;
+  font-family: inherit;
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+.in-shop .shop-hero-subtitle {
+  margin: 4px 0 0;
+  font-size: clamp(13.5px, 1.1vw, 15.5px);
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ── 2. Main Layout Container ───────────────────────────── */
+.in-shop .shop-main-section {
+  background: #f5f5f7 !important;
+  width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: clamp(18px, 2.2vw, 28px) clamp(12px, 2vw, 28px) clamp(56px, 6vw, 88px) !important;
+}
+
+.in-shop .shop-layout {
+  max-width: 1384px;
+  margin: 0 auto;
+  background: transparent !important;
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  gap: clamp(18px, 2vw, 28px);
+  align-items: start;
+}
+
+.in-shop .shop-products-column {
+  background: transparent !important;
+}
+
+/* Vehicle Filter Bar harmonized with CarXen Editorial cards */
+.in-shop .vfb-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(14, 15, 18, 0.08) !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+  margin-bottom: 16px !important;
+}
+
+.in-shop .vfb-card input,
+.in-shop .vfb-card select {
+  border-radius: 12px !important;
+  border: 1px solid rgba(14, 15, 18, 0.1) !important;
+  background: #f5f5f7 !important;
+  color: #0e0f12 !important;
+  font-family: inherit !important;
+}
+
+/* ── 3. Sculpted Sticky Sidebar ─────────────────────────── */
+.in-shop .shop-sidebar-card {
+  position: sticky;
+  top: 86px;
+  background: #ffffff;
+  border: 1px solid rgba(14, 15, 18, 0.08);
+  border-radius: 22px;
+  padding: 18px 18px 20px;
+  box-shadow: 0 10px 30px -24px rgba(14, 15, 18, 0.14);
+}
+
+.in-shop .shop-filter-header-bar {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(14, 15, 18, 0.08);
+}
+
+.in-shop .shop-filter-title {
+  font-family: inherit;
+  font-size: 16px !important;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #0e0f12;
+}
+
+.in-shop .shop-filter-group {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(14, 15, 18, 0.07);
+}
+
+.in-shop .shop-filter-group:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.in-shop .shop-filter-group-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  border: none;
+  padding: 2px 0 10px;
+  cursor: pointer;
+  color: #0e0f12;
+  font-family: inherit;
+}
+
+.in-shop .shop-filter-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0e0f12;
+}
+
+.in-shop .shop-filter-chevron {
+  width: 15px;
+  height: 15px;
+  color: rgba(14, 15, 18, 0.45);
+}
+
+/* Signature CarXen Editorial Pill Chips */
+.in-shop .shop-pill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 100px !important;
+  border: 1px solid rgba(14, 15, 18, 0.09) !important;
+  background: #f5f5f7 !important;
+  color: #0e0f12 !important;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.in-shop .shop-pill-chip:hover {
+  background: #ececf0 !important;
+  border-color: rgba(14, 15, 18, 0.18) !important;
+}
+
+.in-shop .shop-pill-chip.active {
+  background: #0e0f12 !important;
+  border-color: #0e0f12 !important;
+  color: #ffffff !important;
+}
+
+.in-shop .shop-pill-chip .count {
+  opacity: 0.56;
+  font-weight: 500;
+}
+
+.in-shop .shop-pill-chip.active .count {
+  opacity: 0.72;
+}
+
+/* ── 4. Results Toolbar & Sort ──────────────────────────── */
+.in-shop .shop-results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(14, 15, 18, 0.08);
+  border-radius: 18px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.in-shop .shop-breadcrumb-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(14, 15, 18, 0.5);
+}
+
+.in-shop .shop-breadcrumb-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  color: rgba(14, 15, 18, 0.55);
+  cursor: pointer;
+}
+
+.in-shop .shop-breadcrumb-btn:hover {
+  color: #0e0f12;
+}
+
+.in-shop .shop-breadcrumb-current {
+  color: #0e0f12;
+  font-weight: 700;
+}
+
+.in-shop .shop-results-count {
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgba(14, 15, 18, 0.5);
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: #f5f5f7;
+}
+
+.in-shop .shop-sort-select,
+.in-shop select[aria-label='Sort products'] {
+  height: 36px;
+  padding: 0 32px 0 14px;
+  border-radius: 100px !important;
+  border: 1px solid rgba(14, 15, 18, 0.12) !important;
+  background-color: #f5f5f7 !important;
+  color: #0e0f12 !important;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.in-shop .shop-search-input,
+.in-shop .shop-inline-search input {
+  border-radius: 100px !important;
+  border: 1px solid rgba(14, 15, 18, 0.1) !important;
+  background: #f5f5f7 !important;
+  font-family: inherit;
+  color: #0e0f12 !important;
+}
+
+/* Sibling Subcategory Pills */
+.in-shop .shop-subcat-pill {
+  border-radius: 100px !important;
+  border: 1px solid rgba(14, 15, 18, 0.09) !important;
+  background: #ffffff !important;
+  color: #0e0f12 !important;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.in-shop .shop-subcat-pill.active {
+  background: #0e0f12 !important;
+  border-color: #0e0f12 !important;
+  color: #ffffff !important;
+}
+
+/* ── 5. Spacious CarXen Editorial Product Grid ───────────────────── */
+.in-shop .shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* ── 6. Mobile Drawer & Actions Polish ──────────────────── */
+.in-shop .mobile-filter-reset-action {
+  border-radius: 100px !important;
+  border: 1px solid rgba(14, 15, 18, 0.16) !important;
+  background: #ffffff !important;
+  color: #0e0f12 !important;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.in-shop .mobile-filter-apply-action {
+  border-radius: 100px !important;
+  border: none !important;
+  background: #0e0f12 !important;
+  color: #ffffff !important;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.in-shop .mobile-filter-apply-action:hover {
+  background: #e2231a !important;
+}
+
+.in-shop .mobile-filter-btn {
+  border-radius: 100px !important;
+  border: 1px solid rgba(14, 15, 18, 0.12) !important;
+  background: #ffffff !important;
+  color: #0e0f12 !important;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1180px) {
+  .in-shop .shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 960px) {
+  .in-shop .shop-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .in-shop .shop-hero-banner {
+    margin: 10px 12px 0;
+    min-height: 120px;
+    padding: 18px 18px;
+    border-radius: 20px;
+  }
+
+  .in-shop .shop-hero-title {
+    font-size: 1.55rem;
+  }
+
+  .in-shop .shop-sidebar-card {
+    border-radius: 24px 24px 0 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .in-shop .shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
@@ -274,7 +274,7 @@ export function AddonSections({ addons }: AddonSectionsProps) {
                   <div className="addon-launch-details">
                     <div className="addon-top-indicator">
                       <Sparkles size={12} className="text-red-500" />
-                      <span>{newLaunch?.badge || 'New Release — Apex Series'}</span>
+                      <span>{newLaunch?.badge || 'New Release: Apex Series'}</span>
                     </div>
 
                     <h2 className="addon-offer-title disp">

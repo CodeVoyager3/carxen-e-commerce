@@ -19,6 +19,7 @@ import {
 import { getEffectiveWholesaleUnitPrice, calculateItemPriceWithOfferLimit } from '@/lib/storefront/wholesale-pricing';
 import { getWholesaleQtyRules, snapWholesaleQty } from '@/lib/storefront/wholesale-qty';
 import { supabase } from '@/lib/supabase/client';
+import { sanitizeAuthRedirect, setAuthNextCookie } from '@/lib/auth-redirect';
 import type {
   CustomerAddress,
   CustomerOrderHistoryRecord,
@@ -912,7 +913,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const signInWithGoogle = async (redirectTarget: string = '/account'): Promise<{ error: string | null }> => {
     try {
       const origin = typeof window !== 'undefined' ? window.location.origin : '';
-      const target = redirectTarget.startsWith('/') && !redirectTarget.startsWith('//') ? redirectTarget : '/account';
+      const target = sanitizeAuthRedirect(redirectTarget, '/account');
+      // Persist intended post-login path in a short-lived cookie so OAuth never loses it
+      setAuthNextCookie(target);
       const callbackUrl = `${origin}/auth/callback?redirect=${encodeURIComponent(target)}`;
 
       const { data, error } = await supabase.auth.signInWithOAuth({
@@ -1272,7 +1275,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (typeof window !== 'undefined') {
       localStorage.setItem('cx_car', JSON.stringify(v));
     }
-    showToast(`Garage set — ${v.y} ${v.b} ${v.m}`);
+    showToast(`Garage set: ${v.y} ${v.b} ${v.m}`);
 
     // Ensure the vehicle exists in garageVehicles as well so it is visible and deletable
     const exists = garageVehicles.some(
@@ -1543,7 +1546,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (cappedAtMax && typeof p.stockCount === 'number') {
         showToast(`Capped at ${p.stockCount} available unit(s) for ${p.n}.`);
       } else {
-        showToast(`Added to Wholesale Order Basket — ${p.n} (${finalAddedQty} units)`);
+        showToast(`Added to Wholesale Order Basket: ${p.n} (${finalAddedQty} units)`);
       }
     }
   }, [products]);
@@ -1579,7 +1582,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       return copy;
     });
     const p = resolveStorefrontProductById(products, productId);
-    if (p) showToast(`Removed from Wholesale Basket — ${p.n}`);
+    if (p) showToast(`Removed from Wholesale Basket: ${p.n}`);
   }, [products]);
 
   const clearWholesaleBasket = useCallback(() => {

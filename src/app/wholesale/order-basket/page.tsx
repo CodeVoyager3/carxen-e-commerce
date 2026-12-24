@@ -430,6 +430,28 @@ export default function WholesaleOrderBasketPage() {
     }
   };
 
+  // Auto-apply queued dealer promotion clicked on the Dealer Dashboard
+  useEffect(() => {
+    if (typeof window === 'undefined' || !coupons.length || appliedCoupon) return;
+    try {
+      const pending = window.sessionStorage.getItem('cx_pending_b2b_coupon');
+      if (!pending) return;
+      window.sessionStorage.removeItem('cx_pending_b2b_coupon');
+      const clean = pending.trim().toUpperCase();
+      if (!clean) return;
+      setCouponCode(clean);
+      const result = validateCoupon(clean, totalSubtotal, buyerContext, coupons);
+      if (result.valid && result.coupon) {
+        setAppliedCoupon(clean);
+        setCouponError(null);
+        showToast(result.message || `Dealer coupon ${clean} applied!`);
+      } else if (result.error) {
+        setCouponError(result.error);
+      }
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [coupons, totalSubtotal]);
+
   const handleRemoveCoupon = () => {
     setAppliedCoupon('');
     setCouponCode('');
@@ -929,10 +951,12 @@ export default function WholesaleOrderBasketPage() {
                                 </Link>
                                 <div className="ws-item-meta">
                                   <Link href={getWholesaleProductPath(p)} className="ws-item-sku-badge" title={p.slug || `CX-${p.id}`}>
-                                    Part #{p.slug || `CX-${p.id}`}
+                                    SKU #CX-{p.id}
                                   </Link>
-                                  <span>•</span>
-                                  <span>{p.c || 'Accessories'}</span>
+                                  <span>·</span>
+                                  <span style={{ textTransform: 'capitalize' }}>
+                                    {p.categoryLabel || (p.c ? p.c.replace(/-/g, ' ') : 'Accessories')}
+                                  </span>
                                 </div>
                               </div>
                             </div>
@@ -1011,7 +1035,7 @@ export default function WholesaleOrderBasketPage() {
                         </Link>
                         <div className="ws-mobile-item-meta">
                           <Link href={getWholesaleProductPath(p)} className="ws-item-sku-badge" title={p.slug || `CX-${p.id}`}>
-                            Part #{p.slug || `CX-${p.id}`}
+                            SKU #CX-{p.id}
                           </Link>
                           <span className={`ws-moq-pill ${isMoqMet ? 'valid' : 'invalid'}`}>
                             {isMoqMet ? <Check size={10} strokeWidth={3} /> : <AlertCircle size={10} />}
@@ -1537,37 +1561,22 @@ export default function WholesaleOrderBasketPage() {
             )}
 
             {/* CarXen Dedicated Logistics Fleet Notice */}
-            <div
-              style={{
-                margin: '8px 0 12px',
-                padding: '8px 12px',
-                borderRadius: '8px',
-                background: '#f8fafc',
-                border: '1px solid #e2e8f0',
-                fontSize: '11px',
-                color: '#475569',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                lineHeight: 1.4,
-              }}
-            >
-              <ShieldCheck size={14} style={{ flexShrink: 0, color: '#0284c7' }} />
+            <div className="ws-fleet-notice">
+              <ShieldCheck size={14} style={{ flexShrink: 0, color: '#0e0f12' }} />
               <span><strong>Fleet Dispatch:</strong> {estimatedDaysNotice}</span>
             </div>
 
             {/* COUPON INPUT & ASSIGNED PROMOTIONS BOX */}
-            <div style={{ margin: '14px 0', padding: '12px', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px', fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>
-                <Tag size={14} style={{ color: '#e2231a' }} />
+            <div className="ws-coupon-box">
+              <div className="ws-coupon-box-title">
+                <Tag size={13} style={{ color: '#0e0f12' }} />
                 <span>Apply Wholesale Coupon</span>
               </div>
 
-              <div style={{ display: 'flex', gap: '6px' }}>
+              <div className="ws-coupon-input-row">
                 <input
                   type="text"
-                  className="ws-form-input"
-                  style={{ textTransform: 'uppercase', height: '36px', fontSize: '12.5px', padding: '0 10px', fontFamily: 'monospace', fontWeight: 700 }}
+                  className="ws-form-input ws-coupon-input"
                   placeholder="Enter code"
                   value={couponCode}
                   onChange={(e) => {
@@ -1583,9 +1592,8 @@ export default function WholesaleOrderBasketPage() {
                 />
                 <button
                   type="button"
-                  className="ws-btn-primary"
+                  className="ws-btn-primary ws-coupon-apply-btn"
                   onClick={() => handleApplyCoupon()}
-                  style={{ height: '36px', padding: '0 14px', fontSize: '12px' }}
                 >
                   Apply
                 </button>

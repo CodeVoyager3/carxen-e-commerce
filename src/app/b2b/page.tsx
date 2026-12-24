@@ -1001,7 +1001,7 @@ export default function B2BWholesalePage() {
                   />
                 </div>
                 <div className="b2b-field">
-                  <label>GSTIN (Optional — 15 Digits)</label>
+                  <label>GSTIN (Optional, 15 Digits)</label>
                   <input
                     type="text"
                     maxLength={15}

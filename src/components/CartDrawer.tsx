@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useMemo } from 'react';
 import { useRouter } from 'next/navigation';
@@ -22,6 +22,7 @@ import {
   Package,
 } from 'lucide-react';
 import '@/components/storefront/cart-drawer.css';
+import '@/components/storefront/cart-editorial.css';
 
 export function CartDrawer() {
   const {

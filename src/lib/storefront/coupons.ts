@@ -53,6 +53,49 @@ export const DEFAULT_STOREFRONT_COUPONS: StorefrontCoupon[] = [];
 
 const STORAGE_KEY = 'cx_custom_coupons';
 
+export type B2CProfilePromotionsResult = {
+  unlockedLoyalty: StorefrontCoupon[];
+  lockedLoyalty: StorefrontCoupon[];
+  openOffers: StorefrontCoupon[];
+};
+
+/**
+ * Partition active B2C coupons for a signed-in retail customer's Profile page & Header badge.
+ * - unlockedLoyalty: Custom/Loyalty B2C coupons (3+ orders / Repeat buyers) the customer currently qualifies for
+ * - lockedLoyalty: Custom/Loyalty B2C coupons the customer can unlock with more orders
+ * - openOffers: Open-for-all public B2C promotions (also shown in the 3D Gift Box)
+ */
+export function getB2CProfilePromotions(
+  customCoupons: StorefrontCoupon[] | undefined,
+  completedOrderCount: number,
+  isSignedIn: boolean,
+): B2CProfilePromotionsResult {
+  const all = getAllCoupons(customCoupons).filter((c) => c && c.status === 'Active');
+  const unlockedLoyalty: StorefrontCoupon[] = [];
+  const lockedLoyalty: StorefrontCoupon[] = [];
+  const openOffers: StorefrontCoupon[] = [];
+
+  for (const coupon of all) {
+    if (
+      coupon.audience === 'Verified customers (3+ orders)' ||
+      coupon.audience === 'Repeat buyers'
+    ) {
+      if (isSignedIn && completedOrderCount >= 3) {
+        unlockedLoyalty.push(coupon);
+      } else {
+        lockedLoyalty.push(coupon);
+      }
+    } else if (
+      coupon.audience === 'All customers' ||
+      coupon.audience === 'New customers'
+    ) {
+      openOffers.push(coupon);
+    }
+  }
+
+  return { unlockedLoyalty, lockedLoyalty, openOffers };
+}
+
 /**
  * Retrieve all coupons, combining dynamically loaded or locally cached promotions.
  */

@@ -1,0 +1,312 @@
+﻿/* =========================================================================
+   CarXen — CarXen Editorial Editorial Product Detail Page (/product/[id])
+   Tokens: #FFFFFF · #F5F5F7 · #0E0F12 · #E2231A · Figtree · Pill Controls
+   ========================================================================= */
+
+.ps-page-wrapper {
+  background-color: #f5f5f7 !important;
+  color: #0e0f12 !important;
+  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.ps-inner-wrap {
+  max-width: 1320px;
+}
+
+/* ── Breadcrumb ─────────────────────────────────────────── */
+.ps-breadcrumb {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(14, 15, 18, 0.5);
+}
+
+.ps-breadcrumb a {
+  color: rgba(14, 15, 18, 0.56);
+}
+
+.ps-breadcrumb a:hover {
+  color: #0e0f12;
+}
+
+.ps-breadcrumb .ps-bc-current {
+  color: #0e0f12;
+  font-weight: 700;
+}
+
+/* ── Gallery Showcase & Thumbnails ──────────────────────── */
+.ps-showcase-box {
+  background: #ffffff !important;
+  border-radius: 24px !important;
+  border: 1px solid rgba(14, 15, 18, 0.08) !important;
+  box-shadow: 0 18px 44px -32px rgba(14, 15, 18, 0.18) !important;
+  padding: 12px !important;
+}
+
+.ps-showcase-box img {
+  border-radius: 16px !important;
+}
+
+.ps-thumb-btn {
+  border-radius: 14px !important;
+  border: 1.5px solid rgba(14, 15, 18, 0.09) !important;
+  background: #ffffff !important;
+  padding: 3px !important;
+}
+
+.ps-thumb-btn:hover {
+  border-color: rgba(14, 15, 18, 0.35) !important;
+}
+
+.ps-thumb-btn.ps-thumb-active {
+  border-color: #0e0f12 !important;
+  box-shadow: 0 0 0 1px #0e0f12 !important;
+}
+
+.ps-thumb-btn img {
+  border-radius: 10px !important;
+}
+
+.ps-fullscreen-btn {
+  background: rgba(14, 15, 18, 0.84) !important;
+  border-radius: 100px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  padding: 7px 14px !important;
+  font-family: inherit;
+}
+
+.ps-overlay-pill {
+  background: rgba(14, 15, 18, 0.86) !important;
+  border-radius: 100px !important;
+  font-family: inherit;
+}
+
+/* ── Product Header & Typography ────────────────────────── */
+.ps-category-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 100px;
+  background: #ffffff;
+  border: 1px solid rgba(14, 15, 18, 0.09);
+  color: rgba(14, 15, 18, 0.65) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ps-product-title {
+  font-family: inherit !important;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.03em !important;
+  color: #0e0f12 !important;
+}
+
+/* ── Sculpted Buy Box Card ──────────────────────────────── */
+.ps-buybox-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(14, 15, 18, 0.08) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 16px 40px -30px rgba(14, 15, 18, 0.16) !important;
+}
+
+.ps-current-price {
+  font-family: inherit !important;
+  font-size: clamp(1.65rem, 2.4vw, 2.15rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  font-variant-numeric: tabular-nums;
+  color: #0e0f12 !important;
+}
+
+.ps-original-price {
+  font-variant-numeric: tabular-nums;
+  color: rgba(14, 15, 18, 0.4) !important;
+}
+
+.ps-discount-pill {
+  border-radius: 100px !important;
+  background: rgba(226, 35, 26, 0.1) !important;
+  color: #e2231a !important;
+  border: 1px solid rgba(226, 35, 26, 0.2) !important;
+  font-weight: 700 !important;
+}
+
+/* Signature CarXen Editorial Full-Pill Buy CTAs */
+.ps-btn-add-cart {
+  border-radius: 100px !important;
+  background: #0e0f12 !important;
+  color: #ffffff !important;
+  border: 1px solid #0e0f12 !important;
+  font-family: inherit !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  box-shadow: none !important;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.16s ease !important;
+}
+
+.ps-btn-add-cart:hover:not(:disabled) {
+  background: #e2231a !important;
+  border-color: #e2231a !important;
+}
+
+.ps-btn-buy-now {
+  border-radius: 100px !important;
+  background: #ffffff !important;
+  color: #0e0f12 !important;
+  border: 1.5px solid rgba(14, 15, 18, 0.18) !important;
+  font-family: inherit !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  box-shadow: none !important;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease !important;
+}
+
+.ps-btn-buy-now:hover:not(:disabled) {
+  background: #f5f5f7 !important;
+  border-color: #0e0f12 !important;
+}
+
+/* Pincode & Fitment Cards */
+.ps-fitment-hub-card,
+.ps-buybox-delivery {
+  border-radius: 16px !important;
+  background: #f5f5f7 !important;
+  border: 1px solid rgba(14, 15, 18, 0.08) !important;
+}
+
+.ps-pincode-input {
+  border-radius: 100px !important;
+  border: 1px solid rgba(14, 15, 18, 0.12) !important;
+  background: #ffffff !important;
+  font-family: inherit !important;
+}
+
+.ps-pincode-check-btn {
+  border-radius: 100px !important;
+  background: #0e0f12 !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-family: inherit !important;
+  font-weight: 600 !important;
+}
+
+.ps-pincode-check-btn:hover {
+  background: #e2231a !important;
+}
+
+/* ── Segmented Info Hub Tabs & Panels ───────────────────── */
+.ps-info-hub-section {
+  background: #ffffff !important;
+  border: 1px solid rgba(14, 15, 18, 0.08) !important;
+  border-radius: 26px !important;
+  padding: clamp(22px, 3vw, 38px) !important;
+}
+
+.ps-info-hub-title {
+  font-family: inherit !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  color: #0e0f12 !important;
+}
+
+.ps-info-tabs-bar {
+  background: #f5f5f7 !important;
+  border: 1px solid rgba(14, 15, 18, 0.07) !important;
+  border-radius: 100px !important;
+  padding: 4px !important;
+  gap: 4px !important;
+}
+
+.ps-info-tab-btn {
+  border-radius: 100px !important;
+  font-family: inherit !important;
+  font-weight: 600 !important;
+  color: rgba(14, 15, 18, 0.56) !important;
+  border: none !important;
+}
+
+.ps-info-tab-btn.active,
+.ps-info-tab-btn[aria-selected='true'] {
+  background: #0e0f12 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(14, 15, 18, 0.14) !important;
+}
+
+.ps-feature-box,
+.ps-package-item-card,
+.ps-install-step-card,
+.ps-bundle-card,
+.ps-bundle-summary-panel,
+.ps-modal-card {
+  border-radius: 18px !important;
+  border: 1px solid rgba(14, 15, 18, 0.08) !important;
+  background: #ffffff !important;
+}
+
+.ps-bundle-section {
+  background: #ffffff !important;
+  border: 1px solid rgba(14, 15, 18, 0.08) !important;
+  border-radius: 26px !important;
+}
+
+.ps-bundle-action-btn,
+.ps-install-video-btn,
+.ps-jump-btn,
+.ps-filter-chip {
+  border-radius: 100px !important;
+  font-family: inherit !important;
+}
+
+.ps-bundle-action-btn {
+  background: #0e0f12 !important;
+  color: #ffffff !important;
+}
+
+.ps-bundle-action-btn:hover {
+  background: #e2231a !important;
+}
+
+.ps-filter-chip.active {
+  background: #0e0f12 !important;
+  color: #ffffff !important;
+  border-color: #0e0f12 !important;
+}
+
+.ps-review-input-field,
+.ps-reply-textarea {
+  border-radius: 14px !important;
+  border: 1px solid rgba(14, 15, 18, 0.12) !important;
+  background: #f5f5f7 !important;
+  font-family: inherit !important;
+}
+
+/* Mobile Sticky Buy Bar */
+.ps-mobile-sticky-bar {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(14, 15, 18, 0.08) !important;
+}
+
+/* Similar Items: strict equal-width columns so every card & 4:3 image is identical */
+.ps-similar-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  align-items: stretch !important;
+}
+
+@media (max-width: 1120px) {
+  .ps-similar-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 820px) {
+  .ps-similar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}

@@ -1,35 +1,33 @@
-/* ==========================================================================
-   CARXEN LUXURY FULLSCREEN LIGHTBOX & INTERACTIVE ZOOM VIEWER
+﻿/* ==========================================================================
+   CARXEN — CarXen Editorial AIRY EDITORIAL PRODUCT GALLERY LIGHTBOX
+   Tokens: #FFFFFF · #F5F5F7 · #0E0F12 · #E2231A · Figtree · Pill Controls
    ========================================================================== */
 
 .cx-lightbox-backdrop {
   position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
+  inset: 0 !important;
   width: 100vw !important;
   height: 100vh !important;
   z-index: 999999 !important;
-  background: rgba(8, 9, 11, 0.96) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
+  background: rgba(245, 245, 247, 0.96) !important;
+  backdrop-filter: blur(26px) !important;
+  -webkit-backdrop-filter: blur(26px) !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
-  color: #ffffff !important;
+  color: #0e0f12 !important;
   user-select: none !important;
   -webkit-user-select: none !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
-  animation: cxLightboxFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  animation: cxLightboxFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 @keyframes cxLightboxFadeIn {
   from {
     opacity: 0;
-    transform: scale(0.99);
+    transform: scale(0.985);
   }
   to {
     opacity: 1;
@@ -37,18 +35,18 @@
   }
 }
 
-/* TOP HEADER */
+/* ── Top Editorial Header Bar ───────────────────────────── */
 .cx-lightbox-header {
   position: relative !important;
   z-index: 20 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 12px 20px !important;
-  background: rgba(0, 0, 0, 0.6) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
+  padding: 14px clamp(16px, 2.8vw, 32px) !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-bottom: 1px solid rgba(14, 15, 18, 0.08) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
   gap: 16px !important;
 }
 
@@ -64,37 +62,38 @@
   display: flex !important;
   flex-direction: column !important;
   min-width: 0 !important;
+  gap: 2px !important;
 }
 
 .cx-lightbox-eyebrow {
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
-  margin-bottom: 2px !important;
 }
 
 .cx-lightbox-eyebrow-tag {
   font-size: 11px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.06em !important;
+  letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  color: #f87171 !important;
+  color: rgba(14, 15, 18, 0.48) !important;
 }
 
 .cx-lightbox-color-chip {
   font-size: 11px !important;
   font-weight: 600 !important;
-  padding: 2px 8px !important;
-  border-radius: 9999px !important;
-  background: rgba(255, 255, 255, 0.1) !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  color: #f4f4f5 !important;
+  padding: 2px 10px !important;
+  border-radius: 100px !important;
+  background: #f5f5f7 !important;
+  border: 1px solid rgba(14, 15, 18, 0.09) !important;
+  color: #0e0f12 !important;
 }
 
 .cx-lightbox-title {
-  font-size: 15px !important;
-  font-weight: 600 !important;
-  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: #0e0f12 !important;
   margin: 0 !important;
   white-space: nowrap !important;
   overflow: hidden !important;
@@ -106,25 +105,25 @@
   display: inline-flex !important;
   align-items: center !important;
   gap: 6px !important;
-  padding: 4px 12px !important;
-  border-radius: 9999px !important;
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  padding: 5px 13px !important;
+  border-radius: 100px !important;
+  background: #f5f5f7 !important;
+  border: 1px solid rgba(14, 15, 18, 0.09) !important;
   font-size: 12px !important;
-  font-weight: 500 !important;
-  color: #f4f4f5 !important;
+  font-weight: 600 !important;
+  color: #0e0f12 !important;
   white-space: nowrap !important;
 }
 
 .cx-lightbox-angle-pill svg {
-  color: #ef4444 !important;
+  color: #e2231a !important;
 }
 
-/* TOOLBAR CONTROLS */
+/* ── Pill Toolbar Controls ──────────────────────────────── */
 .cx-lightbox-toolbar {
   display: flex !important;
   align-items: center !important;
-  gap: 8px !important;
+  gap: 6px !important;
   flex-shrink: 0 !important;
 }
 
@@ -134,22 +133,23 @@
   justify-content: center !important;
   gap: 6px !important;
   height: 36px !important;
-  padding: 0 10px !important;
-  border-radius: 8px !important;
-  background: rgba(255, 255, 255, 0.1) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  color: #ffffff !important;
+  padding: 0 12px !important;
+  border-radius: 100px !important;
+  background: #f5f5f7 !important;
+  border: 1px solid rgba(14, 15, 18, 0.09) !important;
+  color: #0e0f12 !important;
+  font-family: inherit !important;
   font-size: 12.5px !important;
   font-weight: 600 !important;
   cursor: pointer !important;
-  transition: all 0.15s ease !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease !important;
   outline: none !important;
 }
 
 .cx-lightbox-tool-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.22) !important;
-  border-color: rgba(255, 255, 255, 0.35) !important;
-  transform: translateY(-1px) !important;
+  background: #ffffff !important;
+  border-color: #0e0f12 !important;
+  color: #0e0f12 !important;
 }
 
 .cx-lightbox-tool-btn:active:not(:disabled) {
@@ -157,34 +157,34 @@
 }
 
 .cx-lightbox-tool-btn:disabled {
-  opacity: 0.35 !important;
+  opacity: 0.36 !important;
   cursor: not-allowed !important;
 }
 
 .cx-lightbox-zoom-pill {
   min-width: 58px !important;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-variant-numeric: tabular-nums !important;
   text-align: center !important;
   font-size: 12px !important;
 }
 
 .cx-lightbox-close-btn {
-  background: #dc2626 !important;
-  border-color: #ef4444 !important;
+  background: #0e0f12 !important;
+  border-color: #0e0f12 !important;
   color: #ffffff !important;
-  padding: 0 14px !important;
+  padding: 0 16px !important;
   margin-left: 6px !important;
-  font-weight: 700 !important;
-  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.45) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
 }
 
 .cx-lightbox-close-btn:hover {
-  background: #b91c1c !important;
-  border-color: #f87171 !important;
-  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.6) !important;
+  background: #e2231a !important;
+  border-color: #e2231a !important;
+  color: #ffffff !important;
 }
 
-/* MAIN STAGE */
+/* ── Main Gallery Stage ─────────────────────────────────── */
 .cx-lightbox-stage {
   position: relative !important;
   flex: 1 !important;
@@ -192,7 +192,7 @@
   align-items: center !important;
   justify-content: center !important;
   overflow: hidden !important;
-  padding: 16px !important;
+  padding: 20px !important;
   touch-action: none !important;
 }
 
@@ -201,40 +201,38 @@
   top: 50% !important;
   transform: translateY(-50%) !important;
   z-index: 30 !important;
-  width: 48px !important;
-  height: 48px !important;
-  border-radius: 50% !important;
-  background: rgba(0, 0, 0, 0.7) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  color: #ffffff !important;
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 100px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(14, 15, 18, 0.1) !important;
+  color: #0e0f12 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
+  box-shadow: 0 12px 28px -14px rgba(14, 15, 18, 0.22) !important;
   outline: none !important;
 }
 
 .cx-lightbox-nav-arrow:hover {
-  background: rgba(0, 0, 0, 0.95) !important;
-  border-color: rgba(255, 255, 255, 0.45) !important;
-  transform: translateY(-50%) scale(1.1) !important;
-  color: #ef4444 !important;
+  background: #0e0f12 !important;
+  border-color: #0e0f12 !important;
+  color: #ffffff !important;
+  transform: translateY(-50%) scale(1.06) !important;
 }
 
 .cx-lightbox-nav-arrow:active {
-  transform: translateY(-50%) scale(0.95) !important;
+  transform: translateY(-50%) scale(0.96) !important;
 }
 
 .cx-lightbox-nav-arrow.left {
-  left: 20px !important;
+  left: 24px !important;
 }
 
 .cx-lightbox-nav-arrow.right {
-  right: 20px !important;
+  right: 24px !important;
 }
 
 .cx-lightbox-img-frame {
@@ -252,8 +250,8 @@
   max-height: 70vh !important;
   max-width: 82vw !important;
   object-fit: contain !important;
-  border-radius: 12px !important;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 28px 64px -26px rgba(14, 15, 18, 0.24) !important;
   pointer-events: none !important;
   user-select: none !important;
   -webkit-user-drag: none !important;
@@ -265,23 +263,21 @@
   left: 50% !important;
   transform: translateX(-50%) !important;
   z-index: 25 !important;
-  background: rgba(0, 0, 0, 0.8) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  backdrop-filter: blur(10px) !important;
-  -webkit-backdrop-filter: blur(10px) !important;
+  background: rgba(14, 15, 18, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(12px) !important;
   padding: 6px 14px !important;
-  border-radius: 9999px !important;
+  border-radius: 100px !important;
   font-size: 12px !important;
-  font-weight: 500 !important;
-  color: #f4f4f5 !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
   pointer-events: none !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
 }
 
-/* FOOTER THUMBNAILS */
+/* ── Bottom Thumbnail Dock ──────────────────────────────── */
 .cx-lightbox-footer {
   position: relative !important;
   z-index: 20 !important;
@@ -290,16 +286,16 @@
   align-items: center !important;
   gap: 10px !important;
   padding: 12px 20px 16px !important;
-  background: rgba(0, 0, 0, 0.65) !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-top: 1px solid rgba(14, 15, 18, 0.08) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
 }
 
 .cx-lightbox-thumbs-scroll {
   display: flex !important;
   align-items: center !important;
-  gap: 12px !important;
+  gap: 10px !important;
   overflow-x: auto !important;
   max-width: 100% !important;
   padding: 4px 6px !important;
@@ -308,27 +304,27 @@
 .cx-lightbox-thumb-card {
   position: relative !important;
   flex-shrink: 0 !important;
-  width: 72px !important;
-  height: 72px !important;
-  border-radius: 10px !important;
+  width: 68px !important;
+  height: 68px !important;
+  border-radius: 14px !important;
   overflow: hidden !important;
-  border: 2px solid rgba(255, 255, 255, 0.2) !important;
-  background: #18181b !important;
+  border: 1.5px solid rgba(14, 15, 18, 0.12) !important;
+  background: #f5f5f7 !important;
   cursor: pointer !important;
   padding: 0 !important;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
   outline: none !important;
 }
 
 .cx-lightbox-thumb-card:hover {
-  border-color: rgba(255, 255, 255, 0.6) !important;
+  border-color: rgba(14, 15, 18, 0.45) !important;
   transform: translateY(-2px) !important;
 }
 
 .cx-lightbox-thumb-card.active {
-  border-color: #ef4444 !important;
-  box-shadow: 0 0 16px rgba(239, 68, 68, 0.65) !important;
-  transform: scale(1.05) !important;
+  border-color: #0e0f12 !important;
+  box-shadow: 0 0 0 1.5px #0e0f12 !important;
+  transform: scale(1.04) !important;
 }
 
 .cx-lightbox-thumb-card img {
@@ -343,10 +339,10 @@
   bottom: 0 !important;
   left: 0 !important;
   right: 0 !important;
-  background: rgba(0, 0, 0, 0.85) !important;
+  background: rgba(14, 15, 18, 0.78) !important;
   font-size: 10px !important;
   font-weight: 600 !important;
-  color: #f4f4f5 !important;
+  color: #ffffff !important;
   text-align: center !important;
   padding: 2px 4px !important;
   white-space: nowrap !important;
@@ -360,8 +356,9 @@
   justify-content: space-between !important;
   width: 100% !important;
   max-width: 860px !important;
-  font-size: 11.5px !important;
-  color: rgba(255, 255, 255, 0.6) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: rgba(14, 15, 18, 0.5) !important;
 }
 
 @media (max-width: 640px) {
@@ -369,15 +366,15 @@
     padding: 10px 14px !important;
   }
   .cx-lightbox-title {
-    max-width: 180px !important;
+    max-width: 170px !important;
     font-size: 13.5px !important;
   }
   .cx-lightbox-angle-pill {
     display: none !important;
   }
   .cx-lightbox-thumb-card {
-    width: 60px !important;
-    height: 60px !important;
+    width: 58px !important;
+    height: 58px !important;
   }
   .cx-lightbox-tip-bar span.desktop-hint {
     display: none !important;

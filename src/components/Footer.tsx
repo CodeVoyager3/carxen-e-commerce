@@ -2,8 +2,10 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { categoryLabel, compareCategories } from '@/lib/storefront/categories';
+import './footer.css';
 
 export function Footer() {
   const { products, storefrontConfig } = useApp();
@@ -26,15 +28,15 @@ export function Footer() {
   const brandDescription =
     footerConfig?.description ||
     footerConfig?.tagline ||
-    "Built for drivers. Designed for what's next.";
+    'Precision-fitted car seat covers, 7D all-weather mats, and tactile cabin upgrades crafted for 100+ vehicles.';
 
   const copyrightText =
     footerConfig?.copyright ||
-    "© 2026 CarXen — Engineered Car Accessories";
+    '© 2026 CarXen. Engineered Car Accessories';
 
   const bottomNote =
     footerConfig?.bottomNote ||
-    "Precision / Protection / Comfort";
+    'Precision · Protection · Comfort';
 
   // Dynamic social links from config or fallback
   const socialLinks =
@@ -142,109 +144,142 @@ export function Footer() {
     }
   };
 
-  const columnCount = hasCustomColumns ? footerConfig.columns.length : 3;
+  const columnCount = hasCustomColumns ? Math.min(4, footerConfig.columns.length) : 3;
 
   return (
-    <footer>
-      <div className="wrap">
-        <div className="ft-g" style={{ ['--ft-cols' as any]: columnCount }}>
-          <div>
-            <Link href="/" className="logo logo-link" aria-label="CARXEN Homepage">
-              <img src="/logo.png" alt="CARXEN" className="logo-img" style={{ height: '44px', width: 'auto' }} />
-            </Link>
-            <p>{brandDescription}</p>
-            {socialLinks.length > 0 && (
-              <div className="soc">
-                {socialLinks.map((soc: any, i: number) => (
-                  <a
-                    key={soc.id || `${soc.platform}-${i}`}
-                    href={soc.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={soc.label || soc.platform}
-                    title={soc.label || soc.platform}
-                  >
-                    {renderSocialIcon(soc.platform)}
-                  </a>
-                ))}
-              </div>
-            )}
+    <div className="sv-ft-outer" role="contentinfo">
+      <div className="sv-ft">
+        <div className="sv-ft-glow" aria-hidden="true" />
+
+        <div className="sv-ft-inner">
+          {/* Top Editorial Statement + Pill CTAs */}
+          <div className="sv-ft-top">
+            <div className="sv-ft-brand-head">
+              <Link href="/" className="sv-ft-logo" aria-label="CARXEN Homepage">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo.png" alt="CARXEN" />
+              </Link>
+              <h2 className="sv-ft-headline">Engineered for every drive.</h2>
+              <p className="sv-ft-desc">{brandDescription}</p>
+            </div>
+
+            <div className="sv-ft-actions">
+              <Link href="/shop" className="sv-ft-btn sv-ft-btn--white">
+                <span>Shop Collection</span>
+                <ArrowRight size={15} />
+              </Link>
+              <Link href="/wholesale" className="sv-ft-btn sv-ft-btn--glass">
+                <span>Dealer Portal</span>
+                <ArrowUpRight size={15} />
+              </Link>
+            </div>
           </div>
 
-          {hasCustomColumns ? (
-            footerConfig.columns.map((col: any) => (
-              <div key={col.id}>
-                <h6>{col.title}</h6>
-                {Array.isArray(col.links) &&
-                  col.links.map((link: any) => {
-                    const isExternal =
-                      link.url.startsWith('http://') ||
-                      link.url.startsWith('https://') ||
-                      link.url.startsWith('//');
+          {/* Middle Navigation Columns + Socials */}
+          <div className="sv-ft-mid" style={{ ['--sv-ft-cols' as any]: columnCount }}>
+            <div className="sv-ft-soc-col">
+              <h6 className="sv-ft-col-title">Follow CarXen</h6>
+              {socialLinks.length > 0 && (
+                <div className="sv-ft-soc-list">
+                  {socialLinks.map((soc: any, i: number) => (
+                    <a
+                      key={soc.id || `${soc.platform}-${i}`}
+                      href={soc.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="sv-ft-soc-btn"
+                      aria-label={soc.label || soc.platform}
+                      title={soc.label || soc.platform}
+                    >
+                      {renderSocialIcon(soc.platform)}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
 
-                    if (isExternal) {
+            {hasCustomColumns ? (
+              footerConfig.columns.map((col: any) => (
+                <div key={col.id} className="sv-ft-col">
+                  <h6 className="sv-ft-col-title">{col.title}</h6>
+                  {Array.isArray(col.links) &&
+                    col.links.map((link: any) => {
+                      const isExternal =
+                        link.url.startsWith('http://') ||
+                        link.url.startsWith('https://') ||
+                        link.url.startsWith('//');
+
+                      if (isExternal) {
+                        return (
+                          <a
+                            key={link.id}
+                            href={link.url}
+                            target={link.openInNewTab ? '_blank' : undefined}
+                            rel={link.openInNewTab ? 'noopener noreferrer' : undefined}
+                          >
+                            {link.label}
+                          </a>
+                        );
+                      }
+
                       return (
-                        <a
+                        <Link
                           key={link.id}
                           href={link.url}
                           target={link.openInNewTab ? '_blank' : undefined}
-                          rel={link.openInNewTab ? 'noopener noreferrer' : undefined}
                         >
                           {link.label}
-                        </a>
+                        </Link>
                       );
-                    }
-
-                    return (
-                      <Link
-                        key={link.id}
-                        href={link.url}
-                        target={link.openInNewTab ? '_blank' : undefined}
-                      >
-                        {link.label}
-                      </Link>
-                    );
-                  })}
-              </div>
-            ))
-          ) : (
-            <>
-              <div>
-                <h6>Shop</h6>
-                <Link href="/shop">All products</Link>
-                {categoryLinks.map(([key, label]) => (
-                  <Link key={key} href={`/shop?cat=${encodeURIComponent(key)}`}>{label}</Link>
-                ))}
-              </div>
-              <div>
-                <h6>Support</h6>
-                <Link href="/#fitment">Fitment guide</Link>
-                <Link href="/#top">Shipping</Link>
-                <Link href="/#top">Warranty</Link>
-                <Link href="/wholesale">Authorized Dealer Portal</Link>
-              </div>
-              <div>
-                <h6>Legal & Policy</h6>
-                <Link href="/privacy">Privacy Policy</Link>
-                <Link href="/terms">Terms of Service</Link>
-                <Link href="/#craft">Craftsmanship</Link>
-                <Link href="/#reviews">Reviews</Link>
-                <Link href="/#top">Contact</Link>
-              </div>
-            </>
-          )}
-        </div>
-
-        <div className="fb">
-          <span className="mono">{copyrightText}</span>
-          <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>
-            <Link href="/privacy" className="mono" style={{ textDecoration: 'underline' }}>Privacy Policy</Link>
-            <span className="mono" style={{ opacity: 0.4 }}>•</span>
-            <Link href="/terms" className="mono" style={{ textDecoration: 'underline' }}>Terms of Service</Link>
+                    })}
+                </div>
+              ))
+            ) : (
+              <>
+                <div className="sv-ft-col">
+                  <h6 className="sv-ft-col-title">Shop</h6>
+                  <Link href="/shop">All products</Link>
+                  {categoryLinks.map(([key, label]) => (
+                    <Link key={key} href={`/shop?cat=${encodeURIComponent(key)}`}>
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+                <div className="sv-ft-col">
+                  <h6 className="sv-ft-col-title">Support</h6>
+                  <Link href="/garage">My Garage</Link>
+                  <Link href="/#support">FAQs &amp; Help</Link>
+                  <Link href="/#benefits">Warranty &amp; Craft</Link>
+                  <Link href="/wholesale">Authorized Dealer Portal</Link>
+                </div>
+                <div className="sv-ft-col">
+                  <h6 className="sv-ft-col-title">Company</h6>
+                  <Link href="/#categories">Categories</Link>
+                  <Link href="/#reviews">Driver Voices</Link>
+                  <Link href="/privacy">Privacy Policy</Link>
+                  <Link href="/terms">Terms of Service</Link>
+                </div>
+              </>
+            )}
           </div>
-          <span className="mono">{bottomNote}</span>
+
+          {/* Signature Oversized Editorial Wordmark */}
+          <div className="sv-ft-wordmark" aria-hidden="true">
+            CARXEN
+          </div>
+
+          {/* Minimal Legal Bottom Strip */}
+          <div className="sv-ft-bottom">
+            <span>{copyrightText}</span>
+            <div className="sv-ft-legal">
+              <Link href="/privacy">Privacy Policy</Link>
+              <span className="sv-ft-dot">·</span>
+              <Link href="/terms">Terms of Service</Link>
+            </div>
+            <span>{bottomNote}</span>
+          </div>
         </div>
       </div>
-    </footer>
+    </div>
   );
 }

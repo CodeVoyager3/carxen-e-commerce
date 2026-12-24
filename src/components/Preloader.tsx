@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
+import './preloader.css';
 
 export function Preloader() {
   const pathname = usePathname();
@@ -27,17 +28,14 @@ export function Preloader() {
       return;
     }
 
-    // Clear any previous session flag so preloader runs consistently on page load/refresh
     try {
       sessionStorage.removeItem('cx_loaded');
     } catch {}
 
-    // Lock page scroll while preloader is active
     document.body.style.overflow = 'hidden';
     window.scrollTo(0, 0);
 
     const startTime = Date.now();
-    // Brief brand presentation floor so the hero video / frames buffer smoothly behind the curtain
     const MIN_LOADING_TIME = 900;
     let currentProgress = 0;
     let completed = false;
@@ -49,21 +47,18 @@ export function Preloader() {
       const dataReady = isDataReadyRef.current;
 
       if (!dataReady) {
-        // While waiting for Supabase catalog and storefront config, smoothly advance to 88%
         if (currentProgress < 88) {
           const increment = Math.max(1, (88 - currentProgress) * 0.14);
           currentProgress = Math.min(88, currentProgress + increment);
           setProgress(Math.floor(currentProgress));
         }
       } else {
-        // Data is ready! Ensure minimum brand presentation time has elapsed
         if (elapsed < MIN_LOADING_TIME) {
           if (currentProgress < 92) {
             currentProgress = Math.min(92, currentProgress + 3.5);
             setProgress(Math.floor(currentProgress));
           }
         } else {
-          // Both data and time are ready: charge to 100%
           currentProgress = Math.min(100, currentProgress + 7);
           setProgress(Math.floor(currentProgress));
 
@@ -71,23 +66,20 @@ export function Preloader() {
             completed = true;
             clearInterval(interval);
 
-            // Hold 100% briefly, then slide up curtain
             setTimeout(() => {
               document.body.classList.add('ready');
               document.body.style.overflow = '';
               setIsExiting(true);
 
-              // Unmount after 1s CSS transition (transform: translateY(-101%))
               setTimeout(() => {
                 setIsUnmounted(true);
-              }, 1050);
-            }, 100);
+              }, 900);
+            }, 140);
           }
         }
       }
-    }, 35);
+    }, 32);
 
-    // Fallback timer: ensure user is never blocked indefinitely
     const fallback = setTimeout(() => {
       if (!completed) {
         completed = true;
@@ -96,7 +88,7 @@ export function Preloader() {
         document.body.classList.add('ready');
         document.body.style.overflow = '';
         setIsExiting(true);
-        setTimeout(() => setIsUnmounted(true), 1050);
+        setTimeout(() => setIsUnmounted(true), 900);
       }
     }, 3000);
 
@@ -111,28 +103,36 @@ export function Preloader() {
 
   return (
     <div
-      className={`pre ${isExiting ? 'done' : ''}`}
+      className={`sv-loader ${isExiting ? 'is-exiting' : ''}`}
       id="pre"
       aria-hidden={isExiting}
     >
-      <small className="mono">CarXen — Precision interiors</small>
-      <div className="pre-logo">
-        <img src="/logo.png" alt="CARXEN" className="pre-logo-img" />
-      </div>
-      <div className="pre-row">
-        <div className="pre-n" id="preN">
-          {String(progress).padStart(2, '0')}
+      <div
+        className="sv-loader-glow"
+        style={{
+          transform: `translate(-50%, -50%) scale(${0.85 + (progress / 100) * 0.35})`,
+          opacity: 0.55 + (progress / 100) * 0.45,
+        }}
+      />
+
+      <div className="sv-loader-core">
+        <div className="sv-loader-mark">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="CARXEN" />
         </div>
-        <div className="pre-bar">
-          <i
-            id="preB"
-            style={{
-              transform: `scaleX(${progress / 100})`,
-              transition: 'transform 0.08s ease-out',
-            }}
-          />
+
+        <div className="sv-loader-progress">
+          <div className="sv-loader-track">
+            <div
+              className="sv-loader-fill"
+              style={{ transform: `scaleX(${progress / 100})` }}
+            />
+          </div>
+          <div className="sv-loader-meta">
+            <span className="sv-loader-tag">Engineered for every drive</span>
+            <span className="sv-loader-pct">{String(progress).padStart(2, '0')}%</span>
+          </div>
         </div>
-        <small className="mono">Loading</small>
       </div>
     </div>
   );

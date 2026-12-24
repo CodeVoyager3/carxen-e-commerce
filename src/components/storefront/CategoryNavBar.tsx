@@ -219,12 +219,12 @@ export function StorefrontCategoryBar() {
         .map((id) => byId.get(id))
         .filter((c): c is StorefrontCategory => Boolean(c))
         .slice(0, MAX_MAIN_NAV_GROUPS);
-    } else if (categories.some((c) => c.isMainNav === true)) {
+    }
+    if (resolvedMain.length === 0 && categories.some((c) => c.isMainNav === true)) {
       resolvedMain = categories.filter((c) => c.isMainNav === true).slice(0, MAX_MAIN_NAV_GROUPS);
-    } else if (categories.every((c) => c.isMainNav === false)) {
-      // Owner explicitly moved every group into More
-      resolvedMain = [];
-    } else {
+    }
+    if (resolvedMain.length === 0) {
+      // Default to top 3 main categories in the navbar; any remaining overflow goes to More
       resolvedMain = categories.slice(0, MAX_MAIN_NAV_GROUPS);
     }
 

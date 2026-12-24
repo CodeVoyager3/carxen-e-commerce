@@ -132,6 +132,11 @@ export function WholesaleProductCard({
   };
 
   const categoryName = product.categoryLabel?.trim() || categoryLabel(product.c);
+  const seriesLabel = product.s
+    ? /\bseries\b/i.test(product.s)
+      ? product.s.trim()
+      : `${product.s.trim()} Series`
+    : '';
 
   const getFitmentString = (): string => {
     if (!product.fitment) return 'Universal Fit';
@@ -214,14 +219,16 @@ export function WholesaleProductCard({
       {/* Info Section */}
       <div className="ws-card-info">
         <div className="ws-card-info-top">
-          {/* Category & Series row */}
+          {/* Category & Rating row */}
           <div className="ws-card-meta-row">
             <span className="ws-card-category">{categoryName}</span>
-            <div className="ws-card-rating">
-              <span className="ws-card-star">★</span>
-              <span className="ws-card-score">{product.r.toFixed(1)}</span>
-              <span className="ws-card-count">({product.rv})</span>
-            </div>
+            {product.rv > 0 && (
+              <div className="ws-card-rating">
+                <span className="ws-card-star">★</span>
+                <span className="ws-card-score">{product.r.toFixed(1)}</span>
+                <span className="ws-card-count">({product.rv})</span>
+              </div>
+            )}
           </div>
 
           {/* Product Title */}
@@ -233,63 +240,72 @@ export function WholesaleProductCard({
             {product.n}
           </h3>
 
-          {/* Vehicle Fitment & Series Feature Chips */}
+          {/* Vehicle Fitment & Series Feature Chips (strict single line) */}
           <div className="ws-card-chips">
             <span className="ws-card-chip fit" title={fitmentLabel}>
-              <span className="ws-chip-icon">🚗</span>
               <span className="ws-chip-text">{fitmentLabel}</span>
             </span>
-            <span className="ws-card-chip series">
-              {product.s} Series
-            </span>
+            {seriesLabel && (
+              <span className="ws-card-chip series" title={seriesLabel}>
+                {seriesLabel}
+              </span>
+            )}
           </div>
 
-          {/* Color Finish Swatches */}
-          {colorOptions.length > 1 && (
-            <div className="ws-card-swatches-wrap" onClick={(e) => e.stopPropagation()}>
-              <span className="ws-card-swatch-label">
-                {activeColor?.name ? `Finish: ${activeColor.name}` : 'Finish:'}
-              </span>
-              <div className="ws-card-swatches">
-                {colorOptions.map((color, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    className={`ws-card-swatch ${selectedColorIdx === idx ? 'active' : ''}`}
-                    style={{ backgroundColor: color.hex }}
-                    title={color.name}
-                    aria-label={`Select ${color.name}`}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedColorIdx(idx);
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
+          {/* Color Finish Swatches (uniform reserved slot for row alignment) */}
+          <div className="ws-card-swatches-wrap" onClick={(e) => e.stopPropagation()}>
+            {colorOptions.length > 0 ? (
+              <>
+                <span className="ws-card-swatch-label" title={activeColor?.name || ''}>
+                  {activeColor?.name ? `Finish: ${activeColor.name}` : 'Finish'}
+                </span>
+                <div className="ws-card-swatches">
+                  {colorOptions.map((color, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      className={`ws-card-swatch ${selectedColorIdx === idx ? 'active' : ''}`}
+                      style={{ backgroundColor: color.hex }}
+                      title={color.name}
+                      aria-label={`Select ${color.name}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedColorIdx(idx);
+                      }}
+                    />
+                  ))}
+                </div>
+              </>
+            ) : (
+              <span className="ws-card-swatch-label">Standard OEM Finish</span>
+            )}
+          </div>
         </div>
 
         {/* Bottom Pricing & Order Action (pinned to bottom) */}
         <div className="ws-card-info-bottom">
-          {/* Price Stack */}
+          {/* Price Stack: 2 strict non-wrapping lines */}
           <div className="ws-card-price-stack">
             <div className="ws-card-price-primary">
-              <span className="ws-card-price-wholesale">{formatINR(t1)}</span>
-              <span className="ws-card-price-unit">/ unit</span>
+              <div className="ws-card-price-main">
+                <span className="ws-card-price-wholesale">{formatINR(t1)}</span>
+                <span className="ws-card-price-unit">/ unit</span>
+              </div>
               {marginPercent > 0 && (
                 <span className="ws-card-margin-pill">
                   {marginPercent}% Margin
                 </span>
               )}
-              {retailPrice > t1 && (
-                <span className="ws-card-price-retail">MRP {formatINR(retailPrice)}</span>
-              )}
             </div>
             <div className="ws-card-tier2-teaser">
-              <span>Volume ({t2Min}+):</span>
-              <strong>{formatINR(t2)} / u</strong>
-              <span className="ws-tier2-save">· Volume Rate</span>
+              {retailPrice > t1 && (
+                <>
+                  <span className="ws-card-price-retail">MRP {formatINR(retailPrice)}</span>
+                  <span className="ws-tier2-dot">·</span>
+                </>
+              )}
+              <span>Vol ({t2Min}+):</span>
+              <strong>{formatINR(t2)}/u</strong>
             </div>
           </div>
 

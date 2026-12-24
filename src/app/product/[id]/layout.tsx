@@ -40,7 +40,7 @@ function buildProductSchema(product: StorefrontProductSeo, url: string) {
   const name = product.name;
   const description =
     product.description?.trim() ||
-    `${name} — premium car accessory by Carxen, precision fit with a 2-year warranty.`;
+    `${name}, premium car accessory by Carxen with precision fit and a 2-year warranty.`;
   const images = product.images.map(absoluteImageUrl).filter(Boolean);
 
   const productSchema: Record<string, unknown> = {
@@ -132,7 +132,7 @@ export async function generateMetadata({
   const name = product.name;
   const description = truncate(
     product.description?.trim() ||
-      `Buy ${name} online at Carxen — premium car accessories with precision fit, 2-year warranty and free shipping across India.`,
+      `Buy ${name} online at Carxen. Premium car accessories with precision fit, 2-year warranty and free shipping across India.`,
     160,
   );
   const images = product.images.map(absoluteImageUrl).filter(Boolean);

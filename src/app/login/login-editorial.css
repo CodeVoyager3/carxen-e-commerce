@@ -1,0 +1,405 @@
+﻿/* =========================================================================
+   CarXen — CarXen Editorial Editorial Login / Sign Up Portal (/login)
+   Tokens: #FFFFFF · #F5F5F7 · #0E0F12 · #E2231A · Figtree · Pill Controls
+   ========================================================================= */
+
+.sv-auth-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: #f5f5f7;
+  color: #0e0f12;
+  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 14px;
+  padding: 14px;
+  overflow-y: auto;
+}
+
+/* ── Left Sculpted Obsidian Video Panel ─────────────────── */
+.sv-auth-visual {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0e0f12;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 3vw, 44px);
+  min-height: 540px;
+}
+
+.sv-auth-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sv-auth-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(520px 360px at 86% 12%, rgba(226, 35, 26, 0.24) 0%, rgba(14, 15, 18, 0) 72%),
+    linear-gradient(195deg, rgba(14, 15, 18, 0.25) 20%, rgba(14, 15, 18, 0.86) 100%);
+  pointer-events: none;
+}
+
+.sv-auth-vis-top,
+.sv-auth-vis-foot {
+  position: relative;
+  z-index: 2;
+}
+
+.sv-auth-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.sv-auth-logo img {
+  height: 44px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
+}
+
+.sv-auth-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 18px;
+}
+
+.sv-auth-kicker i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e2231a;
+}
+
+.sv-auth-vis-h2 {
+  margin: 0;
+  font-family: inherit;
+  font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  max-width: 14ch;
+}
+
+.sv-auth-vis-sub {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 42ch;
+}
+
+.sv-auth-trust-pills {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sv-auth-trust-pill {
+  padding: 6px 13px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* ── Right Sculpted White Auth Card ─────────────────────── */
+.sv-auth-panel {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid rgba(14, 15, 18, 0.07);
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(28px, 4vw, 56px) clamp(22px, 3vw, 44px);
+}
+
+.sv-auth-close {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 38px;
+  height: 38px;
+  border-radius: 100px;
+  border: 1px solid rgba(14, 15, 18, 0.09);
+  background: #f5f5f7;
+  color: #0e0f12;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sv-auth-close:hover {
+  background: #0e0f12;
+  border-color: #0e0f12;
+  color: #ffffff;
+}
+
+.sv-auth-close svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sv-auth-form-wrap {
+  width: 100%;
+  max-width: 396px;
+}
+
+.sv-auth-mobile-logo {
+  display: none;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.sv-auth-mobile-logo img {
+  height: 36px;
+  width: auto;
+}
+
+.sv-auth-title {
+  margin: 0 0 6px;
+  font-family: inherit;
+  font-size: clamp(1.75rem, 2.5vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #0e0f12;
+}
+
+.sv-auth-subtitle {
+  margin: 0 0 22px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(14, 15, 18, 0.54);
+}
+
+/* Segmented 100px Pill Mode Toggle */
+.sv-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 100px;
+  background: #f5f5f7;
+  border: 1px solid rgba(14, 15, 18, 0.06);
+  margin-bottom: 20px;
+}
+
+.sv-auth-tab {
+  height: 40px;
+  border-radius: 100px;
+  border: none;
+  background: transparent;
+  color: rgba(14, 15, 18, 0.56);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sv-auth-tab.active {
+  background: #0e0f12;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(14, 15, 18, 0.16);
+}
+
+/* Clean Sculpted Inputs */
+.sv-auth-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.sv-auth-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 14px !important;
+  border: 1px solid rgba(14, 15, 18, 0.1) !important;
+  background: #f5f5f7 !important;
+  color: #0e0f12 !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  outline: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sv-auth-input::placeholder {
+  color: rgba(14, 15, 18, 0.42);
+}
+
+.sv-auth-input:focus {
+  background: #ffffff !important;
+  border-color: #0e0f12 !important;
+  box-shadow: 0 0 0 3px rgba(14, 15, 18, 0.06);
+}
+
+/* Signature Obsidian Full-Pill Submit CTA */
+.sv-auth-submit {
+  width: 100%;
+  height: 48px;
+  margin-top: 16px;
+  border-radius: 100px;
+  border: none;
+  background: #0e0f12;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.16s ease;
+}
+
+.sv-auth-submit:hover:not(:disabled) {
+  background: #e2231a;
+}
+
+.sv-auth-submit:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.sv-auth-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.sv-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(14, 15, 18, 0.36);
+}
+
+.sv-auth-divider::before,
+.sv-auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(14, 15, 18, 0.09);
+}
+
+.sv-auth-google {
+  width: 100%;
+  height: 48px;
+  border-radius: 100px;
+  border: 1px solid rgba(14, 15, 18, 0.14);
+  background: #ffffff;
+  color: #0e0f12;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.sv-auth-google:hover:not(:disabled) {
+  background: #f5f5f7;
+  border-color: #0e0f12;
+}
+
+.sv-auth-legal {
+  margin: 16px 0 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: rgba(14, 15, 18, 0.5);
+}
+
+.sv-auth-legal a {
+  color: #0e0f12;
+  text-decoration: underline;
+}
+
+.sv-auth-browse {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  color: rgba(14, 15, 18, 0.56);
+}
+
+.sv-auth-browse a {
+  color: #0e0f12;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.sv-auth-browse a:hover {
+  color: #e2231a;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .sv-auth-shell {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .sv-auth-visual {
+    display: none;
+  }
+
+  .sv-auth-panel {
+    min-height: calc(100vh - 24px);
+    border-radius: 24px;
+  }
+
+  .sv-auth-mobile-logo {
+    display: flex;
+  }
+}

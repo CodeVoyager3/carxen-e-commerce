@@ -75,8 +75,7 @@ export default function WholesaleQuotesPage() {
   const [modalDesc, setModalDesc] = useState('');
   const [modalItems, setModalItems] = useState<{ productId: number; name: string; sku: string; quantity: number }[]>([]);
   const [selectedAddProductId, setSelectedAddProductId] = useState<number | ''>('');
-  const [addQuantity, setAddQuantity] = useState<number>(10);
-  const [addVariantNote, setAddVariantNote] = useState<string>('');
+  const [addQuantity, setAddQuantity] = useState<number | ''>(10);
   const [showCatalogBrowser, setShowCatalogBrowser] = useState<boolean>(false);
   const [catalogSearch, setCatalogSearch] = useState<string>('');
 
@@ -178,7 +177,6 @@ export default function WholesaleQuotesPage() {
     setModalDesc('');
     setModalItems([]);
     setSelectedAddProductId('');
-    setAddVariantNote('');
     setAddQuantity(10);
     setShowCatalogBrowser(false);
     setCatalogSearch('');
@@ -212,7 +210,6 @@ export default function WholesaleQuotesPage() {
     setModalDesc('Auto-generated assortment template saved directly from current Wholesale Order Basket.');
     setModalItems(basketItems);
     setSelectedAddProductId('');
-    setAddVariantNote('');
     setAddQuantity(10);
     setShowCatalogBrowser(false);
     setCatalogSearch('');
@@ -226,7 +223,6 @@ export default function WholesaleQuotesPage() {
     setModalDesc(list.description);
     setModalItems([...list.items]);
     setSelectedAddProductId('');
-    setAddVariantNote('');
     setAddQuantity(10);
     setShowCatalogBrowser(false);
     setCatalogSearch('');
@@ -273,24 +269,19 @@ export default function WholesaleQuotesPage() {
   };
 
   // Add SKU item in modal (supports direct add from dropdown OR catalog list)
-  const handleAddItemToModal = (productToAdd?: Product, qtyToAdd?: number, variant?: string) => {
+  const handleAddItemToModal = (productToAdd?: Product, qtyToAdd?: number) => {
     const targetProduct = productToAdd || products.find((x) => x.id === Number(selectedAddProductId));
     if (!targetProduct) {
       showToast('Please select a product from the catalog dropdown');
       return;
     }
 
-    const qty = Math.max(1, qtyToAdd !== undefined ? qtyToAdd : (addQuantity || targetProduct.b2bMoq || 5));
-    const fitment = (variant !== undefined ? variant : addVariantNote).trim();
+    const parsedAddQty = typeof addQuantity === 'number' ? addQuantity : parseInt(String(addQuantity), 10);
+    const qty = Math.max(1, qtyToAdd !== undefined ? qtyToAdd : (Number.isFinite(parsedAddQty) && parsedAddQty > 0 ? parsedAddQty : targetProduct.b2bMoq || 5));
 
     const baseSeries = (targetProduct.s || 'ACC').toUpperCase().slice(0, 3);
-    const skuCode = fitment
-      ? `CX-${baseSeries}-${targetProduct.id.toString().padStart(3, '0')}-${fitment.toUpperCase().replace(/[^A-Z0-9]/g, '-')}`
-      : `CX-${baseSeries}-${targetProduct.id.toString().padStart(3, '0')}`;
-
-    const displayName = fitment
-      ? `${targetProduct.n} (${fitment})`
-      : targetProduct.n;
+    const skuCode = `CX-${baseSeries}-${targetProduct.id.toString().padStart(3, '0')}`;
+    const displayName = targetProduct.n;
 
     // Check if identical SKU already exists in modalItems
     const existingSkuIdx = modalItems.findIndex((x) => x.sku === skuCode);
@@ -314,7 +305,6 @@ export default function WholesaleQuotesPage() {
 
     // Reset selection so the user can easily select the next product
     setSelectedAddProductId('');
-    setAddVariantNote('');
     setAddQuantity(10);
   };
 
@@ -695,9 +685,26 @@ export default function WholesaleQuotesPage() {
                                   <input
                                     type="number"
                                     min={1}
-                                    value={item.quantity}
-                                    onChange={(e) => handleUpdateModalItemQty(idx, parseInt(e.target.value, 10) || 1)}
-                                    style={{ width: '50px', height: '26px', textAlign: 'center', border: '1px solid #cbd5e1', borderRadius: '4px', fontWeight: 700 }}
+                                    value={item.quantity === 0 ? '' : item.quantity}
+                                    onChange={(e) => {
+                                      const raw = e.target.value;
+                                      if (raw === '') {
+                                        setModalItems((prev) =>
+                                          prev.map((it, i) => (i === idx ? { ...it, quantity: 0 } : it)),
+                                        );
+                                        return;
+                                      }
+                                      const parsed = parseInt(raw, 10);
+                                      if (!Number.isNaN(parsed)) {
+                                        handleUpdateModalItemQty(idx, Math.max(1, parsed));
+                                      }
+                                    }}
+                                    onBlur={() => {
+                                      if (!item.quantity || item.quantity < 1) {
+                                        handleUpdateModalItemQty(idx, 1);
+                                      }
+                                    }}
+                                    style={{ width: '54px', height: '28px', textAlign: 'center', border: '1px solid #cbd5e1', borderRadius: '8px', fontWeight: 700 }}
                                   />
                                   <button
                                     type="button"
@@ -771,16 +778,6 @@ export default function WholesaleQuotesPage() {
                       ))}
                     </select>
 
-                    <input
-                      type="text"
-                      className="ws-form-control"
-                      style={{ width: '160px' }}
-                      placeholder="Variant (e.g. Creta, Thar)"
-                      title="Optional vehicle fitment or variant note"
-                      value={addVariantNote}
-                      onChange={(e) => setAddVariantNote(e.target.value)}
-                    />
-
                     <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                       <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>Qty:</span>
                       <input
@@ -789,7 +786,22 @@ export default function WholesaleQuotesPage() {
                         className="ws-form-control"
                         style={{ width: '68px', textAlign: 'center' }}
                         value={addQuantity}
-                        onChange={(e) => setAddQuantity(Math.max(1, parseInt(e.target.value, 10) || 1))}
+                        onChange={(e) => {
+                          const raw = e.target.value;
+                          if (raw === '') {
+                            setAddQuantity('');
+                            return;
+                          }
+                          const parsed = parseInt(raw, 10);
+                          if (!Number.isNaN(parsed)) {
+                            setAddQuantity(Math.max(1, parsed));
+                          }
+                        }}
+                        onBlur={() => {
+                          if (addQuantity === '' || addQuantity < 1) {
+                            setAddQuantity(1);
+                          }
+                        }}
                       />
                     </div>
 
@@ -858,7 +870,7 @@ export default function WholesaleQuotesPage() {
                                   style={{ padding: '4px 10px', fontSize: '11.5px', minHeight: '28px', gap: '4px', whiteSpace: 'nowrap' }}
                                 >
                                   <Plus size={13} />
-                                  <span>+ Add ({moq} MOQ)</span>
+                                  <span>Add ({moq} MOQ)</span>
                                 </button>
                               </div>
                             );

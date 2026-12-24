@@ -353,7 +353,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
     if (activeColor?.images && activeColor.images.length > 0) {
       return activeColor.images.map((img: string, idx: number) => ({
         url: img,
-        title: idx === 0 ? activeColor.name : `${activeColor.name} — Angle ${idx + 1}`,
+        title: idx === 0 ? activeColor.name : `${activeColor.name} (Angle ${idx + 1})`,
         badge: idx === 0 ? activeColor.name : `Angle ${idx + 1}`,
         icon: ICON_ORDER[idx % ICON_ORDER.length],
       }));
@@ -809,14 +809,21 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
             <div className="ws-pdp-buybox-top">
               <div className="ws-pdp-sku-meta">
                 <span className="ws-pdp-cat-eyebrow">{categoryName}</span>
-                <span className="ws-pdp-dot-sep">•</span>
-                <span className="ws-sku-badge" style={{ fontSize: '11px' }}>Part #{product.slug || `CX-${product.id}`}</span>
+                <span className="ws-pdp-dot-sep">·</span>
+                <span
+                  className="ws-sku-badge"
+                  title={product.slug || `CX-${product.id}`}
+                >
+                  SKU #CX-{product.id}
+                </span>
               </div>
-              <div className="ws-card-rating">
-                <span className="ws-card-star">★</span>
-                <span className="ws-card-score">{product.r.toFixed(1)}</span>
-                <span className="ws-card-count">({product.rv} Verified Reviews)</span>
-              </div>
+              {product.rv > 0 && (
+                <div className="ws-card-rating">
+                  <span className="ws-card-star">★</span>
+                  <span className="ws-card-score">{product.r.toFixed(1)}</span>
+                  <span className="ws-card-count">({product.rv} Verified Reviews)</span>
+                </div>
+              )}
             </div>
 
             {/* Title */}
@@ -1249,7 +1256,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
                   </div>
                   <div className="ws-fitment-check-item">
                     <CheckCircle2 size={16} color="#059669" />
-                    <span>Direct installation — no vehicle modification required</span>
+                    <span>Direct installation, no vehicle modification required</span>
                   </div>
                   <div className="ws-fitment-check-item">
                     <CheckCircle2 size={16} color="#059669" />

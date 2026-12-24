@@ -1,9 +1,10 @@
-'use client';
+﻿'use client';
 
-import React, { useEffect, useState, Suspense } from 'react';
+import React, { useEffect, useMemo, useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
+import { getB2CProfilePromotions } from '@/lib/storefront/coupons';
 import { WholesaleIcon, WholesaleMark } from '@/components/wholesale/WholesaleIcon';
 import {
   LandingCategoriesDropdown,
@@ -17,6 +18,8 @@ function HeaderContent() {
     authLoading,
     fav,
     cartCount,
+    coupons,
+    orders,
     openCart,
     openMobileMenu,
     storefrontConfig,
@@ -266,8 +269,17 @@ function HeaderContent() {
     router.push(`/shop${qs ? `?${qs}` : ''}`, { scroll: !isShopPage });
   };
 
+  const b2cProfileOfferCount = useMemo(() => {
+    if (!user) return 0;
+    const completedCount = (Array.isArray(orders) ? orders : []).filter(
+      (o) => o && o.status !== 'CANCELLED' && !(o as any).isWholesale,
+    ).length;
+    return getB2CProfilePromotions(coupons, completedCount, true).unlockedLoyalty.length;
+  }, [user, orders, coupons]);
+
+  // Option B: Top announcement banner is off by default and reserved for urgent flash notices toggled on in Veda Studio
   const showAnnouncement =
-    !isAnnouncementDismissed && (announcementConfig ? announcementConfig.enabled !== false : true);
+    !isAnnouncementDismissed && announcementConfig?.enabled === true;
   const b2cShippingCfg = storefrontConfig?.shipping?.b2c;
   const annFreeThreshold =
     typeof b2cShippingCfg?.freeDeliveryThreshold === 'number'
@@ -544,7 +556,7 @@ function HeaderContent() {
             className="wholesale-sidebar-logout-btn"
             onClick={async () => {
               await logout();
-              router.push('/login');
+              router.push('/login?redirect=/wholesale');
             }}
             aria-label="Sign out of Dealer Portal"
             title="Sign out"
@@ -559,6 +571,17 @@ function HeaderContent() {
         </aside>
       </>
     );
+  }
+
+  // Landing page "/" uses the dedicated CarXen Editorial floating header;
+  // "/checkout", "/privacy", and "/terms" use distraction-free dedicated top bars
+  if (
+    isLandingPage ||
+    pathname === '/checkout' ||
+    pathname === '/privacy' ||
+    pathname === '/terms'
+  ) {
+    return null;
   }
 
   return (
@@ -775,12 +798,21 @@ function HeaderContent() {
                     </span>
                   </button>
                   <Link
-                    href={user ? '/account' : '/login'}
+                    href={user ? (b2cProfileOfferCount > 0 ? '/account?tab=offers' : '/account') : '/login'}
                     className={`tool ${user ? 'on' : ''}`}
                     id="acct"
-                    title={user ? `${user.name} — My account` : 'Log in'}
-                    aria-label="Account"
-                    style={{ overflow: 'hidden' }}
+                    title={
+                      user
+                        ? b2cProfileOfferCount > 0
+                          ? `${user.name} · ${b2cProfileOfferCount} exclusive offer${b2cProfileOfferCount > 1 ? 's' : ''} unlocked`
+                          : `${user.name} (My account)`
+                        : 'Log in'
+                    }
+                    aria-label={
+                      b2cProfileOfferCount > 0
+                        ? `Account (${b2cProfileOfferCount} exclusive offers)`
+                        : 'Account'
+                    }
                   >
                     {user?.avatarUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -794,6 +826,11 @@ function HeaderContent() {
                         <circle cx="12" cy="8" r="4" />
                         <path d="M4 21c1-4 4-6 8-6s7 2 8 6" />
                       </svg>
+                    )}
+                    {b2cProfileOfferCount > 0 && (
+                      <span className="badge-n on" aria-hidden="true">
+                        {b2cProfileOfferCount > 9 ? '9+' : b2cProfileOfferCount}
+                      </span>
                     )}
                   </Link>
                 </>

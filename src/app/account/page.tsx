@@ -1,9 +1,10 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useRef, useMemo, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useApp, type GarageVehicle } from '@/context/AppContext';
+import { getB2CProfilePromotions } from '@/lib/storefront/coupons';
 import { formatINR } from '@/data/products';
 import {
   ACTIVE_ORDER_STATUSES,
@@ -53,10 +54,14 @@ import {
   XCircle,
   AlertTriangle,
   HelpCircle,
+  Tag,
+  Sparkles,
+  ArrowRight,
 } from 'lucide-react';
 import './account.css';
+import './account-editorial.css';
 
-type AccountTab = 'orders' | 'addresses' | 'garage' | 'security';
+type AccountTab = 'orders' | 'addresses' | 'garage' | 'offers' | 'security';
 type OrderFilter = 'ALL' | 'ACTIVE' | 'DELIVERED';
 
 const ORDER_EVENT_LABELS: Record<string, string> = {
@@ -69,7 +74,7 @@ const ORDER_EVENT_LABELS: Record<string, string> = {
   SHIPPED: 'Dispatched',
   OUT_FOR_DELIVERY: 'Out for delivery',
   DELIVERED: 'Delivered',
-  DELIVERY_FAILED: 'Delivery attempted — rescheduled',
+  DELIVERY_FAILED: 'Delivery attempted, rescheduled',
   CANCELLED: 'Order cancelled',
   STOCK_RELEASED: 'Stock released',
 };
@@ -129,6 +134,7 @@ function AccountContent() {
     deleteAddress,
     setPrimaryAddress,
     orders,
+    coupons,
     cancelOrder,
     openSupportModal,
     b2bProfile,
@@ -154,12 +160,14 @@ function AccountContent() {
   const [orderFilter, setOrderFilter] = useState<OrderFilter>('ALL');
   const [orderSearch, setOrderSearch] = useState('');
   const [copiedTracking, setCopiedTracking] = useState<string | null>(null);
+  const [copiedOfferCode, setCopiedOfferCode] = useState<string | null>(null);
 
   useEffect(() => {
     if (
       tabParam === 'garage' ||
       tabParam === 'orders' ||
       tabParam === 'addresses' ||
+      tabParam === 'offers' ||
       tabParam === 'security'
     ) {
       setActiveTab(tabParam as AccountTab);
@@ -241,6 +249,35 @@ function AccountContent() {
   const b2cOrders = useMemo(() => {
     return (orders || []).filter((o) => !isB2BOrder(o));
   }, [orders]);
+
+  const completedB2COrdersCount = useMemo(() => {
+    return b2cOrders.filter((o) => o && o.status !== 'CANCELLED').length;
+  }, [b2cOrders]);
+
+  const b2cPromoSummary = useMemo(() => {
+    return getB2CProfilePromotions(coupons, completedB2COrdersCount, Boolean(user));
+  }, [coupons, completedB2COrdersCount, user]);
+
+  const handleCopyB2COffer = async (code: string) => {
+    const clean = code.trim().toUpperCase();
+    try {
+      window.sessionStorage.setItem('cx_pending_coupon', clean);
+    } catch {}
+    try {
+      await navigator.clipboard.writeText(clean);
+    } catch {}
+    setCopiedOfferCode(code);
+    showToast(`Coupon ${clean} copied and queued for checkout.`);
+    setTimeout(() => setCopiedOfferCode((prev) => (prev === code ? null : prev)), 2200);
+  };
+
+  const handleUseB2COffer = (code: string) => {
+    const clean = code.trim().toUpperCase();
+    try {
+      window.sessionStorage.setItem('cx_pending_coupon', clean);
+    } catch {}
+    router.push('/shop');
+  };
 
   const hasCommercialOrders = useMemo(() => {
     return (orders || []).some(isB2BOrder);
@@ -1191,6 +1228,21 @@ function AccountContent() {
                 </button>
                 <button
                   type="button"
+                  className={`ac-tab-item ${activeTab === 'offers' ? 'active' : ''}`}
+                  onClick={() => setActiveTab('offers')}
+                >
+                  <div className="ac-tab-icon-wrap">
+                    <Tag size={15} />
+                    {b2cPromoSummary.unlockedLoyalty.length > 0 && (
+                      <span className="ac-tab-badge ac-tab-badge-alert">
+                        {b2cPromoSummary.unlockedLoyalty.length}
+                      </span>
+                    )}
+                  </div>
+                  <span className="ac-tab-label">Offers</span>
+                </button>
+                <button
+                  type="button"
                   className={`ac-tab-item ${activeTab === 'security' ? 'active' : ''}`}
                   onClick={() => setActiveTab('security')}
                 >
@@ -1928,7 +1980,7 @@ function AccountContent() {
                             {primaryAddress.addressLine2 ? `, ${primaryAddress.addressLine2}` : ''}
                             {primaryAddress.landmark ? ` (${primaryAddress.landmark})` : ''}
                             <br />
-                            {primaryAddress.city}, {primaryAddress.state} — {primaryAddress.postalCode}
+                            {primaryAddress.city}, {primaryAddress.state}, {primaryAddress.postalCode}
                           </p>
                         </div>
 
@@ -2025,7 +2077,7 @@ function AccountContent() {
                                 {addr.addressLine2 ? `, ${addr.addressLine2}` : ''}
                                 {addr.landmark ? ` (${addr.landmark})` : ''}
                                 <br />
-                                {addr.city}, {addr.state} — {addr.postalCode}
+                                {addr.city}, {addr.state}, {addr.postalCode}
                               </p>
                             </div>
 
@@ -2443,6 +2495,112 @@ function AccountContent() {
                         </small>
                       </button>
                     </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* ========================================================= */}
+              {/* TAB 4: EXCLUSIVE OFFERS & LOYALTY REWARDS                 */}
+              {/* ========================================================= */}
+              {activeTab === 'offers' && (
+                <div className="ac-offers-wrap">
+                  {/* Unlocked Custom / Loyalty B2C Promotions */}
+                  <div className="ac-offers-section">
+                    <div className="ac-offers-section-head">
+                      <div>
+                        <span className="ac-offers-kicker">Your Personal Rewards</span>
+                        <h3>Unlocked Member Promotions</h3>
+                      </div>
+                      <span className="ac-offers-order-pill">
+                        {completedB2COrdersCount} completed order{completedB2COrdersCount === 1 ? '' : 's'}
+                      </span>
+                    </div>
+
+                    {b2cPromoSummary.unlockedLoyalty.length > 0 ? (
+                      <div className="ac-offers-grid">
+                        {b2cPromoSummary.unlockedLoyalty.map((promo) => {
+                          const discountLabel =
+                            promo.type === 'Percentage'
+                              ? `${promo.value}% OFF`
+                              : `${formatINR(promo.value)} OFF`;
+                          const isCopied = copiedOfferCode === promo.code;
+
+                          return (
+                            <div key={promo.code} className="ac-offer-card is-unlocked">
+                              <div className="ac-offer-card-top">
+                                <span className="ac-offer-pill vip">
+                                  <Sparkles size={11} />
+                                  <span>VIP Loyalty Unlocked</span>
+                                </span>
+                                <span className="ac-offer-discount">{discountLabel}</span>
+                              </div>
+                              <div className="ac-offer-title">{promo.name || discountLabel}</div>
+                              <p className="ac-offer-desc">
+                                {(promo.description || '').trim() ||
+                                  (promo.minimumOrder && promo.minimumOrder > 0
+                                    ? `Valid on orders above ${formatINR(promo.minimumOrder)}.`
+                                    : 'Exclusive reward unlocked for verified repeat CarXen customers.')}
+                              </p>
+                              <div className="ac-offer-actions">
+                                <button
+                                  type="button"
+                                  className={`ac-offer-code-btn ${isCopied ? 'copied' : ''}`}
+                                  onClick={() => handleCopyB2COffer(promo.code)}
+                                >
+                                  {isCopied ? <Check size={13} /> : <Copy size={13} />}
+                                  <span>{isCopied ? 'Copied!' : promo.code.toUpperCase()}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  className="ac-offer-shop-btn"
+                                  onClick={() => handleUseB2COffer(promo.code)}
+                                >
+                                  <span>Use at Checkout</span>
+                                  <ArrowRight size={13} />
+                                </button>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : b2cPromoSummary.lockedLoyalty.length > 0 ? (
+                      <div className="ac-offer-progress-card">
+                        <div className="ac-offer-progress-top">
+                          <span className="ac-offer-pill">
+                            <Lock size={11} />
+                            <span>VIP Loyalty Tier</span>
+                          </span>
+                          <span className="ac-offer-progress-count">
+                            {completedB2COrdersCount} / 3 orders
+                          </span>
+                        </div>
+                        <div className="ac-offer-title">
+                          {Math.max(1, 3 - completedB2COrdersCount)} more order
+                          {3 - completedB2COrdersCount === 1 ? '' : 's'} to unlock{' '}
+                          {b2cPromoSummary.lockedLoyalty.length} exclusive VIP offer
+                          {b2cPromoSummary.lockedLoyalty.length === 1 ? '' : 's'}
+                        </div>
+                        <p className="ac-offer-desc">
+                          Complete 3 verified retail orders to automatically unlock private repeat-customer discounts here.
+                        </p>
+                        <div className="ac-offer-progress-bar">
+                          <div
+                            className="ac-offer-progress-fill"
+                            style={{ width: `${Math.min(100, Math.round((completedB2COrdersCount / 3) * 100))}%` }}
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="ac-offer-empty-card">
+                        <p>
+                          No private member promotions are active for your account right now. Open storewide promotions are always available inside the 3D Gift Box on the home page.
+                        </p>
+                        <Link href="/shop" className="ac-offer-shop-btn">
+                          <span>Browse Store</span>
+                          <ArrowRight size={13} />
+                        </Link>
+                      </div>
                     )}
                   </div>
                 </div>

@@ -408,7 +408,7 @@ export default function WholesaleAccountPage() {
 
                     <div className="ws-form-group">
                       <label className="ws-form-label">
-                        <span>GSTIN (Optional — For Input Tax Credit)</span>
+                        <span>GSTIN (Optional, for Input Tax Credit)</span>
                       </label>
                       <input
                         type="text"

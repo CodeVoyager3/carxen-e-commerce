@@ -1,0 +1,118 @@
+.sv-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0e0f12;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition:
+    transform 0.85s cubic-bezier(0.76, 0, 0.24, 1),
+    border-radius 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.sv-loader.is-exiting {
+  transform: translateY(-104%);
+  border-radius: 0 0 40px 40px;
+  pointer-events: none;
+}
+
+.sv-loader-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(320px, 52vw, 680px);
+  height: clamp(320px, 52vw, 680px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(226, 35, 26, 0.24) 0%,
+    rgba(226, 35, 26, 0.08) 38%,
+    rgba(14, 15, 18, 0) 72%
+  );
+  pointer-events: none;
+  transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+}
+
+.sv-loader-core {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(26px, 3.2vw, 40px);
+  padding: 0 24px;
+  width: 100%;
+  max-width: 380px;
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.sv-loader.is-exiting .sv-loader-core {
+  opacity: 0;
+  transform: translateY(-22px) scale(0.96);
+}
+
+.sv-loader-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sv-loader-mark img {
+  height: clamp(54px, 6.8vw, 84px);
+  width: auto;
+  max-width: 280px;
+  display: block;
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.55));
+}
+
+.sv-loader-progress {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sv-loader-track {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.sv-loader-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff4b3e 0%, #e2231a 100%);
+  transform-origin: left center;
+  transition: transform 0.08s linear;
+  will-change: transform;
+}
+
+.sv-loader-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sv-loader-tag {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.sv-loader-pct {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.9);
+}

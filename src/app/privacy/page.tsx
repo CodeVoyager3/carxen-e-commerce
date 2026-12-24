@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Privacy Policy | Carxen',
     description:
-      'CarXen Privacy Policy — Transparency, zero data selling, and Google OAuth compliance.',
+      'CarXen Privacy Policy: Transparency, zero data selling, and Google OAuth compliance.',
     url: `${SITE_URL}/privacy`,
   },
 };
@@ -64,7 +64,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         {/* Hero Card */}
-        <header className="legal-hero">
+        <section className="legal-hero">
           <div className="legal-badge-row">
             <span className="legal-badge">
               <ShieldCheck size={12} />
@@ -91,17 +91,13 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="legal-action-tools">
-              <a
-                href="#google-auth"
-                className="legal-action-btn"
-                style={{ background: 'rgba(66, 133, 244, 0.08)', color: '#1a73e8', borderColor: 'rgba(66, 133, 244, 0.25)' }}
-              >
+              <a href="#google-auth" className="legal-action-btn">
                 <span>Google OAuth Section</span>
                 <ChevronRight size={13} />
               </a>
             </div>
           </div>
-        </header>
+        </section>
 
         {/* Main Two-Column Layout */}
         <div className="legal-layout-grid">
@@ -122,8 +118,8 @@ export default function PrivacyPolicyPage() {
                   <span className="legal-toc-num">02</span>
                   <span>Information We Collect</span>
                 </a>
-                <a href="#google-auth" className="legal-toc-link" style={{ fontWeight: 600, color: '#1a73e8' }}>
-                  <span className="legal-toc-num" style={{ color: '#1a73e8' }}>03</span>
+                <a href="#google-auth" className="legal-toc-link is-highlight">
+                  <span className="legal-toc-num">03</span>
                   <span>Google User Data & OAuth</span>
                 </a>
                 <a href="#limited-use" className="legal-toc-link">

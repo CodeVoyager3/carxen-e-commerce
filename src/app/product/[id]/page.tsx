@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
@@ -80,6 +80,7 @@ import { ProductImageLightbox } from '@/components/ProductImageLightbox';
 import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
 import { getProductPath, parseProductIdParam } from '@/lib/product-url';
 import '@/components/storefront/product-subtle-layout.css';
+import '@/components/storefront/product-editorial.css';
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -235,7 +236,7 @@ function getFeatureHighlights(product: Product, activeCar: { b: string; m: strin
       desc: custom
         ? builtFor
           ? `Vehicle fitment recorded for this item: ${builtFor}.`
-          : 'Custom-tailored fitment — verify your vehicle before ordering.'
+          : 'Custom-tailored fitment. Verify your vehicle before ordering.'
         : 'Fits most passenger cars, sedans and SUVs.',
       icon: 'laser',
     },
@@ -342,7 +343,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
     if (activeColor?.images && activeColor.images.length > 0) {
       return activeColor.images.map((img: string, idx: number) => ({
         url: img,
-        title: idx === 0 ? `${activeColor.name}` : `${activeColor.name} — Angle ${idx + 1}`,
+        title: idx === 0 ? `${activeColor.name}` : `${activeColor.name} (Angle ${idx + 1})`,
         badge: idx === 0 ? activeColor.name : `Angle ${idx + 1}`,
         icon: ICON_ORDER[idx % ICON_ORDER.length],
       }));
@@ -1057,9 +1058,9 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                       ? `Guaranteed Fit: ${activeCar.m}`
                       : builtFor
                       ? myCarLabel
-                        ? `Made for ${builtFor} — not your ${myCarLabel}`
+                        ? `Made for ${builtFor}, not your ${myCarLabel}`
                         : `Made for ${builtFor}`
-                      : 'Custom fit — confirm your vehicle before ordering'}
+                      : 'Custom fit. Confirm your vehicle before ordering'}
                   </span>
                 </div>
               </div>
@@ -1079,7 +1080,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 >
                   {isOutOfStock
                     ? 'Currently Out of Stock'
-                    : `Limited availability — only ${maxCustomQty} unit(s) left in stock`}
+                    : `Limited availability: only ${maxCustomQty} unit(s) left in stock`}
                 </div>
               )}
 
@@ -1511,7 +1512,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                           ? fitsMyCar && activeCar
                             ? `Configured for ${activeCar.y} ${activeCar.b} ${activeCar.m} (${activeCar.f})`
                             : myCarLabel
-                              ? `Cut for ${builtFor ?? 'a specific vehicle'} — not your ${myCarLabel}`
+                              ? `Cut for ${builtFor ?? 'a specific vehicle'}, not your ${myCarLabel}`
                               : `Cut for ${builtFor ?? 'a specific vehicle'}`
                           : 'Fits most passenger cars, sedans and SUVs'}
                       </div>
@@ -1532,7 +1533,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                     <p style={{ fontSize: '12.5px', color: 'var(--steel, #5d5d64)', lineHeight: '1.5' }}>
                       {custom
                         ? `This item is made for ${builtFor ?? 'a specific vehicle'} as recorded in the product listing.`
-                        : 'Universal fit — not cut for a specific vehicle.'}
+                        : 'Universal fit, not cut for a specific vehicle.'}
                     </p>
                   </div>
 

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Shop Car Accessories by Vehicle | Carxen',
     description:
-      'Premium seat covers, floor mats and steering covers — precision fit for 100+ vehicle models.',
+      'Premium seat covers, floor mats and steering covers with precision fit for 100+ vehicle models.',
     url: '/shop',
   },
 };

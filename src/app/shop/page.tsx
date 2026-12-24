@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useMemo, useEffect, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -34,6 +34,7 @@ import {
   CarFront,
   FolderTree,
 } from 'lucide-react';
+import './shop-editorial.css';
 
 type PriceBand = { id: string; label: string; min: number; max: number; last: boolean };
 
@@ -89,8 +90,8 @@ function buildPriceBands(prices: number[]): PriceBand[] {
       i === 0
         ? `Under ${formatPrice(bandMax)}`
         : last
-        ? `${formatPrice(bandMin)} and above`
-        : `${formatPrice(bandMin)} – ${formatPrice(bandMax)}`;
+          ? `${formatPrice(bandMin)} and above`
+          : `${formatPrice(bandMin)} – ${formatPrice(bandMax)}`;
     bands.push({ id: `b${bands.length}`, label, min: bandMin, max: bandMax, last });
   }
   return bands;
@@ -361,8 +362,8 @@ function ShopContent() {
     const parentMaster = matchedNode?.parentId
       ? categoryTree.find((g) => g.id === matchedNode.parentId)
       : matchedNode && !matchedNode.parentId
-      ? matchedNode
-      : null;
+        ? matchedNode
+        : null;
 
     if (parentMaster && matchedNode && !matchedNode.parentId) {
       setGroupSlug(parentMaster.slug);
@@ -492,8 +493,8 @@ function ShopContent() {
       const colorsStr = Array.isArray(p.colors)
         ? p.colors.map((c) => c.name).join(' ')
         : Array.isArray(p.tintOptions)
-        ? p.tintOptions.map((t) => t[0]).join(' ')
-        : '';
+          ? p.tintOptions.map((t) => t[0]).join(' ')
+          : '';
       const specsStr = Array.isArray(p.sp) ? p.sp.map((s) => `${s[0]} ${s[1]}`).join(' ') : '';
       const fitmentStr = typeof p.fitment === 'object' && p.fitment !== null ? JSON.stringify(p.fitment) : '';
 
@@ -517,8 +518,8 @@ function ShopContent() {
       sortBy === 'pop' && collection === 'new'
         ? 'new'
         : sortBy === 'pop' && collection === 'bestsellers'
-        ? 'bestsellers'
-        : sortBy;
+          ? 'bestsellers'
+          : sortBy;
 
     switch (effectiveSort) {
       case 'new':
@@ -635,27 +636,27 @@ function ShopContent() {
     collection === 'new'
       ? 'NEW ARRIVALS · FRESH DROPS'
       : collection === 'bestsellers'
-      ? 'BEST SELLERS · TOP RANKED'
-      : activeMasterGroupObj && activeSubCategoryObj
-      ? `${activeMasterGroupObj.name.toUpperCase()} · SUBCATEGORY`
-      : activeMasterGroupObj
-      ? 'CARXEN DEPARTMENT'
-      : 'PREMIUM CAR ACCESSORIES';
+        ? 'BEST SELLERS · TOP RANKED'
+        : activeMasterGroupObj && activeSubCategoryObj
+          ? `${activeMasterGroupObj.name.toUpperCase()} · SUBCATEGORY`
+          : activeMasterGroupObj
+            ? 'CARXEN DEPARTMENT'
+            : 'PREMIUM CAR ACCESSORIES';
 
   const heroTitleText =
     collection === 'new'
       ? 'New Arrivals'
       : collection === 'bestsellers'
-      ? 'Best Sellers'
-      : activeSubCategoryObj
-      ? activeSubCategoryObj.name
-      : activeMasterGroupObj
-      ? activeMasterGroupObj.name
-      : dealsOnly
-      ? 'Deals & Special Offers'
-      : car
-      ? `Made for your ${car.m}`
-      : 'Precision Car Accessories';
+        ? 'Best Sellers'
+        : activeSubCategoryObj
+          ? activeSubCategoryObj.name
+          : activeMasterGroupObj
+            ? activeMasterGroupObj.name
+            : dealsOnly
+              ? 'Deals & Special Offers'
+              : activeCar
+                ? `Made for your ${activeCar.m}`
+                : 'Precision Car Accessories';
 
   const vehicleLabel = activeCar
     ? `${activeCar.y ? `${activeCar.y} ` : ''}${activeCar.b} ${activeCar.m}`.replace(/\s+/g, ' ').trim()
@@ -669,7 +670,7 @@ function ShopContent() {
   const heroSubtitleText = (() => {
     if (filteredProducts.length === 0) return 'No parts match these filters';
     if (collection === 'new') {
-      return `${filteredProducts.length} newly launched CarXen ${filteredProducts.length === 1 ? 'accessory' : 'accessories'} — sorted newest first`;
+      return `${filteredProducts.length} newly launched CarXen ${filteredProducts.length === 1 ? 'accessory' : 'accessories'}, sorted newest first`;
     }
     if (collection === 'bestsellers') {
       return `${filteredProducts.length} top-performing & highest-rated CarXen essentials chosen by drivers`;
@@ -1240,8 +1241,8 @@ function ShopContent() {
                       {collection === 'new'
                         ? 'Newest first'
                         : collection === 'bestsellers'
-                        ? 'Best selling'
-                        : 'Recommended'}
+                          ? 'Best selling'
+                          : 'Recommended'}
                     </option>
                     {collection !== 'new' && <option value="new">Newest first</option>}
                     <option value="lo">Price: low to high</option>
@@ -1381,11 +1382,11 @@ function ShopContent() {
                       collection === 'new'
                         ? { type: 'new' as const, label: 'New Arrival' }
                         : collection === 'bestsellers' && bestRank
-                        ? {
+                          ? {
                             type: 'best' as const,
                             label: bestRank <= 3 ? `#${bestRank} Best Seller` : 'Best Seller',
                           }
-                        : null;
+                          : null;
 
                     return (
                       <ProductCard

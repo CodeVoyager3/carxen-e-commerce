@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
@@ -61,6 +61,7 @@ import {
 } from 'lucide-react';
 
 import '@/components/storefront/checkout-infinite.css';
+import '@/components/storefront/checkout-editorial.css';
 
 // Confetti Particle System
 interface ConfettiParticle {
@@ -141,8 +142,30 @@ export default function CheckoutPage() {
     placedAt: string;
   } | null>(null);
 
+  // Deduplicate identical saved addresses (same recipient + street + city + state + pincode)
+  // while preferring the primary record so repeated saves never clutter checkout.
+  const uniqueAddresses = useMemo(() => {
+    const seen = new Set<string>();
+    const ordered = [...addresses].sort((a, b) => Number(Boolean(b.isPrimary)) - Number(Boolean(a.isPrimary)));
+    return ordered.filter((a) => {
+      const key = [
+        a.name,
+        a.addressLine1,
+        a.addressLine2,
+        a.city,
+        a.state,
+        a.postalCode,
+      ]
+        .map((v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' '))
+        .join('|');
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [addresses]);
+
   const [selectedAddressId, setSelectedAddressId] = useState<string>(
-    addresses.find((a) => a.isPrimary)?.id || addresses[0]?.id || 'new'
+    uniqueAddresses.find((a) => a.isPrimary)?.id || uniqueAddresses[0]?.id || 'new'
   );
   const [shippingSpeed, setShippingSpeed] = useState<'std' | 'exp'>('std');
   const [paymentOption, setPaymentOption] = useState<'razorpay' | 'cod'>('razorpay');
@@ -464,6 +487,28 @@ export default function CheckoutPage() {
     }
   };
 
+  // Auto-apply pending coupon copied from the 3D Gift Box or Profile Offers tab
+  useEffect(() => {
+    if (typeof window === 'undefined' || !coupons.length || appliedCoupon) return;
+    try {
+      const pending = window.sessionStorage.getItem('cx_pending_coupon');
+      if (!pending) return;
+      window.sessionStorage.removeItem('cx_pending_coupon');
+      const clean = pending.trim().toUpperCase();
+      if (!clean) return;
+      setCouponCode(clean);
+      const result = validateCoupon(clean, cartSubtotal, buyerContext, coupons);
+      if (result.valid && result.coupon) {
+        setAppliedCoupon(clean);
+        setCouponError(null);
+        showToast(result.message || `Coupon ${clean} applied!`);
+      } else if (result.error) {
+        setCouponError(result.error);
+      }
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [coupons, cartSubtotal]);
+
   // Helper to validate and resolve chosen shipping address
   const resolveShippingAddress = (): StorefrontShippingAddressSnapshot | null => {
     const existingAddress = addresses.find((a) => a.id === selectedAddressId);
@@ -529,18 +574,28 @@ export default function CheckoutPage() {
     }
 
     if (selectedAddressId === 'new' && saveInfo) {
-      addAddress({
-        label: 'Delivery Address',
-        name: address.name || userName || 'Customer',
-        phone: address.phone || user?.phone || '',
-        addressLine1: address.addressLine1 || '',
-        addressLine2: address.addressLine2 || undefined,
-        city: address.city || '',
-        state: address.state || 'Maharashtra',
-        postalCode: address.postalCode || '',
-        country: 'India',
-        isPrimary: addresses.length === 0,
-      });
+      const norm = (v?: string) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      const alreadySaved = addresses.some(
+        (a) =>
+          norm(a.name) === norm(address.name || userName || 'Customer') &&
+          norm(a.addressLine1) === norm(address.addressLine1) &&
+          norm(a.city) === norm(address.city) &&
+          norm(a.postalCode) === norm(address.postalCode),
+      );
+      if (!alreadySaved) {
+        addAddress({
+          label: 'Delivery Address',
+          name: address.name || userName || 'Customer',
+          phone: address.phone || user?.phone || '',
+          addressLine1: address.addressLine1 || '',
+          addressLine2: address.addressLine2 || undefined,
+          city: address.city || '',
+          state: address.state || 'Maharashtra',
+          postalCode: address.postalCode || '',
+          country: 'India',
+          isPrimary: addresses.length === 0,
+        });
+      }
     }
 
     setSubmitError(null);
@@ -956,13 +1011,18 @@ export default function CheckoutPage() {
 
       <main className="inf-ck-main">
         <div className="inf-ck-shell">
-          {/* Top Bar: CARXEN Logo & 3-Step Stepper */}
+          {/* Minimal Distraction-Free Checkout Header */}
           <div className="inf-ck-top-bar">
-            <Link href="/" className="inf-ck-logo" title="Back to CARXEN">
-              <img src="/logo.png" alt="CARXEN" />
-            </Link>
+            <div className="inf-ck-top-left">
+              <Link href="/shop" className="inf-ck-back-link">
+                ← Back to Shop
+              </Link>
+              <Link href="/" className="inf-ck-logo" title="Back to CARXEN">
+                <img src="/logo.png" alt="CARXEN" />
+              </Link>
+            </div>
 
-            {/* Stepper matching reference */}
+            {/* Linear Progress Indicator */}
             <nav className="inf-ck-stepper" aria-label="Checkout Progress">
               <button
                 type="button"
@@ -1248,10 +1308,10 @@ export default function CheckoutPage() {
                           </div>
                         </div>
 
-                        {/* Existing Saved Addresses */}
-                        {addresses.length > 0 && (
+                        {/* Existing Saved Addresses (deduplicated) */}
+                        {uniqueAddresses.length > 0 && (
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
-                            {addresses.map((addr) => (
+                            {uniqueAddresses.map((addr) => (
                               <div
                                 key={addr.id}
                                 onClick={() => setSelectedAddressId(addr.id)}
@@ -2225,7 +2285,17 @@ export default function CheckoutPage() {
         </div>
       </main>
 
-      <Footer />
+      {/* Minimal Distraction-Free Checkout Footer */}
+      <footer className="inf-ck-min-footer">
+        <div className="inf-ck-min-footer-inner">
+          <span>© 2026 CarXen · 256-Bit SSL Encrypted Checkout</span>
+          <div className="inf-ck-min-footer-links">
+            <Link href="/privacy">Privacy Policy</Link>
+            <span>·</span>
+            <Link href="/terms">Terms of Service</Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

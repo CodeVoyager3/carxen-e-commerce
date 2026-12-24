@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 import { getSupabaseAdmin } from '@/lib/server/supabase-admin';
 import { resolveStoreMeta } from '@/lib/server/customer';
 import { signSessionToken } from '@/lib/server/session';
+import { AUTH_NEXT_COOKIE, sanitizeAuthRedirect } from '@/lib/auth-redirect';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,26 +40,40 @@ export async function GET(request: Request) {
   const error = searchParams.get('error');
   const errorDescription = searchParams.get('error_description');
 
-  // Security: Sanitize destination to prevent Open Redirect attacks
-  let next = searchParams.get('redirect') || searchParams.get('next') || '/account';
-  if (!next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) {
-    next = '/account';
-  }
+  const cookieStore = await cookies();
+  const rawQueryNext = searchParams.get('redirect') || searchParams.get('next');
+  const rawCookieNext = cookieStore.get(AUTH_NEXT_COOKIE)?.value
+    ? (() => {
+        try {
+          return decodeURIComponent(cookieStore.get(AUTH_NEXT_COOKIE)!.value);
+        } catch {
+          return cookieStore.get(AUTH_NEXT_COOKIE)!.value;
+        }
+      })()
+    : null;
+
+  // Priority: explicit query param -> short-lived cx_auth_next cookie -> default /account
+  const next = sanitizeAuthRedirect(rawQueryNext || rawCookieNext, '/account');
 
   if (error || errorDescription) {
     console.error('[OAuth Callback] Provider error:', error, errorDescription);
     const redirectUrl = new URL('/login', origin);
     redirectUrl.searchParams.set('error', errorDescription || error || 'auth_failed');
+    if (next && next !== '/account') {
+      redirectUrl.searchParams.set('redirect', next);
+    }
     return NextResponse.redirect(redirectUrl);
   }
 
   if (!code) {
     const redirectUrl = new URL('/login', origin);
     redirectUrl.searchParams.set('error', 'no_code');
+    if (next && next !== '/account') {
+      redirectUrl.searchParams.set('redirect', next);
+    }
     return NextResponse.redirect(redirectUrl);
   }
 
-  const cookieStore = await cookies();
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://your-project.supabase.co';
   const supabaseAnonKey =
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
@@ -67,6 +82,8 @@ export async function GET(request: Request) {
 
   const redirectTarget = new URL(next, origin);
   const response = NextResponse.redirect(redirectTarget);
+  // Clear one-shot pre-login redirect intent cookie
+  response.cookies.set(AUTH_NEXT_COOKIE, '', { path: '/', maxAge: 0, sameSite: 'lax' });
 
   const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {

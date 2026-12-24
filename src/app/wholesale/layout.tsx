@@ -1,4 +1,5 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
+import './wholesale-editorial.css';
 
 export const metadata: Metadata = {
   title: 'Authorized Dealer Portal | CarXen Commercial Automotive',

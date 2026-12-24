@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
@@ -12,6 +12,7 @@ import {
   isSeatCategory,
   isSteeringCategory,
 } from '@/lib/storefront/categories';
+import './product-card.css';
 
 export interface ProductCardProps {
   product: Product;
@@ -180,31 +181,30 @@ export function ProductCard({
     return null;
   })();
 
+  const fitLabel =
+    fitText?.replace(/^[✓✔\s]+/, '') ||
+    (product.customFit !== false ? 'Custom fit' : 'Universal fit');
+
   return (
     <article
-      className={`ref-card ${className}`}
+      className={`sv-pcard ${className}`}
       data-id={product.id}
       onMouseEnter={handlePrefetch}
       onFocus={handlePrefetch}
     >
-      {/* Inset rounded media frame */}
-      <div className="ref-media" onClick={handleCardClick}>
-        {/* Top-Left Badge: Clean, subtle luxury tag */}
+      {/* Full-bleed rounded media frame */}
+      <div className="sv-pcard-media" onClick={handleCardClick}>
         {badge && (
-          <div className="ref-badge-wrap">
-            <span className={`ref-badge ref-badge-${badge.type}`}>
-              {badge.type === 'sale' && <span className="ref-badge-dot ref-badge-dot-sale" />}
-              {badge.type === 'new' && <span className="ref-badge-dot ref-badge-dot-new" />}
-              {badge.type === 'best' && <span className="ref-badge-star">★</span>}
-              {badge.type === 'fit' && <span className="ref-badge-check">✓</span>}
-              <span>{badge.label}</span>
-            </span>
-          </div>
+          <span className={`sv-pcard-badge sv-pcard-badge--${badge.type}`}>
+            {(badge.type === 'sale' || badge.type === 'new') && (
+              <span className="sv-pcard-badge-dot" />
+            )}
+            <span>{badge.label}</span>
+          </span>
         )}
 
-        {/* Top-Right Heart Wishlist Button */}
         <button
-          className={`ref-hrt ${isFav ? 'on' : ''} ${isPopping ? 'pop' : ''}`}
+          className={`sv-pcard-hrt ${isFav ? 'on' : ''} ${isPopping ? 'pop' : ''}`}
           onClick={handleFavClick}
           aria-label={isFav ? 'Remove from wishlist' : 'Add to wishlist'}
           type="button"
@@ -214,7 +214,6 @@ export function ProductCard({
           </svg>
         </button>
 
-        {/* Product Artwork with dynamic color filter reacting to swatch click */}
         <ProductArt
           product={{
             ...product,
@@ -231,77 +230,53 @@ export function ProductCard({
         />
       </div>
 
-      {/* Info Section */}
-      <div className="ref-info">
-        <div className="ref-info-top">
-          {/* Top Meta Row: Category on left, Rating at right top */}
-          <div className="ref-meta-row">
-            <span className="ref-category">{categoryName}</span>
-            <div className="ref-rating">
-              {product.rv > 0 ? (
-                <>
-                  <span className="star">★</span>
-                  <span className="score">{product.r.toFixed(1)}</span>
-                  <span className="count">({product.rv})</span>
-                </>
-              ) : (
-                <span className="count">No reviews</span>
-              )}
-            </div>
+      {/* Clean CarXen Editorial Editorial Info */}
+      <div className="sv-pcard-body">
+        <div className="sv-pcard-top">
+          <div className="sv-pcard-meta">
+            <span className="sv-pcard-cat">{categoryName}</span>
+            {product.rv > 0 && (
+              <div className="sv-pcard-rating">
+                <span className="star">★</span>
+                <span>{product.r.toFixed(1)}</span>
+                <span className="count">({product.rv})</span>
+              </div>
+            )}
           </div>
 
-          {/* Product Title */}
-          <h3
-            className="ref-title"
-            onClick={handleCardClick}
-            title={product.n}
-          >
+          <h3 className="sv-pcard-title" onClick={handleCardClick} title={product.n}>
             {product.n}
           </h3>
 
-          {/* Feature chips: real fitment, then a real attribute from the spec sheet */}
-          <div className="ref-feature-chips">
-            <span
-              className="ref-feature-chip fit"
-              title={
-                fitText?.replace(/^[✓✔\s]+/, '') ||
-                (product.customFit !== false ? 'Custom fit' : 'Universal fit')
-              }
-            >
-              <span className="ref-feature-chip-text">
-                {fitText?.replace(/^[✓✔\s]+/, '') ||
-                  (product.customFit !== false ? 'Custom fit' : 'Universal fit')}
-              </span>
-            </span>
+          <div className="sv-pcard-spec-line">
+            <span className="sv-pcard-fit">{fitLabel}</span>
             {specChip && (
-              <span className="ref-feature-chip spec" title={specChip}>
-                <span className="ref-feature-chip-text">{specChip}</span>
-              </span>
+              <>
+                <span className="sv-pcard-spec-dot" aria-hidden="true" />
+                <span className="sv-pcard-color-label" title={specChip}>
+                  {specChip}
+                </span>
+              </>
             )}
           </div>
         </div>
 
-        <div className="ref-info-bottom">
-          {/* Price & Swatches in a balanced, spacious row */}
-          <div className="ref-bottom-row">
-            <div className="ref-price-row">
-              <span className="ref-price-now">{formatINR(activePrice)}</span>
+        <div className="sv-pcard-bottom">
+          <div className="sv-pcard-price-row">
+            <div className="sv-pcard-prices">
+              <span className="sv-pcard-now">{formatINR(activePrice)}</span>
               {activeOriginalPrice && activeOriginalPrice > activePrice && (
-                <span className="ref-price-old">{formatINR(activeOriginalPrice)}</span>
-              )}
-              {discountPercent > 0 && (
-                <span className="ref-price-discount">-{discountPercent}%</span>
+                <span className="sv-pcard-old">{formatINR(activeOriginalPrice)}</span>
               )}
             </div>
 
-            {/* Subtle, minimalist color swatches */}
             {colorOptions.length > 1 && (
-              <div className="ref-swatches" aria-label="Color options">
-                {colorOptions.map((color, idx) => (
+              <div className="sv-pcard-swatches" aria-label="Color options">
+                {colorOptions.slice(0, 5).map((color, idx) => (
                   <button
                     key={idx}
                     type="button"
-                    className={`ref-swatch ${selectedColorIdx === idx ? 'active' : ''}`}
+                    className={`sv-pcard-swatch ${selectedColorIdx === idx ? 'active' : ''}`}
                     style={{ backgroundColor: color.hex }}
                     title={color.name}
                     aria-label={`Select ${color.name}`}
@@ -315,16 +290,10 @@ export function ProductCard({
             )}
           </div>
 
-          {/* Primary Action Button */}
           <button
             type="button"
             disabled={isOutOfStock}
-            className={`ref-btn ref-btn-primary ${isAdding ? 'ok' : ''}`}
-            style={
-              isOutOfStock
-                ? { opacity: 0.6, cursor: 'not-allowed', background: '#e4e4e7', color: '#52525b', borderColor: '#d4d4d8' }
-                : undefined
-            }
+            className={`sv-pcard-btn ${isAdding ? 'ok' : ''}`}
             onClick={handleAddClick}
             aria-label={isOutOfStock ? `${product.n} is out of stock` : `Add ${product.n} to cart`}
           >
@@ -332,14 +301,14 @@ export function ProductCard({
               <span>Out of Stock</span>
             ) : isAdding ? (
               <>
-                <svg viewBox="0 0 24 24" className="ref-btn-svg" strokeWidth="2.4" fill="none" stroke="currentColor">
+                <svg viewBox="0 0 24 24" strokeWidth="2.4" fill="none" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M20 6L9 17l-5-5" />
                 </svg>
-                <span>Added to Cart</span>
+                <span>Added</span>
               </>
             ) : (
               <>
-                <svg viewBox="0 0 24 24" className="ref-btn-svg" strokeWidth="2" fill="none" stroke="currentColor">
+                <svg viewBox="0 0 24 24" strokeWidth="2" fill="none" stroke="currentColor">
                   <circle cx="9" cy="20" r="1.5" />
                   <circle cx="18" cy="20" r="1.5" />
                   <path d="M1 1h4l2.68 12.39a2 2 0 0 0 2 1.61h8.72a2 2 0 0 0 2-1.61L23 6H6" />

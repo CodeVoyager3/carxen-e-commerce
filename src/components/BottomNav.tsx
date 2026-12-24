@@ -1,8 +1,10 @@
 'use client';
 
+import { useMemo } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
+import { getB2CProfilePromotions } from '@/lib/storefront/coupons';
 
 const b2cItems = [
   { href: '/', label: 'Home', icon: <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z" /> },
@@ -14,7 +16,15 @@ const b2cItems = [
 
 export function BottomNav() {
   const pathname = usePathname();
-  const { fav, cartCount, car, user, wholesaleBasketSkuCount, isWholesaleApproved } = useApp();
+  const { fav, cartCount, car, user, coupons, orders, wholesaleBasketSkuCount, isWholesaleApproved } = useApp();
+
+  const b2cProfileOfferCount = useMemo(() => {
+    if (!user) return 0;
+    const completedCount = (Array.isArray(orders) ? orders : []).filter(
+      (o) => o && o.status !== 'CANCELLED' && !(o as any).isWholesale,
+    ).length;
+    return getB2CProfilePromotions(coupons, completedCount, true).unlockedLoyalty.length;
+  }, [user, orders, coupons]);
 
   // Retail checkout and auth pages have dedicated fixed actions
   if (pathname === '/checkout' || pathname.startsWith('/login') || pathname.startsWith('/auth')) return null;
@@ -117,9 +127,23 @@ export function BottomNav() {
   return (
     <nav className="cx-bottom-nav" aria-label="Primary mobile navigation">
       {b2cItems.map((item) => {
-        const href = item.href === '/account' && !user ? '/login' : item.href;
+        const href =
+          item.href === '/account'
+            ? !user
+              ? '/login'
+              : b2cProfileOfferCount > 0
+                ? '/account?tab=offers'
+                : '/account'
+            : item.href;
         const active = item.href === '/' ? pathname === '/' : pathname === item.href || pathname.startsWith(`${item.href}/`);
-        const count = item.label === 'Wishlist' ? fav.length : item.label === 'Shop' ? cartCount : 0;
+        const count =
+          item.label === 'Wishlist'
+            ? fav.length
+            : item.label === 'Shop'
+              ? cartCount
+              : item.label === 'Account'
+                ? b2cProfileOfferCount
+                : 0;
         const label = item.label === 'Garage' && car ? car.m : item.label;
 
         return (

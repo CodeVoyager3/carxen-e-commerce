@@ -44,11 +44,11 @@ export function getOrderStatusMessage(status: OrderProgressStatus): string {
     case 'CONFIRMED':
       return 'Order confirmed and registered at CARXEN fulfillment center';
     case 'PACKED':
-      return 'Packed at the CARXEN fulfilment centre — awaiting courier pickup';
+      return 'Packed at the CARXEN fulfilment centre, awaiting courier pickup';
     case 'SHIPPED':
       return 'Dispatched via premium express logistics network';
     case 'OUT_FOR_DELIVERY':
-      return 'Driver out for delivery — expected by 7:00 PM';
+      return 'Driver out for delivery, expected by 7:00 PM';
     case 'DELIVERED':
       return 'Successfully delivered to verified recipient';
     case 'CANCELLED':

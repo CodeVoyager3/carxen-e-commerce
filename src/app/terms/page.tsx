@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Terms of Service | Carxen',
     description:
-      'CarXen Terms of Service — Clear, transparent rules for orders, custom fitment, and account security.',
+      'CarXen Terms of Service: Clear, transparent rules for orders, custom fitment, and account security.',
     url: `${SITE_URL}/terms`,
   },
 };
@@ -64,7 +64,7 @@ export default function TermsOfServicePage() {
         </div>
 
         {/* Hero Card */}
-        <header className="legal-hero">
+        <section className="legal-hero">
           <div className="legal-badge-row">
             <span className="legal-badge">
               <Scale size={12} />
@@ -91,17 +91,13 @@ export default function TermsOfServicePage() {
             </div>
 
             <div className="legal-action-tools">
-              <a
-                href="#fitment-orders"
-                className="legal-action-btn"
-                style={{ background: 'rgba(226, 35, 26, 0.08)', color: 'var(--red, #e2231a)', borderColor: 'rgba(226, 35, 26, 0.25)' }}
-              >
+              <a href="#fitment-orders" className="legal-action-btn">
                 <span>Fitment & Orders</span>
                 <ChevronRight size={13} />
               </a>
             </div>
           </div>
-        </header>
+        </section>
 
         {/* Main Two-Column Layout */}
         <div className="legal-layout-grid">
@@ -118,8 +114,8 @@ export default function TermsOfServicePage() {
                   <span className="legal-toc-num">01</span>
                   <span>Agreement & Eligibility</span>
                 </a>
-                <a href="#account-auth" className="legal-toc-link" style={{ fontWeight: 600, color: '#1a73e8' }}>
-                  <span className="legal-toc-num" style={{ color: '#1a73e8' }}>02</span>
+                <a href="#account-auth" className="legal-toc-link is-highlight">
+                  <span className="legal-toc-num">02</span>
                   <span>Account & Google Sign-In</span>
                 </a>
                 <a href="#fitment-orders" className="legal-toc-link">
@@ -250,7 +246,7 @@ export default function TermsOfServicePage() {
               </div>
               <div className="legal-prose">
                 <p>
-                  CarXen specializes in engineered automotive accessories. Many products—such as bespoke leatherette seat covers, 7D laser-cut floor mats, and steering wraps—are tailored to specific vehicle makes, models, model years, and seat configurations (e.g., 60:40 split rear seats, 7-seater configurations, or captain seats).
+                  CarXen specializes in engineered automotive accessories. Many products, such as bespoke leatherette seat covers, 7D laser-cut floor mats, and steering wraps, are tailored to specific vehicle makes, models, model years, and seat configurations (e.g., 60:40 split rear seats, 7-seater configurations, or captain seats).
                 </p>
                 <ul>
                   <li><strong>Customer Fitment Responsibility:</strong> It is the customer&apos;s responsibility to select the exact vehicle make, model, variant, and year prior to confirming order checkout.</li>
