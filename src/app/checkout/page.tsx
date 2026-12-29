@@ -1010,6 +1010,7 @@ export default function CheckoutPage() {
       <canvas ref={canvasRef} className="inf-ck-confetti-canvas" />
 
       <main className="inf-ck-main">
+        <h1 className="cx-sr-only">Checkout</h1>
         <div className="inf-ck-shell">
           {/* Minimal Distraction-Free Checkout Header */}
           <div className="inf-ck-top-bar">
@@ -1018,7 +1019,7 @@ export default function CheckoutPage() {
                 ← Back to Shop
               </Link>
               <Link href="/" className="inf-ck-logo" title="Back to CARXEN">
-                <img src="/logo.png" alt="CARXEN" />
+                <img src="/logo.webp" alt="CARXEN" />
               </Link>
             </div>
 
@@ -1041,7 +1042,7 @@ export default function CheckoutPage() {
                 <span className="inf-ck-step-badge">
                   {activeStep === 'payment' || activeStep === 'confirmation' ? '✓' : '1'}
                 </span>
-                <span>Shipping Details</span>
+                <span className="inf-ck-step-label" data-short="Shipping">Shipping Details</span>
               </button>
 
               <ChevronRight className="inf-ck-step-chevron" />
@@ -1067,7 +1068,7 @@ export default function CheckoutPage() {
                 <span className="inf-ck-step-badge">
                   {activeStep === 'confirmation' ? '✓' : '2'}
                 </span>
-                <span>Payment Method</span>
+                <span className="inf-ck-step-label" data-short="Payment">Payment Method</span>
               </button>
 
               <ChevronRight className="inf-ck-step-chevron" />
@@ -1079,7 +1080,7 @@ export default function CheckoutPage() {
                 <span className="inf-ck-step-badge">
                   {activeStep === 'confirmation' ? '✓' : '3'}
                 </span>
-                <span>Confirmation</span>
+                <span className="inf-ck-step-label" data-short="Done">Confirmation</span>
               </div>
             </nav>
           </div>
@@ -1101,7 +1102,7 @@ export default function CheckoutPage() {
                 {/* Delivery Details Card */}
                 <div className="inf-ck-confirm-card">
                   <h4>
-                    <Truck style={{ width: 16, height: 16, color: 'var(--red, var(--cx-text-brand))' }} />
+                    <Truck style={{ width: 16, height: 16, color: 'var(--cx-text-brand)' }} />
                     Fulfillment &amp; Shipping
                   </h4>
 
@@ -1135,7 +1136,7 @@ export default function CheckoutPage() {
                 {/* Items Summary Card */}
                 <div className="inf-ck-confirm-card">
                   <h4>
-                    <Package style={{ width: 16, height: 16, color: 'var(--red, var(--cx-text-brand))' }} />
+                    <Package style={{ width: 16, height: 16, color: 'var(--cx-text-brand)' }} />
                     Order Summary
                   </h4>
 
@@ -1180,7 +1181,7 @@ export default function CheckoutPage() {
 
                   <div style={{ paddingTop: 10, borderTop: '1px solid var(--cx-border)', display: 'flex', justifyContent: 'space-between', fontSize: 15, fontWeight: 800, color: 'var(--cx-text)' }}>
                     <span>Total Amount Paid</span>
-                    <span style={{ color: 'var(--red, var(--cx-text-brand))' }}>{formatINR(placedOrderData.finalTotal)}</span>
+                    <span style={{ color: 'var(--cx-text-brand)' }}>{formatINR(placedOrderData.finalTotal)}</span>
                   </div>
                 </div>
               </div>
@@ -1218,13 +1219,13 @@ export default function CheckoutPage() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: 'var(--cx-text-2)' }}>
-                <Lock style={{ width: 16, height: 16, color: 'var(--red, var(--cx-text-brand))' }} />
+                <Lock style={{ width: 16, height: 16, color: 'var(--cx-text-brand)' }} />
                 <span>You are checking out as a guest. Sign in to link this order to your CARXEN account.</span>
               </div>
               <Link
                 href="/login?redirect=/checkout"
                 style={{
-                  color: 'var(--red, var(--cx-text-brand))',
+                  color: 'var(--cx-text-brand)',
                   fontWeight: 700,
                   fontSize: 13,
                   textDecoration: 'none',
@@ -1253,7 +1254,7 @@ export default function CheckoutPage() {
                       href="/shop"
                       style={{
                         display: 'inline-block',
-                        background: 'var(--red, var(--cx-red-500))',
+                        background: 'var(--cx-brand)',
                         color: 'var(--cx-on-dark)',
                         padding: '10px 24px',
                         borderRadius: 10,
@@ -1303,7 +1304,7 @@ export default function CheckoutPage() {
                       >
                         <div className="inf-ck-sec-header" style={{ margin: 0 }}>
                           <div className="inf-ck-sec-title">
-                            <MapPin style={{ width: 18, height: 18, color: 'var(--red, var(--cx-text-brand))' }} />
+                            <MapPin style={{ width: 18, height: 18, color: 'var(--cx-text-brand)' }} />
                             <span>1. Shipping &amp; Delivery Address</span>
                           </div>
                         </div>
@@ -1316,15 +1317,15 @@ export default function CheckoutPage() {
                                 key={addr.id}
                                 onClick={() => setSelectedAddressId(addr.id)}
                                 style={{
-                                  border: `1.5px solid ${selectedAddressId === addr.id ? 'var(--cx-brand)' : '#e7e6e0'}`,
+                                  border: `1.5px solid ${selectedAddressId === addr.id ? 'var(--cx-brand)' : 'var(--cx-border)'}`,
                                   borderRadius: 12,
                                   padding: '12px 14px',
-                                  background: selectedAddressId === addr.id ? '#faf9f6' : '#ffffff',
+                                  background: selectedAddressId === addr.id ? 'var(--cx-ink-50)' : 'var(--cx-surface)',
                                   cursor: 'pointer',
                                 }}
                               >
                                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-                                  <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--red, var(--cx-text-brand))', textTransform: 'uppercase' }}>
+                                  <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-brand)', textTransform: 'uppercase' }}>
                                     {addr.label || 'Address'}
                                   </span>
                                   {selectedAddressId === addr.id && (
@@ -1342,10 +1343,10 @@ export default function CheckoutPage() {
                             <div
                               onClick={() => setSelectedAddressId('new')}
                               style={{
-                                border: `1.5px dashed ${selectedAddressId === 'new' ? 'var(--cx-brand)' : '#d4d4d8'}`,
+                                border: `1.5px dashed ${selectedAddressId === 'new' ? 'var(--cx-brand)' : 'var(--cx-border-strong)'}`,
                                 borderRadius: 12,
                                 padding: '12px 14px',
-                                background: selectedAddressId === 'new' ? '#faf9f6' : '#ffffff',
+                                background: selectedAddressId === 'new' ? 'var(--cx-ink-50)' : 'var(--cx-surface)',
                                 cursor: 'pointer',
                                 display: 'flex',
                                 alignItems: 'center',
@@ -1353,7 +1354,7 @@ export default function CheckoutPage() {
                                 gap: 8,
                                 fontSize: 13,
                                 fontWeight: 600,
-                                color: selectedAddressId === 'new' ? 'var(--cx-brand)' : '#71717a',
+                                color: selectedAddressId === 'new' ? 'var(--cx-text-brand)' : 'var(--cx-text-muted)',
                               }}
                             >
                               <Plus style={{ width: 16, height: 16 }} />
@@ -1438,13 +1439,13 @@ export default function CheckoutPage() {
                               marginBottom: 16,
                               padding: '12px 16px',
                               borderRadius: 12,
-                              background: isEligibleForFreeStandard ? 'rgba(16, 185, 129, 0.08)' : 'rgba(226, 35, 26, 0.05)',
-                              border: `1px solid ${isEligibleForFreeStandard ? 'rgba(16, 185, 129, 0.25)' : 'rgba(226, 35, 26, 0.18)'}`,
+                              background: isEligibleForFreeStandard ? 'rgba(11, 131, 80, 0.08)' : 'rgba(226, 35, 26, 0.05)',
+                              border: `1px solid ${isEligibleForFreeStandard ? 'rgba(11, 131, 80, 0.25)' : 'rgba(226, 35, 26, 0.18)'}`,
                             }}
                           >
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, fontSize: 13, fontWeight: 700, color: isEligibleForFreeStandard ? 'var(--cx-green-700)' : 'var(--cx-text-brand)' }}>
                               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                                <Truck style={{ width: 16, height: 16, color: isEligibleForFreeStandard ? 'var(--cx-text-success)' : 'var(--red, var(--cx-text-brand))' }} />
+                                <Truck style={{ width: 16, height: 16, color: isEligibleForFreeStandard ? 'var(--cx-text-success)' : 'var(--cx-text-brand)' }} />
                                 {isEligibleForFreeStandard
                                   ? 'You unlocked FREE Standard Delivery!'
                                   : `Add ${formatINR(freeDeliveryThreshold - discountedProductSubtotal)} more to unlock FREE Standard Delivery!`}
@@ -1460,7 +1461,7 @@ export default function CheckoutPage() {
                                 style={{
                                   width: `${Math.min(100, freeDeliveryThreshold > 0 ? (discountedProductSubtotal / freeDeliveryThreshold) * 100 : 100)}%`,
                                   height: '100%',
-                                  background: isEligibleForFreeStandard ? 'var(--cx-green-500)' : 'var(--red, var(--cx-red-500))',
+                                  background: isEligibleForFreeStandard ? 'var(--cx-green-500)' : 'var(--cx-brand)',
                                   borderRadius: 999,
                                   transition: 'width 0.3s ease',
                                 }}
@@ -1476,8 +1477,8 @@ export default function CheckoutPage() {
                               marginBottom: 14,
                               padding: '10px 14px',
                               borderRadius: 10,
-                              background: 'rgba(245, 158, 11, 0.08)',
-                              border: '1px solid rgba(245, 158, 11, 0.3)',
+                              background: 'rgba(245, 166, 35, 0.08)',
+                              border: '1px solid rgba(245, 166, 35, 0.3)',
                               fontSize: 12.5,
                               color: 'var(--cx-text-warning)',
                               display: 'flex',
@@ -1499,11 +1500,11 @@ export default function CheckoutPage() {
                             <div
                               onClick={() => setShippingSpeed('std')}
                               style={{
-                                border: `1.5px solid ${shippingSpeed === 'std' || !expressAirEnabled ? 'var(--cx-brand)' : '#e7e6e0'}`,
+                                border: `1.5px solid ${shippingSpeed === 'std' || !expressAirEnabled ? 'var(--cx-brand)' : 'var(--cx-border)'}`,
                                 borderRadius: 12,
                                 padding: '14px',
                                 cursor: 'pointer',
-                                background: shippingSpeed === 'std' || !expressAirEnabled ? 'rgba(226, 35, 26, 0.04)' : '#ffffff',
+                                background: shippingSpeed === 'std' || !expressAirEnabled ? 'rgba(226, 35, 26, 0.04)' : 'var(--cx-surface)',
                               }}
                             >
                               <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13.5, color: 'var(--cx-text)' }}>
@@ -1522,15 +1523,15 @@ export default function CheckoutPage() {
                               <div
                                 onClick={() => setShippingSpeed('exp')}
                                 style={{
-                                  border: `1.5px solid ${shippingSpeed === 'exp' ? 'var(--cx-brand)' : '#e7e6e0'}`,
+                                  border: `1.5px solid ${shippingSpeed === 'exp' ? 'var(--cx-brand)' : 'var(--cx-border)'}`,
                                   borderRadius: 12,
                                   padding: '14px',
                                   cursor: 'pointer',
-                                  background: shippingSpeed === 'exp' ? 'rgba(226, 35, 26, 0.04)' : '#ffffff',
+                                  background: shippingSpeed === 'exp' ? 'rgba(226, 35, 26, 0.04)' : 'var(--cx-surface)',
                                 }}
                               >
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13.5, color: 'var(--cx-text)' }}>
-                                  <Zap style={{ width: 16, height: 16, color: 'var(--red, var(--cx-text-brand))' }} /> Express Air (48h)
+                                  <Zap style={{ width: 16, height: 16, color: 'var(--cx-text-brand)' }} /> Express Air (48h)
                                 </div>
                                 <div style={{ fontSize: 12, color: 'var(--cx-text-muted)', marginTop: 4 }}>{formatINR(expressAirFee)} &bull; Priority Dispatch</div>
                               </div>
@@ -1545,7 +1546,7 @@ export default function CheckoutPage() {
                               padding: '10px 14px',
                               background: 'rgba(226, 35, 26, 0.08)',
                               border: '1px solid rgba(226, 35, 26, 0.25)',
-                              color: 'var(--red, var(--cx-text-brand))',
+                              color: 'var(--cx-text-brand)',
                               borderRadius: 10,
                               fontSize: 12.5,
                               display: 'flex',
@@ -1579,7 +1580,7 @@ export default function CheckoutPage() {
                                 height: 38,
                                 borderRadius: 10,
                                 background: 'rgba(226, 35, 26, 0.08)',
-                                color: 'var(--red, var(--cx-text-brand))',
+                                color: 'var(--cx-text-brand)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -1610,7 +1611,7 @@ export default function CheckoutPage() {
                         {/* Payment Selection Header */}
                         <div className="inf-ck-sec-header" style={{ margin: 0 }}>
                           <div className="inf-ck-sec-title">
-                            <CreditCard style={{ width: 18, height: 18, color: 'var(--red, var(--cx-text-brand))' }} />
+                            <CreditCard style={{ width: 18, height: 18, color: 'var(--cx-text-brand)' }} />
                             <span>2. Select Payment Method</span>
                           </div>
                         </div>
@@ -1863,7 +1864,7 @@ export default function CheckoutPage() {
                               padding: '12px 16px',
                               background: 'rgba(226, 35, 26, 0.08)',
                               border: '1px solid rgba(226, 35, 26, 0.25)',
-                              color: 'var(--red, var(--cx-text-brand))',
+                              color: 'var(--cx-text-brand)',
                               borderRadius: 10,
                               fontSize: 12.5,
                               display: 'flex',

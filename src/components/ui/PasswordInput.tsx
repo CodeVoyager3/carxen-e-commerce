@@ -17,7 +17,7 @@ function getPasswordStrength(pw: string): { score: number; label: string; color:
   if (pw.length >= 10 && /[A-Z]/.test(pw) && /[0-9]/.test(pw)) score++;
 
   if (score <= 1) return { score: 1, label: 'Weak', color: 'var(--cx-text-brand)' };
-  if (score === 2) return { score: 2, label: 'Good', color: '#f59e0b' };
+  if (score === 2) return { score: 2, label: 'Good', color: 'var(--cx-amber-400)' };
   return { score: 3, label: 'Strong', color: 'var(--cx-text-success)' };
 }
 

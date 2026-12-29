@@ -472,7 +472,7 @@
   inset: 0;
   background:
     radial-gradient(circle at 50% 50%, rgba(226, 35, 26, 0.12), transparent 60%),
-    linear-gradient(to right, rgba(13, 13, 16, 0.95) 0%, rgba(13, 13, 16, 0.75) 50%, rgba(13, 13, 16, 0.95) 100%);
+    linear-gradient(to right, rgba(14, 15, 18, 0.95) 0%, rgba(14, 15, 18, 0.75) 50%, rgba(14, 15, 18, 0.95) 100%);
   z-index: 1;
 }
 

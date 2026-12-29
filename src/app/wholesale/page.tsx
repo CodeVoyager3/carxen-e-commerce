@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
+import { DialogOverlay } from '@/components/ui/DialogOverlay';
 import { formatINR } from '@/data/products';
 import { isWholesaleBuyerMatch } from '@/lib/storefront/coupons';
 import { HERO_FRAMES } from '@/data/heroFrames';
@@ -461,7 +462,7 @@ export default function WholesaleDashboardPage() {
     !isEditingApplication
   ) {
     return (
-      <div className="sv-b2b-gate-canvas">
+      <div role="main" className="sv-b2b-gate-canvas">
         <div className="sv-b2b-gate-grid">
           {/* LEFT: Sculpted Obsidian Editorial Visual Card */}
           <div className="sv-b2b-gate-visual">
@@ -492,7 +493,7 @@ export default function WholesaleDashboardPage() {
             <div className="sv-b2b-gate-vtop">
               <Link href="/" className="sv-b2b-gate-logo" aria-label="CARXEN Homepage">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/logo.png" alt="CARXEN" />
+                <img src="/logo.webp" alt="CARXEN" />
               </Link>
               <span className="sv-b2b-gate-pill">
                 <i />
@@ -609,7 +610,7 @@ export default function WholesaleDashboardPage() {
   // 2. Application Gate: Unregistered Partner Onboarding or Editing
   if ((!isWholesaleApproved && !isWholesalePending && !isUnderInquiry && !isDeclined) || isEditingApplication) {
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-header-bar">
           <div className="ws-header-titles">
             <div className="ws-breadcrumb-kicker">
@@ -776,7 +777,7 @@ export default function WholesaleDashboardPage() {
                       GSTIN Number <span className="ws-field-subtext">(Optional, for Tax Invoice &amp; ITC)</span>
                     </label>
                     {formData.gstin ? (
-                      <span style={{ fontSize: '11px', color: formData.gstin.length === 15 ? '#059669' : '#d97706', fontWeight: 600 }}>
+                      <span style={{ fontSize: '11px', color: formData.gstin.length === 15 ? 'var(--cx-text-success)' : 'var(--cx-text-warning)', fontWeight: 600 }}>
                         {formData.gstin.length}/15
                       </span>
                     ) : null}
@@ -823,7 +824,7 @@ export default function WholesaleDashboardPage() {
                       PAN Number <span className="ws-field-subtext">(Optional)</span>
                     </label>
                     {formData.pan ? (
-                      <span style={{ fontSize: '11px', color: formData.pan.length === 10 && PAN_REGEX.test(formData.pan) ? '#059669' : '#d97706', fontWeight: 600 }}>
+                      <span style={{ fontSize: '11px', color: formData.pan.length === 10 && PAN_REGEX.test(formData.pan) ? 'var(--cx-text-success)' : 'var(--cx-text-warning)', fontWeight: 600 }}>
                         {formData.pan.length}/10
                       </span>
                     ) : null}
@@ -959,7 +960,7 @@ export default function WholesaleDashboardPage() {
                       PIN Code <span className="ws-field-req">*</span>
                     </label>
                     {formData.pincode ? (
-                      <span style={{ fontSize: '11px', color: formData.pincode.length === 6 ? '#059669' : '#d97706', fontWeight: 600 }}>
+                      <span style={{ fontSize: '11px', color: formData.pincode.length === 6 ? 'var(--cx-text-success)' : 'var(--cx-text-warning)', fontWeight: 600 }}>
                         {formData.pincode.length}/6
                       </span>
                     ) : null}
@@ -1233,7 +1234,12 @@ export default function WholesaleDashboardPage() {
 
         {/* Visiting Card Lightbox Modal */}
         {previewLightboxOpen && visitingCard && (
-          <div className="ws-card-lightbox-overlay" onClick={() => setPreviewLightboxOpen(false)}>
+          <DialogOverlay
+            className="ws-card-lightbox-overlay"
+            label="Visiting card preview"
+            onClose={() => setPreviewLightboxOpen(false)}
+            closeOnBackdrop
+          >
             <div className="ws-card-lightbox-modal" onClick={(e) => e.stopPropagation()}>
               <div className="ws-card-lightbox-header">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1255,7 +1261,7 @@ export default function WholesaleDashboardPage() {
                 <img src={visitingCard.url} alt={visitingCard.name || 'Visiting card'} />
               </div>
             </div>
-          </div>
+          </DialogOverlay>
         )}
       </div>
     );
@@ -1270,7 +1276,7 @@ export default function WholesaleDashboardPage() {
     const declineReason = b2bProfile?.rejectionReason || 'Application did not meet wholesale partner eligibility requirements or trade details could not be validated.';
 
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-review-wrapper">
           {/* Top Header Card with Reference Badge */}
           <div className="ws-review-header-card">
@@ -1451,7 +1457,7 @@ export default function WholesaleDashboardPage() {
                     <div className="ws-review-step-icon" style={{ background: 'var(--cx-blue-600)', color: 'var(--cx-on-dark)' }}>
                       <MessageSquare size={16} />
                     </div>
-                    <span className="ws-step-status-tag" style={{ background: 'rgba(2, 132, 199, 0.15)', color: 'var(--cx-text-info)', borderColor: 'rgba(56, 189, 248, 0.4)' }}>
+                    <span className="ws-step-status-tag" style={{ background: 'rgba(42, 91, 147, 0.15)', color: 'var(--cx-text-info)', borderColor: 'rgba(127, 176, 232, 0.4)' }}>
                       02 · Clarification Needed
                     </span>
                   </div>
@@ -1466,7 +1472,7 @@ export default function WholesaleDashboardPage() {
                     <div className="ws-review-step-icon" style={{ background: 'var(--cx-red-500)', color: 'var(--cx-on-dark)' }}>
                       <XCircle size={16} />
                     </div>
-                    <span className="ws-step-status-tag" style={{ background: 'rgba(225, 29, 72, 0.12)', color: 'var(--cx-text-brand)', borderColor: 'rgba(253, 164, 175, 0.5)' }}>
+                    <span className="ws-step-status-tag" style={{ background: 'rgba(226, 35, 26, 0.12)', color: 'var(--cx-text-brand)', borderColor: 'rgba(249, 198, 194, 0.5)' }}>
                       02 · Declined
                     </span>
                   </div>
@@ -1729,7 +1735,12 @@ export default function WholesaleDashboardPage() {
 
         {/* Visiting Card Lightbox Modal */}
         {previewLightboxOpen && visitingCard && (
-          <div className="ws-card-lightbox-overlay" onClick={() => setPreviewLightboxOpen(false)}>
+          <DialogOverlay
+            className="ws-card-lightbox-overlay"
+            label="Visiting card preview"
+            onClose={() => setPreviewLightboxOpen(false)}
+            closeOnBackdrop
+          >
             <div className="ws-card-lightbox-modal" onClick={(e) => e.stopPropagation()}>
               <div className="ws-card-lightbox-header">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1751,7 +1762,7 @@ export default function WholesaleDashboardPage() {
                 <img src={visitingCard.url} alt={visitingCard.name || 'Visiting card'} />
               </div>
             </div>
-          </div>
+          </DialogOverlay>
         )}
       </div>
     );
@@ -1832,7 +1843,7 @@ export default function WholesaleDashboardPage() {
   };
 
   return (
-    <div className="ws-page-container">
+    <div role="main" className="ws-page-container">
       {/* Top Welcome Bento (CarXen Editorial Live Procurement Pulse) */}
       <div className="ws-bento-grid">
         <div className="ws-hero-card-clean ws-hero-pulse-card">
@@ -1848,7 +1859,7 @@ export default function WholesaleDashboardPage() {
               )}
             </div>
 
-            <h2 className="ws-hero-greeting-title">{greetingLine}</h2>
+            <h1 className="ws-hero-greeting-title">{greetingLine}</h1>
             <p className="ws-hero-greeting-sub">{timeGreeting.subline}</p>
 
             <div className="ws-hero-actions">

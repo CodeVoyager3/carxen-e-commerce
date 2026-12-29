@@ -11,7 +11,7 @@ export function Badge({ className, variant = 'default', ...props }: BadgeProps) 
     secondary: 'bg-[#ebeae4] text-[#1b1b1e] border-[#dcdbd5]',
     destructive: 'bg-[#e2231a] text-white border-transparent',
     outline: 'border-[#dcdbd5] text-[#1b1b1e] bg-white/80 backdrop-blur-sm',
-    subtleRed: 'bg-[rgba(226,35,26,0.08)] text-[#e2231a] border-[rgba(226,35,26,0.22)]',
+    subtleRed: 'bg-[rgba(226, 35, 26,0.08)] text-[#e2231a] border-[rgba(226, 35, 26,0.22)]',
     gold: 'bg-[#fff8e1] text-[#9a6700] border-[#ffe082]',
     success: 'bg-[#e8f5e9] text-[#1b5e20] border-[#a5d6a7]',
     pill: 'rounded-full px-3 py-1 text-xs font-medium tracking-wide uppercase',

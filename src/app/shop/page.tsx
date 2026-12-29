@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useDialog } from '@/hooks/use-dialog';
 import { useApp } from '@/context/AppContext';
 import { formatSeriesLabel, isCustomFit } from '@/data/products';
 import {
@@ -304,6 +305,9 @@ function ShopContent() {
     }
     return null;
   }, [groupSlug, categoryTree, activeSubCategoryObj]);
+
+  const filterRef = useRef<HTMLElement>(null);
+  useDialog(filterRef, isFilterOpen, () => setIsFilterOpen(false));
 
   useEffect(() => {
     if (!isFilterOpen) return;
@@ -704,7 +708,8 @@ function ShopContent() {
     (activeMasterGroupObj?.artKey && isUrl(activeMasterGroupObj.artKey) ? activeMasterGroupObj.artKey : null);
 
   return (
-    <div className="in-shop">
+    <>
+    <div role="main" className="in-shop">
       {/* 1. HERO BANNER DIRECTLY BELOW UNIFIED NAVBAR */}
       <section className="shop-hero-banner" aria-label="Shop hero banner">
         <div
@@ -716,7 +721,7 @@ function ShopContent() {
           <span className="shop-hero-eyebrow">{heroEyebrow}</span>
           <h1 className="shop-hero-title">
             {heroTitleText}
-            <span style={{ color: 'var(--red, var(--cx-text-brand))' }}>.</span>
+            <span style={{ color: 'var(--cx-text-brand)' }}>.</span>
           </h1>
           <p className="shop-hero-subtitle">{heroSubtitleText}</p>
         </div>
@@ -735,6 +740,7 @@ function ShopContent() {
 
           {/* LEFT COLUMN: REFINEMENT FILTERS (No repeated desktop department tree!) */}
           <aside
+            ref={filterRef}
             className={`shop-sidebar-card ${isFilterOpen ? 'open' : ''}`}
             aria-label="Product filters"
             role={isFilterOpen ? 'dialog' : undefined}
@@ -1197,8 +1203,8 @@ function ShopContent() {
                       marginLeft: '8px',
                       padding: '3px 10px',
                       borderRadius: '999px',
-                      border: '1px solid rgba(225, 29, 72, 0.28)',
-                      background: 'rgba(225, 29, 72, 0.06)',
+                      border: '1px solid rgba(226, 35, 26, 0.28)',
+                      background: 'rgba(226, 35, 26, 0.06)',
                       color: 'var(--cx-text-brand)',
                       fontSize: '12px',
                       fontWeight: 600,
@@ -1445,8 +1451,9 @@ function ShopContent() {
         </div>
       </section>
 
-      <Footer />
     </div>
+    <Footer />
+    </>
   );
 }
 

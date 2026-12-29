@@ -272,7 +272,7 @@ export default function B2BWholesalePage() {
   // --------------------------------------------------------------------------
   if (authLoading) {
     return (
-      <div className="b2b-page-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
+      <div role="main" className="b2b-page-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
         <div style={{ textAlign: 'center' }}>
           <div className="b2b-badge active" style={{ margin: '0 auto 16px' }}>
             <span className="b2b-dot pulse" />
@@ -291,7 +291,7 @@ export default function B2BWholesalePage() {
   // --------------------------------------------------------------------------
   if (!user) {
     return (
-      <div className="b2b-page-container">
+      <div role="main" className="b2b-page-container">
         <div className="b2b-auth-gate-card">
           <div className="b2b-auth-icon-wrap">
             <Lock size={28} />
@@ -341,7 +341,7 @@ export default function B2BWholesalePage() {
   // --------------------------------------------------------------------------
   if (isWholesaleApproved) {
     return (
-      <div className="b2b-page-container">
+      <div role="main" className="b2b-page-container">
         <div className="b2b-approved-hero">
           <div className="b2b-badge active" style={{ marginBottom: 16 }}>
             <span className="b2b-dot pulse" />
@@ -357,10 +357,10 @@ export default function B2BWholesalePage() {
             <Link href="/b2b/quick-order" className="b2b-btn primary">
               Open Bulk Quick Order Sheet &rarr;
             </Link>
-            <Link href="/shop" className="b2b-btn secondary" style={{ background: 'rgba(255,255,255,0.08)', color: '#fff', borderColor: 'rgba(255,255,255,0.2)' }}>
+            <Link href="/shop" className="b2b-btn secondary" style={{ background: 'rgba(255, 255, 255,0.08)', color: '#fff', borderColor: 'rgba(255, 255, 255,0.2)' }}>
               Browse Storefront with B2B Rates
             </Link>
-            <Link href="/account" className="b2b-btn ghost" style={{ color: '#a1a1aa', borderColor: 'rgba(255,255,255,0.1)' }}>
+            <Link href="/account" className="b2b-btn ghost" style={{ color: '#a1a1aa', borderColor: 'rgba(255, 255, 255,0.1)' }}>
               View Account Profile
             </Link>
           </div>
@@ -412,7 +412,7 @@ export default function B2BWholesalePage() {
                     flexDirection: 'column',
                     justifyContent: 'space-between',
                     gap: 12,
-                    boxShadow: '0 2px 8px rgba(245, 158, 11, 0.05)',
+                    boxShadow: '0 2px 8px rgba(245, 166, 35, 0.05)',
                   }}
                 >
                   <div>
@@ -511,17 +511,17 @@ export default function B2BWholesalePage() {
         });
 
     return (
-      <div className="b2b-page-container">
+      <div role="main" className="b2b-page-container">
         <div className="b2b-pending-wrap">
           {/* Main Hero Status Card */}
           <div className="b2b-pending-hero">
             {isB2bInquiry ? (
-              <div className="b2b-status-live-badge" style={{ background: 'rgba(2, 132, 199, 0.1)', borderColor: 'rgba(56, 189, 248, 0.4)', color: 'var(--cx-text-info)' }}>
+              <div className="b2b-status-live-badge" style={{ background: 'rgba(42, 91, 147, 0.1)', borderColor: 'rgba(127, 176, 232, 0.4)', color: 'var(--cx-text-info)' }}>
                 <span className="b2b-live-dot" style={{ background: 'var(--cx-blue-600)' }} />
                 <span>Action Required · Commercial Desk Inquired</span>
               </div>
             ) : isB2bRejected ? (
-              <div className="b2b-status-live-badge" style={{ background: 'rgba(225, 29, 72, 0.1)', borderColor: 'rgba(253, 164, 175, 0.5)', color: 'var(--cx-text-brand)' }}>
+              <div className="b2b-status-live-badge" style={{ background: 'rgba(226, 35, 26, 0.1)', borderColor: 'rgba(249, 198, 194, 0.5)', color: 'var(--cx-text-brand)' }}>
                 <span className="b2b-live-dot" style={{ background: 'var(--cx-red-500)' }} />
                 <span>Application Declined · Commercial Desk</span>
               </div>
@@ -610,7 +610,7 @@ export default function B2BWholesalePage() {
                   <div className="b2b-pending-step-content">
                     <div className="b2b-step-header-row">
                       <strong style={{ color: 'var(--cx-text-info)' }}>2. Commercial Inquiry</strong>
-                      <span className="b2b-step-status-chip" style={{ background: 'rgba(2, 132, 199, 0.15)', color: 'var(--cx-text-info)' }}>Action Required</span>
+                      <span className="b2b-step-status-chip" style={{ background: 'rgba(42, 91, 147, 0.15)', color: 'var(--cx-text-info)' }}>Action Required</span>
                     </div>
                     <span style={{ color: 'var(--cx-blue-700)' }}>Desk requested clarification. Reply or update application.</span>
                   </div>
@@ -621,7 +621,7 @@ export default function B2BWholesalePage() {
                   <div className="b2b-pending-step-content">
                     <div className="b2b-step-header-row">
                       <strong style={{ color: 'var(--cx-text-brand)' }}>2. Application Declined</strong>
-                      <span className="b2b-step-status-chip" style={{ background: 'rgba(225, 29, 72, 0.15)', color: 'var(--cx-text-brand)' }}>Declined</span>
+                      <span className="b2b-step-status-chip" style={{ background: 'rgba(226, 35, 26, 0.15)', color: 'var(--cx-text-brand)' }}>Declined</span>
                     </div>
                     <span style={{ color: 'var(--cx-text-brand)' }}>Underwriting criteria not met. Revise details or appeal.</span>
                   </div>
@@ -880,7 +880,7 @@ export default function B2BWholesalePage() {
   // --------------------------------------------------------------------------
   if (b2bProfile?.status === 'INQUIRY') {
     return (
-      <div className="b2b-page-container">
+      <div role="main" className="b2b-page-container">
         <div className="b2b-pending-hero" style={{ borderColor: 'var(--cx-blue-200)' }}>
           <div className="b2b-badge inquiry" style={{ margin: '0 auto 16px' }}>
             <span className="b2b-dot pulse" />
@@ -951,7 +951,7 @@ export default function B2BWholesalePage() {
   // --------------------------------------------------------------------------
   if (b2bProfile?.status === 'REJECTED') {
     return (
-      <div className="b2b-page-container">
+      <div role="main" className="b2b-page-container">
         <div className="b2b-pending-hero" style={{ borderColor: 'var(--cx-red-200)' }}>
           <div className="b2b-badge rejected" style={{ margin: '0 auto 16px' }}>
             <span>APPLICATION DECLINED</span>
@@ -1045,7 +1045,7 @@ export default function B2BWholesalePage() {
   // 6. DEFAULT APPLICATION FORM (LOGGED-IN USER APPLYING FOR B2B)
   // --------------------------------------------------------------------------
   return (
-    <div className="b2b-page-container">
+    <div role="main" className="b2b-page-container">
       {/* Page Header */}
       <div className="b2b-apply-header">
         <div className="b2b-apply-header-top">

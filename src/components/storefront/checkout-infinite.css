@@ -4,8 +4,8 @@
 
 .inf-ck-page-bg {
   min-height: 100vh;
-  background-color: var(--bg, var(--cx-ink-100));
-  background-image: radial-gradient(at 50% 0%, var(--cx-surface) 0%, var(--bg, var(--cx-ink-100)) 100%);
+  background-color: var(--bg);
+  background-image: radial-gradient(at 50% 0%, var(--cx-surface) 0%, var(--bg) 100%);
   padding: 0;
   margin: 0;
   display: flex;
@@ -117,8 +117,8 @@
 }
 
 .inf-ck-step.active .inf-ck-step-badge {
-  background: var(--red, var(--cx-red-500));
-  border-color: var(--red, var(--cx-red-500));
+  background: var(--cx-brand);
+  border-color: var(--cx-brand);
   color: var(--cx-on-dark);
 }
 
@@ -208,7 +208,7 @@
   border: none;
   font-size: 12px;
   font-weight: 600;
-  color: var(--red, var(--cx-text-brand));
+  color: var(--cx-text-brand);
   cursor: pointer;
   padding: 0;
   text-decoration: underline;
@@ -235,8 +235,8 @@
 }
 
 .inf-ck-pay-card.active {
-  border-color: var(--red, var(--cx-red-500));
-  box-shadow: 0 0 0 1px var(--red, var(--cx-red-500)), 0 4px 14px rgba(226, 35, 26, 0.08);
+  border-color: var(--cx-brand);
+  box-shadow: 0 0 0 1px var(--cx-brand), 0 4px 14px rgba(226, 35, 26, 0.08);
 }
 
 .inf-ck-pay-card-header {
@@ -271,8 +271,8 @@
 }
 
 .inf-ck-pay-card.active .inf-ck-radio-circle {
-  border-color: var(--red, var(--cx-red-500));
-  background: var(--red, var(--cx-red-500));
+  border-color: var(--cx-brand);
+  background: var(--cx-brand);
 }
 
 .inf-ck-pay-card.active .inf-ck-radio-circle::after {
@@ -323,7 +323,7 @@
 }
 
 .inf-ck-input:focus {
-  border-color: var(--red, var(--cx-red-500));
+  border-color: var(--cx-brand);
   box-shadow: 0 0 0 3px rgba(226, 35, 26, 0.1);
 }
 
@@ -346,7 +346,7 @@
 .inf-ck-checkbox-row input[type='checkbox'] {
   width: 16px;
   height: 16px;
-  accent-color: var(--red, var(--cx-red-500));
+  accent-color: var(--cx-brand);
   border-radius: 4px;
   cursor: pointer;
 }
@@ -355,7 +355,7 @@
 .inf-ck-pay-btn {
   width: 100%;
   height: 46px;
-  background: var(--red, var(--cx-red-500));
+  background: var(--cx-brand);
   color: var(--cx-on-dark);
   border: none;
   border-radius: 10px;
@@ -493,8 +493,8 @@
 }
 
 .inf-ck-item-remove-btn:hover {
-  color: var(--red, var(--cx-text-brand));
-  border-color: var(--red, var(--cx-red-500));
+  color: var(--cx-text-brand);
+  border-color: var(--cx-brand);
 }
 
 .inf-ck-item-name {
@@ -514,7 +514,7 @@
 }
 
 .inf-ck-item-name:hover {
-  color: var(--red, var(--cx-text-brand));
+  color: var(--cx-text-brand);
   text-decoration: underline;
 }
 
@@ -531,7 +531,7 @@
 }
 
 .inf-ck-confirm-product-link:hover {
-  color: var(--red, var(--cx-text-brand));
+  color: var(--cx-text-brand);
   text-decoration: underline;
 }
 
@@ -776,7 +776,7 @@
   height: 44px;
   padding: 0 24px;
   border-radius: 10px;
-  background: var(--red, var(--cx-red-500));
+  background: var(--cx-brand);
   color: var(--cx-on-dark);
   font-size: 13.5px;
   font-weight: 700;
@@ -881,15 +881,15 @@
 }
 
 .inf-ck-pay-card.active {
-  border-color: var(--red, var(--cx-red-500));
+  border-color: var(--cx-brand);
   background: var(--cx-surface);
-  box-shadow: 0 0 0 2px var(--red, var(--cx-red-500)), 0 8px 24px -4px rgba(226, 35, 26, 0.16);
+  box-shadow: 0 0 0 2px var(--cx-brand), 0 8px 24px -4px rgba(226, 35, 26, 0.16);
 }
 
 .inf-ck-pay-card.cod-active {
   border-color: var(--cx-green-500);
   background: var(--cx-surface);
-  box-shadow: 0 0 0 2px var(--cx-green-600), 0 8px 24px -4px rgba(5, 150, 105, 0.16);
+  box-shadow: 0 0 0 2px var(--cx-green-600), 0 8px 24px -4px rgba(11, 131, 80, 0.16);
 }
 
 .inf-ck-pay-card-header {
@@ -926,15 +926,15 @@
 }
 
 .inf-ck-pay-card.active .inf-ck-radio-circle {
-  border-color: var(--red, var(--cx-red-500));
-  background: var(--red, var(--cx-red-500));
+  border-color: var(--cx-brand);
+  background: var(--cx-brand);
   box-shadow: 0 0 0 3px rgba(226, 35, 26, 0.18);
 }
 
 .inf-ck-pay-card.cod-active .inf-ck-radio-circle {
   border-color: var(--cx-green-500);
   background: var(--cx-green-600);
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
+  box-shadow: 0 0 0 3px rgba(11, 131, 80, 0.18);
 }
 
 .inf-ck-pay-card.active .inf-ck-radio-circle::after,
@@ -1263,4 +1263,21 @@
 .inf-ck-note-shield {
   color: var(--cx-text-success);
   flex-shrink: 0;
+}
+/* Phones: one-word step names keep the progress row on a single line. */
+@media (max-width: 640px) {
+  .inf-ck-step {
+    font-size: 13px;
+    min-height: 44px;
+  }
+
+  .inf-ck-step > .inf-ck-step-label {
+    max-width: none;
+    font-size: 0;
+  }
+
+  .inf-ck-step-label::after {
+    content: attr(data-short);
+    font-size: 13px;
+  }
 }

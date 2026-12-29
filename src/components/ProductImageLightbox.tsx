@@ -297,7 +297,7 @@ export function ProductImageLightbox({
         width: '100vw',
         height: '100vh',
         zIndex: 999999,
-        backgroundColor: 'rgba(8, 9, 11, 0.96)',
+        backgroundColor: 'rgba(14, 15, 18, 0.96)',
         backdropFilter: 'blur(20px)',
         WebkitBackdropFilter: 'blur(20px)',
         display: 'flex',

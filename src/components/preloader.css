@@ -79,20 +79,26 @@
 
 .sv-loader-track {
   width: 100%;
-  height: 2px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  height: 3px;
   overflow: hidden;
 }
 
+/* The contrast stitch sews itself across, then the curtain lifts. */
 .sv-loader-fill {
   width: 100%;
   height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--cx-red-400) 0%, var(--cx-red-500) 100%);
-  transform-origin: left center;
-  transition: transform 0.08s linear;
-  will-change: transform;
+  background: repeating-linear-gradient(90deg, var(--cx-brand) 0 14px, transparent 14px 20px);
+  animation: sv-loader-stitch 0.82s var(--cx-ease-in-out) both;
+}
+
+@keyframes sv-loader-stitch {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* Already seen this session: hidden before first paint (see layout.tsx). */
+html[data-intro='seen'] .sv-loader {
+  display: none;
 }
 
 .sv-loader-meta {
@@ -106,13 +112,6 @@
   font-size: 12.5px;
   font-weight: 500;
   letter-spacing: -0.01em;
-  color: rgba(255, 255, 255, 0.54);
+  color: var(--cx-on-dark-muted);
 }
 
-.sv-loader-pct {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, 0.9);
-}

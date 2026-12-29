@@ -188,7 +188,7 @@
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--cx-on-dark-muted);
   margin-bottom: 4px;
 }
 
@@ -204,7 +204,7 @@
 .cx-megamenu-desc {
   margin: 4px 0 0;
   font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.56);
+  color: var(--cx-on-dark-muted);
   max-width: 540px;
 }
 
@@ -293,12 +293,12 @@
   display: block;
   margin-top: 3px;
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.46);
+  color: var(--cx-on-dark-muted);
   font-family: var(--mono);
 }
 
 .cx-megamenu-arrow {
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--cx-on-dark-muted);
   flex-shrink: 0;
   transition: transform 0.16s ease, color 0.16s ease;
 }
@@ -332,7 +332,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.48);
+  color: var(--cx-on-dark-muted);
   font-family: var(--mono);
 }
 
@@ -446,7 +446,7 @@
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.48);
+  color: var(--cx-on-dark-muted);
   white-space: nowrap;
 }
 
@@ -475,7 +475,7 @@
 .cx-more-subpill-arrow {
   opacity: 0;
   transform: translateX(-4px);
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--cx-on-dark-muted);
   transition: opacity 0.14s ease, transform 0.14s ease, color 0.14s ease;
   flex-shrink: 0;
 }
@@ -552,7 +552,7 @@ nav.main .cx-landing-cat-btn::after,
   bottom: 0;
   width: 100%;
   height: 1.5px;
-  background: var(--red, var(--cx-red-500));
+  background: var(--cx-brand);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform .4s var(--mech, cubic-bezier(.65, 0, .35, 1));
@@ -570,7 +570,7 @@ nav.main .cx-landing-cat-btn:hover,
 nav.main .cx-landing-cat-btn.open,
 .cx-landing-cat-btn:hover,
 .cx-landing-cat-btn.open {
-  color: var(--red, var(--cx-text-brand));
+  color: var(--cx-text-brand);
 }
 
 .cx-landing-cat-btn svg,
@@ -752,7 +752,7 @@ nav.main .cx-landing-mega .cx-megamenu-card-meta,
   font-size: 11px !important;
   letter-spacing: 0.03em !important;
   text-transform: none !important;
-  color: rgba(255, 255, 255, 0.46) !important;
+  color: var(--cx-on-dark-muted) !important;
   line-height: 1.3 !important;
   white-space: normal !important;
 }
@@ -824,8 +824,8 @@ nav.main .cx-landing-mega .cx-megamenu-viewall:hover,
   gap: 14px;
   padding: 12px 16px;
   margin-bottom: 16px;
-  background: var(--paper, var(--cx-surface));
-  border: 1px solid var(--line, var(--cx-border-strong));
+  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 14px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.025);
   flex-wrap: wrap;
@@ -859,12 +859,12 @@ nav.main .cx-landing-mega .cx-megamenu-viewall:hover,
 }
 
 .shop-breadcrumb-btn:hover {
-  color: var(--red, var(--cx-text-brand));
+  color: var(--cx-text-brand);
 }
 
 .shop-breadcrumb-current {
   font-weight: 700;
-  color: var(--ink, var(--cx-text));
+  color: var(--ink);
 }
 
 .shop-results-count {
@@ -874,8 +874,8 @@ nav.main .cx-landing-mega .cx-megamenu-viewall:hover,
   color: var(--cx-text-2);
   padding: 3px 9px;
   border-radius: 999px;
-  background: var(--bg, var(--cx-ink-100));
-  border: 1px solid var(--line, var(--cx-border-strong));
+  background: var(--bg);
+  border: 1px solid var(--line);
   white-space: nowrap;
 }
 
@@ -899,8 +899,8 @@ nav.main .cx-landing-mega .cx-megamenu-viewall:hover,
   gap: 6px;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid var(--line, var(--cx-border-strong));
-  background: var(--paper, var(--cx-surface));
+  border: 1px solid var(--line);
+  background: var(--paper);
   color: var(--cx-text-2);
   font-size: 12.5px;
   font-weight: 500;
@@ -912,13 +912,13 @@ nav.main .cx-landing-mega .cx-megamenu-viewall:hover,
 
 .shop-subcat-chip:hover {
   border-color: var(--cx-ink-300);
-  color: var(--ink, var(--cx-text));
+  color: var(--ink);
   background: var(--bg2, var(--cx-ink-150));
 }
 
 .shop-subcat-chip.active {
-  background: var(--ink, var(--cx-ink-950));
-  border-color: var(--ink, var(--cx-ink-950));
+  background: var(--ink);
+  border-color: var(--ink);
   color: var(--cx-on-dark);
   font-weight: 600;
 }
@@ -943,7 +943,7 @@ nav.main .cx-landing-mega .cx-megamenu-viewall:hover,
   border-radius: 10px;
   border: 1px solid transparent;
   background: transparent;
-  color: var(--ink, var(--cx-text));
+  color: var(--ink);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -956,7 +956,7 @@ nav.main .cx-landing-mega .cx-megamenu-viewall:hover,
 }
 
 .shop-tree-all-btn.active {
-  background: var(--ink, var(--cx-ink-950));
+  background: var(--ink);
   color: var(--cx-on-dark);
 }
 
@@ -993,14 +993,14 @@ nav.main .cx-landing-mega .cx-megamenu-viewall:hover,
   font-family: var(--sans);
   font-size: 12px;
   font-weight: 700;
-  color: var(--ink, var(--cx-text));
+  color: var(--ink);
   cursor: pointer;
   text-align: left;
 }
 
 .shop-tree-master-btn:hover,
 .shop-tree-master-btn.active {
-  color: var(--red, var(--cx-text-brand));
+  color: var(--cx-text-brand);
 }
 
 .shop-tree-toggle {
@@ -1022,7 +1022,7 @@ nav.main .cx-landing-mega .cx-megamenu-viewall:hover,
   flex-direction: column;
   gap: 2px;
   padding: 2px 6px 6px 14px;
-  border-top: 1px solid rgba(220, 219, 213, 0.55);
+  border-top: 1px solid rgba(211, 213, 219, 0.55);
 }
 
 .shop-tree-child-btn {
@@ -1045,7 +1045,7 @@ nav.main .cx-landing-mega .cx-megamenu-viewall:hover,
 }
 
 .shop-tree-child-btn.active {
-  background: var(--ink, var(--cx-ink-950));
+  background: var(--ink);
   color: var(--cx-on-dark);
   font-weight: 600;
 }
@@ -1133,9 +1133,9 @@ nav.main .cx-landing-mega .cx-megamenu-viewall:hover,
     font-size: 12px !important;
     font-weight: 600 !important;
     padding: 0 28px 0 12px !important;
-    border: 1px solid var(--line, var(--cx-border-strong)) !important;
+    border: 1px solid var(--line) !important;
     background: var(--cx-surface) !important;
-    color: var(--ink, var(--cx-text)) !important;
+    color: var(--ink) !important;
     text-overflow: ellipsis !important;
     white-space: nowrap !important;
   }

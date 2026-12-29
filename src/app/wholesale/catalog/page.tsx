@@ -463,7 +463,7 @@ export default function WholesaleCatalogPage() {
 
   if (catalogStatus !== 'ready') {
     return (
-      <div className="ws-page-container" style={{ padding: '40px 20px' }}>
+      <div role="main" className="ws-page-container" style={{ padding: '40px 20px' }}>
         <CatalogState status={catalogStatus} error={catalogError} onRetry={retryCatalog} />
       </div>
     );
@@ -473,7 +473,7 @@ export default function WholesaleCatalogPage() {
   const tierName = 'Verified Wholesale Partner';
 
   return (
-    <div className="ws-page-container">
+    <div role="main" className="ws-page-container">
       {/* Header Bar */}
       <div className="ws-header-bar">
         <div className="ws-header-titles">
@@ -621,8 +621,8 @@ export default function WholesaleCatalogPage() {
                   padding: '0 10px',
                   fontSize: '13px',
                   fontWeight: 600,
-                  color: selectedMasterGroup !== 'all' ? '#be123c' : '#0f172a',
-                  background: selectedMasterGroup !== 'all' ? '#fff1f2' : '#ffffff',
+                  color: selectedMasterGroup !== 'all' ? 'var(--cx-text-brand)' : 'var(--cx-text)',
+                  background: selectedMasterGroup !== 'all' ? 'var(--cx-red-50)' : 'var(--cx-surface)',
                   outline: 'none',
                   maxWidth: '190px',
                 }}
@@ -650,8 +650,8 @@ export default function WholesaleCatalogPage() {
                     padding: '0 10px',
                     fontSize: '13px',
                     fontWeight: 600,
-                    color: selectedCategory !== 'all' ? '#be123c' : '#0f172a',
-                    background: selectedCategory !== 'all' ? '#fff1f2' : '#ffffff',
+                    color: selectedCategory !== 'all' ? 'var(--cx-text-brand)' : 'var(--cx-text)',
+                    background: selectedCategory !== 'all' ? 'var(--cx-red-50)' : 'var(--cx-surface)',
                     outline: 'none',
                     maxWidth: '190px',
                   }}
@@ -682,8 +682,8 @@ export default function WholesaleCatalogPage() {
                 padding: '0 10px',
                 fontSize: '13px',
                 fontWeight: 600,
-                color: selectedCategory !== 'all' ? '#be123c' : '#0f172a',
-                background: selectedCategory !== 'all' ? '#fff1f2' : '#ffffff',
+                color: selectedCategory !== 'all' ? 'var(--cx-text-brand)' : 'var(--cx-text)',
+                background: selectedCategory !== 'all' ? 'var(--cx-red-50)' : 'var(--cx-surface)',
                 outline: 'none',
                 maxWidth: '190px',
               }}
@@ -711,8 +711,8 @@ export default function WholesaleCatalogPage() {
               padding: '0 10px',
               fontSize: '13px',
               fontWeight: 600,
-              color: selectedBrand !== 'All Brands' ? '#be123c' : '#0f172a',
-              background: selectedBrand !== 'All Brands' ? '#fff1f2' : '#ffffff',
+              color: selectedBrand !== 'All Brands' ? 'var(--cx-text-brand)' : 'var(--cx-text)',
+              background: selectedBrand !== 'All Brands' ? 'var(--cx-red-50)' : 'var(--cx-surface)',
               outline: 'none',
               maxWidth: '170px',
             }}
@@ -736,8 +736,8 @@ export default function WholesaleCatalogPage() {
                 padding: '0 10px',
                 fontSize: '13px',
                 fontWeight: 600,
-                color: selectedModel !== 'all' ? '#be123c' : '#0f172a',
-                background: selectedModel !== 'all' ? '#fff1f2' : '#ffffff',
+                color: selectedModel !== 'all' ? 'var(--cx-text-brand)' : 'var(--cx-text)',
+                background: selectedModel !== 'all' ? 'var(--cx-red-50)' : 'var(--cx-surface)',
                 outline: 'none',
                 maxWidth: '170px',
               }}
@@ -797,8 +797,8 @@ export default function WholesaleCatalogPage() {
                 height: '38px',
                 padding: '0 12px',
                 borderRadius: '8px',
-                border: '1px solid rgba(225, 29, 72, 0.3)',
-                background: 'rgba(225, 29, 72, 0.06)',
+                border: '1px solid rgba(226, 35, 26, 0.3)',
+                background: 'rgba(226, 35, 26, 0.06)',
                 color: 'var(--cx-text-brand)',
                 fontSize: '13px',
                 fontWeight: 600,
@@ -1071,7 +1071,7 @@ export default function WholesaleCatalogPage() {
           </div>
 
           <div className="ws-dock-actions">
-            <Link href="/wholesale/quick-order" className="ws-btn-secondary" style={{ background: 'rgba(255,255,255,0.1)', color: '#ffffff', borderColor: 'rgba(255,255,255,0.2)' }}>
+            <Link href="/wholesale/quick-order" className="ws-btn-secondary" style={{ background: 'rgba(255, 255, 255,0.1)', color: '#ffffff', borderColor: 'rgba(255, 255, 255,0.2)' }}>
               Quick Order Matrix
             </Link>
             <Link href="/wholesale/order-basket" className="ws-btn-primary ws-btn-brand">

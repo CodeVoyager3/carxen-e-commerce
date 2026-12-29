@@ -82,9 +82,9 @@
 
 .cx-cart-shipping-unlocked-tag {
   border-radius: 100px !important;
-  background: rgba(16, 185, 129, 0.12) !important;
+  background: rgba(11, 131, 80, 0.12) !important;
   color: var(--cx-text-success) !important;
-  border: 1px solid rgba(16, 185, 129, 0.22) !important;
+  border: 1px solid rgba(11, 131, 80, 0.22) !important;
   font-family: inherit !important;
   font-size: 10.5px !important;
   font-weight: 700 !important;
@@ -152,7 +152,7 @@
 
 .cx-cart-card-meta {
   font-size: 12px !important;
-  color: rgba(14, 15, 18, 0.5) !important;
+  color: var(--cx-text-muted) !important;
 }
 
 /* Pill Quantity Stepper */
@@ -183,7 +183,7 @@
   font-family: inherit !important;
   font-size: 12px !important;
   font-weight: 600 !important;
-  color: rgba(14, 15, 18, 0.48) !important;
+  color: var(--cx-text-muted) !important;
   padding: 4px 8px !important;
 }
 
@@ -206,7 +206,7 @@
   font-weight: 700 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  color: rgba(14, 15, 18, 0.52) !important;
+  color: var(--cx-text-muted) !important;
 }
 
 .cx-cart-upsell-item {
@@ -231,7 +231,7 @@
 .cx-cart-upsell-price {
   font-variant-numeric: tabular-nums !important;
   font-weight: 700 !important;
-  color: rgba(14, 15, 18, 0.65) !important;
+  color: var(--cx-text-muted) !important;
 }
 
 .cx-cart-upsell-add-btn {
@@ -260,7 +260,7 @@
 .cx-cart-summary-row {
   font-family: inherit !important;
   font-size: 13.5px !important;
-  color: rgba(14, 15, 18, 0.6) !important;
+  color: var(--cx-text-muted) !important;
 }
 
 .cx-cart-summary-row.total {
@@ -297,14 +297,14 @@
 
 .cx-cart-trust-row {
   font-size: 12px !important;
-  color: rgba(14, 15, 18, 0.5) !important;
+  color: var(--cx-text-muted) !important;
 }
 
 .cx-cart-payment-pill {
   border-radius: 100px !important;
   background: var(--cx-ink-50) !important;
   border: 1px solid rgba(14, 15, 18, 0.08) !important;
-  color: rgba(14, 15, 18, 0.65) !important;
+  color: var(--cx-text-muted) !important;
   font-family: inherit !important;
   font-size: 11px !important;
   font-weight: 600 !important;

@@ -1547,7 +1547,7 @@ body:has(.wholesale-sidebar) {
   font-weight: 700;
   text-decoration: none;
   transition: all 0.16s ease;
-  box-shadow: 0 1px 2px rgba(22, 163, 74, 0.2);
+  box-shadow: 0 1px 2px rgba(11, 131, 80, 0.2);
 }
 
 .ws-sidebar-desk-wa-btn:hover {
@@ -1733,7 +1733,7 @@ body:has(.wholesale-sidebar) .ws-page-container {
   left: 30%;
   width: 240px;
   height: 240px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.06) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(127, 176, 232, 0.06) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -1757,8 +1757,8 @@ body:has(.wholesale-sidebar) .ws-page-container {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: rgba(16, 185, 129, 0.16);
-  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: rgba(11, 131, 80, 0.16);
+  border: 1px solid rgba(69, 207, 144, 0.35);
   color: var(--cx-text-success);
   font-size: 11px;
   font-weight: 700;
@@ -1766,7 +1766,7 @@ body:has(.wholesale-sidebar) .ws-page-container {
   border-radius: 9999px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.15);
+  box-shadow: 0 0 12px rgba(11, 131, 80, 0.15);
 }
 
 .ws-hero-badge-dot {
@@ -3020,8 +3020,8 @@ body:has(.wholesale-sidebar) .ws-page-container {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(217, 119, 6, 0.09);
-  border: 1px solid rgba(217, 119, 6, 0.28);
+  background: rgba(245, 166, 35, 0.09);
+  border: 1px solid rgba(245, 166, 35, 0.28);
   color: var(--cx-text-warning);
   font-size: 11.5px;
   font-weight: 700;
@@ -3231,7 +3231,7 @@ body:has(.wholesale-sidebar) .ws-page-container {
 .ws-review-step.active {
   background: var(--cx-ink-50);
   border-color: var(--cx-amber-400);
-  box-shadow: 0 0 0 1px var(--cx-amber-400), 0 4px 12px rgba(245, 158, 11, 0.12);
+  box-shadow: 0 0 0 1px var(--cx-amber-400), 0 4px 12px rgba(245, 166, 35, 0.12);
 }
 
 .ws-review-step.active .ws-review-step-icon {
@@ -3611,7 +3611,7 @@ body:has(.wholesale-sidebar) .ws-page-container {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.22);
+  box-shadow: 0 4px 14px rgba(11, 131, 80, 0.22);
 }
 
 .ws-fasttrack-body {
@@ -3838,7 +3838,7 @@ body:has(.wholesale-sidebar) .ws-page-container {
 .ws-card-badge.margin {
   background: var(--cx-green-50);
   color: var(--cx-text-success);
-  border: 1px solid rgba(5, 150, 105, 0.25);
+  border: 1px solid rgba(11, 131, 80, 0.25);
 }
 
 .ws-card-badge-dot {
@@ -4065,7 +4065,7 @@ body:has(.wholesale-sidebar) .ws-page-container {
   color: var(--cx-text-success);
   font-size: 11px;
   font-weight: 700;
-  border: 1px solid rgba(5, 150, 105, 0.25);
+  border: 1px solid rgba(11, 131, 80, 0.25);
   line-height: 1.3;
 }
 
@@ -4855,7 +4855,7 @@ body:has(.wholesale-sidebar) .ws-page-container {
   gap: 5px;
   background: var(--cx-green-50);
   color: var(--cx-text-success);
-  border: 1px solid rgba(5, 150, 105, 0.25);
+  border: 1px solid rgba(11, 131, 80, 0.25);
   font-size: 11.5px;
   font-weight: 700;
   padding: 4px 10px;
@@ -5124,7 +5124,7 @@ body:has(.wholesale-sidebar) .ws-page-container {
   background: var(--cx-green-600) !important;
   color: var(--cx-on-dark) !important;
   border: 1px solid var(--cx-green-600) !important;
-  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+  box-shadow: 0 2px 6px rgba(11, 131, 80, 0.25);
 }
 
 .ws-pdp-main-btn.in-basket:hover,
@@ -7438,26 +7438,26 @@ textarea.ws-form-control {
    ========================================================================= */
 
 .wholesale-sidebar-status.status-inquiry {
-  background: rgba(2, 132, 199, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(42, 91, 147, 0.1);
+  border: 1px solid rgba(127, 176, 232, 0.4);
   color: var(--cx-text-info);
 }
 
 .wholesale-sidebar-status.status-rejected {
-  background: rgba(225, 29, 72, 0.08);
-  border: 1px solid rgba(253, 164, 175, 0.5);
+  background: rgba(226, 35, 26, 0.08);
+  border: 1px solid rgba(249, 198, 194, 0.5);
   color: var(--cx-text-brand);
 }
 
 .ws-review-status-pill.inquiry {
-  background: rgba(2, 132, 199, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(42, 91, 147, 0.1);
+  border: 1px solid rgba(127, 176, 232, 0.4);
   color: var(--cx-text-info);
 }
 
 .ws-review-status-pill.rejected {
-  background: rgba(225, 29, 72, 0.08);
-  border: 1px solid rgba(253, 164, 175, 0.5);
+  background: rgba(226, 35, 26, 0.08);
+  border: 1px solid rgba(249, 198, 194, 0.5);
   color: var(--cx-text-brand);
 }
 
@@ -7495,7 +7495,7 @@ textarea.ws-form-control {
   border-radius: 14px;
   padding: 20px 24px;
   margin-bottom: 24px;
-  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.06);
+  box-shadow: 0 2px 8px rgba(42, 91, 147, 0.06);
 }
 
 .ws-inquiry-header {
@@ -7509,7 +7509,7 @@ textarea.ws-form-control {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: rgba(2, 132, 199, 0.15);
+  background: rgba(42, 91, 147, 0.15);
   color: var(--cx-text-info);
   display: flex;
   align-items: center;
@@ -7558,7 +7558,7 @@ textarea.ws-form-control {
   border-radius: 14px;
   padding: 20px 24px;
   margin-bottom: 24px;
-  box-shadow: 0 2px 8px rgba(225, 29, 72, 0.06);
+  box-shadow: 0 2px 8px rgba(226, 35, 26, 0.06);
 }
 
 .ws-rejected-header {
@@ -7572,7 +7572,7 @@ textarea.ws-form-control {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: rgba(225, 29, 72, 0.12);
+  background: rgba(226, 35, 26, 0.12);
   color: var(--cx-text-brand);
   display: flex;
   align-items: center;

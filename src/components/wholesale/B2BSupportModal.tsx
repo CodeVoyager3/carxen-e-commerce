@@ -1,6 +1,7 @@
 ﻿'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useDialog } from '@/hooks/use-dialog';
 import { useApp } from '@/context/AppContext';
 import {
   X,
@@ -79,22 +80,8 @@ export function B2BSupportModal() {
     };
   }, [isSupportModalOpen, supportModalOptions, user, b2bProfile]);
 
-  // Handle Escape key
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        closeSupportModal();
-      }
-    },
-    [closeSupportModal]
-  );
-
-  useEffect(() => {
-    if (isSupportModalOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-      return () => window.removeEventListener('keydown', handleKeyDown);
-    }
-  }, [isSupportModalOpen, handleKeyDown]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialog(dialogRef, isSupportModalOpen, closeSupportModal);
 
   if (!isSupportModalOpen) return null;
 
@@ -154,6 +141,7 @@ export function B2BSupportModal() {
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="b2b-support-title"

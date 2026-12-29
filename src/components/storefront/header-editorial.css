@@ -54,7 +54,7 @@
 }
 
 .top-nav-shell .ann-dismiss {
-  color: rgba(255, 255, 255, 0.56) !important;
+  color: var(--cx-on-dark-muted) !important;
   border-radius: 100px !important;
 }
 
@@ -95,11 +95,11 @@
 }
 
 #hdr.is-store-header .hd-search input::placeholder {
-  color: rgba(14, 15, 18, 0.44) !important;
+  color: var(--cx-text-muted) !important;
 }
 
 #hdr.is-store-header .hd-search svg {
-  color: rgba(14, 15, 18, 0.48) !important;
+  color: var(--cx-text-muted) !important;
 }
 
 /* Circular clean action pills on desktop */
@@ -226,7 +226,7 @@
   font-weight: 700 !important;
   letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
-  color: rgba(255, 255, 255, 0.45) !important;
+  color: var(--cx-on-dark-muted) !important;
 }
 
 .cx-megamenu-title {
@@ -238,7 +238,7 @@
 }
 
 .cx-megamenu-desc {
-  color: rgba(255, 255, 255, 0.58) !important;
+  color: var(--cx-on-dark-muted) !important;
   font-size: 13.5px !important;
 }
 
@@ -298,7 +298,7 @@
 .cx-more-card-count,
 .cx-megamenu-card-meta {
   font-family: inherit !important;
-  color: rgba(255, 255, 255, 0.48) !important;
+  color: var(--cx-on-dark-muted) !important;
 }
 
 .cx-more-card-dot {
@@ -335,7 +335,7 @@
 
 .cx-megamenu-footer-label {
   font-family: inherit !important;
-  color: rgba(255, 255, 255, 0.46) !important;
+  color: var(--cx-on-dark-muted) !important;
 }
 
 .cx-megamenu-series-pill {

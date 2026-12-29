@@ -762,7 +762,7 @@ export default function WholesaleOrderBasketPage() {
   if (submittedOrder) {
     const isPaidOnline = submittedOrder.paymentStatus === 'PAID' || submittedOrder.paymentMethod?.toLowerCase().includes('razorpay');
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-empty-state-card" style={{ maxWidth: '640px', width: '100%', boxSizing: 'border-box', margin: '30px auto', padding: '36px 20px' }}>
           <div className="ws-empty-icon-wrap" style={{ background: 'var(--cx-green-50)', color: 'var(--cx-text-success)' }}>
             <CheckCircle2 size={32} />
@@ -817,7 +817,7 @@ export default function WholesaleOrderBasketPage() {
   // SERVER CATALOG LOADING STATE - Wait for products to be fetched live from server
   if (catalogStatus === 'loading' || (products.length === 0 && catalogStatus !== 'empty' && catalogStatus !== 'error')) {
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-empty-state-card" style={{ maxWidth: '540px', width: '100%', boxSizing: 'border-box', margin: '40px auto', padding: '48px 24px' }}>
           <div className="ws-empty-icon-wrap" style={{ animation: 'spin 1.5s linear infinite' }}>
             <RefreshCw size={28} style={{ color: 'var(--cx-text-brand)' }} />
@@ -836,7 +836,7 @@ export default function WholesaleOrderBasketPage() {
   // SERVER CATALOG ERROR STATE
   if (catalogStatus === 'error') {
     return (
-      <div className="ws-page-container" style={{ padding: '40px 20px' }}>
+      <div role="main" className="ws-page-container" style={{ padding: '40px 20px' }}>
         <CatalogState status={catalogStatus} error={catalogError} onRetry={retryCatalog} />
       </div>
     );
@@ -845,7 +845,7 @@ export default function WholesaleOrderBasketPage() {
   // EMPTY BASKET STATE
   if (basketLineItems.length === 0) {
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-empty-state-card" style={{ maxWidth: '540px', width: '100%', boxSizing: 'border-box', margin: '30px auto', padding: '36px 20px' }}>
           <div className="ws-empty-icon-wrap">
             <WholesaleIcon name="basket" size={32} />
@@ -871,7 +871,7 @@ export default function WholesaleOrderBasketPage() {
   }
 
   return (
-    <div className="ws-page-container">
+    <div role="main" className="ws-page-container">
       {/* Header Bar */}
       <div className="ws-header-bar">
         <div className="ws-header-titles">
@@ -1249,7 +1249,7 @@ export default function WholesaleOrderBasketPage() {
                       </div>
                       <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)' }}>
                         Business profile &amp; GSTIN are managed in{' '}
-                        <Link href="/wholesale/account" style={{ color: '#0284c7', fontWeight: 600, textDecoration: 'none' }}>
+                        <Link href="/wholesale/account" style={{ color: 'var(--cx-text-info)', fontWeight: 600, textDecoration: 'none' }}>
                           Business Account &rarr;
                         </Link>
                       </span>
@@ -1397,9 +1397,9 @@ export default function WholesaleOrderBasketPage() {
                                   fontSize: '11px',
                                   padding: '2px 8px',
                                   borderRadius: '4px',
-                                  border: warehouseLabel === preset ? '1px solid #059669' : '1px solid #bbf7d0',
-                                  background: warehouseLabel === preset ? '#dcfce7' : '#fff',
-                                  color: warehouseLabel === preset ? '#166534' : '#475569',
+                                  border: warehouseLabel === preset ? '1px solid var(--cx-green-500)' : '1px solid var(--cx-green-200)',
+                                  background: warehouseLabel === preset ? 'var(--cx-green-100)' : 'var(--cx-surface)',
+                                  color: warehouseLabel === preset ? 'var(--cx-text-success)' : 'var(--cx-text-2)',
                                   cursor: 'pointer',
                                   fontWeight: 600,
                                 }}
@@ -1453,8 +1453,9 @@ export default function WholesaleOrderBasketPage() {
                     />
                   </div>
                   <div className="ws-form-group">
-                    <label className="ws-form-label">Target Delivery Date</label>
+                    <label className="ws-form-label" htmlFor="ws-target-delivery">Target Delivery Date</label>
                     <input
+                      id="ws-target-delivery"
                       type="date"
                       className="ws-form-input"
                       value={requestedDeliveryDate}
@@ -1522,7 +1523,7 @@ export default function WholesaleOrderBasketPage() {
               <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
                 <Truck size={13} style={{ color: 'var(--cx-text-info)' }} /> Freight & Handling
               </span>
-              <strong style={{ color: freightCost === 0 ? '#059669' : '#0f172a', fontSize: '12px' }}>
+              <strong style={{ color: freightCost === 0 ? 'var(--cx-text-success)' : 'var(--cx-text)', fontSize: '12px' }}>
                 {freightLabel}
               </strong>
             </div>

@@ -168,7 +168,7 @@ export default function QuickOrderPage() {
   // --------------------------------------------------------------------------
   if (authLoading) {
     return (
-      <div className="b2b-qo-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
+      <div role="main" className="b2b-qo-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
         <div style={{ textAlign: 'center' }}>
           <div className="b2b-badge active" style={{ margin: '0 auto 16px' }}>
             <span className="b2b-dot pulse" />
@@ -187,7 +187,7 @@ export default function QuickOrderPage() {
   // --------------------------------------------------------------------------
   if (!user) {
     return (
-      <div className="b2b-qo-container">
+      <div role="main" className="b2b-qo-container">
         <div className="b2b-auth-gate-card">
           <div className="b2b-auth-icon-wrap">
             <Lock size={28} />
@@ -235,7 +235,7 @@ export default function QuickOrderPage() {
   const totalInCart = Object.values(cart).reduce((a, b) => a + b, 0);
 
   return (
-    <div className="b2b-qo-container">
+    <div role="main" className="b2b-qo-container">
       {/* Top Header */}
       <div className="b2b-qo-top-bar">
         <div className="b2b-qo-title-wrap">
@@ -277,7 +277,7 @@ export default function QuickOrderPage() {
           justifyContent: 'space-between',
           gap: 16,
           flexWrap: 'wrap',
-          boxShadow: '0 2px 8px rgba(245, 158, 11, 0.06)',
+          boxShadow: '0 2px 8px rgba(245, 166, 35, 0.06)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: 'var(--cx-text-warning)' }}>
             <AlertCircle size={18} style={{ color: 'var(--cx-text-warning)', flexShrink: 0 }} />

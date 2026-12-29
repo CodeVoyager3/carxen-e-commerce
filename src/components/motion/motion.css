@@ -1,0 +1,92 @@
+/* ---- Lenis ---- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ---- Route progress: a crimson contrast stitch, CarXen's signature seam ---- */
+.cx-route-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(90deg, var(--cx-brand) 0 18px, transparent 18px 24px);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 240ms ease 120ms, transform 0s linear 360ms;
+}
+
+.cx-route-bar.is-active {
+  opacity: 1;
+  transform: scaleX(0.86);
+  transition: opacity 80ms ease 120ms, transform 5s cubic-bezier(0.08, 0.7, 0.2, 1) 120ms;
+}
+
+#page-content:focus {
+  outline: none;
+}
+
+/* ---- Skip link ---- */
+.cx-skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10001;
+  padding: 12px 20px;
+  border-radius: var(--cx-radius-pill);
+  background: var(--cx-ink-950);
+  color: var(--cx-white);
+  font-size: var(--cx-text-md);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform var(--cx-dur-fast) var(--cx-ease-out);
+}
+
+.cx-skip-link:focus-visible {
+  transform: none;
+  outline: 3px solid var(--cx-brand);
+  outline-offset: 2px;
+}
+
+/* ---- Reduced motion: one global switch for every CSS animation ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Dialog entrance, shared by every modal ---- */
+.cx-dialog-overlay,
+.scrim.on + .qvm.on {
+  animation: cx-dialog-fade 0.22s ease;
+}
+
+.cx-dialog-overlay > *,
+.qvm.on > * {
+  animation: cx-dialog-rise 0.42s var(--cx-ease-out);
+}
+
+@keyframes cx-dialog-fade {
+  from { opacity: 0; }
+}
+
+@keyframes cx-dialog-rise {
+  from { opacity: 0; transform: translateY(24px) scale(0.985); }
+}

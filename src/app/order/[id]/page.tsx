@@ -301,7 +301,7 @@ function OrderTrackingContent() {
   const stageStep = orderStageStep(progressStatus);
 
   return (
-    <div style={{ background: 'var(--bg, var(--cx-ink-100))', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ background: 'var(--bg)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {/* Confetti canvas */}
       <canvas ref={canvasRef} className="trk-confetti-canvas" />
 
@@ -331,18 +331,18 @@ function OrderTrackingContent() {
                 justifyContent: 'space-between',
                 gap: '18px',
                 flexWrap: 'wrap',
-                boxShadow: '0 10px 25px -5px rgba(5, 150, 105, 0.25)',
+                boxShadow: '0 10px 25px -5px rgba(11, 131, 80, 0.25)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <div style={{ background: 'rgba(255,255,255,0.2)', padding: '12px', borderRadius: '12px', flexShrink: 0 }}>
+                <div style={{ background: 'rgba(255, 255, 255,0.2)', padding: '12px', borderRadius: '12px', flexShrink: 0 }}>
                   <CheckCircle2 size={30} color="var(--cx-on-dark)" />
                 </div>
                 <div>
                   <h2 style={{ fontSize: '19px', fontWeight: 800, margin: '0 0 4px 0', color: 'var(--cx-on-dark)' }}>
                     Order Confirmed!
                   </h2>
-                  <p style={{ margin: 0, fontSize: '13.5px', color: 'rgba(255,255,255,0.92)', lineHeight: 1.5 }}>
+                  <p style={{ margin: 0, fontSize: '13.5px', color: 'rgba(255, 255, 255,0.92)', lineHeight: 1.5 }}>
                     Thank you for choosing CARXEN, <strong>{customerName}</strong>. Your order <strong>#{orderNumber}</strong> has been received and forwarded to our fulfillment center.
                     This receipt is permanent, reloadable, and registered to your account.
                   </p>
@@ -372,9 +372,9 @@ function OrderTrackingContent() {
                 <Link
                   href="/shop"
                   style={{
-                    background: 'rgba(255,255,255,0.18)',
+                    background: 'rgba(255, 255, 255,0.18)',
                     color: 'var(--cx-on-dark)',
-                    border: '1px solid rgba(255,255,255,0.3)',
+                    border: '1px solid rgba(255, 255, 255,0.3)',
                     fontWeight: 700,
                     fontSize: '13px',
                     padding: '9px 16px',
@@ -441,7 +441,7 @@ function OrderTrackingContent() {
               <div className="trk-card">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
                   <div style={{ fontSize: 14.5, fontWeight: 800, color: 'var(--cx-text)', display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <Truck style={{ width: 18, height: 18, color: 'var(--red, var(--cx-text-brand))' }} />
+                    <Truck style={{ width: 18, height: 18, color: 'var(--cx-text-brand)' }} />
                     Live Shipment Timeline
                   </div>
                   {estimatedDelivery && (
@@ -478,7 +478,7 @@ function OrderTrackingContent() {
                         <div>
                           <div
                             className="trk-step-label"
-                            style={isCurrent ? { color: 'var(--red, var(--cx-text-brand))' } : undefined}
+                            style={isCurrent ? { color: 'var(--cx-text-brand)' } : undefined}
                           >
                             {ORDER_STAGE_LABELS[stage]}
                           </div>
@@ -673,7 +673,7 @@ function OrderTrackingContent() {
 
                       <div className="trk-cost-row total">
                         <span>{['PAID', 'CAPTURED'].includes(String(paymentStatus).toUpperCase()) ? 'Total Paid' : 'Total Payable (COD)'}</span>
-                        <span style={{ color: 'var(--red, var(--cx-text-brand))' }}>{formatINR(totalAmount)}</span>
+                        <span style={{ color: 'var(--cx-text-brand)' }}>{formatINR(totalAmount)}</span>
                       </div>
                     </div>
                   </div>
@@ -717,7 +717,7 @@ export default function OrderTrackingPage() {
   return (
     <Suspense
       fallback={
-        <div style={{ background: 'var(--bg, var(--cx-ink-100))', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ background: 'var(--bg)', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--cx-text)' }}>Loading tracking details…</div>
         </div>
       }

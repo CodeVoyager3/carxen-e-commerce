@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
+import { useDialog } from '@/hooks/use-dialog';
 import { useApp } from '@/context/AppContext';
 import { formatINR } from '@/data/products';
 import { ProductArt } from './ProductArt';
@@ -9,20 +10,8 @@ export function QuickViewModal() {
   const { quickViewProduct, closeQuickView, addToCart, openCart } = useApp();
   const [selectedColorIdx, setSelectedColorIdx] = useState(0);
 
-  useEffect(() => {
-    setSelectedColorIdx(0);
-  }, [quickViewProduct?.id]);
-
-  useEffect(() => {
-    if (!quickViewProduct) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        closeQuickView();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [quickViewProduct, closeQuickView]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialog(dialogRef, Boolean(quickViewProduct), closeQuickView);
 
   if (!quickViewProduct) return null;
 
@@ -55,7 +44,7 @@ export function QuickViewModal() {
   return (
     <>
       <div className="scrim on" onClick={closeQuickView} />
-      <div className="qvm on" id="qvm" role="dialog" aria-modal="true" onClick={(e) => {
+      <div className="qvm on" id="qvm" ref={dialogRef} role="dialog" aria-modal="true" aria-label={p.n} onClick={(e) => {
         if (e.target === e.currentTarget) closeQuickView();
       }}>
         <div className="qvc">
@@ -104,8 +93,8 @@ export function QuickViewModal() {
                         height: '24px',
                         borderRadius: '999px',
                         background: c.hex,
-                        border: idx === selectedColorIdx ? '2px solid var(--ink)' : '1px solid rgba(0,0,0,0.2)',
-                        boxShadow: idx === selectedColorIdx ? '0 0 0 2px #fff inset' : 'none',
+                        border: idx === selectedColorIdx ? '2px solid var(--ink)' : '1px solid rgba(0, 0, 0,0.2)',
+                        boxShadow: idx === selectedColorIdx ? '0 0 0 2px var(--cx-surface) inset' : 'none',
                         cursor: 'pointer',
                       }}
                     />

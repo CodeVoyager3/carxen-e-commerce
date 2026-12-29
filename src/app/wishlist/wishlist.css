@@ -34,8 +34,8 @@
 }
 
 .wl-eyebrow svg {
-  color: var(--red, var(--cx-text-brand));
-  fill: var(--red, var(--cx-text-brand));
+  color: var(--cx-text-brand);
+  fill: var(--cx-brand);
 }
 
 .wl-title-row {
@@ -49,7 +49,7 @@
   font-size: clamp(26px, 3.2vw, 34px);
   font-weight: 800;
   letter-spacing: -0.025em;
-  color: var(--ink, var(--cx-text));
+  color: var(--ink);
   line-height: 1.15;
   margin: 0;
 }
@@ -63,7 +63,7 @@
   font-size: 11.5px;
   font-weight: 700;
   background: rgba(226, 35, 26, 0.08);
-  color: var(--red, var(--cx-text-brand));
+  color: var(--cx-text-brand);
   border: 1px solid rgba(226, 35, 26, 0.22);
 }
 
@@ -76,7 +76,7 @@
 }
 
 .wl-subtitle strong {
-  color: var(--ink, var(--cx-text));
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -95,7 +95,7 @@
   padding: 0 14px;
   border-radius: 10px;
   background: var(--cx-surface);
-  border: 1px solid var(--line, var(--cx-border-strong));
+  border: 1px solid var(--line);
   font-family: var(--sans);
   font-size: 12.5px;
   font-weight: 600;
@@ -105,7 +105,7 @@
 }
 
 .wl-btn-clear:hover {
-  color: var(--red, var(--cx-text-brand));
+  color: var(--cx-text-brand);
   border-color: rgba(226, 35, 26, 0.3);
   background: rgba(226, 35, 26, 0.04);
 }
@@ -117,7 +117,7 @@
   height: 38px;
   padding: 0 18px;
   border-radius: 10px;
-  background: var(--red, var(--cx-red-500));
+  background: var(--cx-brand);
   color: var(--cx-on-dark);
   border: none;
   font-family: var(--sans);
@@ -136,7 +136,7 @@
 
 .wl-separator {
   height: 1px;
-  background: var(--line, var(--cx-ink-200));
+  background: var(--line);
   margin: 18px 0 26px;
   opacity: 0.8;
 }
@@ -149,7 +149,7 @@
   flex-wrap: wrap;
   gap: 16px;
   background: var(--cx-surface);
-  border: 1px solid var(--line, var(--cx-border-strong));
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 14px 20px;
   margin-bottom: 28px;
@@ -167,7 +167,7 @@
   height: 38px;
   border-radius: 10px;
   background: rgba(226, 35, 26, 0.08);
-  color: var(--red, var(--cx-text-brand));
+  color: var(--cx-text-brand);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -179,7 +179,7 @@
   gap: 6px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--ink, var(--cx-text));
+  color: var(--ink);
 }
 
 .wl-green-dot {
@@ -187,7 +187,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--cx-green-500);
-  box-shadow: 0 0 6px rgba(46, 204, 113, 0.8);
+  box-shadow: 0 0 6px rgba(69, 207, 144, 0.8);
 }
 
 .wl-fitment-desc {
@@ -197,7 +197,7 @@
 }
 
 .wl-fitment-desc a {
-  color: var(--red, var(--cx-text-brand));
+  color: var(--cx-text-brand);
   font-weight: 600;
   text-decoration: none;
 }
@@ -211,7 +211,7 @@
   flex-direction: column;
   align-items: flex-end;
   padding-left: 20px;
-  border-left: 1px solid var(--line, var(--cx-border-strong));
+  border-left: 1px solid var(--line);
 }
 
 @media (max-width: 640px) {
@@ -234,7 +234,7 @@
 .wl-val-price {
   font-size: 18px;
   font-weight: 800;
-  color: var(--ink, var(--cx-text));
+  color: var(--ink);
 }
 
 /* Empty State Card */
@@ -242,7 +242,7 @@
   max-width: 540px;
   margin: 36px auto;
   background: var(--cx-surface);
-  border: 1px solid var(--line, var(--cx-border-strong));
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: 44px 32px;
   text-align: center;
@@ -257,14 +257,14 @@
   border: 1px solid rgba(226, 35, 26, 0.18);
   display: grid;
   place-items: center;
-  color: var(--red, var(--cx-text-brand));
+  color: var(--cx-text-brand);
   margin: 0 auto 18px;
 }
 
 .wl-empty-title {
   font-size: 20px;
   font-weight: 800;
-  color: var(--ink, var(--cx-text));
+  color: var(--ink);
   margin-bottom: 8px;
 }
 
@@ -290,7 +290,7 @@
   height: 42px;
   padding: 0 20px;
   border-radius: 12px;
-  background: var(--red, var(--cx-red-500));
+  background: var(--cx-brand);
   color: var(--cx-on-dark);
   font-size: 13px;
   font-weight: 700;
@@ -315,8 +315,8 @@
   padding: 0 18px;
   border-radius: 12px;
   background: var(--cx-surface);
-  border: 1px solid var(--line, var(--cx-border-strong));
-  color: var(--ink, var(--cx-text));
+  border: 1px solid var(--line);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -333,7 +333,7 @@
 .wl-recom-wrap {
   margin-top: 52px;
   padding-top: 36px;
-  border-top: 1px solid var(--line, var(--cx-border-strong));
+  border-top: 1px solid var(--line);
 }
 
 .wl-recom-head {
@@ -356,7 +356,7 @@
 .wl-recom-title {
   font-size: 18px;
   font-weight: 800;
-  color: var(--ink, var(--cx-text));
+  color: var(--ink);
   margin: 0;
 }
 
@@ -366,7 +366,7 @@
   gap: 4px;
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--red, var(--cx-text-brand));
+  color: var(--cx-text-brand);
   text-decoration: none;
 }
 

@@ -25,7 +25,7 @@ function renderStructuredText(body?: string, bullets?: string[]) {
                   width: '6px',
                   height: '6px',
                   borderRadius: '999px',
-                  backgroundColor: 'var(--red, var(--cx-red-500))',
+                  backgroundColor: 'var(--cx-brand)',
                   flexShrink: 0,
                 }}
               />
@@ -116,7 +116,7 @@ export function ModularDescription({
                     margin: 0,
                     fontSize: '17px',
                     fontWeight: 700,
-                    color: 'var(--ink, var(--cx-text))',
+                    color: 'var(--ink)',
                     letterSpacing: '-0.01em',
                   }}
                 >
@@ -166,7 +166,7 @@ export function ModularDescription({
                     margin: 0,
                     fontSize: '17px',
                     fontWeight: 700,
-                    color: 'var(--ink, var(--cx-text))',
+                    color: 'var(--ink)',
                     letterSpacing: '-0.01em',
                   }}
                 >

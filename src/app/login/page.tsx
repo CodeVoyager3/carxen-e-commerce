@@ -16,6 +16,16 @@ import {
 import './login-editorial.css';
 
 function LoginForm() {
+  // The film only plays beside the form on wide screens; phones never fetch it.
+  const [showFilm, setShowFilm] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 961px) and (prefers-reduced-motion: no-preference)');
+    const update = () => setShowFilm(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, loginWithEmail, signUpWithEmail, logout, signInWithGoogle } = useApp();
@@ -130,7 +140,7 @@ function LoginForm() {
   };
 
   return (
-    <div className="sv-auth-shell" id="v-login" role="dialog" aria-label="Log in">
+    <div className="sv-auth-shell" id="v-login" role="main">
       {/* LEFT: Sculpted Obsidian Video Panel */}
       <div className="sv-auth-visual">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -140,27 +150,29 @@ function LoginForm() {
           aria-hidden="true"
           className="sv-auth-video"
         />
-        <video
-          className="sv-auth-video"
-          src="/hero-desktop.mp4"
-          poster={HERO_FRAMES[0]}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          disablePictureInPicture
-          disableRemotePlayback
-          controlsList="nodownload noplaybackrate noremoteplayback"
-          onContextMenu={(e) => e.preventDefault()}
-          aria-hidden="true"
-        />
+        {showFilm && (
+          <video
+            className="sv-auth-video"
+            src="/hero-desktop.mp4"
+            poster={HERO_FRAMES[0]}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            disablePictureInPicture
+            disableRemotePlayback
+            controlsList="nodownload noplaybackrate noremoteplayback"
+            onContextMenu={(e) => e.preventDefault()}
+            aria-hidden="true"
+          />
+        )}
         <div className="sv-auth-shade" />
 
         <div className="sv-auth-vis-top">
           <Link href="/" className="sv-auth-logo" aria-label="CARXEN Homepage">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="CARXEN" />
+            <img src="/logo.webp" alt="CARXEN" />
           </Link>
         </div>
 
@@ -206,7 +218,7 @@ function LoginForm() {
           <div className="sv-auth-mobile-logo">
             <Link href="/" aria-label="CARXEN Homepage">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="CARXEN" />
+              <img src="/logo.webp" alt="CARXEN" />
             </Link>
           </div>
 
@@ -240,11 +252,11 @@ function LoginForm() {
               <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '6px', letterSpacing: '-0.02em' }}>
                 Already signed in
               </h3>
-              <p style={{ fontSize: '14px', color: 'rgba(14,15,18,0.6)', marginBottom: '4px' }}>
+              <p style={{ fontSize: '14px', color: 'rgba(14, 15, 18,0.6)', marginBottom: '4px' }}>
                 Signed in as <strong>{user.name}</strong>
               </p>
               {user.email && (
-                <p style={{ fontSize: '13px', color: 'rgba(14,15,18,0.5)', marginBottom: '20px' }}>
+                <p style={{ fontSize: '13px', color: 'rgba(14, 15, 18,0.5)', marginBottom: '20px' }}>
                   {user.email}
                 </p>
               )}
@@ -497,7 +509,7 @@ function LoginForm() {
                       style={{
                         width: '16px',
                         height: '16px',
-                        border: '2px solid rgba(255,255,255,0.3)',
+                        border: '2px solid rgba(255, 255, 255,0.3)',
                         borderTopColor: 'var(--cx-white)',
                         borderRadius: '50%',
                         display: 'inline-block',
@@ -526,7 +538,7 @@ function LoginForm() {
                     style={{
                       width: '18px',
                       height: '18px',
-                      border: '2px solid rgba(0,0,0,0.15)',
+                      border: '2px solid rgba(0, 0, 0,0.15)',
                       borderTopColor: 'var(--cx-red-500)',
                       borderRadius: '50%',
                       display: 'inline-block',

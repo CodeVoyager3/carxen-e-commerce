@@ -303,7 +303,7 @@ export default function TermsOfServicePage() {
                   Because CarXen precision-engineers, bespoke-crafts, and laser-cuts automotive interior accessories to individual order specifications, <strong>CarXen operates a strict No-Returns Policy</strong>. Once an order has been manufactured, dispatched, or delivered, returns or exchanges for change of mind or personal preference are not accepted.
                 </p>
 
-                <div className="legal-table-wrap">
+                <div className="legal-table-wrap" tabIndex={0} role="region" aria-label="Table, scrolls sideways on small screens">
                   <table className="legal-table">
                     <thead>
                       <tr>
@@ -372,7 +372,7 @@ export default function TermsOfServicePage() {
               </div>
               <div className="legal-prose">
                 <div className="legal-callout security">
-                  <AlertTriangle className="legal-callout-icon" style={{ color: 'var(--red, var(--cx-text-brand))' }} />
+                  <AlertTriangle className="legal-callout-icon" style={{ color: 'var(--cx-text-brand)' }} />
                   <div className="legal-callout-content">
                     <h3 className="legal-callout-title">Critical Vehicle Safety Advisory</h3>
                     <div className="legal-callout-text">

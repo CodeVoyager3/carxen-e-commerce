@@ -76,7 +76,7 @@
   font-weight: 700 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  color: rgba(14, 15, 18, 0.48) !important;
+  color: var(--cx-text-muted) !important;
 }
 
 .cx-lightbox-color-chip {
@@ -358,7 +358,7 @@
   max-width: 860px !important;
   font-size: 12px !important;
   font-weight: 500 !important;
-  color: rgba(14, 15, 18, 0.5) !important;
+  color: var(--cx-text-muted) !important;
 }
 
 @media (max-width: 640px) {

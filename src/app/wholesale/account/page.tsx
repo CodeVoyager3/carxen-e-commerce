@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
+import { DialogOverlay } from '@/components/ui/DialogOverlay';
 import { WholesaleIcon } from '@/components/wholesale/WholesaleIcon';
 import type { CustomerAddress } from '@/types/customer';
 import {
@@ -291,7 +292,7 @@ export default function WholesaleAccountPage() {
   };
 
   return (
-    <div className="ws-page-container">
+    <div role="main" className="ws-page-container">
       {/* Header Bar */}
       <div className="ws-header-bar">
         <div className="ws-header-titles">
@@ -752,7 +753,12 @@ export default function WholesaleAccountPage() {
 
       {/* Delete Address Confirmation Pop-up */}
       {deleteTargetAddress && (
-        <div className="ws-modal-overlay" style={{ zIndex: 10000 }}>
+        <DialogOverlay
+          className="ws-modal-overlay"
+          label="Delete address"
+          onClose={() => setDeleteTargetAddress(null)}
+          style={{ zIndex: 10000 }}
+        >
           <div
             style={{
               background: 'var(--cx-surface)',
@@ -841,12 +847,16 @@ export default function WholesaleAccountPage() {
               </button>
             </div>
           </div>
-        </div>
+        </DialogOverlay>
       )}
 
       {/* Add / Edit Warehouse Location Modal */}
       {showAddressModal && (
-        <div className="ws-modal-overlay">
+        <DialogOverlay
+          className="ws-modal-overlay"
+          label="Warehouse location"
+          onClose={() => setShowAddressModal(false)}
+        >
           <div className="ws-modal-card" style={{ maxWidth: '620px' }}>
             <div className="ws-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -899,9 +909,9 @@ export default function WholesaleAccountPage() {
                           padding: '3px 8px',
                           borderRadius: '6px',
                           border: '1px solid',
-                          borderColor: addrForm.label === preset ? '#0284c7' : '#cbd5e1',
-                          background: addrForm.label === preset ? '#f0f9ff' : '#ffffff',
-                          color: addrForm.label === preset ? '#0369a1' : '#475569',
+                          borderColor: addrForm.label === preset ? 'var(--cx-blue-600)' : 'var(--cx-border-strong)',
+                          background: addrForm.label === preset ? 'var(--cx-blue-50)' : 'var(--cx-surface)',
+                          color: addrForm.label === preset ? 'var(--cx-text-info)' : 'var(--cx-text-2)',
                           fontWeight: 600,
                           cursor: 'pointer',
                         }}
@@ -1087,7 +1097,7 @@ export default function WholesaleAccountPage() {
               </div>
             </form>
           </div>
-        </div>
+        </DialogOverlay>
       )}
     </div>
   );

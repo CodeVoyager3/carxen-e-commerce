@@ -40,7 +40,7 @@
   --cx-green-100: #d5f1e2;
   --cx-green-200: #a8dfc2;
   --cx-green-400: #45cf90;
-  --cx-green-500: #0f9d61;
+  --cx-green-500: #0b8350;
   --cx-green-600: #08704a;
   --cx-green-700: #075a3c;
   --cx-amber-50: #fff8ea;
@@ -124,9 +124,21 @@
 
 /* --------------------------------------------------------------------------
    Dark surfaces. The same semantic names resolve to their on-dark values, so a
-   component keeps AA contrast wherever it is placed.
+   component keeps AA contrast wherever it is placed. Register new dark panels
+   here, or put .cx-on-dark on them.
    -------------------------------------------------------------------------- */
-.cx-on-dark {
+.cx-on-dark,
+.cx-catbar-inner,
+.cx-bottom-nav,
+.sv-ft,
+.sv-cover,
+.sv-auth-visual,
+.shop-hero-banner,
+.gr-v,
+.ps-overlay-pill,
+.ac-profile-card,
+.ws-dock-bar,
+.b2b-approved-hero {
   --cx-text-2: var(--cx-ink-200);
   --cx-text-muted: var(--cx-on-dark-muted);
   --cx-text-brand: var(--cx-red-400);

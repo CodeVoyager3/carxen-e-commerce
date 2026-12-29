@@ -117,7 +117,8 @@ export default function ProductDetailPage() {
 
   if (!product) {
     return (
-      <div className="ps-page-wrapper">
+      <>
+      <div role="main" className="ps-page-wrapper">
         <div className="ps-inner-wrap" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           {catalogStatus === 'ready' ? (
             <Card className="max-w-md w-full p-8 text-center bg-white border border-[#dcdbd5] shadow-sm rounded-2xl">
@@ -139,8 +140,9 @@ export default function ProductDetailPage() {
             />
           )}
         </div>
-        <Footer />
       </div>
+      <Footer />
+      </>
     );
   }
 
@@ -808,7 +810,8 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
   }, [filteredReviews, visibleReviewCount]);
 
   return (
-    <div className="ps-page-wrapper">
+    <>
+    <div role="main" className="ps-page-wrapper">
       <div className="ps-inner-wrap">
         {/* Back navigation to products */}
         <div style={{ marginBottom: '24px' }}>
@@ -934,7 +937,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 <div className="ps-gallery-slider-card">
                 <div className="ps-slider-header">
                   <div className="ps-slider-label">
-                    <Car size={14} style={{ color: 'var(--red, var(--cx-text-brand))' }} />
+                    <Car size={14} style={{ color: 'var(--cx-text-brand)' }} />
                     <span>Vehicle Perspectives</span>
                   </div>
                   <div className="ps-slider-controls">
@@ -1254,7 +1257,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 </div>
                 <div className="ps-micro-spec-item">
                   <div className="ps-micro-spec-icon-label">
-                    <Wrench size={13} style={{ color: 'var(--red, var(--cx-text-brand))' }} />
+                    <Wrench size={13} style={{ color: 'var(--cx-text-brand)' }} />
                     <span>Installation</span>
                   </div>
                   <span className="ps-micro-spec-val">
@@ -1288,7 +1291,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                   </div>
                 )}
                 <div className="ps-card-assurance-item">
-                  <Truck size={14} style={{ color: 'var(--red, var(--cx-text-brand))' }} />
+                  <Truck size={14} style={{ color: 'var(--cx-text-brand)' }} />
                   <span>{standardDaysLabel}</span>
                 </div>
                 <div className="ps-card-assurance-item">
@@ -1444,7 +1447,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
           {activeInfoTab === 'desc' && (
             <div className="ps-info-panel" role="tabpanel">
               <div style={{ maxWidth: '920px', marginBottom: '28px' }}>
-                <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--ink, var(--cx-text))', marginBottom: '12px' }}>
+                <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--ink)', marginBottom: '12px' }}>
                   Detailed Description
                 </h3>
                 <ModularDescription
@@ -1470,7 +1473,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 )}
               </div>
 
-              <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--ink, var(--cx-text))', marginBottom: '12px' }}>
+              <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--ink)', marginBottom: '12px' }}>
                 Engineering Highlights
               </h3>
               <div className="ps-features-grid">
@@ -1525,10 +1528,10 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
-                  <div style={{ padding: '16px', background: 'var(--cx-surface)', border: '1px solid var(--line, var(--cx-border-strong))', borderRadius: '14px' }}>
+                  <div style={{ padding: '16px', background: 'var(--cx-surface)', border: '1px solid var(--line)', borderRadius: '14px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                      <Car size={16} style={{ color: 'var(--red, var(--cx-text-brand))' }} />
-                      <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink, var(--cx-text))' }}>Recorded Fitment</span>
+                      <Car size={16} style={{ color: 'var(--cx-text-brand)' }} />
+                      <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink)' }}>Recorded Fitment</span>
                     </div>
                     <p style={{ fontSize: '12.5px', color: 'var(--cx-text-2)', lineHeight: '1.5' }}>
                       {custom
@@ -1537,10 +1540,10 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                     </p>
                   </div>
 
-                  <div style={{ padding: '16px', background: 'var(--cx-surface)', border: '1px solid var(--line, var(--cx-border-strong))', borderRadius: '14px' }}>
+                  <div style={{ padding: '16px', background: 'var(--cx-surface)', border: '1px solid var(--line)', borderRadius: '14px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
                       <ShieldCheck size={16} style={{ color: 'var(--cx-text-success)' }} />
-                      <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink, var(--cx-text))' }}>Fitment Type</span>
+                      <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink)' }}>Fitment Type</span>
                     </div>
                     <p style={{ fontSize: '12.5px', color: 'var(--cx-text-2)', lineHeight: '1.5' }}>
                       {custom ? 'Vehicle-specific custom fit' : 'Universal stretch fit'}
@@ -1808,11 +1811,11 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
               <form onSubmit={handleSubmitReview}>
                 <div className="ps-review-writer-header">
                   <div>
-                    <h4 style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: 'var(--ink, var(--cx-text))' }}>
+                    <h4 style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: 'var(--ink)' }}>
                       {myExistingReview ? 'Edit Your Review' : 'Write a Verified Review'}
                     </h4>
                     <p style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--cx-text-2)', display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' }}>
-                      Sharing review as <b style={{ color: 'var(--ink, var(--cx-text))' }}>{user?.name || 'Verified Driver'}</b>
+                      Sharing review as <b style={{ color: 'var(--ink)' }}>{user?.name || 'Verified Driver'}</b>
                       <span style={{ color: 'var(--cx-text-success)', fontWeight: 600, marginLeft: '4px' }}>
                         ✓ Verified Owner of {product.n}
                       </span>
@@ -1829,7 +1832,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 </div>
 
                 <div className="ps-star-picker-row">
-                  <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink, var(--cx-text))', marginRight: '6px' }}>
+                  <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink)', marginRight: '6px' }}>
                     Overall Rating:
                   </span>
                   {[1, 2, 3, 4, 5].map((s) => {
@@ -1886,7 +1889,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                     type="button"
                     onClick={() => setIsWritingReview(false)}
                     className="ps-btn-add-cart"
-                    style={{ height: '42px', padding: '0 18px', fontSize: '13px', borderColor: 'var(--line, var(--cx-border-strong))', color: 'var(--ink, var(--cx-text))' }}
+                    style={{ height: '42px', padding: '0 18px', fontSize: '13px', borderColor: 'var(--line)', color: 'var(--ink)' }}
                   >
                     Cancel
                   </button>
@@ -2006,9 +2009,9 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                       padding: '0 22px',
                       fontSize: '13px',
                       fontWeight: 700,
-                      background: 'var(--ink, var(--cx-ink-950))',
+                      background: 'var(--ink)',
                       color: 'var(--cx-on-dark)',
-                      borderColor: 'var(--ink, var(--cx-ink-950))',
+                      borderColor: 'var(--ink)',
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '8px',
@@ -2152,7 +2155,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
           <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)', display: 'block' }}>
             {quantity > 1 ? `Total (${quantity} units)` : 'Total price'}
           </span>
-          <b style={{ fontSize: '15px', color: 'var(--ink, var(--cx-text))' }}>
+          <b style={{ fontSize: '15px', color: 'var(--ink)' }}>
             {formatINR(totalPrice)}
           </b>
         </div>
@@ -2205,8 +2208,8 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
         }
       />
 
-      {/* Footer at bottom with ZERO trailing whitespace */}
-      <Footer />
     </div>
+    <Footer />
+    </>
   );
 }

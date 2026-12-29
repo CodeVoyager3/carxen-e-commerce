@@ -246,7 +246,7 @@ export default function WholesaleOrdersPage() {
   };
 
   return (
-    <div className="ws-page-container">
+    <div role="main" className="ws-page-container">
       {/* Header Bar */}
       <div className="ws-header-bar">
         <div className="ws-header-titles">
@@ -667,7 +667,7 @@ export default function WholesaleOrdersPage() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  boxShadow: '0 1px 2px rgba(220, 38, 38, 0.4)',
+                  boxShadow: '0 1px 2px rgba(226, 35, 26, 0.4)',
                 }}
               >
                 {isCancelling ? 'Cancelling...' : 'Confirm Cancellation'}

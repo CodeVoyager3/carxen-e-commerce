@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
-import { WholesaleIcon } from '@/components/wholesale/WholesaleIcon';
+import { useDialog } from '@/hooks/use-dialog';
+import './mobile-menu.css';
 import {
   RefreshCw,
   LayoutDashboard,
@@ -14,14 +15,13 @@ import {
   Package,
   Bookmark,
   Building2,
-  ExternalLink,
   Store,
   LogOut,
-  ShieldCheck,
-  Clock,
-  ChevronDown,
   ChevronRight,
-  PhoneCall,
+  Car,
+  Heart,
+  Search,
+  UserRound,
 } from 'lucide-react';
 
 export function MobileMenu() {
@@ -41,9 +41,9 @@ export function MobileMenu() {
     refreshCustomerProfile,
     showToast,
     openSupportModal,
+    categories,
   } = useApp();
   const pathname = usePathname();
-  const isLandingPage = pathname === '/';
   const activeCar = user ? car : null;
 
   const isWholesaleMode = pathname.startsWith('/wholesale') || pathname.startsWith('/b2b');
@@ -51,8 +51,38 @@ export function MobileMenu() {
   const partnerName = b2bProfile?.businessName || user?.name || 'Verified Dealer Partner';
   const tierName = 'Verified Dealer Partner';
 
+  const menuRef = useRef<HTMLDivElement>(null);
+  useDialog(menuRef, isMobileMenuOpen, closeMobileMenu, { initialFocus: '#menuX' });
+
+  const [query, setQuery] = useState('');
+  const handleSearch = (event: React.FormEvent) => {
+    event.preventDefault();
+    const value = query.trim();
+    closeMobileMenu();
+    setQuery('');
+    router.push(value ? `/shop?q=${encodeURIComponent(value)}` : '/shop');
+  };
+
+  const shopLinks = useMemo(
+    () => [
+      { href: '/shop', label: 'All parts' },
+      { href: '/shop?collection=new', label: 'New arrivals' },
+      { href: '/shop?collection=bestsellers', label: 'Best sellers' },
+      ...categories.map((category) => ({
+        href: `/shop?group=${encodeURIComponent(category.slug)}`,
+        label: category.name,
+      })),
+    ],
+    [categories],
+  );
+
   return (
-    <div className={`menu ${isWholesaleMode ? 'b2b-mobile-drawer' : ''} ${isMobileMenuOpen ? 'on' : ''}`} id="menu">
+    <div
+      ref={menuRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={isWholesaleMode ? 'Dealer menu' : 'Menu'}
+      className={`menu cx-on-dark ${isWholesaleMode ? 'b2b-mobile-drawer' : ''} ${isMobileMenuOpen ? 'on' : ''}`} id="menu">
       <div className="wrap menu-top" style={{ width: '100%', display: 'flex' }}>
         <Link
           href="/"
@@ -60,7 +90,7 @@ export function MobileMenu() {
           className="logo logo-link"
           aria-label="CARXEN Homepage"
         >
-          <img src="/logo.png" alt="CARXEN" className="logo-img" style={{ height: '34px', width: 'auto' }} />
+          <img src="/logo.webp" alt="CARXEN" className="logo-img" style={{ height: '34px', width: 'auto' }} />
         </Link>
         {isWholesaleMode && (
           <span className="wholesale-brand-tag" style={{ marginLeft: '6px' }}>
@@ -292,57 +322,59 @@ export function MobileMenu() {
           </div>
         </div>
       ) : (
-        <nav className="wrap">
-          {isLandingPage ? (
-            <>
-              <Link href="/#categories" onClick={closeMobileMenu} style={{ transitionDelay: '.1s' }}>
-                <i>01</i>Product
+        <div className="cx-mm">
+          <form className="cx-mm-search" role="search" onSubmit={handleSearch}>
+            <Search size={18} aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={activeCar?.m ? `Search parts for your ${activeCar.m}` : 'Search products'}
+              aria-label="Search products"
+              enterKeyHint="search"
+            />
+          </form>
+
+          <nav className="cx-mm-shop" aria-label="Shop">
+            {shopLinks.map((link, index) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={closeMobileMenu}
+                style={{ transitionDelay: `${0.12 + Math.min(index, 9) * 0.035}s` }}
+              >
+                <span>{link.label}</span>
+                <ChevronRight size={18} aria-hidden="true" />
               </Link>
-              <Link href="/#craft" onClick={closeMobileMenu} style={{ transitionDelay: '.17s' }}>
-                <i>02</i>Craft
-              </Link>
-              <Link href="/#shop" onClick={closeMobileMenu} style={{ transitionDelay: '.24s' }}>
-                <i>03</i>Explore
-              </Link>
-              <Link href="/#fitment" onClick={closeMobileMenu} style={{ transitionDelay: '.31s' }}>
-                <i>04</i>Vehicles
-              </Link>
-              <Link href="/#reviews" onClick={closeMobileMenu} style={{ transitionDelay: '.38s' }}>
-                <i>05</i>Reviews
-              </Link>
-              <Link href="/wholesale" onClick={closeMobileMenu} style={{ transitionDelay: '.45s' }}>
-                <i>06</i>Dealer Portal
-              </Link>
-              <Link href="/shop" onClick={closeMobileMenu} style={{ transitionDelay: '.52s' }}>
-                <i>07</i>Shop now
-              </Link>
-            </>
-          ) : (
-            <>
-              <Link href="/shop" onClick={closeMobileMenu} style={{ transitionDelay: '.1s' }}>
-                <i>01</i>All Parts
-              </Link>
-              <Link href="/shop?collection=new" onClick={closeMobileMenu} style={{ transitionDelay: '.15s' }}>
-                <i>02</i>New Arrivals
-              </Link>
-              <Link href="/shop?collection=bestsellers" onClick={closeMobileMenu} style={{ transitionDelay: '.2s' }}>
-                <i>03</i>Best Sellers
-              </Link>
-              <Link href="/garage" onClick={closeMobileMenu} style={{ transitionDelay: '.25s' }}>
-                <i>04</i>{activeCar?.m ? `My Garage (${activeCar.m})` : 'My Garage'}
-              </Link>
-              <Link href="/wishlist" onClick={closeMobileMenu} style={{ transitionDelay: '.3s' }}>
-                <i>05</i>Wishlist
-              </Link>
-              <Link href={user ? '/account' : '/login'} onClick={closeMobileMenu} style={{ transitionDelay: '.35s' }}>
-                <i>06</i>{user ? 'My Account' : 'Log in'}
-              </Link>
-              <Link href="/" onClick={closeMobileMenu} style={{ transitionDelay: '.4s' }}>
-                <i>07</i>Back to Home
-              </Link>
-            </>
-          )}
-        </nav>
+            ))}
+          </nav>
+
+          <nav className="cx-mm-account" aria-label="Your account">
+            <Link href="/garage" onClick={closeMobileMenu}>
+              <Car size={18} aria-hidden="true" />
+              <span>{activeCar?.m ? `Garage: ${activeCar.m}` : 'My garage'}</span>
+            </Link>
+            <Link href="/wishlist" onClick={closeMobileMenu}>
+              <Heart size={18} aria-hidden="true" />
+              <span>Wishlist</span>
+            </Link>
+            <Link href={user ? '/account' : '/login'} onClick={closeMobileMenu}>
+              <UserRound size={18} aria-hidden="true" />
+              <span>{user ? 'My account' : 'Log in'}</span>
+            </Link>
+            <Link href="/wholesale" onClick={closeMobileMenu}>
+              <Building2 size={18} aria-hidden="true" />
+              <span>Dealer portal</span>
+            </Link>
+          </nav>
+
+          <nav className="cx-mm-foot" aria-label="More">
+            <Link href="/" onClick={closeMobileMenu}>Home</Link>
+            <Link href="/#support" onClick={closeMobileMenu}>Help</Link>
+            <Link href="/privacy" onClick={closeMobileMenu}>Privacy</Link>
+            <Link href="/terms" onClick={closeMobileMenu}>Terms</Link>
+          </nav>
+        </div>
       )}
     </div>
   );

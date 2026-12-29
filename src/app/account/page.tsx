@@ -4,6 +4,7 @@ import React, { useState, useRef, useMemo, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useApp, type GarageVehicle } from '@/context/AppContext';
+import { DialogOverlay } from '@/components/ui/DialogOverlay';
 import { getB2CProfilePromotions } from '@/lib/storefront/coupons';
 import { formatINR } from '@/data/products';
 import {
@@ -920,7 +921,8 @@ function AccountContent() {
   };
 
   return (
-    <div className="in-shop" style={{ minHeight: '100vh', background: 'var(--bg, var(--cx-ink-100))' }}>
+    <>
+    <div role="main" className="in-shop" style={{ minHeight: '100vh', background: 'var(--bg)' }}>
       {/* Hidden File Input for Native Photo Upload */}
       <input
         type="file"
@@ -932,6 +934,7 @@ function AccountContent() {
 
       <section className="pp on" id="v-pg">
         <div className="ac-portal-wrap">
+          <h1 className="cx-sr-only">My account</h1>
           <div style={{ marginBottom: '20px' }}>
             <Link href="/shop" className="cx-back-btn" aria-label="Back to shop">
               <svg viewBox="0 0 24 24" fill="none">
@@ -956,7 +959,7 @@ function AccountContent() {
                 borderRadius: '16px',
                 padding: '36px 30px',
                 textAlign: 'center',
-                boxShadow: '0 4px 12px rgba(0,0,0,0.04)',
+                boxShadow: '0 4px 12px rgba(0, 0, 0,0.04)',
               }}
             >
               <div
@@ -1190,7 +1193,7 @@ function AccountContent() {
               </div>
 
               {/* Segmented Tabs Navigation (Shadcn aesthetic) */}
-              <div className="ac-tab-track">
+              <div className="ac-tab-track" role="group" aria-label="Account sections">
                 <button
                   type="button"
                   className={`ac-tab-item ${activeTab === 'orders' ? 'active' : ''}`}
@@ -1417,7 +1420,7 @@ function AccountContent() {
                           {/* Subtle Tracker Progress with red indicator */}
                           <div className="ac-tracker-line">
                             {ORDER_STAGE_FLOW.map((stage, idx) => (
-                              <div key={stage} className={`ac-tracker-node ${stepIndex >= idx + 1 ? 'filled' : ''}`}>
+                              <div key={stage} className={`ac-tracker-node ${stepIndex >= idx + 1 ? 'filled' : ''} ${stepIndex === idx + 1 ? 'is-current' : ''}`}>
                                 <div className="ac-node-bar" />
                                 <span className="ac-node-lbl">
                                   {idx + 1}. {ORDER_STAGE_LABELS[stage]}
@@ -1449,7 +1452,7 @@ function AccountContent() {
                                       border: 'none',
                                       cursor: 'pointer',
                                       padding: '2px',
-                                      color: copiedTracking === order.trackingNumber ? '#16a34a' : '#71717a',
+                                      color: copiedTracking === order.trackingNumber ? 'var(--cx-text-success)' : 'var(--cx-text-muted)',
                                       display: 'inline-flex',
                                       alignItems: 'center',
                                     }}
@@ -2692,7 +2695,12 @@ function AccountContent() {
       {/* MODAL: EDIT PROFILE MODAL (Name & Phone)                          */}
       {/* ================================================================= */}
       {isProfileModalOpen && (
-        <div className="ac-dialog-overlay" onClick={() => setIsProfileModalOpen(false)}>
+        <DialogOverlay
+          className="ac-dialog-overlay"
+          label="Edit profile"
+          onClose={() => setIsProfileModalOpen(false)}
+          closeOnBackdrop
+        >
           <div className="ac-dialog-card" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
               <h3 style={{ fontSize: '17px', fontWeight: 600, color: 'var(--cx-text)' }}>Edit Profile</h3>
@@ -2756,7 +2764,7 @@ function AccountContent() {
               </div>
             </form>
           </div>
-        </div>
+        </DialogOverlay>
       )}
 
       {/* Inline address form rendered in Addresses tab */}
@@ -2765,7 +2773,12 @@ function AccountContent() {
       {/* MODAL: LIVE TRACKING TIMELINE                                     */}
       {/* ================================================================= */}
       {trackingModalOrder && (
-        <div className="ac-dialog-overlay" onClick={() => setTrackingModalOrder(null)}>
+        <DialogOverlay
+          className="ac-dialog-overlay"
+          label="Shipment tracking"
+          onClose={() => setTrackingModalOrder(null)}
+          closeOnBackdrop
+        >
           <div className="ac-dialog-card" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
               <div>
@@ -2884,14 +2897,19 @@ function AccountContent() {
               </button>
             </div>
           </div>
-        </div>
+        </DialogOverlay>
       )}
 
       {/* ================================================================= */}
       {/* MODAL: TAX INVOICE PRINTABLE                                      */}
       {/* ================================================================= */}
       {invoiceModalOrder && (
-        <div className="ac-dialog-overlay" onClick={() => setInvoiceModalOrder(null)}>
+        <DialogOverlay
+          className="ac-dialog-overlay"
+          label="Tax invoice"
+          onClose={() => setInvoiceModalOrder(null)}
+          closeOnBackdrop
+        >
           <div
             className="ac-dialog-card"
             onClick={(e) => e.stopPropagation()}
@@ -2899,7 +2917,7 @@ function AccountContent() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid var(--cx-border)', paddingBottom: '14px' }}>
               <div>
-                <img src="/logo.png" alt="CARXEN" style={{ height: '34px', width: 'auto', display: 'block', marginBottom: '6px' }} />
+                <img src="/logo.webp" alt="CARXEN" style={{ height: '34px', width: 'auto', display: 'block', marginBottom: '6px' }} />
                 <div style={{ fontSize: '11px', color: 'var(--cx-text-muted)', lineHeight: '1.4' }}>
                   GSTIN: 07AABCC8920D1ZE<br />
                   939/2, Tilak Gali, Kashmere Gate, Delhi - 110006
@@ -3020,14 +3038,19 @@ function AccountContent() {
               </button>
             </div>
           </div>
-        </div>
+        </DialogOverlay>
       )}
 
       {/* ================================================================= */}
       {/* MODAL: WRITE / EDIT PRODUCT REVIEW                                */}
       {/* ================================================================= */}
       {reviewModalData && (
-        <div className="ac-dialog-overlay" onClick={() => setReviewModalData(null)}>
+        <DialogOverlay
+          className="ac-dialog-overlay"
+          label="Write a review"
+          onClose={() => setReviewModalData(null)}
+          closeOnBackdrop
+        >
           <div
             className="ac-dialog-card"
             onClick={(e) => e.stopPropagation()}
@@ -3155,7 +3178,7 @@ function AccountContent() {
               </div>
             </form>
           </div>
-        </div>
+        </DialogOverlay>
       )}
 
       {/* ORDER CANCELLATION CONFIRMATION MODAL */}
@@ -3164,7 +3187,7 @@ function AccountContent() {
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(9, 9, 11, 0.7)',
+            background: 'rgba(14, 15, 18, 0.7)',
             backdropFilter: 'blur(5px)',
             display: 'flex',
             alignItems: 'center',
@@ -3282,8 +3305,9 @@ function AccountContent() {
         </div>
       )}
 
-      <Footer />
     </div>
+    <Footer />
+    </>
   );
 }
 

@@ -226,7 +226,7 @@ export function AddonSections({ addons }: AddonSectionsProps) {
                       <img
                         src={
                           specialOffer?.image ||
-                          'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80'
+                          '/brand/cabin-console.webp'
                         }
                         alt={specialOffer?.alt || 'Festive CarXen Drop'}
                         className="addon-offer-img"
@@ -264,7 +264,7 @@ export function AddonSections({ addons }: AddonSectionsProps) {
                 <div className="addon-launch-grid">
                   <div className="addon-launch-img-stage">
                     <img
-                      src={newLaunch?.image || 'https://images.unsplash.com/photo-1625690180114-5530b1304127?auto=format&fit=crop&w=1000&q=85'}
+                      src={newLaunch?.image || '/brand/seat-quilted.webp'}
                       alt={newLaunch?.alt || 'Newly Launched Product'}
                       className="addon-launch-img"
                       loading="lazy"
@@ -427,7 +427,7 @@ export function AddonSections({ addons }: AddonSectionsProps) {
               <img
                 src={
                   billboard?.image ||
-                  'https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1400&q=80'
+                  '/brand/cockpit.webp'
                 }
                 alt="CarXen Highway Engineering"
                 className="addon-billboard-bg-img"

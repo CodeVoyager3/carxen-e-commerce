@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
+import { DialogOverlay } from '@/components/ui/DialogOverlay';
 import { formatINR, Product } from '@/data/products';
 import { WholesaleIcon } from '@/components/wholesale/WholesaleIcon';
 import {
@@ -384,7 +385,7 @@ export default function WholesaleQuotesPage() {
 
 
   return (
-    <div className="ws-page-container">
+    <div role="main" className="ws-page-container">
       {/* Header Bar */}
       <div className="ws-header-bar">
         <div className="ws-header-titles">
@@ -568,7 +569,11 @@ export default function WholesaleQuotesPage() {
 
       {/* Edit / Create Assortment Modal */}
       {showEditModal && (
-        <div className="ws-modal-overlay">
+        <DialogOverlay
+          className="ws-modal-overlay"
+          label="Edit assortment"
+          onClose={() => setShowEditModal(false)}
+        >
           <div className="ws-modal-card">
             <div className="ws-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -908,12 +913,17 @@ export default function WholesaleQuotesPage() {
               </div>
             </form>
           </div>
-        </div>
+        </DialogOverlay>
       )}
 
       {/* How to Use Assortments Modal */}
       {showHowToModal && (
-        <div className="ws-modal-overlay">
+        <DialogOverlay
+          className="ws-modal-overlay"
+          label="How saved assortments work"
+          onClose={() => setShowHowToModal(false)}
+          closeOnBackdrop
+        >
           <div
             style={{
               background: 'var(--cx-surface)',
@@ -1144,11 +1154,16 @@ export default function WholesaleQuotesPage() {
               </button>
             </div>
           </div>
-        </div>
+        </DialogOverlay>
       )}
       {/* Delete Confirmation Modal */}
       {deleteTarget && (
-        <div className="ws-modal-overlay" style={{ zIndex: 10000 }}>
+        <DialogOverlay
+          className="ws-modal-overlay"
+          label="Delete assortment"
+          onClose={() => setDeleteTarget(null)}
+          style={{ zIndex: 10000 }}
+        >
           <div
             style={{
               background: 'var(--cx-surface)',
@@ -1223,7 +1238,7 @@ export default function WholesaleQuotesPage() {
               </button>
             </div>
           </div>
-        </div>
+        </DialogOverlay>
       )}
     </div>
   );

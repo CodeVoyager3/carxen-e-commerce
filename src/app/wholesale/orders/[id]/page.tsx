@@ -212,7 +212,7 @@ export default function WholesaleOrderDetailPage() {
 
   if (authLoading || (!user && !error)) {
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-empty-state-card" style={{ maxWidth: '500px', margin: '60px auto', textAlign: 'center' }}>
           <div className="ws-empty-icon-wrap" style={{ animation: 'spin 1.5s linear infinite' }}>
             <Clock size={28} style={{ color: 'var(--cx-text-brand)' }} />
@@ -226,7 +226,7 @@ export default function WholesaleOrderDetailPage() {
 
   if (error && !activeOrder) {
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-empty-state-card" style={{ maxWidth: '540px', margin: '40px auto', padding: '36px 24px', textAlign: 'center' }}>
           <div className="ws-empty-icon-wrap" style={{ background: 'var(--cx-red-50)', color: 'var(--cx-text-brand)' }}>
             <AlertCircle size={32} />
@@ -250,7 +250,7 @@ export default function WholesaleOrderDetailPage() {
 
   if (!activeOrder && loading) {
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-empty-state-card" style={{ maxWidth: '500px', margin: '60px auto', textAlign: 'center' }}>
           <div className="ws-empty-icon-wrap" style={{ animation: 'spin 1.5s linear infinite' }}>
             <Clock size={28} style={{ color: 'var(--cx-text-brand)' }} />
@@ -330,7 +330,7 @@ export default function WholesaleOrderDetailPage() {
   const hoursLeft = Math.max(0, Math.ceil(6 - hoursElapsed));
 
   return (
-    <div className="ws-page-container">
+    <div role="main" className="ws-page-container">
       {/* Print Specific CSS */}
       <style jsx global>{`
         @media print {
@@ -353,9 +353,10 @@ export default function WholesaleOrderDetailPage() {
         }
       `}</style>
 
+      <h1 className="cx-sr-only">Order {orderNumber}</h1>
       {/* Breadcrumb & Navigation */}
       <div className="ws-breadcrumb-kicker" style={{ marginBottom: '14px' }}>
-        <Link href="/wholesale/orders" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#64748b', textDecoration: 'none' }}>
+        <Link href="/wholesale/orders" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--cx-text-muted)', textDecoration: 'none' }}>
           <ChevronLeft size={14} />
           <span>Procurement Workspace / Wholesale Orders</span>
         </Link>
@@ -378,18 +379,18 @@ export default function WholesaleOrderDetailPage() {
             justifyContent: 'space-between',
             gap: '20px',
             flexWrap: 'wrap',
-            boxShadow: '0 10px 25px -5px rgba(5, 150, 105, 0.25)',
+            boxShadow: '0 10px 25px -5px rgba(11, 131, 80, 0.25)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ background: 'rgba(255,255,255,0.2)', padding: '12px', borderRadius: '12px' }}>
+            <div style={{ background: 'rgba(255, 255, 255,0.2)', padding: '12px', borderRadius: '12px' }}>
               <CheckCircle2 size={32} color="var(--cx-on-dark)" />
             </div>
             <div>
               <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 4px 0', color: 'var(--cx-on-dark)' }}>
                 Wholesale Consignment Confirmed!
               </h2>
-              <p style={{ margin: 0, fontSize: '13.5px', color: 'rgba(255,255,255,0.92)', lineHeight: 1.5 }}>
+              <p style={{ margin: 0, fontSize: '13.5px', color: 'rgba(255, 255, 255,0.92)', lineHeight: 1.5 }}>
                 Order <strong>{orderNumber}</strong> has been transmitted directly to CarXen Factory Logistics.
                 This confirmation receipt is permanent and bookmarkable.
               </p>
@@ -419,9 +420,9 @@ export default function WholesaleOrderDetailPage() {
             <Link
               href="/wholesale/catalog"
               style={{
-                background: 'rgba(255,255,255,0.15)',
+                background: 'rgba(255, 255, 255,0.15)',
                 color: 'var(--cx-on-dark)',
-                border: '1px solid rgba(255,255,255,0.3)',
+                border: '1px solid rgba(255, 255, 255,0.3)',
                 fontWeight: 600,
                 fontSize: '13px',
                 padding: '10px 18px',
@@ -674,7 +675,7 @@ export default function WholesaleOrderDetailPage() {
                     <div
                       key={item.id || idx}
                       className="ws-order-item-strip"
-                      style={{ padding: '14px 16px', borderBottom: idx === items.length - 1 ? 'none' : '1px solid #f1f5f9' }}
+                      style={{ padding: '14px 16px', borderBottom: idx === items.length - 1 ? 'none' : '1px solid var(--cx-ink-50)' }}
                     >
                       <div className="ws-order-item-left">
                         <span className="ws-order-item-name" style={{ fontSize: '14px', fontWeight: 600, color: 'var(--cx-text)' }}>

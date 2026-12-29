@@ -197,7 +197,7 @@ export default function WholesaleProductDetailPage() {
 
   if (!product) {
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-header-bar">
           <div className="ws-header-titles">
             <Link href="/wholesale/catalog" className="ws-breadcrumb-kicker">
@@ -485,7 +485,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
   const partnerTier = 'Verified Wholesale Partner';
 
   return (
-    <div className="ws-page-container">
+    <div role="main" className="ws-page-container">
       {/* Sleek Top Navigation Bar */}
       <div className="ws-pdp-top-nav">
         <Link href="/wholesale/catalog" className="ws-breadcrumb-back-link">

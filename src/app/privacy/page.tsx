@@ -212,7 +212,7 @@ export default function PrivacyPolicyPage() {
                   To design, manufacture, and deliver precision-fitted automotive gear, we collect information directly from you, automatically through your device interactions, and via secure authentication providers:
                 </p>
 
-                <div className="legal-table-wrap">
+                <div className="legal-table-wrap" tabIndex={0} role="region" aria-label="Table, scrolls sideways on small screens">
                   <table className="legal-table">
                     <thead>
                       <tr>

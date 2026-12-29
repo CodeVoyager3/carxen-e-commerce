@@ -327,14 +327,14 @@ export default function WholesaleQuickOrderPage() {
 
   if (catalogStatus !== 'ready') {
     return (
-      <div className="ws-page-container" style={{ padding: '40px 20px' }}>
+      <div role="main" className="ws-page-container" style={{ padding: '40px 20px' }}>
         <CatalogState status={catalogStatus} error={catalogError} onRetry={retryCatalog} />
       </div>
     );
   }
 
   return (
-    <div className="ws-page-container">
+    <div role="main" className="ws-page-container">
       {/* Header Bar */}
       <div className="ws-header-bar">
         <div className="ws-header-titles">
@@ -886,7 +886,7 @@ export default function WholesaleQuickOrderPage() {
           </div>
 
           <div className="ws-dock-actions">
-            <Link href="/wholesale/catalog" className="ws-btn-secondary" style={{ background: 'rgba(255,255,255,0.1)', color: '#ffffff', borderColor: 'rgba(255,255,255,0.2)' }}>
+            <Link href="/wholesale/catalog" className="ws-btn-secondary" style={{ background: 'rgba(255, 255, 255,0.1)', color: '#ffffff', borderColor: 'rgba(255, 255, 255,0.2)' }}>
               Browse Catalogue
             </Link>
             <Link href="/wholesale/order-basket" className="ws-btn-primary ws-btn-brand">

@@ -671,7 +671,7 @@
   padding: 44px 36px 36px;
   text-align: center;
   margin-bottom: 24px;
-  box-shadow: 0 12px 36px rgba(245, 158, 11, 0.07), 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 12px 36px rgba(245, 166, 35, 0.07), 0 2px 8px rgba(0, 0, 0, 0.04);
   position: relative;
   overflow: hidden;
   transition: all 0.25s ease;
@@ -708,14 +708,14 @@
   height: 8px;
   border-radius: 50%;
   background: var(--cx-amber-400);
-  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+  box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.7);
   animation: liveRadarPulse 1.8s infinite;
 }
 
 @keyframes liveRadarPulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(245, 166, 35, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 166, 35, 0); }
 }
 
 .b2b-pending-hero h1 {
@@ -820,13 +820,13 @@
 .b2b-pending-step-card.done {
   background: var(--cx-green-50);
   border-color: var(--cx-green-200);
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.06);
+  box-shadow: 0 2px 8px rgba(11, 131, 80, 0.06);
 }
 
 .b2b-pending-step-card.active {
   background: var(--cx-amber-50);
   border-color: var(--cx-amber-200);
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.12);
+  box-shadow: 0 4px 14px rgba(245, 166, 35, 0.12);
   transform: translateY(-2px);
 }
 
@@ -1459,7 +1459,7 @@
   border-color: var(--cx-green-500);
   color: var(--cx-text-success);
   font-weight: 700;
-  box-shadow: 0 1px 3px rgba(16, 185, 129, 0.15);
+  box-shadow: 0 1px 3px rgba(11, 131, 80, 0.15);
 }
 
 /* MOQ Stepper */
@@ -1561,7 +1561,7 @@
   background: var(--cx-green-600);
   border-color: var(--cx-green-500);
   color: var(--cx-on-dark);
-  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+  box-shadow: 0 2px 6px rgba(11, 131, 80, 0.25);
 }
 
 /* Floating Bottom Action Dock */
@@ -1654,7 +1654,7 @@
   align-items: flex-start;
   gap: 14px;
   animation: b2bFadeIn 0.25s ease-out;
-  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.06);
+  box-shadow: 0 2px 8px rgba(226, 35, 26, 0.06);
 }
 
 @keyframes b2bFadeIn {

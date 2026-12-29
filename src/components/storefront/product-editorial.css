@@ -50,7 +50,7 @@
   border-radius: 100px;
   background: var(--cx-surface);
   border: 1px solid rgba(14, 15, 18, 0.09);
-  color: rgba(14, 15, 18, 0.65) !important;
+  color: var(--cx-text-muted) !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.06em;
@@ -85,7 +85,7 @@
 
 .ps-original-price {
   font-variant-numeric: tabular-nums;
-  color: rgba(14, 15, 18, 0.4) !important;
+  color: var(--cx-text-muted) !important;
 }
 
 .ps-discount-pill {
@@ -186,7 +186,7 @@
   border-radius: 100px !important;
   font-family: inherit !important;
   font-weight: 600 !important;
-  color: rgba(14, 15, 18, 0.56) !important;
+  color: var(--cx-text-muted) !important;
   border: none !important;
 }
 

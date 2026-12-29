@@ -72,7 +72,7 @@
   border-radius: 100px;
   font-size: 13px;
   font-weight: 600;
-  color: rgba(14, 15, 18, 0.56);
+  color: var(--cx-text-muted);
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -123,14 +123,14 @@
 
 .legal-badge.neutral {
   background: var(--cx-ink-50);
-  color: rgba(14, 15, 18, 0.62);
+  color: var(--cx-text-muted);
   border-color: rgba(14, 15, 18, 0.08);
 }
 
 .legal-badge.verified {
-  background: rgba(5, 150, 105, 0.09);
+  background: rgba(11, 131, 80, 0.09);
   color: var(--cx-text-success);
-  border-color: rgba(5, 150, 105, 0.2);
+  border-color: rgba(11, 131, 80, 0.2);
 }
 
 .legal-title {
@@ -146,7 +146,7 @@
   margin: 0 0 26px;
   font-size: clamp(15px, 1.3vw, 17px);
   line-height: 1.65;
-  color: rgba(14, 15, 18, 0.6);
+  color: var(--cx-text-muted);
   max-width: 72ch;
 }
 
@@ -165,7 +165,7 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: rgba(14, 15, 18, 0.56);
+  color: var(--cx-text-muted);
 }
 
 .legal-meta-item strong {
@@ -248,7 +248,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(14, 15, 18, 0.48);
+  color: var(--cx-text-muted);
   margin-bottom: 12px;
   padding-bottom: 10px;
   border-bottom: 1px solid rgba(14, 15, 18, 0.07);
@@ -268,7 +268,7 @@
   border-radius: 12px;
   font-size: 13px;
   font-weight: 500;
-  color: rgba(14, 15, 18, 0.64);
+  color: var(--cx-text-muted);
   text-decoration: none;
   transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
@@ -288,7 +288,7 @@
   font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: rgba(14, 15, 18, 0.36);
+  color: var(--cx-text-muted);
   width: 20px;
   flex-shrink: 0;
 }
@@ -326,7 +326,7 @@
 .legal-trust-desc {
   font-size: 12.5px;
   line-height: 1.55;
-  color: rgba(14, 15, 18, 0.56);
+  color: var(--cx-text-muted);
   margin: 0 0 14px;
 }
 
@@ -490,8 +490,8 @@
 }
 
 .legal-callout.action {
-  background: rgba(5, 150, 105, 0.055);
-  border-color: rgba(5, 150, 105, 0.18);
+  background: rgba(11, 131, 80, 0.055);
+  border-color: rgba(11, 131, 80, 0.18);
 }
 
 .legal-callout-icon {
@@ -566,7 +566,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: rgba(14, 15, 18, 0.5);
+  color: var(--cx-text-muted);
   padding: 13px 16px;
   border-bottom: 1px solid rgba(14, 15, 18, 0.08);
 }

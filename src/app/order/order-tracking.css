@@ -76,14 +76,14 @@
   height: 8px;
   border-radius: 50%;
   background: var(--cx-green-500);
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  box-shadow: 0 0 0 0 rgba(11, 131, 80, 0.7);
   animation: trkPulse 1.8s infinite;
 }
 
 @keyframes trkPulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(11, 131, 80, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(11, 131, 80, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(11, 131, 80, 0); }
 }
 
 /* Timeline Card */
@@ -194,8 +194,8 @@
 }
 
 .trk-timeline-step.active .trk-step-node {
-  background: var(--red, var(--cx-red-500));
-  border-color: var(--red, var(--cx-red-500));
+  background: var(--cx-brand);
+  border-color: var(--cx-brand);
   color: var(--cx-on-dark);
   box-shadow: 0 0 0 4px rgba(226, 35, 26, 0.15);
 }
@@ -249,7 +249,7 @@
 .trk-section-title svg {
   width: 16px;
   height: 16px;
-  color: var(--red, var(--cx-text-brand));
+  color: var(--cx-text-brand);
 }
 
 /* Carrier Card */
@@ -436,7 +436,7 @@
   height: 42px;
   padding: 0 20px;
   border-radius: 10px;
-  background: var(--red, var(--cx-red-500));
+  background: var(--cx-brand);
   color: var(--cx-on-dark);
   font-size: 13.5px;
   font-weight: 700;
