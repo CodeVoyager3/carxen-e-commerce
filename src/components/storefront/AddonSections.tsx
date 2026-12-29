@@ -214,7 +214,7 @@ export function AddonSections({ addons }: AddonSectionsProps) {
                       </button>
 
                       {specialOffer?.endsAtNote && (
-                        <span className="mono text-xs" style={{ color: '#888892' }}>
+                        <span className="mono text-xs" style={{ color: 'var(--cx-text-muted)' }}>
                           {specialOffer.endsAtNote}
                         </span>
                       )}

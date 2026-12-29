@@ -170,7 +170,7 @@ function LoginForm() {
             <span>Precision Automotive Craft</span>
           </span>
           <h2 className="sv-auth-vis-h2">
-            Parts that fit your car<span style={{ color: '#e2231a' }}>.</span>
+            Parts that fit your car<span style={{ color: 'var(--cx-text-brand)' }}>.</span>
           </h2>
           <p className="sv-auth-vis-sub">
             Save your vehicle in My Garage, track factory-direct orders, and get guaranteed OEM fitment across 100+ models.
@@ -213,7 +213,7 @@ function LoginForm() {
           {user ? (
             <div
               style={{
-                background: '#f5f5f7',
+                background: 'var(--cx-ink-50)',
                 border: '1px solid rgba(14, 15, 18, 0.08)',
                 borderRadius: '22px',
                 padding: '28px 24px',
@@ -225,8 +225,8 @@ function LoginForm() {
                   width: '56px',
                   height: '56px',
                   borderRadius: '50%',
-                  background: '#0e0f12',
-                  color: '#fff',
+                  background: 'var(--cx-ink-950)',
+                  color: 'var(--cx-on-dark)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -276,15 +276,15 @@ function LoginForm() {
                     alignItems: 'center',
                     gap: '7px',
                     padding: '5px 12px',
-                    background: '#0e0f12',
-                    color: '#ffffff',
+                    background: 'var(--cx-ink-950)',
+                    color: 'var(--cx-on-dark)',
                     borderRadius: '100px',
                     fontSize: '12px',
                     fontWeight: 600,
                     marginBottom: '12px',
                   }}
                 >
-                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#e2231a' }} />
+                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--cx-red-500)' }} />
                   <span>Authorized Dealer Portal Sign In</span>
                 </div>
               )}
@@ -296,7 +296,7 @@ function LoginForm() {
                     gap: '6px',
                     padding: '5px 12px',
                     background: 'rgba(226, 35, 26, 0.1)',
-                    color: '#b91c1c',
+                    color: 'var(--cx-text-brand)',
                     borderRadius: '100px',
                     fontSize: '12px',
                     fontWeight: 600,
@@ -313,8 +313,8 @@ function LoginForm() {
                     alignItems: 'center',
                     gap: '6px',
                     padding: '5px 12px',
-                    background: '#fef3c7',
-                    color: '#92400e',
+                    background: 'var(--cx-amber-100)',
+                    color: 'var(--cx-text-warning)',
                     borderRadius: '100px',
                     fontSize: '12px',
                     fontWeight: 600,
@@ -368,9 +368,9 @@ function LoginForm() {
                   style={{
                     padding: '12px 14px',
                     borderRadius: '14px',
-                    background: '#fef2f2',
-                    border: '1px solid #fecaca',
-                    color: '#b91c1c',
+                    background: 'var(--cx-red-50)',
+                    border: '1px solid var(--cx-red-200)',
+                    color: 'var(--cx-text-brand)',
                     fontSize: '13px',
                     lineHeight: '1.45',
                     marginBottom: '14px',
@@ -403,9 +403,9 @@ function LoginForm() {
                   style={{
                     padding: '12px 14px',
                     borderRadius: '14px',
-                    background: '#ecfdf5',
-                    border: '1px solid #a7f3d0',
-                    color: '#065f46',
+                    background: 'var(--cx-green-50)',
+                    border: '1px solid var(--cx-green-200)',
+                    color: 'var(--cx-green-700)',
                     fontSize: '13px',
                     lineHeight: '1.45',
                     marginBottom: '14px',
@@ -498,7 +498,7 @@ function LoginForm() {
                         width: '16px',
                         height: '16px',
                         border: '2px solid rgba(255,255,255,0.3)',
-                        borderTopColor: '#fff',
+                        borderTopColor: 'var(--cx-white)',
                         borderRadius: '50%',
                         display: 'inline-block',
                         animation: 'spin 0.8s linear infinite',
@@ -527,7 +527,7 @@ function LoginForm() {
                       width: '18px',
                       height: '18px',
                       border: '2px solid rgba(0,0,0,0.15)',
-                      borderTopColor: '#e2231a',
+                      borderTopColor: 'var(--cx-red-500)',
                       borderRadius: '50%',
                       display: 'inline-block',
                       animation: 'spin 0.8s linear infinite',
@@ -589,8 +589,8 @@ export default function LoginPage() {
             display: 'grid',
             placeItems: 'center',
             height: '100vh',
-            background: '#f5f5f7',
-            color: '#0e0f12',
+            background: 'var(--cx-ink-50)',
+            color: 'var(--cx-text)',
           }}
         >
           Loading...

@@ -10,15 +10,15 @@ export interface PasswordInputProps extends Omit<React.InputHTMLAttributes<HTMLI
 }
 
 function getPasswordStrength(pw: string): { score: number; label: string; color: string } {
-  if (!pw) return { score: 0, label: '', color: '#e2e8f0' };
+  if (!pw) return { score: 0, label: '', color: 'var(--cx-ink-100)' };
   let score = 0;
   if (pw.length >= 6) score++;
   if (pw.length >= 8 && (/[0-9]/.test(pw) || /[^a-zA-Z0-9]/.test(pw))) score++;
   if (pw.length >= 10 && /[A-Z]/.test(pw) && /[0-9]/.test(pw)) score++;
 
-  if (score <= 1) return { score: 1, label: 'Weak', color: '#ef4444' };
+  if (score <= 1) return { score: 1, label: 'Weak', color: 'var(--cx-text-brand)' };
   if (score === 2) return { score: 2, label: 'Good', color: '#f59e0b' };
-  return { score: 3, label: 'Strong', color: '#10b981' };
+  return { score: 3, label: 'Strong', color: 'var(--cx-text-success)' };
 }
 
 export function PasswordInput({
@@ -51,7 +51,7 @@ export function PasswordInput({
           aria-describedby={error && errorId ? errorId : undefined}
           style={{
             paddingRight: '40px',
-            ...(error ? { borderColor: '#dc2626' } : {}),
+            ...(error ? { borderColor: 'var(--cx-red-500)' } : {}),
             ...style,
           }}
           onKeyUp={(e) => {
@@ -74,7 +74,7 @@ export function PasswordInput({
             border: 'none',
             padding: '4px',
             cursor: 'pointer',
-            color: '#71717a',
+            color: 'var(--cx-text-muted)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -86,7 +86,7 @@ export function PasswordInput({
       </div>
 
       {capsLock && (
-        <div style={{ marginTop: '4px', fontSize: '11px', color: '#d97706', fontWeight: 600 }}>
+        <div style={{ marginTop: '4px', fontSize: '11px', color: 'var(--cx-text-warning)', fontWeight: 600 }}>
           Caps Lock is on
         </div>
       )}
@@ -101,7 +101,7 @@ export function PasswordInput({
                   height: '3px',
                   flex: 1,
                   borderRadius: '999px',
-                  backgroundColor: strength.score >= lvl ? strength.color : '#e2e8f0',
+                  backgroundColor: strength.score >= lvl ? strength.color : 'var(--cx-ink-100)',
                   transition: 'background-color 0.2s ease',
                 }}
               />
@@ -117,7 +117,7 @@ export function PasswordInput({
         <p
           id={errorId}
           role="alert"
-          style={{ margin: '4px 0 0', fontSize: '11.5px', color: '#dc2626', fontWeight: 500 }}
+          style={{ margin: '4px 0 0', fontSize: '11.5px', color: 'var(--cx-text-brand)', fontWeight: 500 }}
         >
           {error}
         </p>

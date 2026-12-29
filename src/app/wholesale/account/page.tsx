@@ -358,9 +358,9 @@ export default function WholesaleAccountPage() {
                 </h2>
                 <span
                   style={{
-                    background: '#eff6ff',
-                    color: '#2563eb',
-                    border: '1px solid #bfdbfe',
+                    background: 'var(--cx-blue-50)',
+                    color: 'var(--cx-text-info)',
+                    border: '1px solid var(--cx-blue-200)',
                     padding: '3px 10px',
                     borderRadius: '6px',
                     fontSize: '11.5px',
@@ -374,7 +374,7 @@ export default function WholesaleAccountPage() {
               <div className="ws-card-body" style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
                 {/* Section 1: Entity & Tax Information */}
                 <div>
-                  <h4 style={{ fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', color: '#475569', marginBottom: '14px' }}>
+                  <h4 style={{ fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--cx-text-2)', marginBottom: '14px' }}>
                     1. Enterprise Legal Identity & Tax Registrations
                   </h4>
                   <div className="ws-form-grid-2">
@@ -456,8 +456,8 @@ export default function WholesaleAccountPage() {
                 </div>
 
                 {/* Section 2: Authorized Representative */}
-                <div style={{ paddingTop: '16px', borderTop: '1px solid var(--ws-border-light)' }}>
-                  <h4 style={{ fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', color: '#475569', marginBottom: '14px' }}>
+                <div style={{ paddingTop: '16px', borderTop: '1px solid var(--cx-ink-100)' }}>
+                  <h4 style={{ fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--cx-text-2)', marginBottom: '14px' }}>
                     2. Authorized Representative & PO Desk
                   </h4>
                   <div className="ws-form-grid-2">
@@ -533,9 +533,9 @@ export default function WholesaleAccountPage() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span
                       style={{
-                        background: 'var(--ws-emerald-subtle)',
-                        color: 'var(--ws-emerald)',
-                        border: '1px solid #a7f3d0',
+                        background: 'var(--cx-green-50)',
+                        color: 'var(--cx-text-success)',
+                        border: '1px solid var(--cx-green-200)',
                         padding: '3px 9px',
                         borderRadius: '6px',
                         fontSize: '11.5px',
@@ -617,16 +617,16 @@ export default function WholesaleAccountPage() {
                       <WholesaleIcon name="warehouse" size={18} strokeWidth={2} />
                       <span>Registered Dispatch & Warehouse Locations</span>
                     </h2>
-                    <span style={{ fontSize: '12px', color: 'var(--ws-text-muted)' }}>
+                    <span style={{ fontSize: '12px', color: 'var(--cx-text-muted)' }}>
                       Manage factory delivery points and select primary dispatch destinations
                     </span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span
                       style={{
-                        background: '#f1f5f9',
-                        color: '#475569',
-                        border: '1px solid #cbd5e1',
+                        background: 'var(--cx-ink-50)',
+                        color: 'var(--cx-text-2)',
+                        border: '1px solid var(--cx-border-strong)',
                         padding: '3px 9px',
                         borderRadius: '6px',
                         fontSize: '11.5px',
@@ -649,12 +649,12 @@ export default function WholesaleAccountPage() {
 
                 <div className="ws-card-body">
                   {addresses.length === 0 ? (
-                    <div style={{ textAlign: 'center', padding: '32px 16px', background: '#f8fafc', borderRadius: '12px', border: '1px dashed #cbd5e1' }}>
-                      <Warehouse size={32} style={{ color: '#94a3b8', margin: '0 auto 10px' }} />
-                      <h4 style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>
+                    <div style={{ textAlign: 'center', padding: '32px 16px', background: 'var(--cx-ink-50)', borderRadius: '12px', border: '1px dashed var(--cx-border-strong)' }}>
+                      <Warehouse size={32} style={{ color: 'var(--cx-text-muted)', margin: '0 auto 10px' }} />
+                      <h4 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--cx-text)', margin: '0 0 6px 0' }}>
                         No Registered Warehouses Yet
                       </h4>
-                      <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 16px 0', maxWidth: '420px', marginLeft: 'auto', marginRight: 'auto' }}>
+                      <p style={{ fontSize: '13px', color: 'var(--cx-text-muted)', margin: '0 0 16px 0', maxWidth: '420px', marginLeft: 'auto', marginRight: 'auto' }}>
                         Add your primary central workshop or regional distribution points to direct factory shipments accurately.
                       </p>
                       <button
@@ -674,7 +674,7 @@ export default function WholesaleAccountPage() {
                           className={`ws-warehouse-card-interactive ${addr.isPrimary ? 'is-primary' : ''}`}
                         >
                           <div className="ws-warehouse-left">
-                            <div className="ws-warehouse-icon" style={{ background: addr.isPrimary ? '#ecfdf5' : '#f1f5f9', color: addr.isPrimary ? '#059669' : '#475569' }}>
+                            <div className="ws-warehouse-icon" style={{ background: addr.isPrimary ? 'var(--cx-green-50)' : 'var(--cx-ink-50)', color: addr.isPrimary ? 'var(--cx-text-success)' : 'var(--cx-text-2)' }}>
                               <WholesaleIcon name="warehouse" size={22} strokeWidth={1.8} />
                             </div>
                             <div style={{ flex: 1, minWidth: 0 }}>
@@ -690,9 +690,9 @@ export default function WholesaleAccountPage() {
                                     type="button"
                                     onClick={() => handleSetPrimary(addr)}
                                     style={{
-                                      background: '#ffffff',
-                                      border: '1px solid #cbd5e1',
-                                      color: '#475569',
+                                      background: 'var(--cx-surface)',
+                                      border: '1px solid var(--cx-border-strong)',
+                                      color: 'var(--cx-text-2)',
                                       fontSize: '11px',
                                       fontWeight: 600,
                                       padding: '2px 8px',
@@ -718,7 +718,7 @@ export default function WholesaleAccountPage() {
 
                               <div className="ws-warehouse-contact-pill">
                                 <span><strong>Manager:</strong> {addr.name}</span>
-                                <span style={{ color: '#cbd5e1' }}>•</span>
+                                <span style={{ color: 'var(--cx-ink-200)' }}>•</span>
                                 <span><strong>Direct Line:</strong> {addr.phone}</span>
                               </div>
                             </div>
@@ -755,13 +755,13 @@ export default function WholesaleAccountPage() {
         <div className="ws-modal-overlay" style={{ zIndex: 10000 }}>
           <div
             style={{
-              background: '#ffffff',
+              background: 'var(--cx-surface)',
               borderRadius: '16px',
               maxWidth: '460px',
               width: '100%',
               padding: '24px',
               boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-              border: '1px solid #fee2e2',
+              border: '1px solid var(--cx-red-100)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', marginBottom: '16px' }}>
@@ -770,9 +770,9 @@ export default function WholesaleAccountPage() {
                   width: '42px',
                   height: '42px',
                   borderRadius: '10px',
-                  background: '#fef2f2',
-                  color: '#dc2626',
-                  border: '1px solid #fecaca',
+                  background: 'var(--cx-red-50)',
+                  color: 'var(--cx-text-brand)',
+                  border: '1px solid var(--cx-red-200)',
                   display: 'grid',
                   placeItems: 'center',
                   flexShrink: 0,
@@ -781,13 +781,13 @@ export default function WholesaleAccountPage() {
                 <Trash2 size={20} />
               </div>
               <div>
-                <h3 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: '#0f172a' }}>
+                <h3 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: 'var(--cx-text)' }}>
                   Delete Warehouse Location?
                 </h3>
-                <p style={{ margin: '6px 0 0 0', fontSize: '13px', color: '#64748b', lineHeight: 1.5 }}>
+                <p style={{ margin: '6px 0 0 0', fontSize: '13px', color: 'var(--cx-text-muted)', lineHeight: 1.5 }}>
                   Are you sure you want to delete <strong>&ldquo;{deleteTargetAddress.label || 'Warehouse'}&rdquo;</strong>?
                   {deleteTargetAddress.isPrimary && (
-                    <span style={{ display: 'block', marginTop: '6px', color: '#dc2626', fontWeight: 600 }}>
+                    <span style={{ display: 'block', marginTop: '6px', color: 'var(--cx-text-brand)', fontWeight: 600 }}>
                       Note: This is currently designated as your Primary Factory Dispatch Point.
                     </span>
                   )}
@@ -797,17 +797,17 @@ export default function WholesaleAccountPage() {
 
             <div
               style={{
-                background: '#f8fafc',
+                background: 'var(--cx-ink-50)',
                 padding: '12px 14px',
                 borderRadius: '8px',
                 marginBottom: '20px',
                 fontSize: '12.5px',
-                color: '#475569',
-                border: '1px solid #e2e8f0',
+                color: 'var(--cx-text-2)',
+                border: '1px solid var(--cx-border)',
                 lineHeight: 1.45,
               }}
             >
-              <div style={{ fontWeight: 700, color: '#0f172a', marginBottom: '2px' }}>
+              <div style={{ fontWeight: 700, color: 'var(--cx-text)', marginBottom: '2px' }}>
                 {deleteTargetAddress.addressLine1}
                 {deleteTargetAddress.addressLine2 ? `, ${deleteTargetAddress.addressLine2}` : ''}
               </div>
@@ -815,7 +815,7 @@ export default function WholesaleAccountPage() {
                 {deleteTargetAddress.city}, {deleteTargetAddress.state} - {deleteTargetAddress.postalCode}
               </div>
               {deleteTargetAddress.name && (
-                <div style={{ fontSize: '11.5px', color: '#64748b', marginTop: '4px' }}>
+                <div style={{ fontSize: '11.5px', color: 'var(--cx-text-muted)', marginTop: '4px' }}>
                   Contact: {deleteTargetAddress.name} ({deleteTargetAddress.phone})
                 </div>
               )}
@@ -835,7 +835,7 @@ export default function WholesaleAccountPage() {
                 className="ws-btn-primary"
                 onClick={handleConfirmDeleteAddress}
                 disabled={isDeletingAddress}
-                style={{ backgroundColor: '#dc2626', borderColor: '#b91c1c' }}
+                style={{ backgroundColor: 'var(--cx-red-500)', borderColor: 'var(--cx-red-600)' }}
               >
                 {isDeletingAddress ? 'Deleting…' : 'Delete Location'}
               </button>
@@ -855,8 +855,8 @@ export default function WholesaleAccountPage() {
                     width: '36px',
                     height: '36px',
                     borderRadius: '8px',
-                    background: '#ecfdf5',
-                    color: '#059669',
+                    background: 'var(--cx-green-50)',
+                    color: 'var(--cx-text-success)',
                     display: 'grid',
                     placeItems: 'center',
                   }}
@@ -864,10 +864,10 @@ export default function WholesaleAccountPage() {
                   <Warehouse size={18} />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: '#0f172a' }}>
+                  <h3 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: 'var(--cx-text)' }}>
                     {editingAddress ? 'Edit Warehouse Location' : 'Register New Warehouse / Dispatch Point'}
                   </h3>
-                  <p style={{ fontSize: '12px', color: '#64748b', margin: 0 }}>
+                  <p style={{ fontSize: '12px', color: 'var(--cx-text-muted)', margin: 0 }}>
                     Add another delivery destination for CarXen factory batches
                   </p>
                 </div>
@@ -875,7 +875,7 @@ export default function WholesaleAccountPage() {
               <button
                 type="button"
                 onClick={() => setShowAddressModal(false)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--cx-text-muted)' }}
               >
                 <X size={18} />
               </button>
@@ -885,7 +885,7 @@ export default function WholesaleAccountPage() {
               <div className="ws-modal-body">
                 {/* Location Presets */}
                 <div>
-                  <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', color: '#64748b', display: 'block', marginBottom: '6px' }}>
+                  <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', color: 'var(--cx-text-muted)', display: 'block', marginBottom: '6px' }}>
                     Quick Location Name Presets:
                   </span>
                   <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
@@ -1055,15 +1055,15 @@ export default function WholesaleAccountPage() {
                 </div>
 
                 {/* Primary Destination Toggle */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 14px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 14px', background: 'var(--cx-ink-50)', borderRadius: '8px', border: '1px solid var(--cx-border)' }}>
                   <input
                     type="checkbox"
                     id="setAsPrimaryCheck"
-                    style={{ width: '16px', height: '16px', accentColor: '#059669', cursor: 'pointer' }}
+                    style={{ width: '16px', height: '16px', accentColor: 'var(--cx-green-600)', cursor: 'pointer' }}
                     checked={addrForm.isPrimary}
                     onChange={(e) => setAddrForm({ ...addrForm, isPrimary: e.target.checked })}
                   />
-                  <label htmlFor="setAsPrimaryCheck" style={{ fontSize: '13px', fontWeight: 600, color: '#1e293b', cursor: 'pointer' }}>
+                  <label htmlFor="setAsPrimaryCheck" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--cx-text)', cursor: 'pointer' }}>
                     Make this location the Primary Factory Dispatch Destination
                   </label>
                 </div>

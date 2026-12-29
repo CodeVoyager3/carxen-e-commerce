@@ -82,14 +82,14 @@ export function QuickViewModal() {
             <span className="pz" id="qp">
               {formatINR(activePrice)}{' '}
               {activeOriginalPrice && activeOriginalPrice > activePrice ? (
-                <s style={{ color: 'var(--mute)', fontSize: '15px', fontWeight: 500 }}>
+                <s style={{ color: 'var(--cx-text-muted)', fontSize: '15px', fontWeight: 500 }}>
                   {formatINR(activeOriginalPrice)}
                 </s>
               ) : null}
             </span>
             {colors.length > 0 ? (
               <div style={{ marginTop: '10px', marginBottom: '6px' }}>
-                <div style={{ fontSize: '12px', color: 'var(--mute)', marginBottom: '6px' }}>
+                <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)', marginBottom: '6px' }}>
                   Colour: <strong style={{ color: 'var(--ink)' }}>{activeColor?.name}</strong>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -119,7 +119,7 @@ export function QuickViewModal() {
                   fontSize: '12px',
                   fontWeight: 700,
                   marginTop: '4px',
-                  color: activeStockCount <= 0 ? '#dc2626' : '#d97706',
+                  color: activeStockCount <= 0 ? 'var(--cx-text-brand)' : 'var(--cx-text-warning)',
                 }}
               >
                 {activeStockCount <= 0 ? 'Out of Stock' : `Only ${activeStockCount} left in stock`}

@@ -1148,7 +1148,7 @@ export function EditorialLanding() {
                       margin: 0,
                       fontSize: '13px',
                       fontWeight: 600,
-                      color: supportError ? '#dc2626' : '#059669',
+                      color: supportError ? 'var(--cx-text-brand)' : 'var(--cx-text-success)',
                     }}
                   >
                     {supportFeedback}

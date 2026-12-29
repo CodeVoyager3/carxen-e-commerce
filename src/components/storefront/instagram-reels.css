@@ -1,6 +1,6 @@
 .ig-reels-sec {
   padding: clamp(44px, 6vw, 72px) 0;
-  background: var(--bg, #f6f5f1);
+  background: var(--bg, var(--cx-ink-50));
 }
 
 .ig-reels-head {
@@ -19,7 +19,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--red, #e2231a);
+  color: var(--red, var(--cx-text-brand));
   margin-bottom: 6px;
 }
 
@@ -28,13 +28,13 @@
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.12;
-  color: var(--ink, #111216);
+  color: var(--ink, var(--cx-text));
   margin: 0;
 }
 
 .ig-reels-sub {
   font-size: 13.5px;
-  color: var(--steel, #646873);
+  color: var(--cx-text-2);
   margin: 6px 0 0;
   max-width: 52ch;
   line-height: 1.5;
@@ -53,9 +53,9 @@
   height: 38px;
   padding: 0 15px;
   border-radius: 10px;
-  border: 1px solid #e2e0d8;
-  background: #ffffff;
-  color: #111216;
+  border: 1px solid var(--cx-border-strong);
+  background: var(--cx-surface);
+  color: var(--cx-text);
   font-size: 12.5px;
   font-weight: 600;
   text-decoration: none;
@@ -63,8 +63,8 @@
 }
 
 .ig-reels-follow-btn:hover {
-  border-color: #111216;
-  background: #f9f8f4;
+  border-color: var(--cx-ink-950);
+  background: var(--cx-ink-50);
 }
 
 .ig-reels-nav {
@@ -77,9 +77,9 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  border: 1px solid #e2e0d8;
-  background: #ffffff;
-  color: #111216;
+  border: 1px solid var(--cx-border-strong);
+  background: var(--cx-surface);
+  color: var(--cx-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -88,8 +88,8 @@
 }
 
 .ig-reels-nav-btn:hover {
-  border-color: #111216;
-  background: #f4f3ee;
+  border-color: var(--cx-ink-950);
+  background: var(--cx-ink-100);
 }
 
 .ig-reels-viewport {
@@ -110,11 +110,11 @@
 .ig-reel-card {
   display: block;
   text-decoration: none;
-  color: #ffffff;
+  color: var(--cx-on-dark);
   border-radius: 16px;
   overflow: hidden;
-  background: #111216;
-  border: 1px solid rgba(17, 18, 22, 0.08);
+  background: var(--cx-ink-950);
+  border: 1px solid rgba(14, 15, 18, 0.08);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -128,7 +128,7 @@
   aspect-ratio: 9 / 15;
   width: 100%;
   overflow: hidden;
-  background: #111216;
+  background: var(--cx-ink-950);
 }
 
 .ig-reel-video,
@@ -180,7 +180,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: var(--cx-on-dark);
 }
 
 .ig-reel-ext {
@@ -193,14 +193,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: var(--cx-on-dark);
   opacity: 0.85;
   transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
 .ig-reel-card:hover .ig-reel-ext {
-  background: var(--red, #e2231a);
-  border-color: var(--red, #e2231a);
+  background: var(--red, var(--cx-red-500));
+  border-color: var(--red, var(--cx-red-500));
   opacity: 1;
 }
 
@@ -226,7 +226,7 @@
 .ig-reel-skeleton {
   aspect-ratio: 9 / 15;
   border-radius: 16px;
-  background: linear-gradient(110deg, #e7e6e0 8%, #f2f1ec 18%, #e7e6e0 33%);
+  background: linear-gradient(110deg, var(--cx-ink-150) 8%, var(--cx-ink-100) 18%, var(--cx-ink-150) 33%);
   background-size: 200% 100%;
   animation: igShimmer 1.3s linear infinite;
 }

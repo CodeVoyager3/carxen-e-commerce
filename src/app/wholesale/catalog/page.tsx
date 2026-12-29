@@ -535,7 +535,7 @@ export default function WholesaleCatalogPage() {
             </div>
           </div>
           <div className="ws-metric-value">
-            {filteredProducts.length} <span style={{ fontSize: '14px', fontWeight: 500, color: '#64748b' }}>/ {products.length} SKUs</span>
+            {filteredProducts.length} <span style={{ fontSize: '14px', fontWeight: 500, color: 'var(--cx-text-muted)' }}>/ {products.length} SKUs</span>
           </div>
           <div className="ws-metric-subtext">Automotive OEM precision fitments</div>
         </div>
@@ -570,7 +570,7 @@ export default function WholesaleCatalogPage() {
             </div>
           </div>
           <div className="ws-metric-value">
-            {wholesaleBasketSkuCount} <span style={{ fontSize: '14px', fontWeight: 500, color: '#64748b' }}>SKUs ({wholesaleBasketCount} units)</span>
+            {wholesaleBasketSkuCount} <span style={{ fontSize: '14px', fontWeight: 500, color: 'var(--cx-text-muted)' }}>SKUs ({wholesaleBasketCount} units)</span>
           </div>
           <div className="ws-metric-subtext">
             {wholesaleBasketSubtotal > 0 ? `Est. Total: ${formatINR(wholesaleBasketSubtotal)}` : 'Razorpay & COD Checkout Available'}
@@ -617,7 +617,7 @@ export default function WholesaleCatalogPage() {
                 style={{
                   height: '38px',
                   borderRadius: '8px',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid var(--cx-border)',
                   padding: '0 10px',
                   fontSize: '13px',
                   fontWeight: 600,
@@ -646,7 +646,7 @@ export default function WholesaleCatalogPage() {
                   style={{
                     height: '38px',
                     borderRadius: '8px',
-                    border: '1px solid #e2e8f0',
+                    border: '1px solid var(--cx-border)',
                     padding: '0 10px',
                     fontSize: '13px',
                     fontWeight: 600,
@@ -678,7 +678,7 @@ export default function WholesaleCatalogPage() {
               style={{
                 height: '38px',
                 borderRadius: '8px',
-                border: '1px solid #e2e8f0',
+                border: '1px solid var(--cx-border)',
                 padding: '0 10px',
                 fontSize: '13px',
                 fontWeight: 600,
@@ -707,7 +707,7 @@ export default function WholesaleCatalogPage() {
             style={{
               height: '38px',
               borderRadius: '8px',
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--cx-border)',
               padding: '0 10px',
               fontSize: '13px',
               fontWeight: 600,
@@ -732,7 +732,7 @@ export default function WholesaleCatalogPage() {
               style={{
                 height: '38px',
                 borderRadius: '8px',
-                border: '1px solid #e2e8f0',
+                border: '1px solid var(--cx-border)',
                 padding: '0 10px',
                 fontSize: '13px',
                 fontWeight: 600,
@@ -761,9 +761,9 @@ export default function WholesaleCatalogPage() {
               height: '38px',
               padding: '0 12px',
               borderRadius: '8px',
-              border: showVehicleFilters || hasVehicleFilter ? '1px solid #e11d48' : '1px solid #e2e8f0',
-              background: showVehicleFilters || hasVehicleFilter ? '#fff1f2' : '#ffffff',
-              color: showVehicleFilters || hasVehicleFilter ? '#be123c' : '#0f172a',
+              border: showVehicleFilters || hasVehicleFilter ? '1px solid var(--cx-red-500)' : '1px solid var(--cx-border)',
+              background: showVehicleFilters || hasVehicleFilter ? 'var(--cx-red-50)' : 'var(--cx-surface)',
+              color: showVehicleFilters || hasVehicleFilter ? 'var(--cx-text-brand)' : 'var(--cx-text)',
               fontSize: '13px',
               fontWeight: 600,
               cursor: 'pointer',
@@ -780,7 +780,7 @@ export default function WholesaleCatalogPage() {
                   width: '7px',
                   height: '7px',
                   borderRadius: '999px',
-                  background: '#e11d48',
+                  background: 'var(--cx-red-500)',
                 }}
               />
             )}
@@ -799,7 +799,7 @@ export default function WholesaleCatalogPage() {
                 borderRadius: '8px',
                 border: '1px solid rgba(225, 29, 72, 0.3)',
                 background: 'rgba(225, 29, 72, 0.06)',
-                color: '#be123c',
+                color: 'var(--cx-text-brand)',
                 fontSize: '13px',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -933,17 +933,17 @@ export default function WholesaleCatalogPage() {
                             {isOutOfStock ? (
                               <span
                                 className="ws-stock-pill"
-                                style={{ background: '#fef2f2', color: '#dc2626', borderColor: '#fecaca' }}
+                                style={{ background: 'var(--cx-red-50)', color: 'var(--cx-text-brand)', borderColor: 'var(--cx-red-200)' }}
                               >
-                                <span className="ws-stock-dot" style={{ background: '#dc2626' }} />
+                                <span className="ws-stock-dot" style={{ background: 'var(--cx-red-500)' }} />
                                 <span>Out of Stock</span>
                               </span>
                             ) : insufficientForMoq ? (
                               <span
                                 className="ws-stock-pill"
-                                style={{ background: '#fff7ed', color: '#c2410c', borderColor: '#fed7aa' }}
+                                style={{ background: 'var(--cx-amber-50)', color: 'var(--cx-text-brand)', borderColor: 'var(--cx-amber-200)' }}
                               >
-                                <span className="ws-stock-dot" style={{ background: '#ea580c' }} />
+                                <span className="ws-stock-dot" style={{ background: 'var(--cx-amber-400)' }} />
                                 <span>Only {maxCustomQty} Left (Min MOQ {moq})</span>
                               </span>
                             ) : (
@@ -978,7 +978,7 @@ export default function WholesaleCatalogPage() {
                       {p.unitsPerMasterCarton ? (
                         <span
                           className="ws-moq-badge"
-                          style={{ display: 'inline-block', marginTop: '4px', background: '#f1f5f9', color: '#475569', fontSize: '10px' }}
+                          style={{ display: 'inline-block', marginTop: '4px', background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', fontSize: '10px' }}
                           title={`Master Carton: ${p.unitsPerMasterCarton} pcs/ctn${p.masterCartonWeightKg ? ` · ${p.masterCartonWeightKg} kg` : ''}`}
                         >
                           📦 {p.unitsPerMasterCarton}/ctn
@@ -1012,7 +1012,7 @@ export default function WholesaleCatalogPage() {
                           type="button"
                           disabled
                           className="ws-row-action-btn"
-                          style={{ opacity: 0.55, cursor: 'not-allowed', background: '#f1f5f9', color: '#64748b', borderColor: '#cbd5e1' }}
+                          style={{ opacity: 0.55, cursor: 'not-allowed', background: 'var(--cx-ink-50)', color: 'var(--cx-text-muted)', borderColor: 'var(--cx-border-strong)' }}
                           title={
                             isOutOfStock
                               ? 'Currently out of stock'

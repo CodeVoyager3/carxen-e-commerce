@@ -51,11 +51,11 @@ export function VehicleFilterBar({
     height: '38px',
     width: '100%',
     borderRadius: '8px',
-    border: '1px solid #d4d4d8',
+    border: '1px solid var(--cx-border-strong)',
     padding: '0 10px',
     fontSize: '13px',
-    color: '#09090b',
-    background: '#ffffff',
+    color: 'var(--cx-text)',
+    background: 'var(--cx-surface)',
     outline: 'none',
   };
 
@@ -69,7 +69,7 @@ export function VehicleFilterBar({
         aria-expanded={isMobileExpanded}
       >
         <span className="vfb-mobile-trigger-left">
-          <CarFront size={15} style={{ color: '#e11d48', flexShrink: 0 }} />
+          <CarFront size={15} style={{ color: 'var(--cx-text-brand)', flexShrink: 0 }} />
           <span className="vfb-mobile-trigger-label">
             {hasSelection ? activeSummary : title}
           </span>
@@ -95,8 +95,8 @@ export function VehicleFilterBar({
             marginBottom: '10px',
           }}
         >
-          <div className="vfb-desktop-title" style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '12.5px', fontWeight: 700, color: '#18181b' }}>
-            <CarFront size={15} style={{ color: '#e11d48' }} />
+          <div className="vfb-desktop-title" style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '12.5px', fontWeight: 700, color: 'var(--cx-text)' }}>
+            <CarFront size={15} style={{ color: 'var(--cx-text-brand)' }} />
             <span>{title}</span>
           </div>
 
@@ -118,9 +118,9 @@ export function VehicleFilterBar({
                 gap: '5px',
                 padding: '4px 10px',
                 borderRadius: '999px',
-                border: '1px solid #fecdd3',
-                background: '#fff1f2',
-                color: '#be123c',
+                border: '1px solid var(--cx-red-100)',
+                background: 'var(--cx-red-50)',
+                color: 'var(--cx-text-brand)',
                 fontSize: '11.5px',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -141,9 +141,9 @@ export function VehicleFilterBar({
                 gap: '5px',
                 padding: '4px 10px',
                 borderRadius: '999px',
-                border: `1px solid ${includeUniversal ? '#a7f3d0' : '#e4e4e7'}`,
-                background: includeUniversal ? '#ecfdf5' : '#f4f4f5',
-                color: includeUniversal ? '#047857' : '#52525b',
+                border: `1px solid ${includeUniversal ? 'var(--cx-green-200)' : 'var(--cx-border)'}`,
+                background: includeUniversal ? 'var(--cx-green-50)' : 'var(--cx-ink-50)',
+                color: includeUniversal ? 'var(--cx-text-success)' : 'var(--cx-text-2)',
                 fontSize: '11.5px',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -167,9 +167,9 @@ export function VehicleFilterBar({
                 gap: '4px',
                 padding: '4px 9px',
                 borderRadius: '999px',
-                border: '1px solid #e4e4e7',
-                background: '#ffffff',
-                color: '#52525b',
+                border: '1px solid var(--cx-border)',
+                background: 'var(--cx-surface)',
+                color: 'var(--cx-text-2)',
                 fontSize: '11.5px',
                 fontWeight: 600,
                 cursor: 'pointer',

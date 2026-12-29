@@ -117,11 +117,11 @@ export default function GaragePage() {
               width: '100%',
               height: '40px',
               borderRadius: '10px',
-              border: '1px solid #d4d4d8',
+              border: '1px solid var(--cx-border-strong)',
               padding: '0 12px',
               fontSize: '13.5px',
-              background: '#ffffff',
-              color: '#09090b',
+              background: 'var(--cx-surface)',
+              color: 'var(--cx-text)',
             }}
             onChange={(nextBrand) => {
               setBrand(nextBrand);
@@ -146,11 +146,11 @@ export default function GaragePage() {
               width: '100%',
               height: '40px',
               borderRadius: '10px',
-              border: '1px solid #d4d4d8',
+              border: '1px solid var(--cx-border-strong)',
               padding: '0 12px',
               fontSize: '13.5px',
-              background: '#ffffff',
-              color: '#09090b',
+              background: 'var(--cx-surface)',
+              color: 'var(--cx-text)',
             }}
             onChange={(nextModel) => setModel(nextModel)}
             onSelectModel={(opt) => {

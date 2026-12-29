@@ -1,5 +1,6 @@
 ﻿import type { Metadata, Viewport } from 'next';
 import { Figtree, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import '@/styles/tokens.css';
 import './globals.css';
 import '@/components/storefront/category-nav.css';
 import '@/components/storefront/header-editorial.css';

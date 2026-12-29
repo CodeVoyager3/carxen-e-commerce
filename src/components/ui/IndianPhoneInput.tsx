@@ -60,8 +60,8 @@ export function IndianPhoneInput({
           alignItems: 'stretch',
           width: '100%',
           borderRadius: '8px',
-          border: `1px solid ${error || startsInvalid ? '#dc2626' : isValid ? '#16a34a' : '#d4d4d8'}`,
-          backgroundColor: disabled ? '#f4f4f5' : '#ffffff',
+          border: `1px solid ${error || startsInvalid ? 'var(--cx-red-500)' : isValid ? 'var(--cx-green-500)' : 'var(--cx-border-strong)'}`,
+          backgroundColor: disabled ? 'var(--cx-ink-50)' : 'var(--cx-surface)',
           overflow: 'hidden',
           ...style,
         }}
@@ -73,11 +73,11 @@ export function IndianPhoneInput({
             alignItems: 'center',
             gap: '5px',
             padding: '0 10px',
-            backgroundColor: '#f8fafc',
-            borderRight: '1px solid #e2e8f0',
+            backgroundColor: 'var(--cx-ink-50)',
+            borderRight: '1px solid var(--cx-border)',
             fontSize: '12.5px',
             fontWeight: 700,
-            color: '#334155',
+            color: 'var(--cx-text-2)',
             userSelect: 'none',
             flexShrink: 0,
           }}
@@ -122,7 +122,7 @@ export function IndianPhoneInput({
               paddingRight: '10px',
               fontSize: '11px',
               fontWeight: 700,
-              color: isValid ? '#16a34a' : startsInvalid ? '#dc2626' : '#64748b',
+              color: isValid ? 'var(--cx-text-success)' : startsInvalid ? 'var(--cx-text-brand)' : 'var(--cx-text-muted)',
               flexShrink: 0,
             }}
           >
@@ -132,15 +132,15 @@ export function IndianPhoneInput({
       </div>
 
       {startsInvalid ? (
-        <p role="alert" style={{ margin: '4px 0 0', fontSize: '11.5px', color: '#dc2626', fontWeight: 500 }}>
+        <p role="alert" style={{ margin: '4px 0 0', fontSize: '11.5px', color: 'var(--cx-text-brand)', fontWeight: 500 }}>
           Indian mobile numbers must start with 6, 7, 8, or 9
         </p>
       ) : isValid ? (
-        <p style={{ margin: '4px 0 0', fontSize: '11.5px', color: '#16a34a', fontWeight: 600 }}>
+        <p style={{ margin: '4px 0 0', fontSize: '11.5px', color: 'var(--cx-text-success)', fontWeight: 600 }}>
           ✓ Valid 10-digit mobile number
         </p>
       ) : error ? (
-        <p id={errorId} role="alert" style={{ margin: '4px 0 0', fontSize: '11.5px', color: '#dc2626', fontWeight: 500 }}>
+        <p id={errorId} role="alert" style={{ margin: '4px 0 0', fontSize: '11.5px', color: 'var(--cx-text-brand)', fontWeight: 500 }}>
           {error}
         </p>
       ) : null}

@@ -934,7 +934,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 <div className="ps-gallery-slider-card">
                 <div className="ps-slider-header">
                   <div className="ps-slider-label">
-                    <Car size={14} style={{ color: 'var(--red, #e2231a)' }} />
+                    <Car size={14} style={{ color: 'var(--red, var(--cx-text-brand))' }} />
                     <span>Vehicle Perspectives</span>
                   </div>
                   <div className="ps-slider-controls">
@@ -1028,7 +1028,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                       </a>
                     </>
                   ) : (
-                    <span className="ps-rating-num" style={{ color: 'var(--steel, #5d5d64)' }}>
+                    <span className="ps-rating-num" style={{ color: 'var(--cx-text-2)' }}>
                       {reviewsLoading ? 'Loading reviews…' : 'No reviews yet'}
                     </span>
                   )}
@@ -1075,7 +1075,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                     marginTop: '8px',
                     fontSize: '12px',
                     fontWeight: 700,
-                    color: isOutOfStock ? '#dc2626' : '#d97706',
+                    color: isOutOfStock ? 'var(--cx-text-brand)' : 'var(--cx-text-warning)',
                   }}
                 >
                   {isOutOfStock
@@ -1187,8 +1187,8 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                   >
                     <Heart
                       className="w-5 h-5"
-                      fill={isFav(product.id) ? '#e2231a' : 'none'}
-                      stroke={isFav(product.id) ? '#e2231a' : 'currentColor'}
+                      fill={isFav(product.id) ? 'var(--cx-text-brand)' : 'none'}
+                      stroke={isFav(product.id) ? 'var(--cx-text-brand)' : 'currentColor'}
                     />
                   </button>
                 </div>
@@ -1245,7 +1245,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
               <div className="ps-specs-micro-grid">
                 <div className="ps-micro-spec-item">
                   <div className="ps-micro-spec-icon-label">
-                    <Car size={13} style={{ color: '#2563eb' }} />
+                    <Car size={13} style={{ color: 'var(--cx-text-info)' }} />
                     <span>Fitment</span>
                   </div>
                   <span className="ps-micro-spec-val">
@@ -1254,7 +1254,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 </div>
                 <div className="ps-micro-spec-item">
                   <div className="ps-micro-spec-icon-label">
-                    <Wrench size={13} style={{ color: 'var(--red, #e2231a)' }} />
+                    <Wrench size={13} style={{ color: 'var(--red, var(--cx-text-brand))' }} />
                     <span>Installation</span>
                   </div>
                   <span className="ps-micro-spec-val">
@@ -1263,7 +1263,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 </div>
                 <div className="ps-micro-spec-item">
                   <div className="ps-micro-spec-icon-label">
-                    <Sparkles size={13} style={{ color: '#d97706' }} />
+                    <Sparkles size={13} style={{ color: 'var(--cx-text-warning)' }} />
                     <span>Material</span>
                   </div>
                   <span className="ps-micro-spec-val">
@@ -1283,16 +1283,16 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
               <div className="ps-card-assurance-strip">
                 {warrantyLabel && (
                   <div className="ps-card-assurance-item">
-                    <ShieldCheck size={14} style={{ color: '#16a34a' }} />
+                    <ShieldCheck size={14} style={{ color: 'var(--cx-text-success)' }} />
                     <span>{warrantyLabel} Warranty</span>
                   </div>
                 )}
                 <div className="ps-card-assurance-item">
-                  <Truck size={14} style={{ color: 'var(--red, #e2231a)' }} />
+                  <Truck size={14} style={{ color: 'var(--red, var(--cx-text-brand))' }} />
                   <span>{standardDaysLabel}</span>
                 </div>
                 <div className="ps-card-assurance-item">
-                  <CheckCircle2 size={14} style={{ color: '#0284c7' }} />
+                  <CheckCircle2 size={14} style={{ color: 'var(--cx-text-info)' }} />
                   <span>{custom ? 'Custom Vehicle Fit' : 'Universal Fit'}</span>
                 </div>
               </div>
@@ -1382,7 +1382,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
           {activeInfoTab === 'install' && (
             <div className="ps-info-panel" role="tabpanel">
               {installationDetails.steps.length === 0 ? (
-                <p className="ps-spec-val" style={{ color: 'var(--steel, #5d5d64)' }}>
+                <p className="ps-spec-val" style={{ color: 'var(--cx-text-2)' }}>
                   No installation guide has been published for this item yet.
                 </p>
               ) : (
@@ -1404,7 +1404,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                         )}
                         {installationDetails.time && (
                           <div className="ps-install-chip">
-                            <Clock size={13} style={{ color: 'var(--steel, #5d5d64)' }} />
+                            <Clock size={13} style={{ color: 'var(--cx-text-2)' }} />
                             <span>Estimated Time: {installationDetails.time}</span>
                           </div>
                         )}
@@ -1444,7 +1444,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
           {activeInfoTab === 'desc' && (
             <div className="ps-info-panel" role="tabpanel">
               <div style={{ maxWidth: '920px', marginBottom: '28px' }}>
-                <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--ink, #0e0e0f)', marginBottom: '12px' }}>
+                <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--ink, var(--cx-text))', marginBottom: '12px' }}>
                   Detailed Description
                 </h3>
                 <ModularDescription
@@ -1470,7 +1470,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 )}
               </div>
 
-              <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--ink, #0e0e0f)', marginBottom: '12px' }}>
+              <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--ink, var(--cx-text))', marginBottom: '12px' }}>
                 Engineering Highlights
               </h3>
               <div className="ps-features-grid">
@@ -1525,24 +1525,24 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
-                  <div style={{ padding: '16px', background: '#ffffff', border: '1px solid var(--line, #dcdbd5)', borderRadius: '14px' }}>
+                  <div style={{ padding: '16px', background: 'var(--cx-surface)', border: '1px solid var(--line, var(--cx-border-strong))', borderRadius: '14px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                      <Car size={16} style={{ color: 'var(--red, #e2231a)' }} />
-                      <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink, #0e0e0f)' }}>Recorded Fitment</span>
+                      <Car size={16} style={{ color: 'var(--red, var(--cx-text-brand))' }} />
+                      <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink, var(--cx-text))' }}>Recorded Fitment</span>
                     </div>
-                    <p style={{ fontSize: '12.5px', color: 'var(--steel, #5d5d64)', lineHeight: '1.5' }}>
+                    <p style={{ fontSize: '12.5px', color: 'var(--cx-text-2)', lineHeight: '1.5' }}>
                       {custom
                         ? `This item is made for ${builtFor ?? 'a specific vehicle'} as recorded in the product listing.`
                         : 'Universal fit, not cut for a specific vehicle.'}
                     </p>
                   </div>
 
-                  <div style={{ padding: '16px', background: '#ffffff', border: '1px solid var(--line, #dcdbd5)', borderRadius: '14px' }}>
+                  <div style={{ padding: '16px', background: 'var(--cx-surface)', border: '1px solid var(--line, var(--cx-border-strong))', borderRadius: '14px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                      <ShieldCheck size={16} style={{ color: '#16a34a' }} />
-                      <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink, #0e0e0f)' }}>Fitment Type</span>
+                      <ShieldCheck size={16} style={{ color: 'var(--cx-text-success)' }} />
+                      <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink, var(--cx-text))' }}>Fitment Type</span>
                     </div>
-                    <p style={{ fontSize: '12.5px', color: 'var(--steel, #5d5d64)', lineHeight: '1.5' }}>
+                    <p style={{ fontSize: '12.5px', color: 'var(--cx-text-2)', lineHeight: '1.5' }}>
                       {custom ? 'Vehicle-specific custom fit' : 'Universal stretch fit'}
                     </p>
                   </div>
@@ -1671,7 +1671,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
 
                 <div className="ps-bundle-summary-pricing">
                   <div className="ps-bundle-final-price">{formatINR(bundleTotal)}</div>
-                  <div style={{ fontSize: '11.5px', color: 'var(--steel, #5d5d64)', marginTop: '4px' }}>
+                  <div style={{ fontSize: '11.5px', color: 'var(--cx-text-2)', marginTop: '4px' }}>
                     Sum of the selected item prices.
                   </div>
                 </div>
@@ -1690,7 +1690,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
 
                 <div className="ps-bundle-summary-perks">
                   <div className="ps-bundle-perk-item">
-                    <CheckCircle2 size={13} style={{ color: '#22c55e' }} />
+                    <CheckCircle2 size={13} style={{ color: 'var(--cx-text-success)' }} />
                     <span>Free express delivery across India</span>
                   </div>
                 </div>
@@ -1737,7 +1737,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 <Pencil style={{ width: '15px', height: '15px' }} />
                 <span>{myExistingReview ? 'Edit Your Review' : 'Write a Review'}</span>
                 {myExistingReview ? (
-                  <span className="ps-verified-pill-tag" style={{ background: '#dbeafe', color: '#1e40af' }}>
+                  <span className="ps-verified-pill-tag" style={{ background: 'var(--cx-blue-100)', color: 'var(--cx-text-info)' }}>
                     ★ {myExistingReview.rating}/5 Rated
                   </span>
                 ) : hasOrderedThisProduct ? (
@@ -1808,12 +1808,12 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
               <form onSubmit={handleSubmitReview}>
                 <div className="ps-review-writer-header">
                   <div>
-                    <h4 style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: 'var(--ink, #0e0e0f)' }}>
+                    <h4 style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: 'var(--ink, var(--cx-text))' }}>
                       {myExistingReview ? 'Edit Your Review' : 'Write a Verified Review'}
                     </h4>
-                    <p style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--steel, #5d5d64)', display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' }}>
-                      Sharing review as <b style={{ color: 'var(--ink, #0e0e0f)' }}>{user?.name || 'Verified Driver'}</b>
-                      <span style={{ color: '#16a34a', fontWeight: 600, marginLeft: '4px' }}>
+                    <p style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--cx-text-2)', display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' }}>
+                      Sharing review as <b style={{ color: 'var(--ink, var(--cx-text))' }}>{user?.name || 'Verified Driver'}</b>
+                      <span style={{ color: 'var(--cx-text-success)', fontWeight: 600, marginLeft: '4px' }}>
                         ✓ Verified Owner of {product.n}
                       </span>
                     </p>
@@ -1821,7 +1821,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                   <button
                     type="button"
                     onClick={() => setIsWritingReview(false)}
-                    style={{ color: '#8d8d93', cursor: 'pointer', padding: '6px' }}
+                    style={{ color: 'var(--cx-text-muted)', cursor: 'pointer', padding: '6px' }}
                     aria-label="Close form"
                   >
                     <X style={{ width: '18px', height: '18px' }} />
@@ -1829,7 +1829,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 </div>
 
                 <div className="ps-star-picker-row">
-                  <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink, #0e0e0f)', marginRight: '6px' }}>
+                  <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink, var(--cx-text))', marginRight: '6px' }}>
                     Overall Rating:
                   </span>
                   {[1, 2, 3, 4, 5].map((s) => {
@@ -1843,14 +1843,14 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                         onClick={() => setReviewRating(s)}
                         className="ps-star-picker-btn"
                         style={{
-                          color: isHighlighted ? '#f5a623' : '#dcdbd5',
+                          color: isHighlighted ? 'var(--cx-amber-400)' : 'var(--cx-ink-200)',
                         }}
                       >
                         ★
                       </button>
                     );
                   })}
-                  <span style={{ fontSize: '12.5px', fontWeight: 600, color: '#f5a623', marginLeft: '6px' }}>
+                  <span style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--cx-amber-400)', marginLeft: '6px' }}>
                     {reviewRating} of 5 Stars
                   </span>
                 </div>
@@ -1886,7 +1886,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                     type="button"
                     onClick={() => setIsWritingReview(false)}
                     className="ps-btn-add-cart"
-                    style={{ height: '42px', padding: '0 18px', fontSize: '13px', borderColor: 'var(--line, #dcdbd5)', color: 'var(--ink, #0e0e0f)' }}
+                    style={{ height: '42px', padding: '0 18px', fontSize: '13px', borderColor: 'var(--line, var(--cx-border-strong))', color: 'var(--ink, var(--cx-text))' }}
                   >
                     Cancel
                   </button>
@@ -1939,7 +1939,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                             <VerifiedBadge size={15} tooltipText="Verified purchase" />
                           )}
                           {rev.status === 'PENDING' && (
-                            <span style={{ fontSize: '10.5px', background: '#fef3c7', color: '#92400e', padding: '1px 6px', borderRadius: '4px', fontWeight: 600 }}>
+                            <span style={{ fontSize: '10.5px', background: 'var(--cx-amber-100)', color: 'var(--cx-text-warning)', padding: '1px 6px', borderRadius: '4px', fontWeight: 600 }}>
                               Pending Moderation
                             </span>
                           )}
@@ -1955,9 +1955,9 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '4px',
-                            background: '#f1f5f9',
-                            color: '#0f172a',
-                            border: '1px solid #cbd5e1',
+                            background: 'var(--cx-ink-50)',
+                            color: 'var(--cx-text)',
+                            border: '1px solid var(--cx-border-strong)',
                             borderRadius: '4px',
                             padding: '3px 8px',
                             fontSize: '11px',
@@ -1978,9 +1978,9 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                   <p className="ps-review-body-text">{rev.body}</p>
 
                   {rev.adminReply && (
-                    <div style={{ marginTop: '10px', padding: '10px 12px', background: '#f8fafc', borderLeft: '3px solid #0284c7', borderRadius: '4px', fontSize: '12px' }}>
-                      <div style={{ fontWeight: 600, color: '#0f172a', marginBottom: '2px' }}>CarXen Official Response</div>
-                      <div style={{ color: '#475569' }}>{rev.adminReply}</div>
+                    <div style={{ marginTop: '10px', padding: '10px 12px', background: 'var(--cx-ink-50)', borderLeft: '3px solid var(--cx-blue-600)', borderRadius: '4px', fontSize: '12px' }}>
+                      <div style={{ fontWeight: 600, color: 'var(--cx-text)', marginBottom: '2px' }}>CarXen Official Response</div>
+                      <div style={{ color: 'var(--cx-text-2)' }}>{rev.adminReply}</div>
                     </div>
                   )}
                 </div>
@@ -1991,7 +1991,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
           {/* Progressive Load More Controls */}
           {filteredReviews.length > 0 && (
             <div className="ps-reviews-pagination-wrap" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', marginTop: '24px' }}>
-              <div className="ps-reviews-pagination-info" style={{ color: 'var(--steel, #5d5d64)', fontSize: '13px' }}>
+              <div className="ps-reviews-pagination-info" style={{ color: 'var(--cx-text-2)', fontSize: '13px' }}>
                 Showing {displayedReviews.length} of {filteredReviews.length} reviews
               </div>
 
@@ -2006,9 +2006,9 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                       padding: '0 22px',
                       fontSize: '13px',
                       fontWeight: 700,
-                      background: 'var(--ink, #0e0e0f)',
-                      color: '#ffffff',
-                      borderColor: 'var(--ink, #0e0e0f)',
+                      background: 'var(--ink, var(--cx-ink-950))',
+                      color: 'var(--cx-on-dark)',
+                      borderColor: 'var(--ink, var(--cx-ink-950))',
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '8px',
@@ -2051,7 +2051,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
               <div className="ps-modal-header">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <div className="ps-modal-shield-icon">
-                    <Lock style={{ width: '16px', height: '16px', color: '#b45309' }} />
+                    <Lock style={{ width: '16px', height: '16px', color: 'var(--cx-text-warning)' }} />
                   </div>
                   <h3 className="ps-modal-title">Verified Purchase Required</h3>
                 </div>
@@ -2122,7 +2122,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
         <section className="ps-similar-section">
           <div className="ps-similar-header">
             <h2 className="ps-similar-title">Similar Items</h2>
-            <Link href="/shop" style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--red, #e2231a)', textDecoration: 'none' }}>
+            <Link href="/shop" style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--cx-text-brand)', textDecoration: 'none' }}>
               Browse all parts →
             </Link>
           </div>
@@ -2149,10 +2149,10 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
       {/* Sticky Mobile Buy Bar - only visible when scrolled past main CTA to avoid duplicate buttons */}
       <div className={`ps-mobile-sticky-bar ${showStickyBar ? 'ps-sticky-visible' : ''}`}>
         <div>
-          <span style={{ fontSize: '11px', color: '#71717a', display: 'block' }}>
+          <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)', display: 'block' }}>
             {quantity > 1 ? `Total (${quantity} units)` : 'Total price'}
           </span>
-          <b style={{ fontSize: '15px', color: 'var(--ink, #0e0e0f)' }}>
+          <b style={{ fontSize: '15px', color: 'var(--ink, var(--cx-text))' }}>
             {formatINR(totalPrice)}
           </b>
         </div>

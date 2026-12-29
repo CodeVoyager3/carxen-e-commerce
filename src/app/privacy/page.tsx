@@ -391,7 +391,7 @@ export default function PrivacyPolicyPage() {
                 </p>
 
                 <div className="legal-callout action">
-                  <Trash2 className="legal-callout-icon" style={{ color: '#16a34a' }} />
+                  <Trash2 className="legal-callout-icon" style={{ color: 'var(--cx-text-success)' }} />
                   <div className="legal-callout-content">
                     <h3 className="legal-callout-title">How to Revoke Google Permissions & Request Account Deletion</h3>
                     <div className="legal-callout-text">
@@ -483,7 +483,7 @@ export default function PrivacyPolicyPage() {
                 <div className="legal-contact-card" style={{ marginTop: '16px' }}>
                   <div>
                     <h3 style={{ fontSize: '16px', fontWeight: 700, marginBottom: '6px' }}>CarXen Privacy & Compliance Office</h3>
-                    <p style={{ fontSize: '13px', color: '#52525b', lineHeight: 1.6 }}>
+                    <p style={{ fontSize: '13px', color: 'var(--cx-text-2)', lineHeight: 1.6 }}>
                       Email: <a href="mailto:privacy@carxen.com" style={{ fontWeight: 600 }}>privacy@carxen.com</a><br />
                       Support: <a href="mailto:support@carxen.com" style={{ fontWeight: 600 }}>support@carxen.com</a><br />
                       Entity: CarXen Automotive Engineered Products<br />

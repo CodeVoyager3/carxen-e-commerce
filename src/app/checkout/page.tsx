@@ -1101,30 +1101,30 @@ export default function CheckoutPage() {
                 {/* Delivery Details Card */}
                 <div className="inf-ck-confirm-card">
                   <h4>
-                    <Truck style={{ width: 16, height: 16, color: 'var(--red, #e2231a)' }} />
+                    <Truck style={{ width: 16, height: 16, color: 'var(--red, var(--cx-text-brand))' }} />
                     Fulfillment &amp; Shipping
                   </h4>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13, color: '#5d5d64' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: 8, borderBottom: '1px solid #eeede8' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13, color: 'var(--cx-text-muted)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: 8, borderBottom: '1px solid var(--cx-border)' }}>
                       <span>Courier Partner</span>
-                      <b style={{ color: '#0e0e10' }}>{placedOrderData.carrier}</b>
+                      <b style={{ color: 'var(--cx-text)' }}>{placedOrderData.carrier}</b>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: 8, borderBottom: '1px solid #eeede8' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: 8, borderBottom: '1px solid var(--cx-border)' }}>
                       <span>Estimated Delivery</span>
-                      <b style={{ color: '#10b981' }}>{placedOrderData.estimatedDelivery}</b>
+                      <b style={{ color: 'var(--cx-text-success)' }}>{placedOrderData.estimatedDelivery}</b>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: 8, borderBottom: '1px solid #eeede8' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: 8, borderBottom: '1px solid var(--cx-border)' }}>
                       <span>Tracking Number</span>
-                      <b style={{ color: '#0e0e10', fontFamily: 'monospace' }}>{placedOrderData.trackingNumber}</b>
+                      <b style={{ color: 'var(--cx-text)', fontFamily: 'monospace' }}>{placedOrderData.trackingNumber}</b>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                       <span>Payment Status</span>
-                      <b style={{ color: '#10b981' }}>PAID &bull; {placedOrderData.paymentMethod}</b>
+                      <b style={{ color: 'var(--cx-text-success)' }}>PAID &bull; {placedOrderData.paymentMethod}</b>
                     </div>
 
-                    <div style={{ marginTop: 8, paddingTop: 10, borderTop: '1px dashed #e7e6e0' }}>
-                      <div style={{ fontWeight: 600, color: '#0e0e10', marginBottom: 2 }}>Delivery Address</div>
+                    <div style={{ marginTop: 8, paddingTop: 10, borderTop: '1px dashed var(--cx-border)' }}>
+                      <div style={{ fontWeight: 600, color: 'var(--cx-text)', marginBottom: 2 }}>Delivery Address</div>
                       <div style={{ fontSize: 12.5, lineHeight: 1.4 }}>
                         {placedOrderData.address.addressLine1}, {placedOrderData.address.city} {placedOrderData.address.postalCode}
                       </div>
@@ -1135,7 +1135,7 @@ export default function CheckoutPage() {
                 {/* Items Summary Card */}
                 <div className="inf-ck-confirm-card">
                   <h4>
-                    <Package style={{ width: 16, height: 16, color: 'var(--red, #e2231a)' }} />
+                    <Package style={{ width: 16, height: 16, color: 'var(--red, var(--cx-text-brand))' }} />
                     Order Summary
                   </h4>
 
@@ -1143,7 +1143,7 @@ export default function CheckoutPage() {
                     {placedOrderData.items.map((it) => (
                       <div key={it.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12.5 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
-                          <span style={{ fontWeight: 700, color: '#0e0e10', background: '#f4f3ef', borderRadius: 6, padding: '2px 6px', fontSize: 11 }}>
+                          <span style={{ fontWeight: 700, color: 'var(--cx-text)', background: 'var(--cx-ink-100)', borderRadius: 6, padding: '2px 6px', fontSize: 11 }}>
                             {it.qty}×
                           </span>
                           <Link
@@ -1154,7 +1154,7 @@ export default function CheckoutPage() {
                             {it.name}
                           </Link>
                         </div>
-                        <b style={{ color: '#0e0e10', whiteSpace: 'nowrap' }}>{formatINR(it.price * it.qty)}</b>
+                        <b style={{ color: 'var(--cx-text)', whiteSpace: 'nowrap' }}>{formatINR(it.price * it.qty)}</b>
                       </div>
                     ))}
                   </div>
@@ -1165,7 +1165,7 @@ export default function CheckoutPage() {
                     const taxable = Math.round((netProd / 1.18) * 100) / 100;
                     const gst = Math.round((netProd - taxable) * 100) / 100;
                     return (
-                      <div style={{ padding: '8px 0', borderTop: '1px solid #eeede8', fontSize: 12, color: '#64748b', display: 'flex', flexDirection: 'column', gap: 4 }}>
+                      <div style={{ padding: '8px 0', borderTop: '1px solid var(--cx-border)', fontSize: 12, color: 'var(--cx-text-muted)', display: 'flex', flexDirection: 'column', gap: 4 }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                           <span>Taxable Value (Base):</span>
                           <span>{formatINR(taxable)}</span>
@@ -1178,9 +1178,9 @@ export default function CheckoutPage() {
                     );
                   })()}
 
-                  <div style={{ paddingTop: 10, borderTop: '1px solid #eeede8', display: 'flex', justifyContent: 'space-between', fontSize: 15, fontWeight: 800, color: '#0e0e10' }}>
+                  <div style={{ paddingTop: 10, borderTop: '1px solid var(--cx-border)', display: 'flex', justifyContent: 'space-between', fontSize: 15, fontWeight: 800, color: 'var(--cx-text)' }}>
                     <span>Total Amount Paid</span>
-                    <span style={{ color: 'var(--red, #e2231a)' }}>{formatINR(placedOrderData.finalTotal)}</span>
+                    <span style={{ color: 'var(--red, var(--cx-text-brand))' }}>{formatINR(placedOrderData.finalTotal)}</span>
                   </div>
                 </div>
               </div>
@@ -1210,21 +1210,21 @@ export default function CheckoutPage() {
                 flexWrap: 'wrap',
                 gap: 12,
                 padding: '12px 18px',
-                background: '#faf9f6',
-                border: '1px solid #e7e6e0',
+                background: 'var(--cx-ink-50)',
+                border: '1px solid var(--cx-border)',
                 borderRadius: 12,
                 marginBottom: 24,
                 fontSize: 13,
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#3f3f46' }}>
-                <Lock style={{ width: 16, height: 16, color: 'var(--red, #e2231a)' }} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: 'var(--cx-text-2)' }}>
+                <Lock style={{ width: 16, height: 16, color: 'var(--red, var(--cx-text-brand))' }} />
                 <span>You are checking out as a guest. Sign in to link this order to your CARXEN account.</span>
               </div>
               <Link
                 href="/login?redirect=/checkout"
                 style={{
-                  color: 'var(--red, #e2231a)',
+                  color: 'var(--red, var(--cx-text-brand))',
                   fontWeight: 700,
                   fontSize: 13,
                   textDecoration: 'none',
@@ -1242,10 +1242,10 @@ export default function CheckoutPage() {
                 <CatalogState status={catalogStatus} error={catalogError} onRetry={retryCatalog} />
               ) : cartEntries.length === 0 ? (
                 <div style={{ textAlign: 'center', padding: '64px 20px' }}>
-                  <h2 style={{ fontSize: 20, fontWeight: 700, color: '#0e0e10', marginBottom: 8 }}>
+                  <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--cx-text)', marginBottom: 8 }}>
                     Your cart is empty
                   </h2>
-                  <p style={{ fontSize: 13, color: '#5d5d64', marginBottom: 20 }}>
+                  <p style={{ fontSize: 13, color: 'var(--cx-text-muted)', marginBottom: 20 }}>
                     Add a few genuine parts or accessories before checking out.
                   </p>
                   <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -1253,8 +1253,8 @@ export default function CheckoutPage() {
                       href="/shop"
                       style={{
                         display: 'inline-block',
-                        background: 'var(--red, #e2231a)',
-                        color: '#fff',
+                        background: 'var(--red, var(--cx-red-500))',
+                        color: 'var(--cx-on-dark)',
                         padding: '10px 24px',
                         borderRadius: 10,
                         fontSize: 13.5,
@@ -1269,9 +1269,9 @@ export default function CheckoutPage() {
                         href={`/order/${encodeURIComponent(orders[0].orderNumber)}`}
                         style={{
                           display: 'inline-block',
-                          background: '#ffffff',
-                          color: '#0e0e10',
-                          border: '1px solid #d4d4d8',
+                          background: 'var(--cx-surface)',
+                          color: 'var(--cx-text)',
+                          border: '1px solid var(--cx-border-strong)',
                           padding: '10px 20px',
                           borderRadius: 10,
                           fontSize: 13.5,
@@ -1292,8 +1292,8 @@ export default function CheckoutPage() {
                       /* STEP 1: SHIPPING DETAILS */
                       <div
                         style={{
-                          background: '#ffffff',
-                          border: '1px solid #e7e6e0',
+                          background: 'var(--cx-surface)',
+                          border: '1px solid var(--cx-border)',
                           borderRadius: 16,
                           padding: '24px',
                           display: 'flex',
@@ -1303,7 +1303,7 @@ export default function CheckoutPage() {
                       >
                         <div className="inf-ck-sec-header" style={{ margin: 0 }}>
                           <div className="inf-ck-sec-title">
-                            <MapPin style={{ width: 18, height: 18, color: 'var(--red, #e2231a)' }} />
+                            <MapPin style={{ width: 18, height: 18, color: 'var(--red, var(--cx-text-brand))' }} />
                             <span>1. Shipping &amp; Delivery Address</span>
                           </div>
                         </div>
@@ -1316,7 +1316,7 @@ export default function CheckoutPage() {
                                 key={addr.id}
                                 onClick={() => setSelectedAddressId(addr.id)}
                                 style={{
-                                  border: `1.5px solid ${selectedAddressId === addr.id ? 'var(--red, #e2231a)' : '#e7e6e0'}`,
+                                  border: `1.5px solid ${selectedAddressId === addr.id ? 'var(--cx-brand)' : '#e7e6e0'}`,
                                   borderRadius: 12,
                                   padding: '12px 14px',
                                   background: selectedAddressId === addr.id ? '#faf9f6' : '#ffffff',
@@ -1324,15 +1324,15 @@ export default function CheckoutPage() {
                                 }}
                               >
                                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-                                  <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--red, #e2231a)', textTransform: 'uppercase' }}>
+                                  <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--red, var(--cx-text-brand))', textTransform: 'uppercase' }}>
                                     {addr.label || 'Address'}
                                   </span>
                                   {selectedAddressId === addr.id && (
-                                    <span style={{ fontSize: 11, color: '#10b981', fontWeight: 700 }}>✓ Selected</span>
+                                    <span style={{ fontSize: 11, color: 'var(--cx-text-success)', fontWeight: 700 }}>✓ Selected</span>
                                   )}
                                 </div>
-                                <div style={{ fontSize: 13, fontWeight: 700, color: '#0e0e10' }}>{addr.name}</div>
-                                <div style={{ fontSize: 12, color: '#5d5d64', marginTop: 2, lineHeight: 1.35 }}>
+                                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--cx-text)' }}>{addr.name}</div>
+                                <div style={{ fontSize: 12, color: 'var(--cx-text-muted)', marginTop: 2, lineHeight: 1.35 }}>
                                   {addr.addressLine1}, {addr.city} {addr.postalCode}
                                 </div>
                               </div>
@@ -1342,7 +1342,7 @@ export default function CheckoutPage() {
                             <div
                               onClick={() => setSelectedAddressId('new')}
                               style={{
-                                border: `1.5px dashed ${selectedAddressId === 'new' ? 'var(--red, #e2231a)' : '#d4d4d8'}`,
+                                border: `1.5px dashed ${selectedAddressId === 'new' ? 'var(--cx-brand)' : '#d4d4d8'}`,
                                 borderRadius: 12,
                                 padding: '12px 14px',
                                 background: selectedAddressId === 'new' ? '#faf9f6' : '#ffffff',
@@ -1353,7 +1353,7 @@ export default function CheckoutPage() {
                                 gap: 8,
                                 fontSize: 13,
                                 fontWeight: 600,
-                                color: selectedAddressId === 'new' ? 'var(--red, #e2231a)' : '#71717a',
+                                color: selectedAddressId === 'new' ? 'var(--cx-brand)' : '#71717a',
                               }}
                             >
                               <Plus style={{ width: 16, height: 16 }} />
@@ -1365,7 +1365,7 @@ export default function CheckoutPage() {
                         {/* New Address Input Form */}
                         {(selectedAddressId === 'new' || addresses.length === 0) && (
                           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 4 }}>
-                            <div style={{ fontSize: 13, fontWeight: 700, color: '#0e0e10' }}>
+                            <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--cx-text)' }}>
                               Enter Recipient &amp; Delivery Details
                             </div>
                             <div className="inf-ck-form-row">
@@ -1442,25 +1442,25 @@ export default function CheckoutPage() {
                               border: `1px solid ${isEligibleForFreeStandard ? 'rgba(16, 185, 129, 0.25)' : 'rgba(226, 35, 26, 0.18)'}`,
                             }}
                           >
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, fontSize: 13, fontWeight: 700, color: isEligibleForFreeStandard ? '#065f46' : '#991b1b' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, fontSize: 13, fontWeight: 700, color: isEligibleForFreeStandard ? 'var(--cx-green-700)' : 'var(--cx-text-brand)' }}>
                               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                                <Truck style={{ width: 16, height: 16, color: isEligibleForFreeStandard ? '#10b981' : 'var(--red, #e2231a)' }} />
+                                <Truck style={{ width: 16, height: 16, color: isEligibleForFreeStandard ? 'var(--cx-text-success)' : 'var(--red, var(--cx-text-brand))' }} />
                                 {isEligibleForFreeStandard
                                   ? 'You unlocked FREE Standard Delivery!'
                                   : `Add ${formatINR(freeDeliveryThreshold - discountedProductSubtotal)} more to unlock FREE Standard Delivery!`}
                               </span>
                               {isEligibleForFreeStandard && (
-                                <span style={{ fontSize: 11, background: '#10b981', color: '#fff', padding: '2px 8px', borderRadius: 20 }}>
+                                <span style={{ fontSize: 11, background: 'var(--cx-green-500)', color: 'var(--cx-on-dark)', padding: '2px 8px', borderRadius: 20 }}>
                                   UNLOCKED
                                 </span>
                               )}
                             </div>
-                            <div style={{ width: '100%', height: 6, background: '#e2e8f0', borderRadius: 999, marginTop: 8, overflow: 'hidden' }}>
+                            <div style={{ width: '100%', height: 6, background: 'var(--cx-ink-100)', borderRadius: 999, marginTop: 8, overflow: 'hidden' }}>
                               <div
                                 style={{
                                   width: `${Math.min(100, freeDeliveryThreshold > 0 ? (discountedProductSubtotal / freeDeliveryThreshold) * 100 : 100)}%`,
                                   height: '100%',
-                                  background: isEligibleForFreeStandard ? '#10b981' : 'var(--red, #e2231a)',
+                                  background: isEligibleForFreeStandard ? 'var(--cx-green-500)' : 'var(--red, var(--cx-red-500))',
                                   borderRadius: 999,
                                   transition: 'width 0.3s ease',
                                 }}
@@ -1479,39 +1479,39 @@ export default function CheckoutPage() {
                               background: 'rgba(245, 158, 11, 0.08)',
                               border: '1px solid rgba(245, 158, 11, 0.3)',
                               fontSize: 12.5,
-                              color: '#92400e',
+                              color: 'var(--cx-text-warning)',
                               display: 'flex',
                               alignItems: 'center',
                               gap: 8,
                             }}
                           >
-                            <Package style={{ width: 16, height: 16, color: '#d97706', flexShrink: 0 }} />
+                            <Package style={{ width: 16, height: 16, color: 'var(--cx-text-warning)', flexShrink: 0 }} />
                             <span><strong>Bulky Cargo Handling:</strong> {bulkyNotice} (+{formatINR(bulkyFee)}).</span>
                           </div>
                         )}
 
                         {/* Shipping Speed Selection */}
                         <div style={{ marginTop: 8 }}>
-                          <div style={{ fontSize: 13, fontWeight: 700, color: '#0e0e10', marginBottom: 10 }}>
+                          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--cx-text)', marginBottom: 10 }}>
                             Choose Delivery Speed
                           </div>
                           <div style={{ display: 'grid', gridTemplateColumns: expressAirEnabled ? '1fr 1fr' : '1fr', gap: 12 }}>
                             <div
                               onClick={() => setShippingSpeed('std')}
                               style={{
-                                border: `1.5px solid ${shippingSpeed === 'std' || !expressAirEnabled ? 'var(--red, #e2231a)' : '#e7e6e0'}`,
+                                border: `1.5px solid ${shippingSpeed === 'std' || !expressAirEnabled ? 'var(--cx-brand)' : '#e7e6e0'}`,
                                 borderRadius: 12,
                                 padding: '14px',
                                 cursor: 'pointer',
                                 background: shippingSpeed === 'std' || !expressAirEnabled ? 'rgba(226, 35, 26, 0.04)' : '#ffffff',
                               }}
                             >
-                              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13.5, color: '#0e0e10' }}>
-                                <Truck style={{ width: 16, height: 16, color: '#10b981' }} /> Standard (3-4 Days)
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13.5, color: 'var(--cx-text)' }}>
+                                <Truck style={{ width: 16, height: 16, color: 'var(--cx-text-success)' }} /> Standard (3-4 Days)
                               </div>
-                              <div style={{ fontSize: 12, color: '#5d5d64', marginTop: 4 }}>
+                              <div style={{ fontSize: 12, color: 'var(--cx-text-muted)', marginTop: 4 }}>
                                 {isEligibleForFreeStandard ? (
-                                  <span style={{ color: '#10b981', fontWeight: 700 }}>FREE Shipping</span>
+                                  <span style={{ color: 'var(--cx-text-success)', fontWeight: 700 }}>FREE Shipping</span>
                                 ) : (
                                   formatINR(standardFee)
                                 )}
@@ -1522,17 +1522,17 @@ export default function CheckoutPage() {
                               <div
                                 onClick={() => setShippingSpeed('exp')}
                                 style={{
-                                  border: `1.5px solid ${shippingSpeed === 'exp' ? 'var(--red, #e2231a)' : '#e7e6e0'}`,
+                                  border: `1.5px solid ${shippingSpeed === 'exp' ? 'var(--cx-brand)' : '#e7e6e0'}`,
                                   borderRadius: 12,
                                   padding: '14px',
                                   cursor: 'pointer',
                                   background: shippingSpeed === 'exp' ? 'rgba(226, 35, 26, 0.04)' : '#ffffff',
                                 }}
                               >
-                                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13.5, color: '#0e0e10' }}>
-                                  <Zap style={{ width: 16, height: 16, color: 'var(--red, #e2231a)' }} /> Express Air (48h)
+                                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13.5, color: 'var(--cx-text)' }}>
+                                  <Zap style={{ width: 16, height: 16, color: 'var(--red, var(--cx-text-brand))' }} /> Express Air (48h)
                                 </div>
-                                <div style={{ fontSize: 12, color: '#5d5d64', marginTop: 4 }}>{formatINR(expressAirFee)} &bull; Priority Dispatch</div>
+                                <div style={{ fontSize: 12, color: 'var(--cx-text-muted)', marginTop: 4 }}>{formatINR(expressAirFee)} &bull; Priority Dispatch</div>
                               </div>
                             )}
                           </div>
@@ -1545,7 +1545,7 @@ export default function CheckoutPage() {
                               padding: '10px 14px',
                               background: 'rgba(226, 35, 26, 0.08)',
                               border: '1px solid rgba(226, 35, 26, 0.25)',
-                              color: 'var(--red, #e2231a)',
+                              color: 'var(--red, var(--cx-text-brand))',
                               borderRadius: 10,
                               fontSize: 12.5,
                               display: 'flex',
@@ -1579,7 +1579,7 @@ export default function CheckoutPage() {
                                 height: 38,
                                 borderRadius: 10,
                                 background: 'rgba(226, 35, 26, 0.08)',
-                                color: 'var(--red, #e2231a)',
+                                color: 'var(--red, var(--cx-text-brand))',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -1610,7 +1610,7 @@ export default function CheckoutPage() {
                         {/* Payment Selection Header */}
                         <div className="inf-ck-sec-header" style={{ margin: 0 }}>
                           <div className="inf-ck-sec-title">
-                            <CreditCard style={{ width: 18, height: 18, color: 'var(--red, #e2231a)' }} />
+                            <CreditCard style={{ width: 18, height: 18, color: 'var(--red, var(--cx-text-brand))' }} />
                             <span>2. Select Payment Method</span>
                           </div>
                         </div>
@@ -1653,14 +1653,14 @@ export default function CheckoutPage() {
                                 <span className="inf-ck-radio-circle" />
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 3, flex: 1 }}>
                                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                                    <span style={{ fontWeight: 800, fontSize: 15, color: '#09090b', letterSpacing: '-0.2px' }}>
+                                    <span style={{ fontWeight: 800, fontSize: 15, color: 'var(--cx-text)', letterSpacing: '-0.2px' }}>
                                       Razorpay Secure Gateway
                                     </span>
                                     <span className="inf-ck-badge-recommend">
-                                      <Zap size={11} style={{ fill: '#ffffff' }} /> Instant &bull; Zero Surcharge
+                                      <Zap size={11} style={{ fill: 'var(--cx-on-dark)' }} /> Instant &bull; Zero Surcharge
                                     </span>
                                   </div>
-                                  <div style={{ fontSize: 12, color: '#71717a', lineHeight: 1.4 }}>
+                                  <div style={{ fontSize: 12, color: 'var(--cx-text-muted)', lineHeight: 1.4 }}>
                                     Instant UPI (GPay, PhonePe, Paytm, QR) &bull; Credit &amp; Debit Cards &bull; NetBanking &bull; EMI
                                   </div>
                                 </div>
@@ -1674,7 +1674,7 @@ export default function CheckoutPage() {
                                   <span className="inf-ck-mini-brand-tag rupay">RuPay</span>
                                 </div>
                                 <div className="inf-ck-verified-shield">
-                                  <ShieldCheck size={18} style={{ color: '#10b981' }} />
+                                  <ShieldCheck size={18} style={{ color: 'var(--cx-text-success)' }} />
                                 </div>
                               </div>
                             </div>
@@ -1724,19 +1724,19 @@ export default function CheckoutPage() {
                                   {/* Trust Badges Strip */}
                                   <div className="inf-ck-trust-bar">
                                     <div className="inf-ck-trust-item">
-                                      <Lock size={13} style={{ color: '#10b981' }} />
+                                      <Lock size={13} style={{ color: 'var(--cx-text-success)' }} />
                                       <span>256-Bit SSL Encrypted</span>
                                     </div>
                                     <div className="inf-ck-trust-item">
-                                      <ShieldCheck size={13} style={{ color: '#10b981' }} />
+                                      <ShieldCheck size={13} style={{ color: 'var(--cx-text-success)' }} />
                                       <span>PCI-DSS Level 1</span>
                                     </div>
                                     <div className="inf-ck-trust-item">
-                                      <Sparkles size={13} style={{ color: '#f59e0b' }} />
+                                      <Sparkles size={13} style={{ color: 'var(--cx-amber-400)' }} />
                                       <span>Zero Convenience Fee</span>
                                     </div>
                                     <div className="inf-ck-trust-item">
-                                      <Zap size={13} style={{ color: '#3b82f6' }} />
+                                      <Zap size={13} style={{ color: 'var(--cx-text-info)' }} />
                                       <span>Instant Confirmation</span>
                                     </div>
                                   </div>
@@ -1757,14 +1757,14 @@ export default function CheckoutPage() {
                                 <span className="inf-ck-radio-circle" />
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 3, flex: 1 }}>
                                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                                    <span style={{ fontWeight: 800, fontSize: 15, color: '#09090b', letterSpacing: '-0.2px' }}>
+                                    <span style={{ fontWeight: 800, fontSize: 15, color: 'var(--cx-text)', letterSpacing: '-0.2px' }}>
                                       Cash on Delivery (Doorstep)
                                     </span>
                                     <span className="inf-ck-badge-available">
                                       <Check size={11} /> Available at Your Pincode
                                     </span>
                                   </div>
-                                  <div style={{ fontSize: 12, color: '#71717a', lineHeight: 1.4 }}>
+                                  <div style={{ fontSize: 12, color: 'var(--cx-text-muted)', lineHeight: 1.4 }}>
                                     Pay via physical Cash or dynamic UPI QR on delivery handover
                                   </div>
                                 </div>
@@ -1772,7 +1772,7 @@ export default function CheckoutPage() {
 
                               <div className="inf-ck-header-badges">
                                 <div className="inf-ck-cod-badge-icon">
-                                  <Banknote size={20} style={{ color: '#059669' }} />
+                                  <Banknote size={20} style={{ color: 'var(--cx-text-success)' }} />
                                 </div>
                               </div>
                             </div>
@@ -1809,7 +1809,7 @@ export default function CheckoutPage() {
 
                                   {/* Tip Box */}
                                   <div className="inf-ck-cod-tip">
-                                    <QrCode size={16} style={{ color: '#059669', flexShrink: 0, marginTop: 1 }} />
+                                    <QrCode size={16} style={{ color: 'var(--cx-text-success)', flexShrink: 0, marginTop: 1 }} />
                                     <div>
                                       <strong>Contactless Handover:</strong> You can scan the courier partner&apos;s dynamic UPI QR code with any UPI app on your phone upon arrival if you prefer not to carry physical cash.
                                     </div>
@@ -1823,24 +1823,24 @@ export default function CheckoutPage() {
                         {/* Security Guarantee Footer Bar */}
                         <div className="inf-ck-security-guarantee-bar">
                           <div className="inf-ck-security-item">
-                            <ShieldCheck size={18} style={{ color: '#10b981', flexShrink: 0 }} />
+                            <ShieldCheck size={18} style={{ color: 'var(--cx-text-success)', flexShrink: 0 }} />
                             <div>
-                              <div style={{ fontWeight: 700, fontSize: 12, color: '#09090b' }}>100% Buyer Protection</div>
-                              <div style={{ fontSize: 11, color: '#71717a' }}>Genuine CarXen products guaranteed</div>
+                              <div style={{ fontWeight: 700, fontSize: 12, color: 'var(--cx-text)' }}>100% Buyer Protection</div>
+                              <div style={{ fontSize: 11, color: 'var(--cx-text-muted)' }}>Genuine CarXen products guaranteed</div>
                             </div>
                           </div>
                           <div className="inf-ck-security-item">
-                            <Lock size={18} style={{ color: '#2563eb', flexShrink: 0 }} />
+                            <Lock size={18} style={{ color: 'var(--cx-text-info)', flexShrink: 0 }} />
                             <div>
-                              <div style={{ fontWeight: 700, fontSize: 12, color: '#09090b' }}>Bank-Grade Security</div>
-                              <div style={{ fontSize: 11, color: '#71717a' }}>RBI authorized Razorpay gateway</div>
+                              <div style={{ fontWeight: 700, fontSize: 12, color: 'var(--cx-text)' }}>Bank-Grade Security</div>
+                              <div style={{ fontSize: 11, color: 'var(--cx-text-muted)' }}>RBI authorized Razorpay gateway</div>
                             </div>
                           </div>
                           <div className="inf-ck-security-item">
-                            <Truck size={18} style={{ color: '#f59e0b', flexShrink: 0 }} />
+                            <Truck size={18} style={{ color: 'var(--cx-amber-400)', flexShrink: 0 }} />
                             <div>
-                              <div style={{ fontWeight: 700, fontSize: 12, color: '#09090b' }}>Insured Transit</div>
-                              <div style={{ fontSize: 11, color: '#71717a' }}>Instant replacement on damage</div>
+                              <div style={{ fontWeight: 700, fontSize: 12, color: 'var(--cx-text)' }}>Insured Transit</div>
+                              <div style={{ fontSize: 11, color: 'var(--cx-text-muted)' }}>Instant replacement on damage</div>
                             </div>
                           </div>
                         </div>
@@ -1863,7 +1863,7 @@ export default function CheckoutPage() {
                               padding: '12px 16px',
                               background: 'rgba(226, 35, 26, 0.08)',
                               border: '1px solid rgba(226, 35, 26, 0.25)',
-                              color: 'var(--red, #e2231a)',
+                              color: 'var(--red, var(--cx-text-brand))',
                               borderRadius: 10,
                               fontSize: 12.5,
                               display: 'flex',
@@ -1895,7 +1895,7 @@ export default function CheckoutPage() {
                             : `Place Wholesaler Order | ${formatINR(finalTotal)}`}
                         </button>
 
-                        <div style={{ textAlign: 'center', fontSize: 11.5, color: '#71717a', marginTop: -8 }}>
+                        <div style={{ textAlign: 'center', fontSize: 11.5, color: 'var(--cx-text-muted)', marginTop: -8 }}>
                           🔒 100% Cryptographically Verified &bull; Direct Carrier Tracking &bull; 6h Cancellation Relief
                         </div>
                       </div>
@@ -2007,10 +2007,10 @@ export default function CheckoutPage() {
                           style={{
                             marginTop: 10,
                             padding: '10px 14px',
-                            backgroundColor: '#fef2f2',
-                            border: '1px solid #fecaca',
+                            backgroundColor: 'var(--cx-red-50)',
+                            border: '1px solid var(--cx-red-200)',
                             borderRadius: 8,
-                            color: '#dc2626',
+                            color: 'var(--cx-text-brand)',
                             fontSize: 12,
                             fontWeight: 500,
                             display: 'flex',
@@ -2019,7 +2019,7 @@ export default function CheckoutPage() {
                             lineHeight: 1.45,
                           }}
                         >
-                          <AlertCircle size={15} style={{ flexShrink: 0, marginTop: 2, color: '#dc2626' }} />
+                          <AlertCircle size={15} style={{ flexShrink: 0, marginTop: 2, color: 'var(--cx-text-brand)' }} />
                           <span>{couponError}</span>
                         </div>
                       ) : null}
@@ -2036,7 +2036,7 @@ export default function CheckoutPage() {
                               setCouponCode('');
                               setCouponError(null);
                             }}
-                            style={{ background: 'none', border: 'none', color: '#10b981', cursor: 'pointer', fontSize: 11, fontWeight: 700 }}
+                            style={{ background: 'none', border: 'none', color: 'var(--cx-text-success)', cursor: 'pointer', fontSize: 11, fontWeight: 700 }}
                           >
                             Remove
                           </button>
@@ -2048,10 +2048,10 @@ export default function CheckoutPage() {
                           style={{
                             marginTop: 10,
                             padding: '10px 14px',
-                            backgroundColor: '#fffbeb',
-                            border: '1px solid #fde68a',
+                            backgroundColor: 'var(--cx-amber-50)',
+                            border: '1px solid var(--cx-amber-200)',
                             borderRadius: 8,
-                            color: '#b45309',
+                            color: 'var(--cx-text-warning)',
                             fontSize: 12,
                             fontWeight: 500,
                             display: 'flex',
@@ -2060,7 +2060,7 @@ export default function CheckoutPage() {
                             lineHeight: 1.45,
                           }}
                         >
-                          <AlertCircle size={15} style={{ flexShrink: 0, marginTop: 2, color: '#b45309' }} />
+                          <AlertCircle size={15} style={{ flexShrink: 0, marginTop: 2, color: 'var(--cx-text-warning)' }} />
                           <div style={{ flex: 1 }}>
                             <span>{couponValidation?.error || `Coupon "${appliedCoupon}" is no longer applicable.`}</span>
                           </div>
@@ -2071,7 +2071,7 @@ export default function CheckoutPage() {
                               setCouponCode('');
                               setCouponError(null);
                             }}
-                            style={{ background: 'none', border: 'none', color: '#b45309', cursor: 'pointer', fontSize: 11, fontWeight: 700 }}
+                            style={{ background: 'none', border: 'none', color: 'var(--cx-text-warning)', cursor: 'pointer', fontSize: 11, fontWeight: 700 }}
                           >
                             Remove
                           </button>
@@ -2081,8 +2081,8 @@ export default function CheckoutPage() {
 {/* Quick-Click Coupons: Only 2 types allowed (Created for me, or For all customers. Max 3, sorted by discount offer) */}
                       {quickClickCoupons.length > 0 && (
                         <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 7 }}>
-                          <div style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: 5 }}>
-                            <Sparkles size={12} style={{ color: '#f59e0b' }} />
+                          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: 5 }}>
+                            <Sparkles size={12} style={{ color: 'var(--cx-amber-400)' }} />
                             <span>Quick Apply Coupons:</span>
                           </div>
 
@@ -2101,12 +2101,12 @@ export default function CheckoutPage() {
                                   gap: 10,
                                   padding: '8px 12px',
                                   borderRadius: 8,
-                                  background: isApplied ? '#ecfdf5' : token.isPersonal ? '#fffbeb' : '#f8fafc',
+                                  background: isApplied ? 'var(--cx-green-50)' : token.isPersonal ? 'var(--cx-amber-50)' : 'var(--cx-ink-50)',
                                   border: isApplied
-                                    ? '1.5px solid #10b981'
+                                    ? '1.5px solid var(--cx-green-500)'
                                     : token.isPersonal
-                                    ? '1.5px dashed #f59e0b'
-                                    : '1px dashed #cbd5e1',
+                                    ? '1.5px dashed var(--cx-amber-400)'
+                                    : '1px dashed var(--cx-border-strong)',
                                   cursor: isApplied ? 'default' : 'pointer',
                                   transition: 'all 0.15s ease',
                                 }}
@@ -2117,8 +2117,8 @@ export default function CheckoutPage() {
                                       fontFamily: 'monospace',
                                       fontWeight: 800,
                                       fontSize: 12,
-                                      color: isApplied ? '#065f46' : token.isPersonal ? '#92400e' : '#0f172a',
-                                      background: isApplied ? '#d1fae5' : token.isPersonal ? '#fef3c7' : '#e2e8f0',
+                                      color: isApplied ? 'var(--cx-green-700)' : token.isPersonal ? 'var(--cx-text-warning)' : 'var(--cx-text)',
+                                      background: isApplied ? 'var(--cx-green-100)' : token.isPersonal ? 'var(--cx-amber-100)' : 'var(--cx-ink-100)',
                                       padding: '2px 7px',
                                       borderRadius: 4,
                                       letterSpacing: '0.04em',
@@ -2130,7 +2130,7 @@ export default function CheckoutPage() {
 
                                   <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                                      <span style={{ fontSize: 12, fontWeight: 700, color: '#0f172a' }}>
+                                      <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--cx-text)' }}>
                                         {token.type === 'Percentage' ? `${token.value}% OFF` : `${formatINR(token.value)} OFF`}
                                       </span>
                                       <span
@@ -2140,15 +2140,15 @@ export default function CheckoutPage() {
                                           padding: '1px 5px',
                                           borderRadius: 3,
                                           textTransform: 'uppercase',
-                                          background: token.isPersonal ? '#fef3c7' : '#f1f5f9',
-                                          color: token.isPersonal ? '#b45309' : '#64748b',
+                                          background: token.isPersonal ? 'var(--cx-amber-100)' : 'var(--cx-ink-50)',
+                                          color: token.isPersonal ? 'var(--cx-text-warning)' : 'var(--cx-text-muted)',
                                         }}
                                       >
                                         {token.isPersonal ? 'Exclusively for you' : 'For all customers'}
                                       </span>
                                     </div>
                                     {token.minimumOrder && token.minimumOrder > 0 ? (
-                                      <span style={{ fontSize: 10.5, color: '#64748b', marginTop: 1 }}>
+                                      <span style={{ fontSize: 10.5, color: 'var(--cx-text-muted)', marginTop: 1 }}>
                                         Min order {formatINR(token.minimumOrder)}
                                       </span>
                                     ) : null}
@@ -2164,8 +2164,8 @@ export default function CheckoutPage() {
                                         gap: 3,
                                         fontSize: 11,
                                         fontWeight: 700,
-                                        color: '#059669',
-                                        background: '#ecfdf5',
+                                        color: 'var(--cx-text-success)',
+                                        background: 'var(--cx-green-50)',
                                         padding: '3px 8px',
                                         borderRadius: 5,
                                       }}
@@ -2233,17 +2233,17 @@ export default function CheckoutPage() {
                         </div>
 
                         {isInterState ? (
-                          <div className="inf-ck-summary-row" style={{ fontSize: '12px', color: '#64748b' }}>
+                          <div className="inf-ck-summary-row" style={{ fontSize: '12px', color: 'var(--cx-text-muted)' }}>
                             <span>IGST (Incl.)</span>
                             <span>{formatINR(totalGstAmount)}</span>
                           </div>
                         ) : (
                           <>
-                            <div className="inf-ck-summary-row" style={{ fontSize: '12px', color: '#64748b' }}>
+                            <div className="inf-ck-summary-row" style={{ fontSize: '12px', color: 'var(--cx-text-muted)' }}>
                               <span>CGST (Incl.)</span>
                               <span>{formatINR(cgstAmount)}</span>
                             </div>
-                            <div className="inf-ck-summary-row" style={{ fontSize: '12px', color: '#64748b' }}>
+                            <div className="inf-ck-summary-row" style={{ fontSize: '12px', color: 'var(--cx-text-muted)' }}>
                               <span>SGST (Incl.)</span>
                               <span>{formatINR(sgstAmount)}</span>
                             </div>
@@ -2251,7 +2251,7 @@ export default function CheckoutPage() {
                         )}
 
                         {bulkySurcharge > 0 && (
-                          <div className="inf-ck-summary-row" style={{ fontSize: '12px', color: '#b45309' }}>
+                          <div className="inf-ck-summary-row" style={{ fontSize: '12px', color: 'var(--cx-text-warning)' }}>
                             <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                               <Package style={{ width: 13, height: 13 }} /> Bulky Item Handling Fee
                             </span>
@@ -2260,7 +2260,7 @@ export default function CheckoutPage() {
                         )}
 
                         {codFee > 0 && paymentOption === 'cod' && (
-                          <div className="inf-ck-summary-row" style={{ fontSize: '12px', color: '#64748b' }}>
+                          <div className="inf-ck-summary-row" style={{ fontSize: '12px', color: 'var(--cx-text-muted)' }}>
                             <span>COD Handling Fee</span>
                             <span>{formatINR(codFee)}</span>
                           </div>

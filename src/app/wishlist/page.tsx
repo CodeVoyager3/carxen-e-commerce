@@ -61,7 +61,7 @@ export default function WishlistPage() {
   };
 
   return (
-    <div className="in-shop" style={{ minHeight: '100vh', background: 'var(--bg, #f4f3ef)' }}>
+    <div className="in-shop" style={{ minHeight: '100vh', background: 'var(--bg, var(--cx-ink-100))' }}>
       <section className="pp on" id="v-pg" style={{ paddingTop: '28px' }}>
         <div className="wl-page-wrap" id="pgIn">
           

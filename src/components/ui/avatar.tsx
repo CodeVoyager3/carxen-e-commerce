@@ -53,7 +53,7 @@ export function Avatar({ className, src, alt, fallback, children, style, ...prop
             fontSize: '11px',
             fontWeight: 700,
             textTransform: 'uppercase',
-            color: '#5d5d64',
+            color: 'var(--cx-text-muted)',
             borderRadius: '50%',
           }}
         >

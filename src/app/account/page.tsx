@@ -756,7 +756,7 @@ function AccountContent() {
     <tbody>
       ${order.items.map((it) => `
         <tr>
-          <td><b>${it.name}</b>${it.category ? ' <span style="font-size:11px;color:#8d8d93">[' + it.category + ']</span>' : ''}</td>
+          <td><b>${it.name}</b>${it.category ? ' <span style="font-size:11px;color:#5d5d64">[' + it.category + ']</span>' : ''}</td>
           <td class="center">${it.quantity}</td>
           <td class="right">${formatINR(it.unitPrice)}</td>
           <td class="right"><b>${formatINR(it.lineSubtotal)}</b></td>
@@ -767,7 +767,7 @@ function AccountContent() {
 
   <div class="totals">
     <div class="totals-row"><span>Subtotal:</span><span>${formatINR(order.subtotal)}</span></div>
-    ${order.discountAmount > 0 ? `<div class="totals-row" style="color:#16a34a"><span>Discount:</span><span>- ${formatINR(order.discountAmount)}</span></div>` : ''}
+    ${order.discountAmount > 0 ? `<div class="totals-row" style="color:#047857"><span>Discount:</span><span>- ${formatINR(order.discountAmount)}</span></div>` : ''}
     <div class="totals-row"><span>Taxable Value (Base):</span><span>${formatINR(taxableBase)}</span></div>
     ${isDelhi ? `
       <div class="totals-row"><span>CGST (9%):</span><span>${formatINR(Math.round((totalGst / 2) * 100) / 100)}</span></div>
@@ -920,7 +920,7 @@ function AccountContent() {
   };
 
   return (
-    <div className="in-shop" style={{ minHeight: '100vh', background: 'var(--bg, #f4f3ef)' }}>
+    <div className="in-shop" style={{ minHeight: '100vh', background: 'var(--bg, var(--cx-ink-100))' }}>
       {/* Hidden File Input for Native Photo Upload */}
       <input
         type="file"
@@ -943,7 +943,7 @@ function AccountContent() {
 
           {authLoading ? (
             <div style={{ textAlign: 'center', padding: '80px 0' }}>
-              <p style={{ color: '#71717a', fontSize: '15px' }}>Loading driver profile...</p>
+              <p style={{ color: 'var(--cx-text-muted)', fontSize: '15px' }}>Loading driver profile...</p>
             </div>
           ) : !user ? (
             /* Unauthenticated State */
@@ -951,8 +951,8 @@ function AccountContent() {
               style={{
                 maxWidth: '480px',
                 margin: '50px auto',
-                background: '#ffffff',
-                border: '1px solid #e4e4e7',
+                background: 'var(--cx-surface)',
+                border: '1px solid var(--cx-border)',
                 borderRadius: '16px',
                 padding: '36px 30px',
                 textAlign: 'center',
@@ -964,21 +964,21 @@ function AccountContent() {
                   width: '52px',
                   height: '52px',
                   borderRadius: '50%',
-                  background: '#fef2f2',
-                  color: '#e2231a',
+                  background: 'var(--cx-red-50)',
+                  color: 'var(--cx-text-brand)',
                   display: 'grid',
                   placeItems: 'center',
                   fontSize: '22px',
                   margin: '0 auto 16px',
-                  border: '1px solid #fecaca',
+                  border: '1px solid var(--cx-red-200)',
                 }}
               >
                 <Lock size={22} />
               </div>
-              <h2 style={{ fontSize: '1.4rem', fontWeight: 600, marginBottom: '8px', color: '#09090b' }}>
+              <h2 style={{ fontSize: '1.4rem', fontWeight: 600, marginBottom: '8px', color: 'var(--cx-text)' }}>
                 Account Access
               </h2>
-              <p style={{ color: '#71717a', fontSize: '13.5px', lineHeight: '1.5', marginBottom: '24px' }}>
+              <p style={{ color: 'var(--cx-text-muted)', fontSize: '13.5px', lineHeight: '1.5', marginBottom: '24px' }}>
                 Sign in to view your order tracking history, customize your profile photo, and manage your delivery addresses.
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -1028,12 +1028,12 @@ function AccountContent() {
                       </div>
                       <div className="ac-user-subtext">
                         <span>
-                          <Mail size={13} style={{ color: '#71717a' }} />
+                          <Mail size={13} style={{ color: 'var(--cx-text-muted)' }} />
                           {email}
                         </span>
                         <span>•</span>
                         <span>
-                          <Phone size={13} style={{ color: '#71717a' }} />
+                          <Phone size={13} style={{ color: 'var(--cx-text-muted)' }} />
                           {phone ? (
                             <>
                               {phone}{' '}
@@ -1041,7 +1041,7 @@ function AccountContent() {
                                 type="button"
                                 onClick={openEditProfile}
                                 style={{
-                                  color: '#e2231a',
+                                  color: 'var(--cx-text-brand)',
                                   fontSize: '12px',
                                   fontWeight: 600,
                                   cursor: 'pointer',
@@ -1057,7 +1057,7 @@ function AccountContent() {
                               type="button"
                               onClick={openEditProfile}
                               style={{
-                                color: '#e2231a',
+                                color: 'var(--cx-text-brand)',
                                 fontSize: '12px',
                                 fontWeight: 600,
                                 cursor: 'pointer',
@@ -1077,19 +1077,19 @@ function AccountContent() {
                           onClick={() => fileInputRef.current?.click()}
                           style={{
                             fontSize: '12px',
-                            color: '#09090b',
+                            color: 'var(--cx-text)',
                             cursor: 'pointer',
                             fontWeight: 500,
                             padding: '3px 9px',
                             borderRadius: '5px',
-                            background: '#f4f4f5',
-                            border: '1px solid #e4e4e7',
+                            background: 'var(--cx-ink-50)',
+                            border: '1px solid var(--cx-border)',
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '4px',
                           }}
                         >
-                          <Camera size={12} color="#e2231a" />
+                          <Camera size={12} color="var(--cx-text-brand)" />
                           Upload Photo
                         </button>
                         {avatarUrl && (
@@ -1098,7 +1098,7 @@ function AccountContent() {
                             onClick={handleRemovePhoto}
                             style={{
                               fontSize: '12px',
-                              color: '#dc2626',
+                              color: 'var(--cx-text-brand)',
                               cursor: 'pointer',
                               fontWeight: 500,
                               background: 'transparent',
@@ -1125,7 +1125,7 @@ function AccountContent() {
                       type="button"
                       className="ac-btn-outline"
                       onClick={handleSignOut}
-                      style={{ height: '36px', fontSize: '13px', color: '#dc2626' }}
+                      style={{ height: '36px', fontSize: '13px', color: 'var(--cx-text-brand)' }}
                     >
                       Sign out
                     </button>
@@ -1151,9 +1151,9 @@ function AccountContent() {
                     onClick={() => { setActiveTab('orders'); setOrderFilter('ACTIVE'); }}
                     style={{ cursor: 'pointer' }}
                   >
-                    <div className="ac-stat-number" style={{ color: '#e2231a' }}>{activeOrdersCount}</div>
+                    <div className="ac-stat-number" style={{ color: 'var(--cx-text-brand)' }}>{activeOrdersCount}</div>
                     <div className="ac-stat-tag">
-                      <Truck size={12} color="#e2231a" />
+                      <Truck size={12} color="var(--cx-text-brand)" />
                       Active Shipments
                     </div>
                   </div>
@@ -1309,9 +1309,9 @@ function AccountContent() {
                           height: '36px',
                           padding: '0 12px',
                           borderRadius: '8px',
-                          border: '1px solid #d4d4d8',
+                          border: '1px solid var(--cx-border-strong)',
                           fontSize: '13px',
-                          background: '#fff',
+                          background: 'var(--cx-surface)',
                         }}
                       />
                     </div>
@@ -1322,13 +1322,13 @@ function AccountContent() {
                     <div className="ac-delivered-spotlight-bar">
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <div className="ac-delivered-icon-badge">
-                          <Check size={16} color="#ffffff" strokeWidth={3} />
+                          <Check size={16} color="var(--cx-on-dark)" strokeWidth={3} />
                         </div>
                         <div>
-                          <div style={{ fontWeight: 700, fontSize: '13.5px', color: '#14532d' }}>
+                          <div style={{ fontWeight: 700, fontSize: '13.5px', color: 'var(--cx-green-700)' }}>
                             Delivered Purchases & Reviews Center ({b2cOrders.filter((o) => o.status === 'DELIVERED').length})
                           </div>
-                          <div style={{ fontSize: '12px', color: '#166534' }}>
+                          <div style={{ fontSize: '12px', color: 'var(--cx-text-success)' }}>
                             These items have arrived safely. You can review your products, manage ratings, see full specifications, and download tax invoices.
                           </div>
                         </div>
@@ -1338,7 +1338,7 @@ function AccountContent() {
                           type="button"
                           onClick={() => setOrderFilter('DELIVERED')}
                           className="ac-btn-outline"
-                          style={{ height: '30px', fontSize: '12px', padding: '0 10px', background: '#ffffff', borderColor: '#86efac', color: '#15803d' }}
+                          style={{ height: '30px', fontSize: '12px', padding: '0 10px', background: 'var(--cx-surface)', borderColor: 'var(--cx-green-200)', color: 'var(--cx-text-success)' }}
                         >
                           View Delivered Orders Only
                         </button>
@@ -1349,18 +1349,18 @@ function AccountContent() {
                   {filteredOrders.length === 0 ? (
                     <div
                       style={{
-                        background: '#ffffff',
-                        border: '1px solid #e4e4e7',
+                        background: 'var(--cx-surface)',
+                        border: '1px solid var(--cx-border)',
                         borderRadius: '12px',
                         padding: '40px 20px',
                         textAlign: 'center',
                       }}
                     >
-                      <Package size={32} style={{ color: '#a1a1aa', margin: '0 auto 10px' }} />
-                      <p style={{ color: '#09090b', fontWeight: 600, fontSize: '15px', marginBottom: '6px' }}>
+                      <Package size={32} style={{ color: 'var(--cx-text-muted)', margin: '0 auto 10px' }} />
+                      <p style={{ color: 'var(--cx-text)', fontWeight: 600, fontSize: '15px', marginBottom: '6px' }}>
                         No orders found
                       </p>
-                      <p style={{ color: '#71717a', fontSize: '13px', marginBottom: '16px' }}>
+                      <p style={{ color: 'var(--cx-text-muted)', fontSize: '13px', marginBottom: '16px' }}>
                         {orderSearch ? 'Try adjusting your search terms.' : 'Orders you place will appear here.'}
                       </p>
                       <Link className="ac-btn-dark" href="/shop" style={{ height: '38px', fontSize: '13px' }}>
@@ -1389,8 +1389,8 @@ function AccountContent() {
                               )}
                               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                 <span className="ac-order-num">#{order.orderNumber}</span>
-                                <span style={{ color: '#a1a1aa', fontSize: '12px' }}>•</span>
-                                <span style={{ color: '#71717a', fontSize: '12.5px' }}>
+                                <span style={{ color: 'var(--cx-text-muted)', fontSize: '12px' }}>•</span>
+                                <span style={{ color: 'var(--cx-text-muted)', fontSize: '12.5px' }}>
                                   {new Date(order.placedAt).toLocaleDateString('en-IN', {
                                     day: 'numeric',
                                     month: 'short',
@@ -1398,7 +1398,7 @@ function AccountContent() {
                                   })}
                                 </span>
                               </div>
-                              <div style={{ color: '#71717a', fontSize: '12px', marginTop: '2px' }}>
+                              <div style={{ color: 'var(--cx-text-muted)', fontSize: '12px', marginTop: '2px' }}>
                                 Destination: {order.shippingAddress.addressLine1}, {order.shippingAddress.city}
                               </div>
                             </div>
@@ -1408,7 +1408,7 @@ function AccountContent() {
                                 {(isOutForDelivery || isShipped) && <span className="ac-pulse-dot" />}
                                 {ORDER_STAGE_LABELS[order.status]}
                               </span>
-                              <span style={{ fontSize: '15px', fontWeight: 700, color: '#09090b' }}>
+                              <span style={{ fontSize: '15px', fontWeight: 700, color: 'var(--cx-text)' }}>
                                 {formatINR(order.totalAmount)}
                               </span>
                             </div>
@@ -1426,7 +1426,7 @@ function AccountContent() {
                             ))}
                           </div>
                           {order.status === 'CANCELLED' && (
-                            <div style={{ marginTop: '6px', fontSize: '12px', color: '#71717a' }}>
+                            <div style={{ marginTop: '6px', fontSize: '12px', color: 'var(--cx-text-muted)' }}>
                               This order was cancelled and is no longer being fulfilled.
                             </div>
                           )}
@@ -1434,8 +1434,8 @@ function AccountContent() {
                           {/* Courier Mini Strip with Copy button */}
                           <div className="ac-courier-mini">
                             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                              <Truck size={14} color="#e2231a" />
-                              <span style={{ fontWeight: 600, color: '#09090b' }}>{order.carrier}</span>
+                              <Truck size={14} color="var(--cx-text-brand)" />
+                              <span style={{ fontWeight: 600, color: 'var(--cx-text)' }}>{order.carrier}</span>
                               {order.trackingNumber ? (
                                 <>
                                   {' · Run:'}{' '}
@@ -1458,10 +1458,10 @@ function AccountContent() {
                                   </button>
                                 </>
                               ) : (
-                                <span style={{ color: '#71717a' }}>· Awaiting dispatch</span>
+                                <span style={{ color: 'var(--cx-text-muted)' }}>· Awaiting dispatch</span>
                               )}
                               {order.estimatedDelivery && (
-                                <span style={{ color: '#71717a', marginLeft: '4px' }}>({order.estimatedDelivery})</span>
+                                <span style={{ color: 'var(--cx-text-muted)', marginLeft: '4px' }}>({order.estimatedDelivery})</span>
                               )}
                             </div>
                             <button
@@ -1475,7 +1475,7 @@ function AccountContent() {
                           </div>
 
                           {/* Items List with See Product & Review Actions */}
-                          <div style={{ borderTop: '1px solid #f4f4f5', paddingTop: '10px' }}>
+                          <div style={{ borderTop: '1px solid var(--cx-ink-50)', paddingTop: '10px' }}>
                             {order.items.map((it, idx) => {
                               const existingRev = customerReviews[it.productId];
                               return (
@@ -1483,7 +1483,7 @@ function AccountContent() {
                                   key={idx}
                                   style={{
                                     padding: '10px 0',
-                                    borderBottom: idx < order.items.length - 1 ? '1px solid #f4f4f5' : 'none',
+                                    borderBottom: idx < order.items.length - 1 ? '1px solid var(--cx-ink-50)' : 'none',
                                   }}
                                 >
                                   <div
@@ -1504,31 +1504,31 @@ function AccountContent() {
                                           width: '42px',
                                           height: '42px',
                                           borderRadius: '8px',
-                                          background: '#f4f4f5',
+                                          background: 'var(--cx-ink-50)',
                                           overflow: 'hidden',
                                           flexShrink: 0,
                                           display: 'grid',
                                           placeItems: 'center',
-                                          border: '1px solid #e4e4e7',
+                                          border: '1px solid var(--cx-border)',
                                         }}
                                       >
                                         {it.image ? (
                                           // eslint-disable-next-line @next/next/no-img-element
                                           <img src={it.image} alt={it.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                         ) : (
-                                          <CarFront size={20} style={{ color: '#71717a' }} />
+                                          <CarFront size={20} style={{ color: 'var(--cx-text-muted)' }} />
                                         )}
                                       </div>
                                       <div style={{ minWidth: 0 }}>
-                                        <div style={{ fontSize: '13px', fontWeight: 600, color: '#09090b', lineHeight: '1.3' }}>
+                                        <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--cx-text)', lineHeight: '1.3' }}>
                                           {it.name}
                                         </div>
-                                        <div style={{ fontSize: '11.5px', color: '#71717a', marginTop: '2px' }}>
+                                        <div style={{ fontSize: '11.5px', color: 'var(--cx-text-muted)', marginTop: '2px' }}>
                                           Qty: {it.quantity} · {formatINR(it.unitPrice)}
                                         </div>
                                       </div>
                                     </Link>
-                                    <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#09090b', whiteSpace: 'nowrap' }}>
+                                    <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--cx-text)', whiteSpace: 'nowrap' }}>
                                       {formatINR(it.lineSubtotal)}
                                     </div>
                                   </div>
@@ -1548,7 +1548,7 @@ function AccountContent() {
                                       {existingRev ? (
                                         <>
                                           <span className="ac-review-status-pill" title={existingRev.title}>
-                                            <Star size={11} fill="#16a34a" color="#16a34a" />
+                                            <Star size={11} fill="var(--cx-text-success)" color="var(--cx-text-success)" />
                                             <span>{existingRev.rating}/5 Rated</span>
                                           </span>
                                           <button
@@ -1581,13 +1581,13 @@ function AccountContent() {
                                             height: '28px',
                                             fontSize: '11.5px',
                                             padding: '0 10px',
-                                            borderColor: '#86efac',
-                                            color: '#15803d',
-                                            background: '#f0fdf4',
+                                            borderColor: 'var(--cx-green-200)',
+                                            color: 'var(--cx-text-success)',
+                                            background: 'var(--cx-green-50)',
                                             fontWeight: 600,
                                           }}
                                         >
-                                          <Star size={12} color="#16a34a" fill="#16a34a" />
+                                          <Star size={12} color="var(--cx-text-success)" fill="var(--cx-text-success)" />
                                           <span>Write a Review</span>
                                         </button>
                                       )}
@@ -1607,7 +1607,7 @@ function AccountContent() {
                               gap: '8px',
                               marginTop: '14px',
                               paddingTop: '12px',
-                              borderTop: '1px solid #f4f4f5',
+                              borderTop: '1px solid var(--cx-ink-50)',
                               flexWrap: 'wrap',
                             }}
                           >
@@ -1626,9 +1626,9 @@ function AccountContent() {
                                     style={{
                                       fontSize: '12px',
                                       fontWeight: 600,
-                                      color: '#dc2626',
-                                      background: '#fef2f2',
-                                      border: '1px solid #fecaca',
+                                      color: 'var(--cx-text-brand)',
+                                      background: 'var(--cx-red-50)',
+                                      border: '1px solid var(--cx-red-200)',
                                       padding: '5px 10px',
                                       borderRadius: '6px',
                                       display: 'inline-flex',
@@ -1653,9 +1653,9 @@ function AccountContent() {
                                       fontSize: '12px',
                                       fontWeight: 600,
                                       padding: '0 12px',
-                                      color: '#dc2626',
-                                      background: '#ffffff',
-                                      border: '1px solid #fca5a5',
+                                      color: 'var(--cx-text-brand)',
+                                      background: 'var(--cx-surface)',
+                                      border: '1px solid var(--cx-red-200)',
                                       borderRadius: '8px',
                                       cursor: 'pointer',
                                       display: 'inline-flex',
@@ -1685,9 +1685,9 @@ function AccountContent() {
                                        fontSize: '11.5px',
                                        fontWeight: 600,
                                        padding: '0 10px',
-                                       color: '#4b5563',
-                                       background: '#f9fafb',
-                                       border: '1px solid #e5e7eb',
+                                       color: 'var(--cx-text-2)',
+                                       background: 'var(--cx-ink-50)',
+                                       border: '1px solid var(--cx-border)',
                                        borderRadius: '8px',
                                        display: 'inline-flex',
                                        alignItems: 'center',
@@ -1754,10 +1754,10 @@ function AccountContent() {
                     }}
                   >
                     <div>
-                      <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#09090b' }}>
+                      <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--cx-text)' }}>
                         Delivery Addresses
                       </h3>
-                      <p style={{ color: '#71717a', fontSize: '13px' }}>
+                      <p style={{ color: 'var(--cx-text-muted)', fontSize: '13px' }}>
                         Manage primary delivery location and secondary workshop drop points.
                       </p>
                     </div>
@@ -1780,22 +1780,22 @@ function AccountContent() {
                   {isAddressModalOpen && (
                     <div
                       style={{
-                        background: '#ffffff',
-                        border: '1px solid #e4e4e7',
+                        background: 'var(--cx-surface)',
+                        border: '1px solid var(--cx-border)',
                         borderRadius: '14px',
                         padding: '22px',
                         marginBottom: '22px',
-                        boxShadow: '0 4px 16px rgba(15, 23, 42, 0.05)',
+                        boxShadow: '0 4px 16px rgba(14, 15, 18, 0.05)',
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-                        <h4 style={{ fontSize: '15.5px', fontWeight: 700, color: '#09090b', margin: 0 }}>
+                        <h4 style={{ fontSize: '15.5px', fontWeight: 700, color: 'var(--cx-text)', margin: 0 }}>
                           {editingAddress ? 'Edit Delivery Address' : 'Add New Delivery Address'}
                         </h4>
                         <button
                           type="button"
                           onClick={() => setIsAddressModalOpen(false)}
-                          style={{ cursor: 'pointer', color: '#71717a', background: 'transparent', border: 'none', padding: '4px' }}
+                          style={{ cursor: 'pointer', color: 'var(--cx-text-muted)', background: 'transparent', border: 'none', padding: '4px' }}
                           aria-label="Close address form"
                         >
                           <X size={18} />
@@ -1804,7 +1804,7 @@ function AccountContent() {
 
                       <form onSubmit={handleSaveAddress}>
                         <div style={{ marginBottom: '14px' }}>
-                          <label style={{ fontSize: '12px', fontWeight: 600, color: '#3f3f46', display: 'block', marginBottom: '6px' }}>
+                          <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--cx-text-2)', display: 'block', marginBottom: '6px' }}>
                             Address Type
                           </label>
                           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -1925,13 +1925,13 @@ function AccountContent() {
                               type="checkbox"
                               checked={addressForm.isPrimary}
                               onChange={(e) => setAddressForm({ ...addressForm, isPrimary: e.target.checked })}
-                              style={{ width: '16px', height: '16px', accentColor: '#e2231a' }}
+                              style={{ width: '16px', height: '16px', accentColor: 'var(--cx-red-500)' }}
                             />
-                            <span style={{ fontSize: '13px', color: '#09090b' }}>Set as default primary delivery address</span>
+                            <span style={{ fontSize: '13px', color: 'var(--cx-text)' }}>Set as default primary delivery address</span>
                           </label>
                         </div>
 
-                        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', borderTop: '1px solid #f4f4f5', paddingTop: '14px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', borderTop: '1px solid var(--cx-ink-50)', paddingTop: '14px' }}>
                           <button
                             type="button"
                             className="ac-btn-outline"
@@ -1955,27 +1955,27 @@ function AccountContent() {
                   {/* Primary Address */}
                   {primaryAddress ? (
                     <div style={{ marginBottom: '20px' }}>
-                      <div style={{ fontSize: '11px', fontWeight: 600, color: '#e2231a', textTransform: 'uppercase', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--cx-text-brand)', textTransform: 'uppercase', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <MapPin size={12} />
                         Primary Delivery Address
                       </div>
                       <div className="ac-address-box is-default">
                         <div>
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                            <span style={{ fontSize: '11px', fontWeight: 600, background: '#fef2f2', color: '#b91a12', border: '1px solid #fecaca', padding: '2px 8px', borderRadius: '4px' }}>
+                            <span style={{ fontSize: '11px', fontWeight: 600, background: 'var(--cx-red-50)', color: 'var(--cx-text-brand)', border: '1px solid var(--cx-red-200)', padding: '2px 8px', borderRadius: '4px' }}>
                               ★ {primaryAddress.label} · Default
                             </span>
-                            <span style={{ fontSize: '12px', color: '#16a34a', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                            <span style={{ fontSize: '12px', color: 'var(--cx-text-success)', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
                               <Check size={12} /> Auto-selected
                             </span>
                           </div>
-                          <div style={{ fontSize: '15px', fontWeight: 600, color: '#09090b', marginBottom: '2px' }}>
+                          <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--cx-text)', marginBottom: '2px' }}>
                             {primaryAddress.name}
                           </div>
-                          <div style={{ fontSize: '12.5px', color: '#71717a', marginBottom: '6px' }}>
+                          <div style={{ fontSize: '12.5px', color: 'var(--cx-text-muted)', marginBottom: '6px' }}>
                             📞 {primaryAddress.phone}
                           </div>
-                          <p style={{ fontSize: '13px', color: '#3f3f46', lineHeight: '1.45' }}>
+                          <p style={{ fontSize: '13px', color: 'var(--cx-text-2)', lineHeight: '1.45' }}>
                             {primaryAddress.addressLine1}
                             {primaryAddress.addressLine2 ? `, ${primaryAddress.addressLine2}` : ''}
                             {primaryAddress.landmark ? ` (${primaryAddress.landmark})` : ''}
@@ -1984,7 +1984,7 @@ function AccountContent() {
                           </p>
                         </div>
 
-                        <div style={{ marginTop: '14px', paddingTop: '10px', borderTop: '1px solid #f4f4f5' }}>
+                        <div style={{ marginTop: '14px', paddingTop: '10px', borderTop: '1px solid var(--cx-ink-50)' }}>
                           <button
                             type="button"
                             className="ac-btn-outline"
@@ -2000,19 +2000,19 @@ function AccountContent() {
                   ) : (
                     <div
                       style={{
-                        background: '#fff',
-                        border: '1px dashed #d4d4d8',
+                        background: 'var(--cx-surface)',
+                        border: '1px dashed var(--cx-border-strong)',
                         borderRadius: '12px',
                         padding: '32px 20px',
                         textAlign: 'center',
                         marginBottom: '24px',
                       }}
                     >
-                      <MapPin size={32} style={{ color: '#a1a1aa', margin: '0 auto 10px' }} />
-                      <h4 style={{ fontSize: '15px', fontWeight: 600, color: '#09090b', marginBottom: '4px' }}>
+                      <MapPin size={32} style={{ color: 'var(--cx-text-muted)', margin: '0 auto 10px' }} />
+                      <h4 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--cx-text)', marginBottom: '4px' }}>
                         No Delivery Addresses Saved
                       </h4>
-                      <p style={{ fontSize: '13px', color: '#71717a', marginBottom: '16px', maxWidth: '420px', margin: '0 auto 16px' }}>
+                      <p style={{ fontSize: '13px', color: 'var(--cx-text-muted)', marginBottom: '16px', maxWidth: '420px', margin: '0 auto 16px' }}>
                         Add your primary delivery location to ensure precision shipping on all your automotive orders.
                       </p>
                       <button
@@ -2028,22 +2028,22 @@ function AccountContent() {
 
                   {/* Secondary Addresses */}
                   <div>
-                    <div style={{ fontSize: '11px', fontWeight: 600, color: '#71717a', textTransform: 'uppercase', marginBottom: '8px' }}>
+                    <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--cx-text-muted)', textTransform: 'uppercase', marginBottom: '8px' }}>
                       Secondary Addresses ({secondaryAddresses.length})
                     </div>
 
                     {secondaryAddresses.length === 0 ? (
                       <div
                         style={{
-                          background: '#fff',
-                          border: '1px dashed #d4d4d8',
+                          background: 'var(--cx-surface)',
+                          border: '1px dashed var(--cx-border-strong)',
                           borderRadius: '12px',
                           padding: '28px',
                           textAlign: 'center',
                         }}
                       >
-                        <MapPin size={28} style={{ color: '#a1a1aa', margin: '0 auto 8px' }} />
-                        <p style={{ fontSize: '13px', color: '#71717a', marginBottom: '12px' }}>
+                        <MapPin size={28} style={{ color: 'var(--cx-text-muted)', margin: '0 auto 8px' }} />
+                        <p style={{ fontSize: '13px', color: 'var(--cx-text-muted)', marginBottom: '12px' }}>
                           No secondary addresses added yet. Add your tuning workshop or office address.
                         </p>
                         <button
@@ -2062,17 +2062,17 @@ function AccountContent() {
                           <div key={addr.id} className="ac-address-box">
                             <div>
                               <div style={{ marginBottom: '6px' }}>
-                                <span style={{ fontSize: '11px', fontWeight: 600, background: '#f4f4f5', color: '#52525b', padding: '2px 8px', borderRadius: '4px' }}>
+                                <span style={{ fontSize: '11px', fontWeight: 600, background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', padding: '2px 8px', borderRadius: '4px' }}>
                                   {addr.label}
                                 </span>
                               </div>
-                              <div style={{ fontSize: '14.5px', fontWeight: 600, color: '#09090b' }}>
+                              <div style={{ fontSize: '14.5px', fontWeight: 600, color: 'var(--cx-text)' }}>
                                 {addr.name}
                               </div>
-                              <div style={{ fontSize: '12px', color: '#71717a', marginBottom: '6px' }}>
+                              <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)', marginBottom: '6px' }}>
                                 📞 {addr.phone}
                               </div>
-                              <p style={{ fontSize: '13px', color: '#3f3f46', lineHeight: '1.45' }}>
+                              <p style={{ fontSize: '13px', color: 'var(--cx-text-2)', lineHeight: '1.45' }}>
                                 {addr.addressLine1}
                                 {addr.addressLine2 ? `, ${addr.addressLine2}` : ''}
                                 {addr.landmark ? ` (${addr.landmark})` : ''}
@@ -2088,7 +2088,7 @@ function AccountContent() {
                                 gap: '6px',
                                 marginTop: '14px',
                                 paddingTop: '10px',
-                                borderTop: '1px solid #f4f4f5',
+                                borderTop: '1px solid var(--cx-ink-50)',
                                 flexWrap: 'wrap',
                               }}
                             >
@@ -2134,8 +2134,8 @@ function AccountContent() {
                   {/* Active Vehicle & Fitment Guarantee */}
                   <div
                     style={{
-                      background: '#ffffff',
-                      border: '1px solid #e4e4e7',
+                      background: 'var(--cx-surface)',
+                      border: '1px solid var(--cx-border)',
                       borderRadius: '14px',
                       padding: '22px',
                       marginBottom: '20px',
@@ -2143,14 +2143,14 @@ function AccountContent() {
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px' }}>
                       <div>
-                        <div style={{ fontSize: '11px', fontWeight: 600, color: car ? '#16a34a' : '#71717a', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <ShieldCheck size={13} color={car ? '#16a34a' : '#71717a'} />
+                        <div style={{ fontSize: '11px', fontWeight: 600, color: car ? 'var(--cx-text-success)' : 'var(--cx-text-muted)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                          <ShieldCheck size={13} color={car ? 'var(--cx-text-success)' : 'var(--cx-text-muted)'} />
                           {car ? 'ACTIVE VEHICLE & FITMENT GUARANTEE' : 'NO VEHICLE SELECTED'}
                         </div>
-                        <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#09090b', margin: '4px 0 2px' }}>
+                        <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--cx-text)', margin: '4px 0 2px' }}>
                           {car ? `${car.y} ${car.b} ${car.m}` : 'No Vehicle Configured'}
                         </h3>
-                        <div style={{ fontSize: '13px', color: '#71717a' }}>
+                        <div style={{ fontSize: '13px', color: 'var(--cx-text-muted)' }}>
                           {car ? `Trim / Engine: ${car.f || 'Petrol'}` : 'Configure your vehicle to ensure compatible parts and unlock exact fitment.'}
                         </div>
                       </div>
@@ -2161,7 +2161,7 @@ function AccountContent() {
                             type="button"
                             className="ac-btn-outline"
                             onClick={() => clearActiveVehicle()}
-                            style={{ height: '36px', fontSize: '13px', color: '#dc2626', borderColor: '#fca5a5' }}
+                            style={{ height: '36px', fontSize: '13px', color: 'var(--cx-text-brand)', borderColor: 'var(--cx-red-200)' }}
                             title="Remove active vehicle from fitment filter"
                           >
                             <Trash2 size={14} />
@@ -2185,12 +2185,12 @@ function AccountContent() {
                   {isVehicleModalOpen && (
                     <div
                       style={{
-                        background: '#ffffff',
-                        border: '1px solid #e4e4e7',
+                        background: 'var(--cx-surface)',
+                        border: '1px solid var(--cx-border)',
                         borderRadius: '14px',
                         padding: '22px',
                         marginBottom: '22px',
-                        boxShadow: '0 4px 16px rgba(15, 23, 42, 0.05)',
+                        boxShadow: '0 4px 16px rgba(14, 15, 18, 0.05)',
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
@@ -2200,8 +2200,8 @@ function AccountContent() {
                               width: '36px',
                               height: '36px',
                               borderRadius: '10px',
-                              background: '#fef2f2',
-                              color: '#e11d48',
+                              background: 'var(--cx-red-50)',
+                              color: 'var(--cx-text-brand)',
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
@@ -2210,10 +2210,10 @@ function AccountContent() {
                             <CarFront size={18} />
                           </div>
                           <div>
-                            <h4 style={{ fontSize: '15.5px', fontWeight: 700, color: '#09090b', margin: 0 }}>
+                            <h4 style={{ fontSize: '15.5px', fontWeight: 700, color: 'var(--cx-text)', margin: 0 }}>
                               {editingVehicle ? 'Edit Vehicle' : 'Add New Vehicle'}
                             </h4>
-                            <div style={{ fontSize: '12px', color: '#71717a', marginTop: '1px' }}>
+                            <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)', marginTop: '1px' }}>
                               Indian &amp; global vehicle catalog with exact production years and fuel variants
                             </div>
                           </div>
@@ -2221,7 +2221,7 @@ function AccountContent() {
                         <button
                           type="button"
                           onClick={() => setIsVehicleModalOpen(false)}
-                          style={{ cursor: 'pointer', color: '#71717a', background: 'transparent', border: 'none', padding: '4px' }}
+                          style={{ cursor: 'pointer', color: 'var(--cx-text-muted)', background: 'transparent', border: 'none', padding: '4px' }}
                           aria-label="Close vehicle form"
                         >
                           <X size={18} />
@@ -2231,7 +2231,7 @@ function AccountContent() {
                       <form onSubmit={handleSaveVehicle}>
                         <div className="ac-form-grid" style={{ marginBottom: '14px' }}>
                           <div>
-                            <label style={{ fontSize: '12px', fontWeight: 600, color: '#3f3f46', display: 'block', marginBottom: '5px' }}>
+                            <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--cx-text-2)', display: 'block', marginBottom: '5px' }}>
                               Make / Brand *
                             </label>
                             <VehicleMakeAutocomplete
@@ -2252,7 +2252,7 @@ function AccountContent() {
                           </div>
 
                           <div>
-                            <label style={{ fontSize: '12px', fontWeight: 600, color: '#3f3f46', display: 'block', marginBottom: '5px' }}>
+                            <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--cx-text-2)', display: 'block', marginBottom: '5px' }}>
                               Model &amp; Generation *
                             </label>
                             <VehicleModelAutocomplete
@@ -2297,7 +2297,7 @@ function AccountContent() {
 
                         <div className="ac-form-grid" style={{ marginBottom: '16px' }}>
                           <div>
-                            <label style={{ fontSize: '12px', fontWeight: 600, color: '#3f3f46', display: 'block', marginBottom: '5px' }}>
+                            <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--cx-text-2)', display: 'block', marginBottom: '5px' }}>
                               Model Year *
                             </label>
                             <select
@@ -2315,7 +2315,7 @@ function AccountContent() {
                           </div>
 
                           <div>
-                            <label style={{ fontSize: '12px', fontWeight: 600, color: '#3f3f46', display: 'block', marginBottom: '5px' }}>
+                            <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--cx-text-2)', display: 'block', marginBottom: '5px' }}>
                               Fuel / Engine
                             </label>
                             <select
@@ -2341,7 +2341,7 @@ function AccountContent() {
                             alignItems: 'center',
                             gap: '8px',
                             fontSize: '13px',
-                            color: '#3f3f46',
+                            color: 'var(--cx-text-2)',
                             cursor: 'pointer',
                             marginBottom: '18px',
                           }}
@@ -2350,7 +2350,7 @@ function AccountContent() {
                             type="checkbox"
                             checked={vehicleForm.isDefault}
                             onChange={(e) => setVehicleForm({ ...vehicleForm, isDefault: e.target.checked })}
-                            style={{ width: '16px', height: '16px', accentColor: '#e11d48' }}
+                            style={{ width: '16px', height: '16px', accentColor: 'var(--cx-red-500)' }}
                           />
                           Set as active vehicle for part fitment guarantee
                         </label>
@@ -2379,27 +2379,27 @@ function AccountContent() {
                   {/* My Garage Vehicles Grid */}
                   <div
                     style={{
-                      background: '#ffffff',
-                      border: '1px solid #e4e4e7',
+                      background: 'var(--cx-surface)',
+                      border: '1px solid var(--cx-border)',
                       borderRadius: '14px',
                       padding: '20px',
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
                       <div>
-                        <div style={{ fontSize: '14.5px', fontWeight: 700, color: '#09090b' }}>
+                        <div style={{ fontSize: '14.5px', fontWeight: 700, color: 'var(--cx-text)' }}>
                           Quick Switch Vehicle ({garageVehicles.length})
                         </div>
-                        <div style={{ fontSize: '12px', color: '#71717a' }}>
+                        <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)' }}>
                           Click any vehicle to switch or edit its details. All changes are saved to your customer profile.
                         </div>
                       </div>
                     </div>
 
                     {garageVehicles.length === 0 ? (
-                      <div style={{ textAlign: 'center', padding: '36px 16px', color: '#71717a' }}>
+                      <div style={{ textAlign: 'center', padding: '36px 16px', color: 'var(--cx-text-muted)' }}>
                         <CarFront size={36} style={{ margin: '0 auto 10px', opacity: 0.4 }} />
-                        <div style={{ fontSize: '14px', fontWeight: 600, color: '#09090b', marginBottom: '4px' }}>
+                        <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--cx-text)', marginBottom: '4px' }}>
                           No vehicles saved in your garage
                         </div>
                         <p style={{ fontSize: '12.5px', margin: '0' }}>
@@ -2447,7 +2447,7 @@ function AccountContent() {
                                   Select
                                 </button>
                               ) : (
-                                <span style={{ fontSize: '11px', color: '#16a34a', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                                <span style={{ fontSize: '11px', color: 'var(--cx-text-success)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
                                   <Check size={12} /> In Use
                                 </span>
                               )}
@@ -2487,10 +2487,10 @@ function AccountContent() {
                         <div className="ac-add-vehicle-icon">
                           <Plus size={18} />
                         </div>
-                        <b style={{ fontSize: '13px', color: '#09090b', display: 'block', marginBottom: '2px' }}>
+                        <b style={{ fontSize: '13px', color: 'var(--cx-text)', display: 'block', marginBottom: '2px' }}>
                           Add New Vehicle
                         </b>
-                        <small style={{ color: '#71717a', fontSize: '11px' }}>
+                        <small style={{ color: 'var(--cx-text-muted)', fontSize: '11px' }}>
                           Register another car
                         </small>
                       </button>
@@ -2614,16 +2614,16 @@ function AccountContent() {
                   {/* Password Form */}
                   <div
                     style={{
-                      background: '#fff',
-                      border: '1px solid #e4e4e7',
+                      background: 'var(--cx-surface)',
+                      border: '1px solid var(--cx-border)',
                       borderRadius: '14px',
                       padding: '20px',
                     }}
                   >
-                    <h3 style={{ fontSize: '15px', fontWeight: 600, marginBottom: '4px', color: '#09090b' }}>
+                    <h3 style={{ fontSize: '15px', fontWeight: 600, marginBottom: '4px', color: 'var(--cx-text)' }}>
                       Change Password
                     </h3>
-                    <p style={{ color: '#71717a', fontSize: '13px', marginBottom: '14px' }}>
+                    <p style={{ color: 'var(--cx-text-muted)', fontSize: '13px', marginBottom: '14px' }}>
                       Update your account security password.
                     </p>
 
@@ -2695,11 +2695,11 @@ function AccountContent() {
         <div className="ac-dialog-overlay" onClick={() => setIsProfileModalOpen(false)}>
           <div className="ac-dialog-card" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-              <h3 style={{ fontSize: '17px', fontWeight: 600, color: '#09090b' }}>Edit Profile</h3>
+              <h3 style={{ fontSize: '17px', fontWeight: 600, color: 'var(--cx-text)' }}>Edit Profile</h3>
               <button
                 type="button"
                 onClick={() => setIsProfileModalOpen(false)}
-                style={{ fontSize: '18px', cursor: 'pointer', color: '#71717a', background: 'transparent', border: 'none' }}
+                style={{ fontSize: '18px', cursor: 'pointer', color: 'var(--cx-text-muted)', background: 'transparent', border: 'none' }}
               >
                 <X size={18} />
               </button>
@@ -2733,7 +2733,7 @@ function AccountContent() {
                   type="email"
                   value={email}
                   disabled
-                  style={{ opacity: 0.6, cursor: 'not-allowed', background: '#f4f4f5' }}
+                  style={{ opacity: 0.6, cursor: 'not-allowed', background: 'var(--cx-ink-50)' }}
                 />
               </div>
 
@@ -2769,47 +2769,47 @@ function AccountContent() {
           <div className="ac-dialog-card" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
               <div>
-                <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#09090b', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <Truck size={17} color="#e2231a" />
+                <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--cx-text)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <Truck size={17} color="var(--cx-text-brand)" />
                   Tracking Details
                 </h3>
-                <span style={{ fontSize: '12px', color: '#71717a' }}>
+                <span style={{ fontSize: '12px', color: 'var(--cx-text-muted)' }}>
                   #{trackingModalOrder.orderNumber} · {trackingModalOrder.carrier}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setTrackingModalOrder(null)}
-                style={{ fontSize: '18px', cursor: 'pointer', color: '#71717a', background: 'transparent', border: 'none' }}
+                style={{ fontSize: '18px', cursor: 'pointer', color: 'var(--cx-text-muted)', background: 'transparent', border: 'none' }}
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '8px', padding: '12px', marginBottom: '16px' }}>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: '#b91a12', display: 'flex', alignItems: 'center', gap: '5px' }}>
+            <div style={{ background: 'var(--cx-red-50)', border: '1px solid var(--cx-red-200)', borderRadius: '8px', padding: '12px', marginBottom: '16px' }}>
+              <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--cx-text-brand)', display: 'flex', alignItems: 'center', gap: '5px' }}>
                 <span className="ac-pulse-dot" />
                 {trackingModalOrder.statusMessage || 'In Transit'}
               </div>
               {trackingModalOrder.estimatedDelivery && (
-                <div style={{ fontSize: '12px', color: '#71717a', marginTop: '2px' }}>
+                <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)', marginTop: '2px' }}>
                   Estimated Delivery: {trackingModalOrder.estimatedDelivery}
                 </div>
               )}
             </div>
 
-            <div style={{ borderLeft: '2px solid #e2231a', paddingLeft: '14px', marginLeft: '6px' }}>
+            <div style={{ borderLeft: '2px solid var(--cx-red-500)', paddingLeft: '14px', marginLeft: '6px' }}>
               {(trackingModalOrder.events ?? []).length > 0 ? (
                 (trackingModalOrder.events ?? []).map((event, idx) => (
                   <div
                     key={`${event.type}-${idx}`}
                     style={{ marginBottom: idx === (trackingModalOrder.events ?? []).length - 1 ? 0 : '14px' }}
                   >
-                    <div style={{ fontWeight: 600, fontSize: '13px', color: '#09090b', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <div style={{ fontWeight: 600, fontSize: '13px', color: 'var(--cx-text)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       {idx === 0 && <span className="ac-pulse-dot" />}
                       {ORDER_EVENT_LABELS[event.type] || event.type.replace(/_/g, ' ').toLowerCase()}
                     </div>
-                    <div style={{ fontSize: '11.5px', color: '#71717a' }}>
+                    <div style={{ fontSize: '11.5px', color: 'var(--cx-text-muted)' }}>
                       {new Date(event.at).toLocaleString('en-IN', {
                         day: 'numeric',
                         month: 'short',
@@ -2822,8 +2822,8 @@ function AccountContent() {
                 ))
               ) : trackingModalOrder.status === 'CANCELLED' ? (
                 <div>
-                  <div style={{ fontWeight: 600, fontSize: '13px', color: '#09090b' }}>Order cancelled</div>
-                  <div style={{ fontSize: '11.5px', color: '#71717a' }}>
+                  <div style={{ fontWeight: 600, fontSize: '13px', color: 'var(--cx-text)' }}>Order cancelled</div>
+                  <div style={{ fontSize: '11.5px', color: 'var(--cx-text-muted)' }}>
                     Placed on{' '}
                     {new Date(trackingModalOrder.placedAt).toLocaleDateString('en-IN', {
                       day: 'numeric',
@@ -2842,22 +2842,22 @@ function AccountContent() {
                         style={{
                           fontWeight: 600,
                           fontSize: '13px',
-                          color: reached ? '#09090b' : '#a1a1aa',
+                          color: reached ? 'var(--cx-text)' : 'var(--cx-text-muted)',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '6px',
                         }}
                       >
-                        {reached && <Check size={13} strokeWidth={3} color="#16a34a" />}
+                        {reached && <Check size={13} strokeWidth={3} color="var(--cx-text-success)" />}
                         {ORDER_STAGE_LABELS[stage]}
                         {isCurrent && (
-                          <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#b91a12', textTransform: 'uppercase' }}>
+                          <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--cx-text-brand)', textTransform: 'uppercase' }}>
                             Current
                           </span>
                         )}
                       </div>
                       {idx === 0 && reached && (
-                        <div style={{ fontSize: '11.5px', color: '#71717a' }}>
+                        <div style={{ fontSize: '11.5px', color: 'var(--cx-text-muted)' }}>
                           {new Date(trackingModalOrder.placedAt).toLocaleString('en-IN', {
                             day: 'numeric',
                             month: 'short',
@@ -2897,22 +2897,22 @@ function AccountContent() {
             onClick={(e) => e.stopPropagation()}
             style={{ maxWidth: '600px', padding: '28px' }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #e4e4e7', paddingBottom: '14px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid var(--cx-border)', paddingBottom: '14px' }}>
               <div>
                 <img src="/logo.png" alt="CARXEN" style={{ height: '34px', width: 'auto', display: 'block', marginBottom: '6px' }} />
-                <div style={{ fontSize: '11px', color: '#71717a', lineHeight: '1.4' }}>
+                <div style={{ fontSize: '11px', color: 'var(--cx-text-muted)', lineHeight: '1.4' }}>
                   GSTIN: 07AABCC8920D1ZE<br />
                   939/2, Tilak Gali, Kashmere Gate, Delhi - 110006
                 </div>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '11px', fontWeight: 600, color: '#e2231a', textTransform: 'uppercase' }}>
+                <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--cx-text-brand)', textTransform: 'uppercase' }}>
                   TAX INVOICE
                 </div>
                 <div style={{ fontSize: '13.5px', fontWeight: 600 }}>
                   INV-{invoiceModalOrder.orderNumber}
                 </div>
-                <div style={{ fontSize: '11.5px', color: '#71717a' }}>
+                <div style={{ fontSize: '11.5px', color: 'var(--cx-text-muted)' }}>
                   Date: {new Date(invoiceModalOrder.placedAt).toLocaleDateString('en-IN')}
                 </div>
               </div>
@@ -2920,21 +2920,21 @@ function AccountContent() {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', margin: '14px 0', fontSize: '12.5px' }}>
               <div>
-                <b style={{ color: '#09090b' }}>Deliver To:</b>
-                <div style={{ color: '#3f3f46' }}>{invoiceModalOrder.shippingAddress.name}</div>
-                <div style={{ color: '#71717a' }}>{invoiceModalOrder.shippingAddress.addressLine1}</div>
-                <div style={{ color: '#71717a' }}>{invoiceModalOrder.shippingAddress.city} {invoiceModalOrder.shippingAddress.postalCode}</div>
+                <b style={{ color: 'var(--cx-text)' }}>Deliver To:</b>
+                <div style={{ color: 'var(--cx-text-2)' }}>{invoiceModalOrder.shippingAddress.name}</div>
+                <div style={{ color: 'var(--cx-text-muted)' }}>{invoiceModalOrder.shippingAddress.addressLine1}</div>
+                <div style={{ color: 'var(--cx-text-muted)' }}>{invoiceModalOrder.shippingAddress.city} {invoiceModalOrder.shippingAddress.postalCode}</div>
               </div>
               <div>
-                <b style={{ color: '#09090b' }}>Payment Details:</b>
-                <div style={{ color: '#3f3f46' }}>Method: {invoiceModalOrder.paymentMethod}</div>
-                <div style={{ color: '#71717a' }}>Status: {invoiceModalOrder.paymentStatus}</div>
+                <b style={{ color: 'var(--cx-text)' }}>Payment Details:</b>
+                <div style={{ color: 'var(--cx-text-2)' }}>Method: {invoiceModalOrder.paymentMethod}</div>
+                <div style={{ color: 'var(--cx-text-muted)' }}>Status: {invoiceModalOrder.paymentStatus}</div>
               </div>
             </div>
 
             <table style={{ width: '100%', borderCollapse: 'collapse', margin: '12px 0', fontSize: '12.5px' }}>
               <thead>
-                <tr style={{ background: '#f4f4f5', borderBottom: '1px solid #e4e4e7' }}>
+                <tr style={{ background: 'var(--cx-ink-50)', borderBottom: '1px solid var(--cx-border)' }}>
                   <th style={{ textAlign: 'left', padding: '6px 8px' }}>Item</th>
                   <th style={{ textAlign: 'center', padding: '6px' }}>Qty</th>
                   <th style={{ textAlign: 'right', padding: '6px 8px' }}>Price</th>
@@ -2943,7 +2943,7 @@ function AccountContent() {
               </thead>
               <tbody>
                 {invoiceModalOrder.items.map((it, i) => (
-                  <tr key={i} style={{ borderBottom: '1px solid #f4f4f5' }}>
+                  <tr key={i} style={{ borderBottom: '1px solid var(--cx-ink-50)' }}>
                     <td style={{ padding: '6px 8px' }}>{it.name}</td>
                     <td style={{ textAlign: 'center', padding: '6px' }}>{it.quantity}</td>
                     <td style={{ textAlign: 'right', padding: '6px 8px' }}>{formatINR(it.unitPrice)}</td>
@@ -2956,11 +2956,11 @@ function AccountContent() {
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '10px' }}>
               <div style={{ width: '240px', fontSize: '12.5px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0' }}>
-                  <span style={{ color: '#71717a' }}>Subtotal:</span>
+                  <span style={{ color: 'var(--cx-text-muted)' }}>Subtotal:</span>
                   <span>{formatINR(invoiceModalOrder.subtotal)}</span>
                 </div>
                 {invoiceModalOrder.discountAmount > 0 && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0', color: '#16a34a' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0', color: 'var(--cx-text-success)' }}>
                     <span>Discount:</span>
                     <span>- {formatINR(invoiceModalOrder.discountAmount)}</span>
                   </div>
@@ -2971,25 +2971,25 @@ function AccountContent() {
                   const gst = Math.round((net - taxable) * 100) / 100;
                   return (
                     <>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0', color: '#71717a' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0', color: 'var(--cx-text-muted)' }}>
                         <span>Taxable Value:</span>
                         <span>{formatINR(taxable)}</span>
                       </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0', color: '#71717a' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0', color: 'var(--cx-text-muted)' }}>
                         <span>GST (18% Incl.):</span>
                         <span>{formatINR(gst)}</span>
                       </div>
                     </>
                   );
                 })()}
-                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderTop: '1px solid #e4e4e7', fontWeight: 700, fontSize: '14px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderTop: '1px solid var(--cx-border)', fontWeight: 700, fontSize: '14px' }}>
                   <span>Total:</span>
                   <span>{formatINR(invoiceModalOrder.totalAmount)}</span>
                 </div>
               </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '18px', paddingTop: '12px', borderTop: '1px solid #f4f4f5', flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '18px', paddingTop: '12px', borderTop: '1px solid var(--cx-ink-50)', flexWrap: 'wrap', gap: '8px' }}>
               <div style={{ display: 'flex', gap: '8px' }}>
                 <button
                   type="button"
@@ -3033,42 +3033,42 @@ function AccountContent() {
             onClick={(e) => e.stopPropagation()}
             style={{ maxWidth: '480px', padding: '24px' }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid #f4f4f5', paddingBottom: '12px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid var(--cx-ink-50)', paddingBottom: '12px' }}>
               <div>
-                <h3 style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: '#09090b' }}>
+                <h3 style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: 'var(--cx-text)' }}>
                   {reviewModalData.existingReview ? 'Edit Your Review' : 'Write a Product Review'}
                 </h3>
-                <p style={{ margin: '3px 0 0', fontSize: '12px', color: '#71717a' }}>
-                  Order #{reviewModalData.orderNumber} · <span style={{ color: '#16a34a', fontWeight: 600 }}>✓ Verified Purchase</span>
+                <p style={{ margin: '3px 0 0', fontSize: '12px', color: 'var(--cx-text-muted)' }}>
+                  Order #{reviewModalData.orderNumber} · <span style={{ color: 'var(--cx-text-success)', fontWeight: 600 }}>✓ Verified Purchase</span>
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setReviewModalData(null)}
-                style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: '4px', color: '#71717a' }}
+                style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: '4px', color: 'var(--cx-text-muted)' }}
                 aria-label="Close"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', background: '#fafaf8', borderRadius: '10px', border: '1px solid #e4e4e7', marginBottom: '16px' }}>
-              <div style={{ width: '42px', height: '42px', borderRadius: '6px', background: '#fff', overflow: 'hidden', flexShrink: 0, display: 'grid', placeItems: 'center', border: '1px solid #e4e4e7' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', background: 'var(--cx-ink-50)', borderRadius: '10px', border: '1px solid var(--cx-border)', marginBottom: '16px' }}>
+              <div style={{ width: '42px', height: '42px', borderRadius: '6px', background: 'var(--cx-surface)', overflow: 'hidden', flexShrink: 0, display: 'grid', placeItems: 'center', border: '1px solid var(--cx-border)' }}>
                 {reviewModalData.productImage ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={reviewModalData.productImage} alt={reviewModalData.productName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 ) : (
-                  <CarFront size={20} color="#71717a" />
+                  <CarFront size={20} color="var(--cx-text-muted)" />
                 )}
               </div>
               <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontSize: '13px', fontWeight: 600, color: '#09090b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--cx-text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {reviewModalData.productName}
                 </div>
                 <Link
                   href={getProductPath(reviewModalData.productId, reviewModalData.productName)}
                   target="_blank"
-                  style={{ fontSize: '11.5px', color: '#e2231a', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}
+                  style={{ fontSize: '11.5px', color: 'var(--cx-text-brand)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}
                 >
                   <span>See product details</span>
                   <ExternalLink size={11} />
@@ -3078,7 +3078,7 @@ function AccountContent() {
 
             <form onSubmit={handleSubmitCustomerReview}>
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#3f3f46', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--cx-text-2)', marginBottom: '6px' }}>
                   Overall Rating:
                 </label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -3092,13 +3092,13 @@ function AccountContent() {
                         onMouseEnter={() => setHoverReviewRating(star)}
                         onMouseLeave={() => setHoverReviewRating(0)}
                         onClick={() => setReviewRating(star)}
-                        style={{ color: isFilled ? '#f5a623' : '#d4d4d8' }}
+                        style={{ color: isFilled ? 'var(--cx-amber-400)' : 'var(--cx-ink-200)' }}
                       >
                         ★
                       </button>
                     );
                   })}
-                  <span style={{ fontSize: '12.5px', fontWeight: 600, color: '#f5a623', marginLeft: '6px' }}>
+                  <span style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--cx-amber-400)', marginLeft: '6px' }}>
                     {reviewRating} of 5 Stars
                   </span>
                 </div>
@@ -3127,7 +3127,7 @@ function AccountContent() {
                     width: '100%',
                     padding: '10px 12px',
                     borderRadius: '8px',
-                    border: '1px solid #d4d4d8',
+                    border: '1px solid var(--cx-border-strong)',
                     fontSize: '13px',
                     outline: 'none',
                     resize: 'vertical',
@@ -3148,7 +3148,7 @@ function AccountContent() {
                 <button
                   type="submit"
                   className="ac-btn-dark"
-                  style={{ height: '36px', fontSize: '13px', background: '#0e0e0f' }}
+                  style={{ height: '36px', fontSize: '13px', background: 'var(--cx-ink-950)' }}
                 >
                   {reviewModalData.existingReview ? 'Update Review' : 'Publish Verified Review'}
                 </button>
@@ -3175,13 +3175,13 @@ function AccountContent() {
         >
           <div
             style={{
-              background: '#ffffff',
+              background: 'var(--cx-surface)',
               borderRadius: '16px',
               padding: '24px',
               maxWidth: '440px',
               width: '100%',
               boxShadow: '0 20px 40px rgba(0, 0, 0, 0.2)',
-              border: '1px solid #fecaca',
+              border: '1px solid var(--cx-red-200)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', marginBottom: '16px' }}>
@@ -3190,8 +3190,8 @@ function AccountContent() {
                   width: '42px',
                   height: '42px',
                   borderRadius: '50%',
-                  background: '#fee2e2',
-                  color: '#dc2626',
+                  background: 'var(--cx-red-100)',
+                  color: 'var(--cx-text-brand)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -3201,10 +3201,10 @@ function AccountContent() {
                 <AlertTriangle size={22} />
               </div>
               <div>
-                <h3 style={{ fontSize: '17px', fontWeight: 800, color: '#09090b', margin: '0 0 4px 0' }}>
+                <h3 style={{ fontSize: '17px', fontWeight: 800, color: 'var(--cx-text)', margin: '0 0 4px 0' }}>
                   Cancel Order #{cancelModalOrder.orderNumber}?
                 </h3>
-                <p style={{ fontSize: '12.5px', color: '#64748b', margin: 0, lineHeight: 1.4 }}>
+                <p style={{ fontSize: '12.5px', color: 'var(--cx-text-muted)', margin: 0, lineHeight: 1.4 }}>
                   You are within the 6-hour self-service cancellation window. Are you sure you want to cancel this order?
                 </p>
               </div>
@@ -3212,8 +3212,8 @@ function AccountContent() {
 
             <div
               style={{
-                background: '#f8fafc',
-                border: '1px solid #e2e8f0',
+                background: 'var(--cx-ink-50)',
+                border: '1px solid var(--cx-border)',
                 borderRadius: '10px',
                 padding: '12px 14px',
                 fontSize: '12.5px',
@@ -3221,16 +3221,16 @@ function AccountContent() {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                <span style={{ color: '#64748b' }}>Order Total:</span>
+                <span style={{ color: 'var(--cx-text-muted)' }}>Order Total:</span>
                 <strong>{formatINR(cancelModalOrder.totalAmount)}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                <span style={{ color: '#64748b' }}>Items in Order:</span>
+                <span style={{ color: 'var(--cx-text-muted)' }}>Items in Order:</span>
                 <strong>{cancelModalOrder.items.length} item{cancelModalOrder.items.length === 1 ? '' : 's'}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#64748b' }}>Destination:</span>
-                <span style={{ textAlign: 'right', maxWidth: '60%', color: '#09090b', fontWeight: 500 }}>
+                <span style={{ color: 'var(--cx-text-muted)' }}>Destination:</span>
+                <span style={{ textAlign: 'right', maxWidth: '60%', color: 'var(--cx-text)', fontWeight: 500 }}>
                   {cancelModalOrder.shippingAddress.city}, {cancelModalOrder.shippingAddress.postalCode}
                 </span>
               </div>
@@ -3242,8 +3242,8 @@ function AccountContent() {
                 disabled={isCancelling}
                 onClick={() => setCancelModalOrder(null)}
                 style={{
-                  background: '#f1f5f9',
-                  color: '#475569',
+                  background: 'var(--cx-ink-50)',
+                  color: 'var(--cx-text-2)',
                   border: 'none',
                   borderRadius: '8px',
                   padding: '9px 16px',
@@ -3264,8 +3264,8 @@ function AccountContent() {
                   setCancelModalOrder(null);
                 }}
                 style={{
-                  background: '#dc2626',
-                  color: '#ffffff',
+                  background: 'var(--cx-red-500)',
+                  color: 'var(--cx-on-dark)',
                   border: 'none',
                   borderRadius: '8px',
                   padding: '9px 18px',
@@ -3299,7 +3299,7 @@ export default function AccountPage() {
             alignItems: 'center',
             justifyContent: 'center',
             fontSize: '14px',
-            color: '#71717a',
+            color: 'var(--cx-text-muted)',
           }}
         >
           Loading Garage &amp; Account...

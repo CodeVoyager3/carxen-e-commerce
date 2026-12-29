@@ -278,7 +278,7 @@ export default function B2BWholesalePage() {
             <span className="b2b-dot pulse" />
             <span>VERIFYING ACCOUNT</span>
           </div>
-          <p style={{ color: 'var(--steel, #71717a)', fontSize: 14 }}>
+          <p style={{ color: 'var(--cx-text-2)', fontSize: 14 }}>
             Checking wholesale partner authentication...
           </p>
         </div>
@@ -390,10 +390,10 @@ export default function B2BWholesalePage() {
           <div style={{ marginTop: 32 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
               <div>
-                <h3 style={{ fontSize: 16, fontWeight: 700, margin: 0, color: '#0e0e0f' }}>
+                <h3 style={{ fontSize: 16, fontWeight: 700, margin: 0, color: 'var(--cx-text)' }}>
                   🏷️ Your Assigned Wholesale Discounts & Coupons
                 </h3>
-                <p style={{ fontSize: 12, color: '#71717a', margin: '2px 0 0' }}>
+                <p style={{ fontSize: 12, color: 'var(--cx-text-muted)', margin: '2px 0 0' }}>
                   Exclusive dealer codes assigned to {b2bProfile?.businessName || 'your dealership'} by the factory desk.
                 </p>
               </div>
@@ -404,8 +404,8 @@ export default function B2BWholesalePage() {
                 <div
                   key={c.code}
                   style={{
-                    background: '#ffffff',
-                    border: '1px dashed #f59e0b',
+                    background: 'var(--cx-surface)',
+                    border: '1px dashed var(--cx-amber-400)',
                     borderRadius: 14,
                     padding: '18px',
                     display: 'flex',
@@ -417,22 +417,22 @@ export default function B2BWholesalePage() {
                 >
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontFamily: 'monospace', fontWeight: 800, fontSize: 14, color: '#b45309', background: '#fef3c7', padding: '3px 8px', borderRadius: 6 }}>
+                      <span style={{ fontFamily: 'monospace', fontWeight: 800, fontSize: 14, color: 'var(--cx-text-warning)', background: 'var(--cx-amber-100)', padding: '3px 8px', borderRadius: 6 }}>
                         {c.code}
                       </span>
-                      <span style={{ fontSize: 12, fontWeight: 700, color: '#059669' }}>
+                      <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--cx-text-success)' }}>
                         {c.type === 'Percentage' ? `${c.value}% OFF` : `₹${c.value.toLocaleString('en-IN')} OFF`}
                       </span>
                     </div>
-                    <p style={{ fontSize: 13, fontWeight: 700, margin: '10px 0 3px', color: '#18181b' }}>
+                    <p style={{ fontSize: 13, fontWeight: 700, margin: '10px 0 3px', color: 'var(--cx-text)' }}>
                       {c.name}
                     </p>
-                    <p style={{ fontSize: 11.5, margin: 0, color: '#71717a', lineHeight: 1.4 }}>
+                    <p style={{ fontSize: 11.5, margin: 0, color: 'var(--cx-text-muted)', lineHeight: 1.4 }}>
                       {c.description || (c.minimumOrder ? `Valid on wholesale orders above ₹${c.minimumOrder.toLocaleString('en-IN')}` : 'Valid on wholesale orders')}
                     </p>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8, paddingTop: 10, borderTop: '1px solid #f4f4f5' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8, paddingTop: 10, borderTop: '1px solid var(--cx-ink-50)' }}>
                     <button
                       type="button"
                       onClick={() => handleCopyCode(c.code)}
@@ -441,8 +441,8 @@ export default function B2BWholesalePage() {
                         fontWeight: 600,
                         padding: '6px 12px',
                         borderRadius: 8,
-                        border: '1px solid #d4d4d8',
-                        background: '#ffffff',
+                        border: '1px solid var(--cx-border-strong)',
+                        background: 'var(--cx-surface)',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -451,8 +451,8 @@ export default function B2BWholesalePage() {
                     >
                       {copiedCoupon === c.code ? (
                         <>
-                          <Check size={13} style={{ color: '#059669' }} />
-                          <span style={{ color: '#059669' }}>Copied!</span>
+                          <Check size={13} style={{ color: 'var(--cx-text-success)' }} />
+                          <span style={{ color: 'var(--cx-text-success)' }}>Copied!</span>
                         </>
                       ) : (
                         <>
@@ -468,8 +468,8 @@ export default function B2BWholesalePage() {
                         fontWeight: 700,
                         padding: '6px 14px',
                         borderRadius: 8,
-                        background: '#f59e0b',
-                        color: '#ffffff',
+                        background: 'var(--cx-amber-400)',
+                        color: 'var(--cx-on-dark)',
                         textDecoration: 'none',
                       }}
                     >
@@ -516,13 +516,13 @@ export default function B2BWholesalePage() {
           {/* Main Hero Status Card */}
           <div className="b2b-pending-hero">
             {isB2bInquiry ? (
-              <div className="b2b-status-live-badge" style={{ background: 'rgba(2, 132, 199, 0.1)', borderColor: 'rgba(56, 189, 248, 0.4)', color: '#0284c7' }}>
-                <span className="b2b-live-dot" style={{ background: '#0284c7' }} />
+              <div className="b2b-status-live-badge" style={{ background: 'rgba(2, 132, 199, 0.1)', borderColor: 'rgba(56, 189, 248, 0.4)', color: 'var(--cx-text-info)' }}>
+                <span className="b2b-live-dot" style={{ background: 'var(--cx-blue-600)' }} />
                 <span>Action Required · Commercial Desk Inquired</span>
               </div>
             ) : isB2bRejected ? (
-              <div className="b2b-status-live-badge" style={{ background: 'rgba(225, 29, 72, 0.1)', borderColor: 'rgba(253, 164, 175, 0.5)', color: '#e11d48' }}>
-                <span className="b2b-live-dot" style={{ background: '#e11d48' }} />
+              <div className="b2b-status-live-badge" style={{ background: 'rgba(225, 29, 72, 0.1)', borderColor: 'rgba(253, 164, 175, 0.5)', color: 'var(--cx-text-brand)' }}>
+                <span className="b2b-live-dot" style={{ background: 'var(--cx-red-500)' }} />
                 <span>Application Declined · Commercial Desk</span>
               </div>
             ) : (
@@ -548,18 +548,18 @@ export default function B2BWholesalePage() {
             </p>
 
             {isB2bInquiry && (
-              <div style={{ background: '#f0f9ff', border: '1.5px solid #7dd3fc', borderRadius: 12, padding: '16px 20px', margin: '20px auto 0', maxWidth: 640, textAlign: 'left' }}>
-                <strong style={{ display: 'block', fontSize: 14, color: '#0369a1', marginBottom: 6 }}>Message from CarXen Commercial Review Desk:</strong>
-                <p style={{ margin: 0, fontSize: 13.5, color: '#0c4a6e', lineHeight: 1.5 }}>
+              <div style={{ background: 'var(--cx-blue-50)', border: '1.5px solid var(--cx-blue-400)', borderRadius: 12, padding: '16px 20px', margin: '20px auto 0', maxWidth: 640, textAlign: 'left' }}>
+                <strong style={{ display: 'block', fontSize: 14, color: 'var(--cx-text-info)', marginBottom: 6 }}>Message from CarXen Commercial Review Desk:</strong>
+                <p style={{ margin: 0, fontSize: 13.5, color: 'var(--cx-blue-700)', lineHeight: 1.5 }}>
                   &ldquo;{b2bProfile?.inquiryMessage || b2bProfile?.rejectionReason || 'Please provide additional trade documentation or address clarification.'}&rdquo;
                 </p>
               </div>
             )}
 
             {isB2bRejected && (
-              <div style={{ background: '#fff1f2', border: '1.5px solid #fecdd3', borderRadius: 12, padding: '16px 20px', margin: '20px auto 0', maxWidth: 640, textAlign: 'left' }}>
-                <strong style={{ display: 'block', fontSize: 14, color: '#be123c', marginBottom: 6 }}>Reason Provided by Commercial Desk:</strong>
-                <p style={{ margin: 0, fontSize: 13.5, color: '#881337', lineHeight: 1.5 }}>
+              <div style={{ background: 'var(--cx-red-50)', border: '1.5px solid var(--cx-red-100)', borderRadius: 12, padding: '16px 20px', margin: '20px auto 0', maxWidth: 640, textAlign: 'left' }}>
+                <strong style={{ display: 'block', fontSize: 14, color: 'var(--cx-text-brand)', marginBottom: 6 }}>Reason Provided by Commercial Desk:</strong>
+                <p style={{ margin: 0, fontSize: 13.5, color: 'var(--cx-text-brand)', lineHeight: 1.5 }}>
                   &ldquo;{b2bProfile?.rejectionReason || 'Application did not meet wholesale eligibility requirements.'}&rdquo;
                 </p>
               </div>
@@ -576,16 +576,16 @@ export default function B2BWholesalePage() {
                   className="b2b-meta-copy-btn"
                   title="Copy Reference ID"
                 >
-                  {copiedRef ? <Check size={13} style={{ color: '#10b981' }} /> : <Copy size={13} />}
+                  {copiedRef ? <Check size={13} style={{ color: 'var(--cx-text-success)' }} /> : <Copy size={13} />}
                 </button>
               </div>
               <div className="b2b-meta-item">
-                <Clock size={14} style={{ color: '#f59e0b' }} />
+                <Clock size={14} style={{ color: 'var(--cx-amber-400)' }} />
                 <span>Submitted:</span>
                 <strong>{appliedDate}</strong>
               </div>
               <div className="b2b-meta-item">
-                <ShieldCheck size={14} style={{ color: '#10b981' }} />
+                <ShieldCheck size={14} style={{ color: 'var(--cx-text-success)' }} />
                 <span>Verification Desk:</span>
                 <strong>CarXen Commercial Desk</strong>
               </div>
@@ -605,25 +605,25 @@ export default function B2BWholesalePage() {
               </div>
 
               {isB2bInquiry ? (
-                <div className="b2b-pending-step-card active" style={{ borderColor: '#7dd3fc', background: '#f0f9ff' }}>
-                  <div className="b2b-pending-step-num" style={{ background: '#0284c7', color: '#fff' }}>2</div>
+                <div className="b2b-pending-step-card active" style={{ borderColor: 'var(--cx-blue-400)', background: 'var(--cx-blue-50)' }}>
+                  <div className="b2b-pending-step-num" style={{ background: 'var(--cx-blue-600)', color: 'var(--cx-on-dark)' }}>2</div>
                   <div className="b2b-pending-step-content">
                     <div className="b2b-step-header-row">
-                      <strong style={{ color: '#0369a1' }}>2. Commercial Inquiry</strong>
-                      <span className="b2b-step-status-chip" style={{ background: 'rgba(2, 132, 199, 0.15)', color: '#0284c7' }}>Action Required</span>
+                      <strong style={{ color: 'var(--cx-text-info)' }}>2. Commercial Inquiry</strong>
+                      <span className="b2b-step-status-chip" style={{ background: 'rgba(2, 132, 199, 0.15)', color: 'var(--cx-text-info)' }}>Action Required</span>
                     </div>
-                    <span style={{ color: '#0c4a6e' }}>Desk requested clarification. Reply or update application.</span>
+                    <span style={{ color: 'var(--cx-blue-700)' }}>Desk requested clarification. Reply or update application.</span>
                   </div>
                 </div>
               ) : isB2bRejected ? (
-                <div className="b2b-pending-step-card active" style={{ borderColor: '#fecdd3', background: '#fff1f2' }}>
-                  <div className="b2b-pending-step-num" style={{ background: '#e11d48', color: '#fff' }}>2</div>
+                <div className="b2b-pending-step-card active" style={{ borderColor: 'var(--cx-red-100)', background: 'var(--cx-red-50)' }}>
+                  <div className="b2b-pending-step-num" style={{ background: 'var(--cx-red-500)', color: 'var(--cx-on-dark)' }}>2</div>
                   <div className="b2b-pending-step-content">
                     <div className="b2b-step-header-row">
-                      <strong style={{ color: '#be123c' }}>2. Application Declined</strong>
-                      <span className="b2b-step-status-chip" style={{ background: 'rgba(225, 29, 72, 0.15)', color: '#e11d48' }}>Declined</span>
+                      <strong style={{ color: 'var(--cx-text-brand)' }}>2. Application Declined</strong>
+                      <span className="b2b-step-status-chip" style={{ background: 'rgba(225, 29, 72, 0.15)', color: 'var(--cx-text-brand)' }}>Declined</span>
                     </div>
-                    <span style={{ color: '#881337' }}>Underwriting criteria not met. Revise details or appeal.</span>
+                    <span style={{ color: 'var(--cx-text-brand)' }}>Underwriting criteria not met. Revise details or appeal.</span>
                   </div>
                 </div>
               ) : (
@@ -736,7 +736,7 @@ export default function B2BWholesalePage() {
                 <h3>Submitted Application Record</h3>
                 <p>Verify the information submitted for wholesale partnership approval and invoicing.</p>
               </div>
-              <span style={{ fontSize: 11, fontWeight: 700, color: '#047857', background: '#ecfdf5', padding: '4px 10px', borderRadius: 999, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+              <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-success)', background: 'var(--cx-green-50)', padding: '4px 10px', borderRadius: 999, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                 <CheckCircle2 size={13} />
                 <span>Details on Record</span>
               </span>
@@ -750,7 +750,7 @@ export default function B2BWholesalePage() {
                 </div>
                 <div className="b2b-spec-val">{activeBusiness}</div>
                 {b2bProfile?.tradeName || formData.tradeName ? (
-                  <div style={{ fontSize: 11.5, color: '#71717a', marginTop: 2 }}>
+                  <div style={{ fontSize: 11.5, color: 'var(--cx-text-muted)', marginTop: 2 }}>
                     Trade: {b2bProfile?.tradeName || formData.tradeName}
                   </div>
                 ) : null}
@@ -765,7 +765,7 @@ export default function B2BWholesalePage() {
                   {b2bProfile?.gstin || formData.gstin || 'Not Provided / Sole Proprietor'}
                 </div>
                 {b2bProfile?.pan || formData.pan ? (
-                  <div style={{ fontSize: 11.5, color: '#71717a', marginTop: 2 }}>
+                  <div style={{ fontSize: 11.5, color: 'var(--cx-text-muted)', marginTop: 2 }}>
                     PAN: {b2bProfile?.pan || formData.pan}
                   </div>
                 ) : null}
@@ -777,7 +777,7 @@ export default function B2BWholesalePage() {
                   <span>Contact Representative</span>
                 </div>
                 <div className="b2b-spec-val">{formData.name || user?.name || 'Authorized Buyer'}</div>
-                <div style={{ fontSize: 11.5, color: '#71717a', marginTop: 2 }}>
+                <div style={{ fontSize: 11.5, color: 'var(--cx-text-muted)', marginTop: 2 }}>
                   {formData.email || user?.email || formData.phone || user?.phone || 'Verified contact'}
                 </div>
               </div>
@@ -820,7 +820,7 @@ export default function B2BWholesalePage() {
           <div className="b2b-expect-grid">
             <div className="b2b-expect-card">
               <div className="b2b-expect-icon">
-                <Mail size={18} style={{ color: '#e2231a' }} />
+                <Mail size={18} style={{ color: 'var(--cx-text-brand)' }} />
               </div>
               <h4>Realtime Notification</h4>
               <p>You will receive an automated email and SMS notification the moment your wholesale account is approved.</p>
@@ -828,7 +828,7 @@ export default function B2BWholesalePage() {
 
             <div className="b2b-expect-card">
               <div className="b2b-expect-icon">
-                <Percent size={18} style={{ color: '#16a34a' }} />
+                <Percent size={18} style={{ color: 'var(--cx-text-success)' }} />
               </div>
               <h4>Automatic Price Toggle</h4>
               <p>Upon approval, the storefront automatically unlocks wholesale dealer rates and MOQ bulk order tables.</p>
@@ -836,7 +836,7 @@ export default function B2BWholesalePage() {
 
             <div className="b2b-expect-card">
               <div className="b2b-expect-icon">
-                <FileCheck size={18} style={{ color: '#2563eb' }} />
+                <FileCheck size={18} style={{ color: 'var(--cx-text-info)' }} />
               </div>
               <h4>Full GST ITC Invoices</h4>
               <p>Every shipment comes with an official GST invoice matching your GSTIN for instant input tax credit.</p>
@@ -847,7 +847,7 @@ export default function B2BWholesalePage() {
           <div className="b2b-fasttrack-card">
             <div className="b2b-fasttrack-content">
               <h4>
-                <Sparkles size={16} style={{ color: '#f59e0b' }} />
+                <Sparkles size={16} style={{ color: 'var(--cx-amber-400)' }} />
                 <span>Need Expedited Approval for an Active Order?</span>
               </h4>
               <p>
@@ -863,7 +863,7 @@ export default function B2BWholesalePage() {
                   initialMessage: `Requesting expedited verification for application ${referenceId ? `(Ref: ${referenceId})` : ''} - urgent commercial order pending.`,
                 })}
                 className="b2b-hotline-btn"
-                style={{ cursor: 'pointer', background: '#0e0e0f', color: '#fff', border: 'none', padding: '10px 18px' }}
+                style={{ cursor: 'pointer', background: 'var(--cx-ink-950)', color: 'var(--cx-on-dark)', border: 'none', padding: '10px 18px' }}
               >
                 <MessageSquare size={14} />
                 <span>Submit Verification Query to Support Desk</span>
@@ -881,7 +881,7 @@ export default function B2BWholesalePage() {
   if (b2bProfile?.status === 'INQUIRY') {
     return (
       <div className="b2b-page-container">
-        <div className="b2b-pending-hero" style={{ borderColor: '#bae6fd' }}>
+        <div className="b2b-pending-hero" style={{ borderColor: 'var(--cx-blue-200)' }}>
           <div className="b2b-badge inquiry" style={{ margin: '0 auto 16px' }}>
             <span className="b2b-dot pulse" />
             <span>ACTION REQUIRED · CLARIFICATION REQUESTED</span>
@@ -891,12 +891,12 @@ export default function B2BWholesalePage() {
             The review team reviewed your application for <strong>{b2bProfile?.businessName || formData.businessName || 'your business'}</strong> and requested clarification:
           </p>
 
-          <div style={{ background: '#f0f9ff', border: '1px solid #bae6fd', borderRadius: 14, padding: '16px 20px', maxWidth: 640, margin: '0 auto 24px', textAlign: 'left' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 700, color: '#0369a1', textTransform: 'uppercase', marginBottom: 6 }}>
+          <div style={{ background: 'var(--cx-blue-50)', border: '1px solid var(--cx-blue-200)', borderRadius: 14, padding: '16px 20px', maxWidth: 640, margin: '0 auto 24px', textAlign: 'left' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 700, color: 'var(--cx-text-info)', textTransform: 'uppercase', marginBottom: 6 }}>
               <AlertCircle size={15} />
               <span>Review Desk Note:</span>
             </div>
-            <p style={{ margin: 0, fontSize: 13.5, color: '#0f172a', lineHeight: 1.5 }}>
+            <p style={{ margin: 0, fontSize: 13.5, color: 'var(--cx-text)', lineHeight: 1.5 }}>
               {b2bProfile.inquiryMessage || b2bProfile.rejectionReason || 'Please clarify business registration details or provide your GST certificate link.'}
             </p>
           </div>
@@ -904,8 +904,8 @@ export default function B2BWholesalePage() {
 
         {/* Prefilled Form */}
         <div className="b2b-form-card" style={{ maxWidth: 800, margin: '0 auto' }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, color: '#0e0e0f', marginBottom: 4 }}>Respond to Inquiry & Update Information</h2>
-          <p style={{ fontSize: 13, color: '#71717a', marginBottom: 24 }}>Update requested fields and submit your response directly back to the CarXen review team.</p>
+          <h2 style={{ fontSize: 18, fontWeight: 800, color: 'var(--cx-text)', marginBottom: 4 }}>Respond to Inquiry & Update Information</h2>
+          <p style={{ fontSize: 13, color: 'var(--cx-text-muted)', marginBottom: 24 }}>Update requested fields and submit your response directly back to the CarXen review team.</p>
 
           {errorMessage && (
             <B2BErrorBanner
@@ -952,7 +952,7 @@ export default function B2BWholesalePage() {
   if (b2bProfile?.status === 'REJECTED') {
     return (
       <div className="b2b-page-container">
-        <div className="b2b-pending-hero" style={{ borderColor: '#fecaca' }}>
+        <div className="b2b-pending-hero" style={{ borderColor: 'var(--cx-red-200)' }}>
           <div className="b2b-badge rejected" style={{ margin: '0 auto 16px' }}>
             <span>APPLICATION DECLINED</span>
           </div>
@@ -961,19 +961,19 @@ export default function B2BWholesalePage() {
             The review team could not approve the application at this time:
           </p>
           {b2bProfile.rejectionReason && (
-            <div style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#991b1b', borderRadius: 12, padding: '14px 18px', fontSize: 13, maxWidth: 600, margin: '0 auto 20px', textAlign: 'left' }}>
+            <div style={{ background: 'var(--cx-red-50)', border: '1px solid var(--cx-red-200)', color: 'var(--cx-text-brand)', borderRadius: 12, padding: '14px 18px', fontSize: 13, maxWidth: 600, margin: '0 auto 20px', textAlign: 'left' }}>
               <strong>Decline Note:</strong> {b2bProfile.rejectionReason}
             </div>
           )}
-          <p style={{ fontSize: 13, color: '#71717a' }}>
+          <p style={{ fontSize: 13, color: 'var(--cx-text-muted)' }}>
             You may correct any business or tax information below and resubmit for verification.
           </p>
         </div>
 
         {/* Re-application form */}
         <div className="b2b-form-card" style={{ maxWidth: 800, margin: '0 auto' }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, color: '#0e0e0f', marginBottom: 4 }}>Revise & Resubmit Application</h2>
-          <p style={{ fontSize: 13, color: '#71717a', marginBottom: 24 }}>Ensure your GSTIN, Legal Name, and Workshop Address are accurate.</p>
+          <h2 style={{ fontSize: 18, fontWeight: 800, color: 'var(--cx-text)', marginBottom: 4 }}>Revise & Resubmit Application</h2>
+          <p style={{ fontSize: 13, color: 'var(--cx-text-muted)', marginBottom: 24 }}>Ensure your GSTIN, Legal Name, and Workshop Address are accurate.</p>
 
           {errorMessage && (
             <B2BErrorBanner
@@ -1053,7 +1053,7 @@ export default function B2BWholesalePage() {
             <span className="b2b-dot" />
             <span>CARXEN B2B WHOLESALE PROGRAM</span>
           </div>
-          <span style={{ fontSize: 12, color: '#71717a', fontWeight: 600 }}>
+          <span style={{ fontSize: 12, color: 'var(--cx-text-muted)', fontWeight: 600 }}>
             Fast Verification in 24–48 Hours
           </span>
         </div>
@@ -1069,7 +1069,7 @@ export default function B2BWholesalePage() {
         <div className="b2b-sidebar">
           <div className="b2b-sidebar-card">
             <h3>
-              <Sparkles size={16} style={{ color: '#e2231a' }} />
+              <Sparkles size={16} style={{ color: 'var(--cx-text-brand)' }} />
               <span>Wholesale Partner Perks</span>
             </h3>
 
@@ -1119,7 +1119,7 @@ export default function B2BWholesalePage() {
           {/* Timeline Card */}
           <div className="b2b-sidebar-card">
             <h3>
-              <Clock size={16} style={{ color: '#0e0e0f' }} />
+              <Clock size={16} style={{ color: 'var(--cx-text)' }} />
               <span>How Approval Works</span>
             </h3>
 
@@ -1166,8 +1166,8 @@ export default function B2BWholesalePage() {
                 alignItems: 'center',
                 gap: 6,
                 padding: '6px 12px',
-                background: '#0e0e0f',
-                color: '#fff',
+                background: 'var(--cx-ink-950)',
+                color: 'var(--cx-on-dark)',
                 fontSize: 12,
                 fontWeight: 600,
                 borderRadius: 8,
@@ -1193,7 +1193,7 @@ export default function B2BWholesalePage() {
                 <span>{user.email || 'Verified Account'} · Account ID: {user.id ? user.id.slice(0, 12) + '...' : 'Active'}</span>
               </div>
             </div>
-            <span style={{ fontSize: 11, fontWeight: 700, color: '#047857', background: '#ecfdf5', padding: '3px 8px', borderRadius: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-success)', background: 'var(--cx-green-50)', padding: '3px 8px', borderRadius: 6 }}>
               ✓ Verified User
             </span>
           </div>

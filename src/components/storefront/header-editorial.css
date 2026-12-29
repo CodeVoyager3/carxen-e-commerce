@@ -1,19 +1,19 @@
-﻿/* =========================================================================
+/* =========================================================================
    CarXen — CarXen Editorial Editorial Announcement Bar, Store Navbar & Categories
    Tokens: #FFFFFF · #F5F5F7 · #0E0F12 · #E2231A · Figtree · Pill Controls
    ========================================================================= */
 
 /* ── 1. Sleek Obsidian Announcement Bar (.ann) ──────────── */
 .top-nav-shell .ann {
-  background: #0e0f12 !important;
+  background: var(--cx-ink-950) !important;
   color: rgba(255, 255, 255, 0.88) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: var(--cx-font) !important;
 }
 
 .top-nav-shell .ann-badge {
   background: rgba(226, 35, 26, 0.18) !important;
-  color: #ff6b63 !important;
+  color: var(--cx-red-400) !important;
   border: 1px solid rgba(226, 35, 26, 0.34) !important;
   border-radius: 100px !important;
   font-family: inherit !important;
@@ -37,7 +37,7 @@
   border-radius: 100px !important;
   background: rgba(255, 255, 255, 0.12) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  color: #ffffff !important;
+  color: var(--cx-on-dark) !important;
   font-family: inherit !important;
   font-size: 11px !important;
   font-weight: 600 !important;
@@ -48,9 +48,9 @@
 
 .top-nav-shell .ann-clickable-body:hover .ann-cta-pill,
 .top-nav-shell .ann-coupon-btn:hover {
-  background: #ffffff !important;
-  border-color: #ffffff !important;
-  color: #0e0f12 !important;
+  background: var(--cx-surface) !important;
+  border-color: var(--cx-white) !important;
+  color: var(--cx-text) !important;
 }
 
 .top-nav-shell .ann-dismiss {
@@ -59,7 +59,7 @@
 }
 
 .top-nav-shell .ann-dismiss:hover {
-  color: #ffffff !important;
+  color: var(--cx-on-dark) !important;
   background: rgba(255, 255, 255, 0.1) !important;
 }
 
@@ -70,11 +70,11 @@
   -webkit-backdrop-filter: blur(18px) !important;
   border-bottom: 1px solid rgba(14, 15, 18, 0.07) !important;
   box-shadow: none !important;
-  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: var(--cx-font) !important;
 }
 
 #hdr.is-store-header .hd-search {
-  background: #f5f5f7 !important;
+  background: var(--cx-ink-50) !important;
   border: 1px solid rgba(14, 15, 18, 0.09) !important;
   border-radius: 100px !important;
   height: 42px !important;
@@ -82,8 +82,8 @@
 }
 
 #hdr.is-store-header .hd-search:focus-within {
-  background: #ffffff !important;
-  border-color: #0e0f12 !important;
+  background: var(--cx-surface) !important;
+  border-color: var(--cx-ink-950) !important;
   box-shadow: 0 0 0 3px rgba(14, 15, 18, 0.06) !important;
 }
 
@@ -91,7 +91,7 @@
   font-family: inherit !important;
   font-size: 13.5px !important;
   font-weight: 500 !important;
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
 }
 
 #hdr.is-store-header .hd-search input::placeholder {
@@ -108,30 +108,30 @@
     width: 38px !important;
     height: 38px !important;
     border-radius: 100px !important;
-    background: #f5f5f7 !important;
+    background: var(--cx-ink-50) !important;
     border: 1px solid rgba(14, 15, 18, 0.07) !important;
-    color: #0e0f12 !important;
+    color: var(--cx-text) !important;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
   }
 
   #hdr.is-store-header .tool:hover {
-    background: #0e0f12 !important;
-    border-color: #0e0f12 !important;
-    color: #ffffff !important;
+    background: var(--cx-ink-950) !important;
+    border-color: var(--cx-ink-950) !important;
+    color: var(--cx-on-dark) !important;
   }
 
   #hdr.is-store-header .tool:hover svg {
-    stroke: #ffffff !important;
+    stroke: var(--cx-on-dark) !important;
   }
 }
 
 /* ── 3. Calm CarXen Editorial Obsidian Pill Category Bar (.cx-catbar) ─ */
 .cx-catbar {
-  background: #0e0f12 !important;
+  background: var(--cx-ink-950) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   box-shadow: 0 10px 26px -18px rgba(0, 0, 0, 0.35) !important;
-  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: var(--cx-font) !important;
 }
 
 .cx-catbar-inner {
@@ -168,34 +168,34 @@
 .cx-catbar-item:hover,
 .cx-catbar-trigger:hover {
   background: rgba(255, 255, 255, 0.1) !important;
-  color: #ffffff !important;
+  color: var(--cx-on-dark) !important;
 }
 
 .cx-catbar-item.active,
 .cx-catbar-trigger.active,
 .cx-catbar-trigger.open,
 .cx-catbar-trigger[aria-expanded='true'] {
-  background: #ffffff !important;
-  border-color: #ffffff !important;
-  color: #0e0f12 !important;
+  background: var(--cx-surface) !important;
+  border-color: var(--cx-white) !important;
+  color: var(--cx-text) !important;
 }
 
 .cx-catbar-item.active svg,
 .cx-catbar-trigger.active svg,
 .cx-catbar-trigger.open svg {
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
 }
 
 .cx-catbar-dot {
-  background: #e2231a !important;
+  background: var(--cx-red-500) !important;
 }
 
 .cx-catbar-star {
-  color: #f5b82e !important;
+  color: var(--cx-amber-400) !important;
 }
 
 .cx-catbar-item.active .cx-catbar-star {
-  color: #e2231a !important;
+  color: var(--cx-text-brand) !important;
 }
 
 /* ── 4. Calm CarXen Editorial Obsidian Glass Mega-Menu (.cx-megamenu) ─ */
@@ -206,8 +206,8 @@
   border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
   box-shadow: 0 36px 80px -24px rgba(0, 0, 0, 0.65) !important;
-  color: #ffffff !important;
-  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  color: var(--cx-on-dark) !important;
+  font-family: var(--cx-font) !important;
 }
 
 .cx-megamenu-inner {
@@ -234,7 +234,7 @@
   font-size: 24px !important;
   font-weight: 700 !important;
   letter-spacing: -0.03em !important;
-  color: #ffffff !important;
+  color: var(--cx-on-dark) !important;
 }
 
 .cx-megamenu-desc {
@@ -246,9 +246,9 @@
   height: 38px !important;
   padding: 0 18px !important;
   border-radius: 100px !important;
-  background: #ffffff !important;
-  border: 1px solid #ffffff !important;
-  color: #0e0f12 !important;
+  background: var(--cx-surface) !important;
+  border: 1px solid var(--cx-white) !important;
+  color: var(--cx-text) !important;
   font-family: inherit !important;
   font-size: 13px !important;
   font-weight: 600 !important;
@@ -256,9 +256,9 @@
 }
 
 .cx-megamenu-viewall:hover {
-  background: #e2231a !important;
-  border-color: #e2231a !important;
-  color: #ffffff !important;
+  background: var(--cx-red-500) !important;
+  border-color: var(--cx-red-500) !important;
+  color: var(--cx-on-dark) !important;
 }
 
 /* Sculpted Dark-Glass Department & Category Cards inside Mega-Menu */
@@ -267,7 +267,7 @@
   background: rgba(255, 255, 255, 0.045) !important;
   border: 1px solid rgba(255, 255, 255, 0.09) !important;
   border-radius: 20px !important;
-  color: #ffffff !important;
+  color: var(--cx-on-dark) !important;
   transition:
     background-color 0.22s ease,
     border-color 0.22s ease,
@@ -292,7 +292,7 @@
   font-family: inherit !important;
   font-weight: 700 !important;
   letter-spacing: -0.02em !important;
-  color: #ffffff !important;
+  color: var(--cx-on-dark) !important;
 }
 
 .cx-more-card-count,
@@ -302,7 +302,7 @@
 }
 
 .cx-more-card-dot {
-  background: #e2231a !important;
+  background: var(--cx-red-500) !important;
 }
 
 .cx-more-subpill {
@@ -314,7 +314,7 @@
 }
 
 .cx-more-subpill:hover {
-  color: #ffffff !important;
+  color: var(--cx-on-dark) !important;
   background: rgba(255, 255, 255, 0.08) !important;
 }
 
@@ -326,15 +326,14 @@
 }
 
 .cx-more-card-footer:hover {
-  color: #ff6b63 !important;
+  color: var(--cx-red-400) !important;
 }
 
 .cx-megamenu-footer {
   border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
-.cx-megamenu-footer-label,
-.cx-more-section-label {
+.cx-megamenu-footer-label {
   font-family: inherit !important;
   color: rgba(255, 255, 255, 0.46) !important;
 }
@@ -349,7 +348,7 @@
 }
 
 .cx-megamenu-series-pill:hover {
-  background: #ffffff !important;
-  border-color: #ffffff !important;
-  color: #0e0f12 !important;
+  background: var(--cx-surface) !important;
+  border-color: var(--cx-white) !important;
+  color: var(--cx-text) !important;
 }

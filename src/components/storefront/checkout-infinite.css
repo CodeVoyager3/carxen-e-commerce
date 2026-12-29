@@ -4,8 +4,8 @@
 
 .inf-ck-page-bg {
   min-height: 100vh;
-  background-color: var(--bg, #f4f3ef);
-  background-image: radial-gradient(at 50% 0%, #ffffff 0%, var(--bg, #f4f3ef) 100%);
+  background-color: var(--bg, var(--cx-ink-100));
+  background-image: radial-gradient(at 50% 0%, var(--cx-surface) 0%, var(--bg, var(--cx-ink-100)) 100%);
   padding: 0;
   margin: 0;
   display: flex;
@@ -27,10 +27,10 @@
   width: 100%;
   max-width: 1120px;
   margin: 0 auto 48px;
-  background: #ffffff;
+  background: var(--cx-surface);
   border-radius: 24px;
-  box-shadow: 0 10px 36px -10px rgba(14, 14, 16, 0.06), 0 1px 3px rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(14, 14, 16, 0.08);
+  box-shadow: 0 10px 36px -10px rgba(14, 15, 18, 0.06), 0 1px 3px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(14, 15, 18, 0.08);
   padding: clamp(20px, 3.2vw, 36px);
   box-sizing: border-box;
   position: relative;
@@ -45,7 +45,7 @@
   flex-wrap: wrap;
   gap: 16px;
   padding-bottom: 22px;
-  border-bottom: 1px solid #eeede8;
+  border-bottom: 1px solid var(--cx-border);
   margin-bottom: 28px;
 }
 
@@ -75,7 +75,7 @@
   gap: 7px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #71717a;
+  color: var(--cx-text-muted);
   cursor: pointer;
   background: transparent;
   border: none;
@@ -84,7 +84,7 @@
 }
 
 .inf-ck-step:hover {
-  color: #0e0e10;
+  color: var(--cx-text);
 }
 
 .inf-ck-step-badge {
@@ -96,36 +96,36 @@
   justify-content: center;
   font-size: 11px;
   font-weight: 700;
-  border: 1px solid #d4d4d8;
-  color: #71717a;
-  background: #ffffff;
+  border: 1px solid var(--cx-border-strong);
+  color: var(--cx-text-muted);
+  background: var(--cx-surface);
   transition: all 0.2s ease;
 }
 
 .inf-ck-step.done {
-  color: #0e0e10;
+  color: var(--cx-text);
 }
 
 .inf-ck-step.done .inf-ck-step-badge {
-  background: #10b981;
-  border-color: #10b981;
-  color: #ffffff;
+  background: var(--cx-green-500);
+  border-color: var(--cx-green-500);
+  color: var(--cx-on-dark);
 }
 
 .inf-ck-step.active {
-  color: #0e0e10;
+  color: var(--cx-text);
 }
 
 .inf-ck-step.active .inf-ck-step-badge {
-  background: var(--red, #e2231a);
-  border-color: var(--red, #e2231a);
-  color: #ffffff;
+  background: var(--red, var(--cx-red-500));
+  border-color: var(--red, var(--cx-red-500));
+  color: var(--cx-on-dark);
 }
 
 .inf-ck-step-chevron {
   width: 14px;
   height: 14px;
-  color: #d4d4d8;
+  color: var(--cx-ink-200);
 }
 
 /* Two Column Layout */
@@ -164,19 +164,19 @@
   gap: 8px;
   font-size: 14px;
   font-weight: 700;
-  color: #0e0e10;
+  color: var(--cx-text);
 }
 
 .inf-ck-sec-title svg {
   width: 17px;
   height: 17px;
-  color: #27272a;
+  color: var(--cx-text);
 }
 
 /* Shipping Details Overview Card */
 .inf-ck-ship-summary {
-  background: #faf9f6;
-  border: 1px solid #e7e6e0;
+  background: var(--cx-ink-50);
+  border: 1px solid var(--cx-border);
   border-radius: 14px;
   padding: 14px 18px;
   display: flex;
@@ -194,12 +194,12 @@
 .inf-ck-ship-name {
   font-size: 13px;
   font-weight: 700;
-  color: #0e0e10;
+  color: var(--cx-text);
 }
 
 .inf-ck-ship-addr {
   font-size: 12px;
-  color: #5d5d64;
+  color: var(--cx-text-muted);
   line-height: 1.4;
 }
 
@@ -208,7 +208,7 @@
   border: none;
   font-size: 12px;
   font-weight: 600;
-  color: var(--red, #e2231a);
+  color: var(--red, var(--cx-text-brand));
   cursor: pointer;
   padding: 0;
   text-decoration: underline;
@@ -216,7 +216,7 @@
 }
 
 .inf-ck-text-btn:hover {
-  color: #b91a12;
+  color: var(--cx-text-brand);
 }
 
 /* Payment Radio Options Stack */
@@ -227,16 +227,16 @@
 }
 
 .inf-ck-pay-card {
-  border: 1px solid #e7e6e0;
+  border: 1px solid var(--cx-border);
   border-radius: 14px;
-  background: #ffffff;
+  background: var(--cx-surface);
   transition: all 0.2s ease;
   overflow: hidden;
 }
 
 .inf-ck-pay-card.active {
-  border-color: var(--red, #e2231a);
-  box-shadow: 0 0 0 1px var(--red, #e2231a), 0 4px 14px rgba(226, 35, 26, 0.08);
+  border-color: var(--red, var(--cx-red-500));
+  box-shadow: 0 0 0 1px var(--red, var(--cx-red-500)), 0 4px 14px rgba(226, 35, 26, 0.08);
 }
 
 .inf-ck-pay-card-header {
@@ -254,15 +254,15 @@
   gap: 12px;
   font-size: 13.5px;
   font-weight: 600;
-  color: #0e0e10;
+  color: var(--cx-text);
 }
 
 .inf-ck-radio-circle {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 1.5px solid #d4d4d8;
-  background: #ffffff;
+  border: 1.5px solid var(--cx-border-strong);
+  background: var(--cx-surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -271,8 +271,8 @@
 }
 
 .inf-ck-pay-card.active .inf-ck-radio-circle {
-  border-color: var(--red, #e2231a);
-  background: var(--red, #e2231a);
+  border-color: var(--red, var(--cx-red-500));
+  background: var(--red, var(--cx-red-500));
 }
 
 .inf-ck-pay-card.active .inf-ck-radio-circle::after {
@@ -280,84 +280,15 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--cx-surface);
 }
 
 /* Network Badges in Header */
-.inf-ck-badges {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.inf-ck-badge-visa {
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 11px;
-  font-weight: 800;
-  font-style: italic;
-  color: #0e0e10;
-  background: #faf9f6;
-  border: 1px solid #e7e6e0;
-  padding: 2px 7px;
-  border-radius: 4px;
-  line-height: 1.2;
-}
-
-.inf-ck-badge-mc {
-  display: flex;
-  align-items: center;
-  height: 16px;
-  padding: 2px 4px;
-}
-
-.inf-ck-mc-circle-red {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #eb001b;
-  margin-right: -5px;
-}
-
-.inf-ck-mc-circle-orange {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #f79e1b;
-  opacity: 0.9;
-}
-
-.inf-ck-badge-amex {
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: #ffffff;
-  background: #1e1e24;
-  padding: 2px 5px;
-  border-radius: 4px;
-}
-
-.inf-ck-badge-count {
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--red, #e2231a);
-  background: rgba(226, 35, 26, 0.08);
-  padding: 2px 5px;
-  border-radius: 4px;
-}
-
-.inf-ck-badge-pill {
-  font-size: 11px;
-  font-weight: 700;
-  color: #0e0e10;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
 
 /* Expanded Card Body */
 .inf-ck-card-body {
   padding: 0 18px 20px;
-  border-top: 1px solid #f4f3ef;
+  border-top: 1px solid var(--cx-ink-100);
   margin-top: 4px;
   padding-top: 16px;
   display: flex;
@@ -377,70 +308,27 @@
   }
 }
 
-.inf-ck-field {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.inf-ck-field label {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #3f3f46;
-}
-
-.inf-ck-input-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.inf-ck-input-wrap svg {
-  position: absolute;
-  left: 12px;
-  width: 16px;
-  height: 16px;
-  color: #a1a1aa;
-  pointer-events: none;
-}
-
 .inf-ck-input {
   width: 100%;
   height: 40px;
-  border: 1px solid #e7e6e0;
+  border: 1px solid var(--cx-border);
   border-radius: 9px;
   padding: 0 12px;
   font-size: 13px;
-  color: #0e0e10;
-  background: #ffffff;
+  color: var(--cx-text);
+  background: var(--cx-surface);
   outline: none;
   transition: all 0.15s ease;
   box-sizing: border-box;
 }
 
-.inf-ck-input.has-icon {
-  padding-left: 38px;
-}
-
 .inf-ck-input:focus {
-  border-color: var(--red, #e2231a);
+  border-color: var(--red, var(--cx-red-500));
   box-shadow: 0 0 0 3px rgba(226, 35, 26, 0.1);
 }
 
 .inf-ck-input::placeholder {
-  color: #a1a1aa;
-}
-
-.inf-ck-help-icon {
-  position: absolute;
-  right: 12px;
-  width: 14px;
-  height: 14px;
-  color: #a1a1aa;
-  cursor: help;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  color: var(--cx-text-muted);
 }
 
 /* Save Info Checkbox */
@@ -450,7 +338,7 @@
   gap: 10px;
   margin-top: 4px;
   font-size: 12.5px;
-  color: #3f3f46;
+  color: var(--cx-text-2);
   cursor: pointer;
   user-select: none;
 }
@@ -458,7 +346,7 @@
 .inf-ck-checkbox-row input[type='checkbox'] {
   width: 16px;
   height: 16px;
-  accent-color: var(--red, #e2231a);
+  accent-color: var(--red, var(--cx-red-500));
   border-radius: 4px;
   cursor: pointer;
 }
@@ -467,8 +355,8 @@
 .inf-ck-pay-btn {
   width: 100%;
   height: 46px;
-  background: var(--red, #e2231a);
-  color: #ffffff;
+  background: var(--red, var(--cx-red-500));
+  color: var(--cx-on-dark);
   border: none;
   border-radius: 10px;
   font-size: 14px;
@@ -483,7 +371,7 @@
 }
 
 .inf-ck-pay-btn:hover {
-  background: #c91d15;
+  background: var(--cx-red-600);
   box-shadow: 0 6px 18px rgba(226, 35, 26, 0.35);
 }
 
@@ -507,8 +395,8 @@
 }
 
 .inf-ck-card {
-  background: #ffffff;
-  border: 1px solid #e7e6e0;
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
   border-radius: 16px;
   padding: 18px 20px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
@@ -527,13 +415,13 @@
   gap: 8px;
   font-size: 13.5px;
   font-weight: 700;
-  color: #0e0e10;
+  color: var(--cx-text);
 }
 
 .inf-ck-card-t svg {
   width: 16px;
   height: 16px;
-  color: #27272a;
+  color: var(--cx-text);
 }
 
 /* Cart Items inside Right Card */
@@ -557,8 +445,8 @@
   width: 48px;
   height: 48px;
   border-radius: 10px;
-  background: #f4f3ef;
-  border: 1px solid #e7e6e0;
+  background: var(--cx-ink-100);
+  border: 1px solid var(--cx-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -591,9 +479,9 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #ffffff;
-  border: 1px solid #d4d4d8;
-  color: #71717a;
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border-strong);
+  color: var(--cx-text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -605,8 +493,8 @@
 }
 
 .inf-ck-item-remove-btn:hover {
-  color: var(--red, #e2231a);
-  border-color: var(--red, #e2231a);
+  color: var(--red, var(--cx-text-brand));
+  border-color: var(--red, var(--cx-red-500));
 }
 
 .inf-ck-item-name {
@@ -614,7 +502,7 @@
   min-width: 0;
   font-size: 12.5px;
   font-weight: 600;
-  color: #0e0e10;
+  color: var(--cx-text);
   line-height: 1.35;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -626,12 +514,12 @@
 }
 
 .inf-ck-item-name:hover {
-  color: var(--red, #e2231a);
+  color: var(--red, var(--cx-text-brand));
   text-decoration: underline;
 }
 
 .inf-ck-confirm-product-link {
-  color: #0e0e10;
+  color: var(--cx-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -643,16 +531,16 @@
 }
 
 .inf-ck-confirm-product-link:hover {
-  color: var(--red, #e2231a);
+  color: var(--red, var(--cx-text-brand));
   text-decoration: underline;
 }
 
 .inf-ck-item-stepper {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #e7e6e0;
+  border: 1px solid var(--cx-border);
   border-radius: 6px;
-  background: #ffffff;
+  background: var(--cx-surface);
   height: 24px;
   flex-shrink: 0;
 }
@@ -662,7 +550,7 @@
   height: 100%;
   border: none;
   background: transparent;
-  color: #71717a;
+  color: var(--cx-text-muted);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -673,21 +561,21 @@
 }
 
 .inf-ck-item-stepper button:hover {
-  background: #f4f3ef;
-  color: #0e0e10;
+  background: var(--cx-ink-100);
+  color: var(--cx-text);
 }
 
 .inf-ck-item-stepper span {
   font-size: 11.5px;
   font-weight: 700;
-  color: #0e0e10;
+  color: var(--cx-text);
   padding: 0 5px;
 }
 
 .inf-ck-item-price {
   font-size: 13px;
   font-weight: 700;
-  color: #0e0e10;
+  color: var(--cx-text);
   text-align: right;
   flex-shrink: 0;
   min-width: 65px;
@@ -702,8 +590,8 @@
 .inf-ck-promo-btn {
   height: 40px;
   padding: 0 18px;
-  background: #0e0e10;
-  color: #ffffff;
+  background: var(--cx-ink-950);
+  color: var(--cx-on-dark);
   border: none;
   border-radius: 9px;
   font-size: 12.5px;
@@ -714,7 +602,7 @@
 }
 
 .inf-ck-promo-btn:hover {
-  background: #27272a;
+  background: var(--cx-ink-800);
 }
 
 .inf-ck-promo-tag {
@@ -723,59 +611,17 @@
   justify-content: space-between;
   margin-top: 8px;
   font-size: 11.5px;
-  color: #10b981;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
+  color: var(--cx-text-success);
+  background: var(--cx-green-50);
+  border: 1px solid var(--cx-green-200);
   padding: 5px 10px;
   border-radius: 7px;
   font-weight: 600;
 }
 
-.inf-ck-quick-promo {
-  font-size: 11.5px;
-  color: #71717a;
-  background: transparent;
-  border: none;
-  padding: 0;
-  margin-top: 6px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.inf-ck-quick-promo:hover {
-  color: var(--red, #e2231a);
-  text-decoration: underline;
-}
-
-.inf-ck-promo-suggestions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.inf-ck-wholesale-promo-banner {
-  background: #fffbeb;
-  border: 1px dashed #f59e0b;
-  border-radius: 8px;
-  padding: 8px 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 11px;
-}
-
-.dark .inf-ck-wholesale-promo-banner {
-  background: rgba(245, 158, 11, 0.1);
-  border-color: rgba(245, 158, 11, 0.3);
-}
-
 .inf-ck-wholesale-promo-btn {
-  background: #f59e0b;
-  color: #fff;
+  background: var(--cx-amber-400);
+  color: var(--cx-on-dark);
   border: none;
   border-radius: 6px;
   padding: 4px 10px;
@@ -787,7 +633,7 @@
 }
 
 .inf-ck-wholesale-promo-btn:hover {
-  background: #d97706;
+  background: var(--cx-amber-400);
 }
 
 /* Summary Card Rows */
@@ -802,31 +648,31 @@
   align-items: center;
   justify-content: space-between;
   font-size: 12.5px;
-  color: #71717a;
+  color: var(--cx-text-muted);
 }
 
 .inf-ck-summary-row b,
 .inf-ck-summary-row span:last-child {
-  color: #0e0e10;
+  color: var(--cx-text);
   font-weight: 600;
 }
 
 .inf-ck-summary-row.discount span:last-child {
-  color: #10b981;
+  color: var(--cx-text-success);
 }
 
 .inf-ck-summary-row.total {
   padding-top: 12px;
-  border-top: 1px solid #eeede8;
+  border-top: 1px solid var(--cx-border);
   font-size: 15px;
   font-weight: 800;
-  color: #0e0e10;
+  color: var(--cx-text);
 }
 
 .inf-ck-summary-row.total span:last-child {
   font-size: 16px;
   font-weight: 800;
-  color: #0e0e10;
+  color: var(--cx-text);
 }
 
 /* Confetti Canvas Overlay */
@@ -853,9 +699,9 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: #ecfdf5;
-  border: 2px solid #a7f3d0;
-  color: #10b981;
+  background: var(--cx-green-50);
+  border: 2px solid var(--cx-green-200);
+  color: var(--cx-text-success);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -871,13 +717,13 @@
 .inf-ck-confirm-title {
   font-size: 24px;
   font-weight: 800;
-  color: #0e0e10;
+  color: var(--cx-text);
   margin: 0 0 6px;
 }
 
 .inf-ck-confirm-subtitle {
   font-size: 13.5px;
-  color: #5d5d64;
+  color: var(--cx-text-muted);
   margin: 0 0 24px;
   max-width: 520px;
   line-height: 1.5;
@@ -899,8 +745,8 @@
 }
 
 .inf-ck-confirm-card {
-  background: #faf9f6;
-  border: 1px solid #e7e6e0;
+  background: var(--cx-ink-50);
+  border: 1px solid var(--cx-border);
   border-radius: 16px;
   padding: 20px;
 }
@@ -908,7 +754,7 @@
 .inf-ck-confirm-card h4 {
   font-size: 13px;
   font-weight: 700;
-  color: #0e0e10;
+  color: var(--cx-text);
   margin: 0 0 12px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -930,8 +776,8 @@
   height: 44px;
   padding: 0 24px;
   border-radius: 10px;
-  background: var(--red, #e2231a);
-  color: #ffffff;
+  background: var(--red, var(--cx-red-500));
+  color: var(--cx-on-dark);
   font-size: 13.5px;
   font-weight: 700;
   border: none;
@@ -945,7 +791,7 @@
 }
 
 .inf-ck-btn-primary:hover {
-  background: #c91d15;
+  background: var(--cx-red-600);
   box-shadow: 0 6px 18px rgba(226, 35, 26, 0.35);
 }
 
@@ -953,11 +799,11 @@
   height: 44px;
   padding: 0 20px;
   border-radius: 10px;
-  background: #ffffff;
-  color: #0e0e10;
+  background: var(--cx-surface);
+  color: var(--cx-text);
   font-size: 13.5px;
   font-weight: 700;
-  border: 1px solid #d4d4d8;
+  border: 1px solid var(--cx-border-strong);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -967,8 +813,8 @@
 }
 
 .inf-ck-btn-secondary:hover {
-  background: #f4f3ef;
-  border-color: #0e0e10;
+  background: var(--cx-ink-100);
+  border-color: var(--cx-ink-950);
 }
 
 @media (max-width: 640px) {
@@ -986,11 +832,8 @@
   .inf-ck-card, .inf-ck-confirm-card { padding: 14px; border-radius: 14px; }
   .inf-ck-pay-card-header { padding: 14px; gap: 8px; }
   .inf-ck-radio-label { gap: 8px; font-size: 13px; }
-  .inf-ck-badges { gap: 3px; transform: scale(.86); transform-origin: right center; }
-  .inf-ck-badge-pill { font-size: 9px; }
   .inf-ck-card-body { padding: 0 14px 16px; padding-top: 14px; }
   .inf-ck-input { height: 44px; font-size: 16px; }
-  .inf-ck-field label { font-size: 11px; }
   .inf-ck-ship-summary { align-items: flex-start; padding: 12px 14px; }
   .inf-ck-ship-summary > button { min-height: 40px; padding: 0 8px; }
   .inf-ck-right-col { position: static; gap: 12px; }
@@ -1024,29 +867,29 @@
 }
 
 .inf-ck-pay-card {
-  border: 1.5px solid #e7e6e0;
+  border: 1.5px solid var(--cx-border);
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--cx-surface);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
   position: relative;
 }
 
 .inf-ck-pay-card:hover {
-  border-color: #d1d0c7;
+  border-color: var(--cx-ink-200);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
 }
 
 .inf-ck-pay-card.active {
-  border-color: var(--red, #e2231a);
-  background: #ffffff;
-  box-shadow: 0 0 0 2px var(--red, #e2231a), 0 8px 24px -4px rgba(226, 35, 26, 0.16);
+  border-color: var(--red, var(--cx-red-500));
+  background: var(--cx-surface);
+  box-shadow: 0 0 0 2px var(--red, var(--cx-red-500)), 0 8px 24px -4px rgba(226, 35, 26, 0.16);
 }
 
 .inf-ck-pay-card.cod-active {
-  border-color: #059669;
-  background: #ffffff;
-  box-shadow: 0 0 0 2px #059669, 0 8px 24px -4px rgba(5, 150, 105, 0.16);
+  border-color: var(--cx-green-500);
+  background: var(--cx-surface);
+  box-shadow: 0 0 0 2px var(--cx-green-600), 0 8px 24px -4px rgba(5, 150, 105, 0.16);
 }
 
 .inf-ck-pay-card-header {
@@ -1065,7 +908,7 @@
   gap: 14px;
   font-size: 14px;
   font-weight: 600;
-  color: #0e0e10;
+  color: var(--cx-text);
   flex: 1;
 }
 
@@ -1073,8 +916,8 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  border: 2px solid #d4d4d8;
-  background: #ffffff;
+  border: 2px solid var(--cx-border-strong);
+  background: var(--cx-surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1083,14 +926,14 @@
 }
 
 .inf-ck-pay-card.active .inf-ck-radio-circle {
-  border-color: var(--red, #e2231a);
-  background: var(--red, #e2231a);
+  border-color: var(--red, var(--cx-red-500));
+  background: var(--red, var(--cx-red-500));
   box-shadow: 0 0 0 3px rgba(226, 35, 26, 0.18);
 }
 
 .inf-ck-pay-card.cod-active .inf-ck-radio-circle {
-  border-color: #059669;
-  background: #059669;
+  border-color: var(--cx-green-500);
+  background: var(--cx-green-600);
   box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
 }
 
@@ -1100,14 +943,14 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--cx-surface);
 }
 
 .inf-ck-badge-recommend {
   font-size: 10.5px;
   font-weight: 800;
-  color: #ffffff;
-  background: linear-gradient(135deg, #e2231a 0%, #b91c1c 100%);
+  color: var(--cx-on-dark);
+  background: linear-gradient(135deg, var(--cx-red-500) 0%, var(--cx-red-600) 100%);
   padding: 3px 8px;
   border-radius: 6px;
   text-transform: uppercase;
@@ -1121,9 +964,9 @@
 .inf-ck-badge-available {
   font-size: 10.5px;
   font-weight: 700;
-  color: #065f46;
-  background: #d1fae5;
-  border: 1px solid #a7f3d0;
+  color: var(--cx-green-700);
+  background: var(--cx-green-100);
+  border: 1px solid var(--cx-green-200);
   padding: 3px 8px;
   border-radius: 6px;
   display: inline-flex;
@@ -1154,35 +997,35 @@
   font-weight: 800;
   padding: 2px 6px;
   border-radius: 4px;
-  border: 1px solid #e7e6e0;
-  background: #fbfbfa;
-  color: #3f3f46;
+  border: 1px solid var(--cx-border);
+  background: var(--cx-ink-50);
+  color: var(--cx-text-2);
 }
 
 .inf-ck-mini-brand-tag.upi {
-  color: #15803d;
-  background: #f0fdf4;
-  border-color: #bbf7d0;
+  color: var(--cx-text-success);
+  background: var(--cx-green-50);
+  border-color: var(--cx-green-200);
 }
 
 .inf-ck-mini-brand-tag.visa {
-  color: #1d4ed8;
-  background: #eff6ff;
-  border-color: #bfdbfe;
+  color: var(--cx-text-info);
+  background: var(--cx-blue-50);
+  border-color: var(--cx-blue-200);
   font-style: italic;
   font-weight: 900;
 }
 
 .inf-ck-mini-brand-tag.mc {
-  color: #b91c1c;
-  background: #fef2f2;
-  border-color: #fecaca;
+  color: var(--cx-text-brand);
+  background: var(--cx-red-50);
+  border-color: var(--cx-red-200);
 }
 
 .inf-ck-mini-brand-tag.rupay {
-  color: #c2410c;
-  background: #fff7ed;
-  border-color: #fed7aa;
+  color: var(--cx-text-brand);
+  background: var(--cx-amber-50);
+  border-color: var(--cx-amber-200);
 }
 
 .inf-ck-verified-shield,
@@ -1193,191 +1036,18 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: #ecfdf5;
-  border: 1px solid #d1fae5;
+  background: var(--cx-green-50);
+  border: 1px solid var(--cx-green-100);
 }
 
 .inf-ck-pay-detail-container {
-  background: #faf9f6;
-  border: 1px solid #edece6;
+  background: var(--cx-ink-50);
+  border: 1px solid var(--cx-border);
   border-radius: 14px;
   padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-}
-
-.inf-ck-channels-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-@media (max-width: 768px) {
-  .inf-ck-channels-grid {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-}
-
-.inf-ck-channel-box {
-  background: #ffffff;
-  border: 1px solid #e7e6e0;
-  border-radius: 12px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: all 0.2s ease;
-}
-
-.inf-ck-channel-box:hover {
-  border-color: #d4d4d8;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-.inf-ck-channel-hdr {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.inf-ck-channel-icon-wrap {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.inf-ck-channel-icon-wrap.upi {
-  background: #eff6ff;
-  color: #2563eb;
-}
-
-.inf-ck-channel-icon-wrap.cards {
-  background: #fef2f2;
-  color: #e2231a;
-}
-
-.inf-ck-channel-icon-wrap.bank {
-  background: #ecfdf5;
-  color: #059669;
-}
-
-.inf-ck-channel-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: #09090b;
-  line-height: 1.2;
-}
-
-.inf-ck-channel-sub {
-  font-size: 11px;
-  color: #71717a;
-  line-height: 1.3;
-}
-
-.inf-ck-channel-pill-row {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
-}
-
-.inf-ck-brand-pill {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 3px 7px;
-  border-radius: 5px;
-  background: #f4f3ef;
-  color: #3f3f46;
-  border: 1px solid #e7e6e0;
-}
-
-.inf-ck-brand-pill.gpay {
-  background: #eff6ff;
-  color: #1d4ed8;
-  border-color: #bfdbfe;
-}
-
-.inf-ck-brand-pill.phonepe {
-  background: #faf5ff;
-  color: #7e22ce;
-  border-color: #e9d5ff;
-}
-
-.inf-ck-brand-pill.paytm {
-  background: #f0f9ff;
-  color: #0284c7;
-  border-color: #bae6fd;
-}
-
-.inf-ck-brand-pill.cred {
-  background: #18181b;
-  color: #ffffff;
-  border-color: #18181b;
-}
-
-.inf-ck-brand-pill.any-upi {
-  background: #f0fdf4;
-  color: #15803d;
-  border-color: #bbf7d0;
-}
-
-.inf-ck-brand-pill.card-visa {
-  background: #1e3a8a;
-  color: #ffffff;
-  border-color: #1e3a8a;
-  font-style: italic;
-  font-family: serif;
-}
-
-.inf-ck-brand-pill.card-mc {
-  background: #b91c1c;
-  color: #ffffff;
-  border-color: #b91c1c;
-}
-
-.inf-ck-brand-pill.rupay {
-  background: #ea580c;
-  color: #ffffff;
-  border-color: #ea580c;
-}
-
-.inf-ck-brand-pill.amex {
-  background: #0284c7;
-  color: #ffffff;
-  border-color: #0284c7;
-}
-
-.inf-ck-brand-pill.emi {
-  background: #ecfdf5;
-  color: #047857;
-  border-color: #a7f3d0;
-}
-
-.inf-ck-brand-pill.bank-tag {
-  background: #f4f4f5;
-  color: #27272a;
-}
-
-.inf-ck-gateway-explainer {
-  background: #ffffff;
-  border: 1px solid #e4e3dc;
-  border-radius: 10px;
-  padding: 12px 14px;
-}
-
-.inf-ck-explainer-left {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 12px;
-  color: #4b5563;
-  line-height: 1.5;
 }
 
 .inf-ck-trust-bar {
@@ -1387,7 +1057,7 @@
   flex-wrap: wrap;
   gap: 10px;
   padding-top: 10px;
-  border-top: 1px solid #e7e6e0;
+  border-top: 1px solid var(--cx-border);
 }
 
 .inf-ck-trust-item {
@@ -1396,13 +1066,13 @@
   gap: 6px;
   font-size: 11px;
   font-weight: 600;
-  color: #52525b;
+  color: var(--cx-text-2);
 }
 
 /* COD Doorstep Container */
 .inf-ck-cod-container {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
+  background: var(--cx-green-50);
+  border: 1px solid var(--cx-green-200);
   border-radius: 14px;
   padding: 16px;
   display: flex;
@@ -1424,8 +1094,8 @@
 }
 
 .inf-ck-cod-step {
-  background: #ffffff;
-  border: 1px solid #d1fae5;
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-green-100);
   border-radius: 10px;
   padding: 10px 12px;
   display: flex;
@@ -1437,8 +1107,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #059669;
-  color: #ffffff;
+  background: var(--cx-green-600);
+  color: var(--cx-on-dark);
   font-size: 11px;
   font-weight: 800;
   display: flex;
@@ -1451,24 +1121,24 @@
 .inf-ck-cod-step-title {
   font-size: 12px;
   font-weight: 700;
-  color: #065f46;
+  color: var(--cx-green-700);
   line-height: 1.2;
 }
 
 .inf-ck-cod-step-desc {
   font-size: 11px;
-  color: #374151;
+  color: var(--cx-text-2);
   line-height: 1.35;
   margin-top: 2px;
 }
 
 .inf-ck-cod-tip {
-  background: #ffffff;
-  border: 1px solid #a7f3d0;
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-green-200);
   border-radius: 8px;
   padding: 10px 12px;
   font-size: 11.5px;
-  color: #065f46;
+  color: var(--cx-green-700);
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -1482,8 +1152,8 @@
   gap: 12px;
   margin-top: 16px;
   padding: 14px 18px;
-  background: #fafaf9;
-  border: 1px solid #e7e5e4;
+  background: var(--cx-ink-50);
+  border: 1px solid var(--cx-border);
   border-radius: 14px;
 }
 
@@ -1506,8 +1176,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #ffffff;
-  border: 1px solid #e7e6e0;
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
   border-radius: 12px;
   padding: 14px 20px;
   gap: 16px;
@@ -1529,12 +1199,12 @@
   gap: 7px;
   font-size: 13px;
   font-weight: 700;
-  color: #09090b;
+  color: var(--cx-text);
   white-space: nowrap;
 }
 
-.inf-ck-icon-upi { color: #2563eb; flex-shrink: 0; }
-.inf-ck-icon-card { color: #dc2626; flex-shrink: 0; }
+.inf-ck-icon-upi { color: var(--cx-text-info); flex-shrink: 0; }
+.inf-ck-icon-card { color: var(--cx-text-brand); flex-shrink: 0; }
 
 .inf-ck-method-tags-grid {
   display: grid;
@@ -1545,9 +1215,9 @@
 .inf-ck-tag {
   font-size: 11px;
   font-weight: 600;
-  color: #52525b;
-  background: #f4f4f5;
-  border: 1px solid #e4e4e7;
+  color: var(--cx-text-2);
+  background: var(--cx-ink-50);
+  border: 1px solid var(--cx-border);
   padding: 2.5px 8px;
   border-radius: 6px;
   white-space: nowrap;
@@ -1558,7 +1228,7 @@
 .inf-ck-strip-divider {
   width: 1px;
   height: 38px;
-  background: #e4e4e7;
+  background: var(--cx-ink-150);
   flex-shrink: 0;
   margin: 0 4px;
 }
@@ -1582,15 +1252,15 @@
   align-items: center;
   gap: 10px;
   padding: 11px 15px;
-  background: #ffffff;
-  border: 1px solid #e7e6e0;
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
   border-radius: 10px;
   font-size: 12px;
-  color: #4b5563;
+  color: var(--cx-text-2);
   line-height: 1.45;
 }
 
 .inf-ck-note-shield {
-  color: #10b981;
+  color: var(--cx-text-success);
   flex-shrink: 0;
 }

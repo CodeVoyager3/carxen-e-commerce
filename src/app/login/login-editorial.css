@@ -1,4 +1,4 @@
-﻿/* =========================================================================
+/* =========================================================================
    CarXen — CarXen Editorial Editorial Login / Sign Up Portal (/login)
    Tokens: #FFFFFF · #F5F5F7 · #0E0F12 · #E2231A · Figtree · Pill Controls
    ========================================================================= */
@@ -7,9 +7,9 @@
   position: fixed;
   inset: 0;
   z-index: 1200;
-  background: #f5f5f7;
-  color: #0e0f12;
-  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--cx-ink-50);
+  color: var(--cx-text);
+  font-family: var(--cx-font);
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 14px;
@@ -22,8 +22,8 @@
   position: relative;
   border-radius: 28px;
   overflow: hidden;
-  background: #0e0f12;
-  color: #ffffff;
+  background: var(--cx-ink-950);
+  color: var(--cx-on-dark);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -91,7 +91,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #e2231a;
+  background: var(--cx-red-500);
 }
 
 .sv-auth-vis-h2 {
@@ -101,7 +101,7 @@
   font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.04em;
-  color: #ffffff;
+  color: var(--cx-on-dark);
   max-width: 14ch;
 }
 
@@ -136,7 +136,7 @@
 /* ── Right Sculpted White Auth Card ─────────────────────── */
 .sv-auth-panel {
   position: relative;
-  background: #ffffff;
+  background: var(--cx-surface);
   border: 1px solid rgba(14, 15, 18, 0.07);
   border-radius: 28px;
   display: flex;
@@ -154,8 +154,8 @@
   height: 38px;
   border-radius: 100px;
   border: 1px solid rgba(14, 15, 18, 0.09);
-  background: #f5f5f7;
-  color: #0e0f12;
+  background: var(--cx-ink-50);
+  color: var(--cx-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -164,9 +164,9 @@
 }
 
 .sv-auth-close:hover {
-  background: #0e0f12;
-  border-color: #0e0f12;
-  color: #ffffff;
+  background: var(--cx-ink-950);
+  border-color: var(--cx-ink-950);
+  color: var(--cx-on-dark);
 }
 
 .sv-auth-close svg {
@@ -200,7 +200,7 @@
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.035em;
-  color: #0e0f12;
+  color: var(--cx-text);
 }
 
 .sv-auth-subtitle {
@@ -217,7 +217,7 @@
   gap: 4px;
   padding: 4px;
   border-radius: 100px;
-  background: #f5f5f7;
+  background: var(--cx-ink-50);
   border: 1px solid rgba(14, 15, 18, 0.06);
   margin-bottom: 20px;
 }
@@ -237,8 +237,8 @@
 }
 
 .sv-auth-tab.active {
-  background: #0e0f12;
-  color: #ffffff;
+  background: var(--cx-ink-950);
+  color: var(--cx-on-dark);
   box-shadow: 0 4px 12px rgba(14, 15, 18, 0.16);
 }
 
@@ -255,8 +255,8 @@
   padding: 0 16px;
   border-radius: 14px !important;
   border: 1px solid rgba(14, 15, 18, 0.1) !important;
-  background: #f5f5f7 !important;
-  color: #0e0f12 !important;
+  background: var(--cx-ink-50) !important;
+  color: var(--cx-text) !important;
   font-family: inherit !important;
   font-size: 14px !important;
   font-weight: 500 !important;
@@ -269,8 +269,8 @@
 }
 
 .sv-auth-input:focus {
-  background: #ffffff !important;
-  border-color: #0e0f12 !important;
+  background: var(--cx-surface) !important;
+  border-color: var(--cx-ink-950) !important;
   box-shadow: 0 0 0 3px rgba(14, 15, 18, 0.06);
 }
 
@@ -281,8 +281,8 @@
   margin-top: 16px;
   border-radius: 100px;
   border: none;
-  background: #0e0f12;
-  color: #ffffff;
+  background: var(--cx-ink-950);
+  color: var(--cx-on-dark);
   font-family: inherit;
   font-size: 14.5px;
   font-weight: 600;
@@ -296,7 +296,7 @@
 }
 
 .sv-auth-submit:hover:not(:disabled) {
-  background: #e2231a;
+  background: var(--cx-red-500);
 }
 
 .sv-auth-submit:active:not(:disabled) {
@@ -333,8 +333,8 @@
   height: 48px;
   border-radius: 100px;
   border: 1px solid rgba(14, 15, 18, 0.14);
-  background: #ffffff;
-  color: #0e0f12;
+  background: var(--cx-surface);
+  color: var(--cx-text);
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -348,8 +348,8 @@
 }
 
 .sv-auth-google:hover:not(:disabled) {
-  background: #f5f5f7;
-  border-color: #0e0f12;
+  background: var(--cx-ink-50);
+  border-color: var(--cx-ink-950);
 }
 
 .sv-auth-legal {
@@ -361,7 +361,7 @@
 }
 
 .sv-auth-legal a {
-  color: #0e0f12;
+  color: var(--cx-text);
   text-decoration: underline;
 }
 
@@ -374,13 +374,13 @@
 }
 
 .sv-auth-browse a {
-  color: #0e0f12;
+  color: var(--cx-text);
   font-weight: 600;
   text-decoration: underline;
 }
 
 .sv-auth-browse a:hover {
-  color: #e2231a;
+  color: var(--cx-text-brand);
 }
 
 /* Responsive */

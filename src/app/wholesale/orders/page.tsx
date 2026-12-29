@@ -169,9 +169,9 @@ export default function WholesaleOrdersPage() {
         return (
           <span
             style={{
-              background: '#fef2f2',
-              color: '#dc2626',
-              border: '1px solid #fecaca',
+              background: 'var(--cx-red-50)',
+              color: 'var(--cx-text-brand)',
+              border: '1px solid var(--cx-red-200)',
               padding: '3px 9px',
               borderRadius: '6px',
               fontSize: '11.5px',
@@ -190,9 +190,9 @@ export default function WholesaleOrdersPage() {
         return (
           <span
             style={{
-              background: 'var(--ws-amber-subtle)',
-              color: 'var(--ws-amber)',
-              border: '1px solid #fde68a',
+              background: 'var(--cx-amber-50)',
+              color: 'var(--cx-text-warning)',
+              border: '1px solid var(--cx-amber-200)',
               padding: '3px 9px',
               borderRadius: '6px',
               fontSize: '11.5px',
@@ -210,9 +210,9 @@ export default function WholesaleOrdersPage() {
         return (
           <span
             style={{
-              background: 'var(--ws-emerald-subtle)',
-              color: 'var(--ws-emerald)',
-              border: '1px solid #a7f3d0',
+              background: 'var(--cx-green-50)',
+              color: 'var(--cx-text-success)',
+              border: '1px solid var(--cx-green-200)',
               padding: '3px 9px',
               borderRadius: '6px',
               fontSize: '11.5px',
@@ -230,9 +230,9 @@ export default function WholesaleOrdersPage() {
         return (
           <span
             style={{
-              background: '#f1f5f9',
-              color: '#475569',
-              border: '1px solid #cbd5e1',
+              background: 'var(--cx-ink-50)',
+              color: 'var(--cx-text-2)',
+              border: '1px solid var(--cx-border-strong)',
               padding: '3px 9px',
               borderRadius: '6px',
               fontSize: '11.5px',
@@ -324,24 +324,24 @@ export default function WholesaleOrdersPage() {
                 width: 64,
                 height: 64,
                 borderRadius: '50%',
-                background: '#f1f5f9',
+                background: 'var(--cx-ink-50)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 marginBottom: 16,
-                color: '#64748b',
+                color: 'var(--cx-text-muted)',
               }}
             >
               <PackageOpen size={32} strokeWidth={1.75} />
             </div>
-            <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#0f172a', marginBottom: '8px' }}>
+            <h3 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--cx-text)', marginBottom: '8px' }}>
               {activeTab === 'all'
                 ? 'No Wholesale Orders Found'
                 : activeTab === 'active'
                 ? 'No Orders Active in Pipeline'
                 : 'No Delivered Orders on Record'}
             </h3>
-            <p style={{ fontSize: '14px', color: '#64748b', maxWidth: '460px', margin: '0 auto 24px', lineHeight: 1.6 }}>
+            <p style={{ fontSize: '14px', color: 'var(--cx-text-muted)', maxWidth: '460px', margin: '0 auto 24px', lineHeight: 1.6 }}>
               {activeTab === 'all'
                 ? 'Commercial procurement orders placed via the catalogue or quick order matrix will appear here with live factory production milestones.'
                 : 'You do not have any orders currently matching this status filter.'}
@@ -383,15 +383,15 @@ export default function WholesaleOrdersPage() {
                     <span
                       style={{
                         fontSize: '12px',
-                        color: '#dc2626',
+                        color: 'var(--cx-text-brand)',
                         fontWeight: 600,
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '4px',
                         padding: '5px 10px',
-                        background: '#fef2f2',
+                        background: 'var(--cx-red-50)',
                         borderRadius: '6px',
-                        border: '1px solid #fecaca',
+                        border: '1px solid var(--cx-red-200)',
                       }}
                     >
                       <XCircle size={13} />
@@ -413,9 +413,9 @@ export default function WholesaleOrdersPage() {
                               fontSize: '12.5px',
                               padding: '6px 12px',
                               minHeight: '32px',
-                              color: '#dc2626',
-                              borderColor: '#fca5a5',
-                              backgroundColor: '#fff',
+                              color: 'var(--cx-text-brand)',
+                              borderColor: 'var(--cx-red-200)',
+                              backgroundColor: 'var(--cx-surface)',
                             }}
                           >
                             <XCircle size={13} />
@@ -440,9 +440,9 @@ export default function WholesaleOrdersPage() {
                               fontSize: '12.5px',
                               padding: '6px 12px',
                               minHeight: '32px',
-                              color: '#475569',
-                              background: '#ffffff',
-                              border: '1px solid #cbd5e1',
+                              color: 'var(--cx-text-2)',
+                              background: 'var(--cx-surface)',
+                              border: '1px solid var(--cx-border-strong)',
                               borderRadius: '8px',
                               display: 'inline-flex',
                               alignItems: 'center',
@@ -465,7 +465,7 @@ export default function WholesaleOrdersPage() {
                   <Link
                     href={`/wholesale/orders/${encodeURIComponent(ord.orderNumber)}`}
                     className="ws-btn-secondary"
-                    style={{ fontSize: '12.5px', padding: '6px 12px', minHeight: '32px', color: '#0f172a', textDecoration: 'none' }}
+                    style={{ fontSize: '12.5px', padding: '6px 12px', minHeight: '32px', color: 'var(--cx-text)', textDecoration: 'none' }}
                   >
                     <FileText size={13} />
                     <span>View Dossier</span>
@@ -537,8 +537,8 @@ export default function WholesaleOrdersPage() {
                 </div>
 
                 {ord.notes && (
-                  <div style={{ fontSize: '12px', color: '#64748b', margin: '8px 0', background: '#f8fafc', padding: '6px 12px', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
-                    <span style={{ fontWeight: 700, color: '#334155' }}>Logistics &amp; PO Notes: </span>
+                  <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)', margin: '8px 0', background: 'var(--cx-ink-50)', padding: '6px 12px', borderRadius: '6px', border: '1px solid var(--cx-border)' }}>
+                    <span style={{ fontWeight: 700, color: 'var(--cx-text-2)' }}>Logistics &amp; PO Notes: </span>
                     <span>{ord.notes}</span>
                   </div>
                 )}
@@ -563,7 +563,7 @@ export default function WholesaleOrdersPage() {
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(15, 23, 42, 0.65)',
+            backgroundColor: 'rgba(14, 15, 18, 0.65)',
             backdropFilter: 'blur(4px)',
             zIndex: 9999,
             display: 'flex',
@@ -574,13 +574,13 @@ export default function WholesaleOrdersPage() {
         >
           <div
             style={{
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--cx-surface)',
               borderRadius: '16px',
               maxWidth: '480px',
               width: '100%',
               padding: '24px',
               boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
-              border: '1px solid #fee2e2',
+              border: '1px solid var(--cx-red-100)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
@@ -589,8 +589,8 @@ export default function WholesaleOrdersPage() {
                   width: '44px',
                   height: '44px',
                   borderRadius: '12px',
-                  backgroundColor: '#fee2e2',
-                  color: '#dc2626',
+                  backgroundColor: 'var(--cx-red-100)',
+                  color: 'var(--cx-text-brand)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -600,36 +600,36 @@ export default function WholesaleOrdersPage() {
                 <AlertTriangle size={24} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#1e293b' }}>
+                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: 'var(--cx-text)' }}>
                   Cancel Consignment Order?
                 </h3>
-                <p style={{ margin: '2px 0 0', fontSize: '13px', color: '#64748b' }}>
+                <p style={{ margin: '2px 0 0', fontSize: '13px', color: 'var(--cx-text-muted)' }}>
                   {cancelModalOrder.orderNumber} ({cancelModalOrder.poNumber})
                 </p>
               </div>
             </div>
 
-            <p style={{ fontSize: '14px', color: '#475569', lineHeight: 1.5, margin: '0 0 16px' }}>
+            <p style={{ fontSize: '14px', color: 'var(--cx-text-2)', lineHeight: 1.5, margin: '0 0 16px' }}>
               You are within the <strong>6-hour relief period</strong>. If you confirm, production and dispatch scheduling for this consignment will be halted immediately.
             </p>
 
             <div
               style={{
-                backgroundColor: '#f8fafc',
+                backgroundColor: 'var(--cx-ink-50)',
                 padding: '12px 14px',
                 borderRadius: '8px',
                 marginBottom: '20px',
-                border: '1px solid #e2e8f0',
+                border: '1px solid var(--cx-border)',
                 fontSize: '13px',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                <span style={{ color: '#64748b' }}>Consignment Total:</span>
-                <strong style={{ color: '#0f172a' }}>{formatINR(cancelModalOrder.totalAmount || 0)}</strong>
+                <span style={{ color: 'var(--cx-text-muted)' }}>Consignment Total:</span>
+                <strong style={{ color: 'var(--cx-text)' }}>{formatINR(cancelModalOrder.totalAmount || 0)}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#64748b' }}>Line Items:</span>
-                <span style={{ color: '#334155', fontWeight: 600 }}>{cancelModalOrder.items.length} SKUs</span>
+                <span style={{ color: 'var(--cx-text-muted)' }}>Line Items:</span>
+                <span style={{ color: 'var(--cx-text-2)', fontWeight: 600 }}>{cancelModalOrder.items.length} SKUs</span>
               </div>
             </div>
 
@@ -641,11 +641,11 @@ export default function WholesaleOrdersPage() {
                 style={{
                   padding: '9px 16px',
                   borderRadius: '8px',
-                  border: '1px solid #cbd5e1',
-                  background: '#ffffff',
+                  border: '1px solid var(--cx-border-strong)',
+                  background: 'var(--cx-surface)',
                   fontSize: '13.5px',
                   fontWeight: 600,
-                  color: '#475569',
+                  color: 'var(--cx-text-2)',
                   cursor: isCancelling ? 'not-allowed' : 'pointer',
                 }}
               >
@@ -659,8 +659,8 @@ export default function WholesaleOrdersPage() {
                   padding: '9px 18px',
                   borderRadius: '8px',
                   border: 'none',
-                  background: '#dc2626',
-                  color: '#ffffff',
+                  background: 'var(--cx-red-500)',
+                  color: 'var(--cx-on-dark)',
                   fontSize: '13.5px',
                   fontWeight: 600,
                   cursor: isCancelling ? 'not-allowed' : 'pointer',

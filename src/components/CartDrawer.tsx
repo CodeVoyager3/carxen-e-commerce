@@ -344,7 +344,7 @@ export function CartDrawer() {
                 </span>
               </div>
               {bulkySurcharge > 0 && (
-                <div className="cx-cart-summary-row" style={{ color: '#b45309', fontSize: 13 }}>
+                <div className="cx-cart-summary-row" style={{ color: 'var(--cx-text-warning)', fontSize: 13 }}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                     <Package className="w-3.5 h-3.5" /> Bulky Item Handling
                   </span>

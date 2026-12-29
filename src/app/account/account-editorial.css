@@ -1,23 +1,23 @@
-﻿/* =========================================================================
+/* =========================================================================
    CarXen — CarXen Editorial Editorial Profile & Account Portal (/account)
    Tokens: #FFFFFF · #F5F5F7 · #0E0F12 · #E2231A · Figtree · Pill Controls
    ========================================================================= */
 
 .ac-portal-wrap {
   max-width: 1180px !important;
-  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: #0e0f12;
+  font-family: var(--cx-font);
+  color: var(--cx-text);
 }
 
 /* ── 1. Sculpted Obsidian Profile Hero Monolith ─────────── */
 .ac-profile-card {
   position: relative;
   overflow: hidden;
-  background: #0e0f12 !important;
+  background: var(--cx-ink-950) !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 26px !important;
   padding: clamp(22px, 3vw, 34px) !important;
-  color: #ffffff !important;
+  color: var(--cx-on-dark) !important;
   box-shadow: 0 22px 48px -28px rgba(14, 15, 18, 0.35) !important;
 }
 
@@ -46,12 +46,12 @@
 
 .ac-avatar-ring {
   border: 2px solid rgba(255, 255, 255, 0.22) !important;
-  background: #1c1d22 !important;
+  background: var(--cx-ink-900) !important;
   box-shadow: 0 0 0 4px rgba(226, 35, 26, 0.2) !important;
 }
 
 .ac-avatar-initials {
-  background: linear-gradient(135deg, #22242c 0%, #0e0f12 100%) !important;
+  background: linear-gradient(135deg, var(--cx-ink-800) 0%, var(--cx-ink-950) 100%) !important;
   font-family: inherit !important;
 }
 
@@ -60,15 +60,7 @@
   font-size: clamp(1.35rem, 2.2vw, 1.75rem) !important;
   font-weight: 700 !important;
   letter-spacing: -0.03em !important;
-  color: #ffffff !important;
-}
-
-.ac-member-pill {
-  background: rgba(255, 255, 255, 0.1) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  color: #ffffff !important;
-  border-radius: 100px !important;
-  backdrop-filter: blur(8px);
+  color: var(--cx-on-dark) !important;
 }
 
 .ac-user-subtext {
@@ -96,7 +88,7 @@
 .ac-stat-number {
   font-family: inherit !important;
   font-variant-numeric: tabular-nums;
-  color: #ffffff !important;
+  color: var(--cx-on-dark) !important;
   letter-spacing: -0.025em;
 }
 
@@ -108,17 +100,17 @@
 .ac-profile-card .ac-btn-outline {
   background: rgba(255, 255, 255, 0.1) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  color: #ffffff !important;
+  color: var(--cx-on-dark) !important;
 }
 
 .ac-profile-card .ac-btn-outline:hover {
-  background: #ffffff !important;
-  color: #0e0f12 !important;
+  background: var(--cx-surface) !important;
+  color: var(--cx-text) !important;
 }
 
 /* ── 2. Segmented 100px Pill Navigation Tabs ────────────── */
 .ac-tab-track {
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
   border: 1px solid rgba(14, 15, 18, 0.08) !important;
   border-radius: 100px !important;
   padding: 5px !important;
@@ -135,19 +127,19 @@
 }
 
 .ac-tab-item:hover {
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
 }
 
 .ac-tab-item.active {
-  background: #0e0f12 !important;
-  border-color: #0e0f12 !important;
-  color: #ffffff !important;
+  background: var(--cx-ink-950) !important;
+  border-color: var(--cx-ink-950) !important;
+  color: var(--cx-on-dark) !important;
   box-shadow: 0 4px 12px rgba(14, 15, 18, 0.18) !important;
 }
 
 .ac-tab-item.active .ac-tab-badge {
   background: rgba(255, 255, 255, 0.18) !important;
-  color: #ffffff !important;
+  color: var(--cx-on-dark) !important;
 }
 
 /* ── 3. Sculpted White Cards (Orders, Addresses, Garage) ── */
@@ -156,7 +148,7 @@
 .ac-vehicle-card,
 .ac-add-vehicle-card,
 .ac-dialog-card {
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
   border: 1px solid rgba(14, 15, 18, 0.08) !important;
   border-radius: 22px !important;
   box-shadow: 0 14px 36px -28px rgba(14, 15, 18, 0.16) !important;
@@ -169,8 +161,8 @@
 }
 
 .ac-add-vehicle-card:hover {
-  background: #ffffff !important;
-  border-color: #0e0f12 !important;
+  background: var(--cx-surface) !important;
+  border-color: var(--cx-ink-950) !important;
 }
 
 .ac-order-top-bar {
@@ -182,7 +174,7 @@
   font-family: inherit !important;
   font-weight: 700 !important;
   letter-spacing: -0.02em;
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
 }
 
 /* ── 4. Signature 100px Pill Buttons & Clean Inputs ─────── */
@@ -201,36 +193,36 @@
 }
 
 .ac-btn-dark {
-  background: #0e0f12 !important;
-  border-color: #0e0f12 !important;
-  color: #ffffff !important;
+  background: var(--cx-ink-950) !important;
+  border-color: var(--cx-ink-950) !important;
+  color: var(--cx-on-dark) !important;
 }
 
 .ac-btn-dark:hover:not(:disabled) {
-  background: #e2231a !important;
-  border-color: #e2231a !important;
+  background: var(--cx-red-500) !important;
+  border-color: var(--cx-red-500) !important;
 }
 
 .ac-btn-red {
-  background: #e2231a !important;
-  border-color: #e2231a !important;
-  color: #ffffff !important;
+  background: var(--cx-red-500) !important;
+  border-color: var(--cx-red-500) !important;
+  color: var(--cx-on-dark) !important;
 }
 
 .ac-btn-red:hover:not(:disabled) {
-  background: #b91c1c !important;
-  border-color: #b91c1c !important;
+  background: var(--cx-red-600) !important;
+  border-color: var(--cx-red-600) !important;
 }
 
 .ac-btn-outline {
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
   border: 1px solid rgba(14, 15, 18, 0.14) !important;
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
 }
 
 .ac-btn-outline:hover:not(:disabled) {
-  background: #f5f5f7 !important;
-  border-color: #0e0f12 !important;
+  background: var(--cx-ink-50) !important;
+  border-color: var(--cx-ink-950) !important;
 }
 
 .ac-field input,
@@ -238,23 +230,23 @@
 .ac-field textarea {
   border-radius: 12px !important;
   border: 1px solid rgba(14, 15, 18, 0.12) !important;
-  background: #f5f5f7 !important;
-  color: #0e0f12 !important;
+  background: var(--cx-ink-50) !important;
+  color: var(--cx-text) !important;
   font-family: inherit !important;
 }
 
 .ac-field input:focus,
 .ac-field select:focus,
 .ac-field textarea:focus {
-  background: #ffffff !important;
-  border-color: #0e0f12 !important;
+  background: var(--cx-surface) !important;
+  border-color: var(--cx-ink-950) !important;
   box-shadow: 0 0 0 3px rgba(14, 15, 18, 0.08) !important;
 }
 
 /* ── B2C Profile Exclusive Offers & Loyalty Tab ─────────── */
 .ac-tab-badge-alert {
-  background: #e2231a !important;
-  color: #ffffff !important;
+  background: var(--cx-red-500) !important;
+  color: var(--cx-on-dark) !important;
 }
 
 .ac-offers-wrap {
@@ -278,7 +270,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #e2231a;
+  color: var(--cx-text-brand);
 }
 
 .ac-offers-section-head h3 {
@@ -286,13 +278,13 @@
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.025em;
-  color: #0e0f12;
+  color: var(--cx-text);
 }
 
 .ac-offers-order-pill {
   padding: 5px 12px;
   border-radius: 100px;
-  background: #f5f5f7;
+  background: var(--cx-ink-50);
   border: 1px solid rgba(14, 15, 18, 0.08);
   font-size: 12px;
   font-weight: 600;
@@ -311,7 +303,7 @@
   display: flex;
   flex-direction: column;
   padding: 22px 24px;
-  background: #ffffff;
+  background: var(--cx-surface);
   border: 1px solid rgba(14, 15, 18, 0.08);
   border-radius: 22px;
   box-shadow: 0 10px 28px -24px rgba(14, 15, 18, 0.14);
@@ -338,14 +330,14 @@
   border-radius: 100px;
   font-size: 11px;
   font-weight: 600;
-  background: #f5f5f7;
-  color: #0e0f12;
+  background: var(--cx-ink-50);
+  color: var(--cx-text);
   border: 1px solid rgba(14, 15, 18, 0.08);
 }
 
 .ac-offer-pill.vip {
   background: rgba(226, 35, 26, 0.08);
-  color: #b91c1c;
+  color: var(--cx-text-brand);
   border-color: rgba(226, 35, 26, 0.2);
 }
 
@@ -353,14 +345,14 @@
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #047857;
+  color: var(--cx-text-success);
   font-variant-numeric: tabular-nums;
 }
 
 .ac-offer-progress-count {
   font-size: 12.5px;
   font-weight: 700;
-  color: #0e0f12;
+  color: var(--cx-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -368,7 +360,7 @@
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #0e0f12;
+  color: var(--cx-text);
   margin-bottom: 5px;
 }
 
@@ -394,9 +386,9 @@
   height: 38px;
   padding: 0 14px;
   border-radius: 100px;
-  background: #f5f5f7;
+  background: var(--cx-ink-50);
   border: 1px dashed rgba(14, 15, 18, 0.26);
-  color: #0e0f12;
+  color: var(--cx-text);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12.5px;
   font-weight: 700;
@@ -406,15 +398,15 @@
 }
 
 .ac-offer-code-btn:hover {
-  background: #ececf0;
-  border-color: #0e0f12;
+  background: var(--cx-ink-100);
+  border-color: var(--cx-ink-950);
 }
 
 .ac-offer-code-btn.copied {
-  background: #059669;
+  background: var(--cx-green-600);
   border-style: solid;
-  border-color: #059669;
-  color: #ffffff;
+  border-color: var(--cx-green-500);
+  color: var(--cx-on-dark);
 }
 
 .ac-offer-shop-btn {
@@ -424,9 +416,9 @@
   height: 38px;
   padding: 0 16px;
   border-radius: 100px;
-  background: #0e0f12;
+  background: var(--cx-ink-950);
   border: none;
-  color: #ffffff;
+  color: var(--cx-on-dark);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -436,21 +428,21 @@
 }
 
 .ac-offer-shop-btn:hover {
-  background: #e2231a;
+  background: var(--cx-red-500);
 }
 
 .ac-offer-progress-bar {
   width: 100%;
   height: 7px;
   border-radius: 100px;
-  background: #ececf0;
+  background: var(--cx-ink-100);
   overflow: hidden;
 }
 
 .ac-offer-progress-fill {
   height: 100%;
   border-radius: 100px;
-  background: #0e0f12;
+  background: var(--cx-ink-950);
   transition: width 0.4s ease;
 }
 

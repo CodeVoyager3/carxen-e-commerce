@@ -1,4 +1,4 @@
-﻿/* =========================================================================
+/* =========================================================================
    CarXen — CarXen Editorial Editorial Cart Drawer
    Tokens: #FFFFFF · #F5F5F7 · #0E0F12 · #E2231A · Figtree · Pill Controls
    ========================================================================= */
@@ -10,9 +10,9 @@
 }
 
 .cx-cart-drawer {
-  background: #f5f5f7 !important;
-  color: #0e0f12 !important;
-  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background: var(--cx-ink-50) !important;
+  color: var(--cx-text) !important;
+  font-family: var(--cx-font) !important;
   border-radius: 26px 0 0 26px !important;
   overflow: hidden !important;
   border-left: 1px solid rgba(14, 15, 18, 0.08) !important;
@@ -21,8 +21,8 @@
 
 /* ── 1. Sculpted Obsidian Drawer Header ─────────────────── */
 .cx-cart-header {
-  background: #0e0f12 !important;
-  color: #ffffff !important;
+  background: var(--cx-ink-950) !important;
+  color: var(--cx-on-dark) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   padding: 20px 22px !important;
 }
@@ -32,7 +32,7 @@
   font-size: 19px !important;
   font-weight: 700 !important;
   letter-spacing: -0.025em !important;
-  color: #ffffff !important;
+  color: var(--cx-on-dark) !important;
 }
 
 .cx-cart-badge {
@@ -52,19 +52,19 @@
   border-radius: 100px !important;
   background: rgba(255, 255, 255, 0.1) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  color: #ffffff !important;
+  color: var(--cx-on-dark) !important;
   transition: background-color 0.2s ease, color 0.2s ease !important;
 }
 
 .cx-cart-close-btn:hover {
-  background: #ffffff !important;
-  border-color: #ffffff !important;
-  color: #0e0f12 !important;
+  background: var(--cx-surface) !important;
+  border-color: var(--cx-white) !important;
+  color: var(--cx-text) !important;
 }
 
 /* ── 2. Clean Free-Shipping Strip ───────────────────────── */
 .cx-cart-shipping-banner {
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
   border-bottom: 1px solid rgba(14, 15, 18, 0.08) !important;
   padding: 13px 22px 15px !important;
 }
@@ -72,18 +72,18 @@
 .cx-cart-shipping-icon-text {
   font-size: 13px !important;
   font-weight: 500 !important;
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
 }
 
 .cx-cart-shipping-highlight {
   font-weight: 700 !important;
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
 }
 
 .cx-cart-shipping-unlocked-tag {
   border-radius: 100px !important;
   background: rgba(16, 185, 129, 0.12) !important;
-  color: #047857 !important;
+  color: var(--cx-text-success) !important;
   border: 1px solid rgba(16, 185, 129, 0.22) !important;
   font-family: inherit !important;
   font-size: 10.5px !important;
@@ -95,27 +95,27 @@
 .cx-cart-progress-track {
   height: 4px !important;
   border-radius: 100px !important;
-  background: #ececf0 !important;
+  background: var(--cx-ink-100) !important;
 }
 
 .cx-cart-progress-fill {
   border-radius: 100px !important;
-  background: #e2231a !important;
+  background: var(--cx-red-500) !important;
 }
 
 .cx-cart-progress-fill.unlocked {
-  background: #10b981 !important;
+  background: var(--cx-green-500) !important;
 }
 
 /* ── 3. Scrollable Body & Sculpted Item Cards ───────────── */
 .cx-cart-body {
-  background: #f5f5f7 !important;
+  background: var(--cx-ink-50) !important;
   padding: 16px 18px 22px !important;
   gap: 12px !important;
 }
 
 .cx-cart-card {
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
   border: 1px solid rgba(14, 15, 18, 0.08) !important;
   border-radius: 20px !important;
   padding: 14px !important;
@@ -124,7 +124,7 @@
 
 .cx-cart-card-thumb {
   border-radius: 14px !important;
-  background: #f5f5f7 !important;
+  background: var(--cx-ink-50) !important;
   border: 1px solid rgba(14, 15, 18, 0.06) !important;
   overflow: hidden !important;
 }
@@ -134,11 +134,11 @@
   font-size: 14px !important;
   font-weight: 600 !important;
   letter-spacing: -0.015em !important;
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
 }
 
 .cx-cart-card-title:hover {
-  color: #e2231a !important;
+  color: var(--cx-text-brand) !important;
 }
 
 .cx-cart-card-item-total {
@@ -147,7 +147,7 @@
   font-weight: 700 !important;
   letter-spacing: -0.02em !important;
   font-variant-numeric: tabular-nums !important;
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
 }
 
 .cx-cart-card-meta {
@@ -158,24 +158,24 @@
 /* Pill Quantity Stepper */
 .cx-cart-stepper {
   border-radius: 100px !important;
-  background: #f5f5f7 !important;
+  background: var(--cx-ink-50) !important;
   border: 1px solid rgba(14, 15, 18, 0.09) !important;
   padding: 2px 4px !important;
 }
 
 .cx-cart-stepper-btn {
   border-radius: 100px !important;
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
 }
 
 .cx-cart-stepper-btn:hover {
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
 }
 
 .cx-cart-stepper-value {
   font-variant-numeric: tabular-nums !important;
   font-weight: 700 !important;
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
 }
 
 .cx-cart-remove-btn {
@@ -188,13 +188,13 @@
 }
 
 .cx-cart-remove-btn:hover {
-  color: #e2231a !important;
+  color: var(--cx-text-brand) !important;
   background: rgba(226, 35, 26, 0.07) !important;
 }
 
 /* ── 4. Sculpted Upsell Card (No Dashed Border) ─────────── */
 .cx-cart-upsells {
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
   border: 1px solid rgba(14, 15, 18, 0.08) !important;
   border-radius: 20px !important;
   padding: 14px !important;
@@ -210,7 +210,7 @@
 }
 
 .cx-cart-upsell-item {
-  background: #f5f5f7 !important;
+  background: var(--cx-ink-50) !important;
   border: 1px solid rgba(14, 15, 18, 0.06) !important;
   border-radius: 14px !important;
   padding: 10px !important;
@@ -225,7 +225,7 @@
   font-family: inherit !important;
   font-size: 13px !important;
   font-weight: 600 !important;
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
 }
 
 .cx-cart-upsell-price {
@@ -236,8 +236,8 @@
 
 .cx-cart-upsell-add-btn {
   border-radius: 100px !important;
-  background: #0e0f12 !important;
-  color: #ffffff !important;
+  background: var(--cx-ink-950) !important;
+  color: var(--cx-on-dark) !important;
   border: none !important;
   font-family: inherit !important;
   font-size: 12px !important;
@@ -247,12 +247,12 @@
 }
 
 .cx-cart-upsell-add-btn:hover {
-  background: #e2231a !important;
+  background: var(--cx-red-500) !important;
 }
 
 /* ── 5. Editorial Checkout Footer & Full-Pill CTA ───────── */
 .cx-cart-footer {
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
   border-top: 1px solid rgba(14, 15, 18, 0.08) !important;
   padding: 18px 22px 22px !important;
 }
@@ -267,7 +267,7 @@
   font-size: 17px !important;
   font-weight: 700 !important;
   letter-spacing: -0.02em !important;
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
   border-top: 1px solid rgba(14, 15, 18, 0.08) !important;
   padding-top: 12px !important;
   margin-top: 8px !important;
@@ -276,8 +276,8 @@
 .cx-cart-checkout-btn {
   height: 50px !important;
   border-radius: 100px !important;
-  background: #0e0f12 !important;
-  color: #ffffff !important;
+  background: var(--cx-ink-950) !important;
+  color: var(--cx-on-dark) !important;
   border: none !important;
   font-family: inherit !important;
   font-size: 14px !important;
@@ -288,7 +288,7 @@
 }
 
 .cx-cart-checkout-btn:hover {
-  background: #e2231a !important;
+  background: var(--cx-red-500) !important;
 }
 
 .cx-cart-checkout-btn:active {
@@ -302,7 +302,7 @@
 
 .cx-cart-payment-pill {
   border-radius: 100px !important;
-  background: #f5f5f7 !important;
+  background: var(--cx-ink-50) !important;
   border: 1px solid rgba(14, 15, 18, 0.08) !important;
   color: rgba(14, 15, 18, 0.65) !important;
   font-family: inherit !important;
@@ -314,14 +314,14 @@
 /* Empty State */
 .cx-cart-empty-btn {
   border-radius: 100px !important;
-  background: #0e0f12 !important;
-  color: #ffffff !important;
+  background: var(--cx-ink-950) !important;
+  color: var(--cx-on-dark) !important;
   font-family: inherit !important;
   font-weight: 600 !important;
 }
 
 .cx-cart-empty-btn:hover {
-  background: #e2231a !important;
+  background: var(--cx-red-500) !important;
 }
 
 @media (max-width: 540px) {

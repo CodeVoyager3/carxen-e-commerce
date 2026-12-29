@@ -68,7 +68,7 @@ export function MobileMenu() {
           </span>
         )}
         <button className="xb" id="menuX" onClick={closeMobileMenu} aria-label="Close menu">
-          <svg viewBox="0 0 24 24" style={{ stroke: '#fff' }}>
+          <svg viewBox="0 0 24 24" style={{ stroke: 'var(--cx-on-dark)' }}>
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>
@@ -253,7 +253,7 @@ export function MobileMenu() {
                 });
               }}
               className="b2b-drawer-support-card"
-              style={{ width: '100%', cursor: 'pointer', textAlign: 'left', background: 'none', border: '1px solid var(--ws-border-light)' }}
+              style={{ width: '100%', cursor: 'pointer', textAlign: 'left', background: 'none', border: '1px solid var(--cx-ink-100)' }}
             >
               <div className="b2b-drawer-support-icon">
                 <Building2 size={18} />

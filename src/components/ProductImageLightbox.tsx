@@ -303,7 +303,7 @@ export function ProductImageLightbox({
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        color: '#ffffff',
+        color: 'var(--cx-on-dark)',
         overflow: 'hidden',
       }}
       onMouseUp={handleMouseUp}
@@ -518,7 +518,7 @@ export function ProductImageLightbox({
               Angle {activeIndex + 1} of {images.length}
             </span>
             <span> • </span>
-            <span style={{ color: '#ffffff' }}>{currentImage?.title}</span>
+            <span style={{ color: 'var(--cx-on-dark)' }}>{currentImage?.title}</span>
           </div>
 
           <div className="desktop-hint">
