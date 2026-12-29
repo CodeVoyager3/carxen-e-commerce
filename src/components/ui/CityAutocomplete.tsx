@@ -119,7 +119,7 @@ export function CityAutocomplete({
         placeholder={placeholder}
         className={className}
         style={{
-          ...(error ? { borderColor: '#dc2626' } : {}),
+          ...(error ? { borderColor: 'var(--cx-red-500)' } : {}),
           ...style,
         }}
         onFocus={() => setOpen(true)}
@@ -170,10 +170,10 @@ export function CityAutocomplete({
             width: '100%',
             maxHeight: '240px',
             overflowY: 'auto',
-            background: '#ffffff',
-            border: '1px solid #e2e8f0',
+            background: 'var(--cx-surface)',
+            border: '1px solid var(--cx-border)',
             borderRadius: '10px',
-            boxShadow: '0 10px 25px rgba(15, 23, 42, 0.12)',
+            boxShadow: '0 10px 25px rgba(14, 15, 18, 0.12)',
             zIndex: 999,
             margin: 0,
             padding: '4px',
@@ -202,15 +202,15 @@ export function CityAutocomplete({
                   borderRadius: '7px',
                   fontSize: '12.5px',
                   cursor: 'pointer',
-                  backgroundColor: active ? '#f1f5f9' : 'transparent',
-                  color: '#0f172a',
+                  backgroundColor: active ? 'var(--cx-ink-50)' : 'transparent',
+                  color: 'var(--cx-text)',
                 }}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 600 }}>
-                  <MapPin size={13} style={{ color: '#e2231a', flexShrink: 0 }} />
+                  <MapPin size={13} style={{ color: 'var(--cx-text-brand)', flexShrink: 0 }} />
                   {item.city}
                 </span>
-                <span style={{ fontSize: '11px', color: '#64748b' }}>{item.state}</span>
+                <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)' }}>{item.state}</span>
               </li>
             );
           })}
@@ -221,7 +221,7 @@ export function CityAutocomplete({
         <p
           id={errorId}
           role="alert"
-          style={{ margin: '4px 0 0', fontSize: '11.5px', color: '#dc2626', fontWeight: 500 }}
+          style={{ margin: '4px 0 0', fontSize: '11.5px', color: 'var(--cx-text-brand)', fontWeight: 500 }}
         >
           {error}
         </p>

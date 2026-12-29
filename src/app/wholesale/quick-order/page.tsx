@@ -327,14 +327,14 @@ export default function WholesaleQuickOrderPage() {
 
   if (catalogStatus !== 'ready') {
     return (
-      <div className="ws-page-container" style={{ padding: '40px 20px' }}>
+      <div role="main" className="ws-page-container" style={{ padding: '40px 20px' }}>
         <CatalogState status={catalogStatus} error={catalogError} onRetry={retryCatalog} />
       </div>
     );
   }
 
   return (
-    <div className="ws-page-container">
+    <div role="main" className="ws-page-container">
       {/* Header Bar */}
       <div className="ws-header-bar">
         <div className="ws-header-titles">
@@ -373,7 +373,7 @@ export default function WholesaleQuickOrderPage() {
               <WholesaleIcon name="catalogue" size={16} />
             </div>
           </div>
-          <div className="ws-metric-value">{filteredProducts.length} <span style={{ fontSize: '14px', fontWeight: 500, color: '#64748b' }}>/ {products.length} SKUs</span></div>
+          <div className="ws-metric-value">{filteredProducts.length} <span style={{ fontSize: '14px', fontWeight: 500, color: 'var(--cx-text-muted)' }}>/ {products.length} SKUs</span></div>
           <div className="ws-metric-subtext">Direct automotive manufacturer parts</div>
         </div>
 
@@ -407,7 +407,7 @@ export default function WholesaleQuickOrderPage() {
             </div>
           </div>
           <div className="ws-metric-value">
-            {wholesaleBasketSkuCount} <span style={{ fontSize: '14px', fontWeight: 500, color: '#64748b' }}>SKUs ({wholesaleBasketCount} units)</span>
+            {wholesaleBasketSkuCount} <span style={{ fontSize: '14px', fontWeight: 500, color: 'var(--cx-text-muted)' }}>SKUs ({wholesaleBasketCount} units)</span>
           </div>
           <div className="ws-metric-subtext">
             {wholesaleBasketSubtotal > 0 ? `Est. Total: ${formatINR(wholesaleBasketSubtotal)}` : 'No items added yet'}
@@ -527,7 +527,7 @@ export default function WholesaleQuickOrderPage() {
           </div>
         ) : (
           /* Fallback: Flat dynamic category chips if no tree is configured */
-          <div className="ws-category-chips" style={{ paddingTop: '10px', borderTop: '1px solid var(--ws-border-light)' }}>
+          <div className="ws-category-chips" style={{ paddingTop: '10px', borderTop: '1px solid var(--cx-ink-100)' }}>
             <button
               type="button"
               className={`ws-category-chip ${selectedCategory === 'all' ? 'active' : ''}`}
@@ -695,7 +695,7 @@ export default function WholesaleQuickOrderPage() {
                         {p.unitsPerMasterCarton ? (
                           <span
                             className="ws-moq-badge"
-                            style={{ background: '#f1f5f9', color: '#475569', fontSize: '10px' }}
+                            style={{ background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', fontSize: '10px' }}
                             title={`Master Carton: ${p.unitsPerMasterCarton} pcs/ctn${p.masterCartonWeightKg ? ` · ${p.masterCartonWeightKg} kg` : ''}`}
                           >
                             📦 {p.unitsPerMasterCarton}/ctn
@@ -704,7 +704,7 @@ export default function WholesaleQuickOrderPage() {
                         {p.unitsPerMasterCarton ? (
                           <span
                             className="ws-moq-badge"
-                            style={{ display: 'inline-block', marginTop: '4px', background: '#f1f5f9', color: '#475569', fontSize: '10px' }}
+                            style={{ display: 'inline-block', marginTop: '4px', background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', fontSize: '10px' }}
                             title={`Master Carton: ${p.unitsPerMasterCarton} pcs/ctn${p.masterCartonWeightKg ? ` · ${p.masterCartonWeightKg} kg` : ''}`}
                           >
                             📦 {p.unitsPerMasterCarton}/ctn
@@ -724,7 +724,7 @@ export default function WholesaleQuickOrderPage() {
                       <td>
                         <div className="ws-price-tier2">
                           <span>{formatINR(t2)}</span>
-                          <span style={{ fontSize: '11px', color: '#059669', opacity: 0.85 }}>(-25%)</span>
+                          <span style={{ fontSize: '11px', color: 'var(--cx-text-success)', opacity: 0.85 }}>(-25%)</span>
                         </div>
                       </td>
 
@@ -804,7 +804,7 @@ export default function WholesaleQuickOrderPage() {
                         {p.unitsPerMasterCarton ? (
                           <span
                             className="ws-moq-badge"
-                            style={{ background: '#f1f5f9', color: '#475569', fontSize: '10px' }}
+                            style={{ background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', fontSize: '10px' }}
                             title={`Master Carton: ${p.unitsPerMasterCarton} pcs/ctn${p.masterCartonWeightKg ? ` · ${p.masterCartonWeightKg} kg` : ''}`}
                           >
                             📦 {p.unitsPerMasterCarton}/ctn
@@ -886,7 +886,7 @@ export default function WholesaleQuickOrderPage() {
           </div>
 
           <div className="ws-dock-actions">
-            <Link href="/wholesale/catalog" className="ws-btn-secondary" style={{ background: 'rgba(255,255,255,0.1)', color: '#ffffff', borderColor: 'rgba(255,255,255,0.2)' }}>
+            <Link href="/wholesale/catalog" className="ws-btn-secondary" style={{ background: 'rgba(255, 255, 255,0.1)', color: '#ffffff', borderColor: 'rgba(255, 255, 255,0.2)' }}>
               Browse Catalogue
             </Link>
             <Link href="/wholesale/order-basket" className="ws-btn-primary ws-btn-brand">

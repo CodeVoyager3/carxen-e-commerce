@@ -1,65 +1,80 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 
+/**
+ * Trailing cursor accent for the landing page only. Shopping, checkout and
+ * dealer screens keep a plain pointer so nothing sits on top of controls.
+ */
 export function CustomCursor() {
+  const pathname = usePathname();
+  const enabled = pathname === '/';
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!enabled) return;
     const isFine = window.matchMedia('(pointer: fine)').matches;
     const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!isFine || isReduced) return;
+    const dot = dotRef.current;
+    const ring = ringRef.current;
+    if (!isFine || isReduced || !dot || !ring) return;
 
-    let mx = window.innerWidth / 2;
-    let my = window.innerHeight / 2;
-    let rx = mx;
-    let ry = my;
-    let animId: number;
+    let x = 0;
+    let y = 0;
+    let ringX = 0;
+    let ringY = 0;
+    let frame = 0;
+    let started = false;
 
-    const onMouseMove = (e: MouseEvent) => {
-      mx = e.clientX;
-      my = e.clientY;
-      if (dotRef.current) {
-        dotRef.current.style.left = mx + 'px';
-        dotRef.current.style.top = my + 'px';
-      }
+    const place = (el: HTMLElement, left: number, top: number) => {
+      el.style.translate = `${left}px ${top}px`;
     };
 
-    const loop = () => {
-      rx += (mx - rx) * 0.16;
-      ry += (my - ry) * 0.16;
-      if (ringRef.current) {
-        ringRef.current.style.left = rx + 'px';
-        ringRef.current.style.top = ry + 'px';
-      }
-      animId = requestAnimationFrame(loop);
+    // Runs only while the ring is catching up, then stops.
+    const follow = () => {
+      ringX += (x - ringX) * 0.18;
+      ringY += (y - ringY) * 0.18;
+      place(ring, ringX, ringY);
+      frame =
+        Math.abs(x - ringX) + Math.abs(y - ringY) > 0.2 ? requestAnimationFrame(follow) : 0;
     };
 
-    const onMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
-      const isInteractive = !!target.closest('a, button, select, input, .pm, .cat, .ck-op, .ck-ad, .gr-t, .pill');
-      if (ringRef.current) {
-        ringRef.current.classList.toggle('hov', isInteractive);
+    const onMove = (event: MouseEvent) => {
+      x = event.clientX;
+      y = event.clientY;
+      if (!started) {
+        started = true;
+        ringX = x;
+        ringY = y;
+        dot.style.opacity = '1';
+        ring.style.opacity = '1';
       }
+      place(dot, x, y);
+      if (!frame) frame = requestAnimationFrame(follow);
     };
 
-    window.addEventListener('mousemove', onMouseMove);
-    document.addEventListener('mouseover', onMouseOver);
-    animId = requestAnimationFrame(loop);
+    const onOver = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      ring.classList.toggle('hov', !!target?.closest?.('a, button, select, input, textarea'));
+    };
 
+    window.addEventListener('mousemove', onMove, { passive: true });
+    document.addEventListener('mouseover', onOver, { passive: true });
     return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      document.removeEventListener('mouseover', onMouseOver);
-      cancelAnimationFrame(animId);
+      window.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseover', onOver);
+      if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <>
-      <div className="cur" ref={dotRef} />
-      <div className="cur-r" ref={ringRef} />
+      <div className="cur" ref={dotRef} style={{ opacity: 0 }} aria-hidden="true" />
+      <div className="cur-r" ref={ringRef} style={{ opacity: 0 }} aria-hidden="true" />
     </>
   );
 }

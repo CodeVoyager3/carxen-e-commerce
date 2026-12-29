@@ -93,7 +93,7 @@ export function InstallationVideoEmbed({
             borderRadius: '12px',
             overflow: 'hidden',
             border: '1px solid rgba(0, 0, 0, 0.1)',
-            background: '#000',
+            background: 'var(--cx-ink-950)',
           }}
         >
           <iframe
@@ -116,7 +116,7 @@ export function InstallationVideoEmbed({
             borderRadius: '12px',
             overflow: 'hidden',
             border: '1px solid rgba(0, 0, 0, 0.1)',
-            background: '#fff',
+            background: 'var(--cx-surface)',
           }}
         >
           <iframe
@@ -140,7 +140,7 @@ export function InstallationVideoEmbed({
             maxWidth: '640px',
             borderRadius: '12px',
             border: '1px solid rgba(0, 0, 0, 0.1)',
-            background: '#000',
+            background: 'var(--cx-ink-950)',
           }}
         />
       )}

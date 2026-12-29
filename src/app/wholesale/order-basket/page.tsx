@@ -762,36 +762,36 @@ export default function WholesaleOrderBasketPage() {
   if (submittedOrder) {
     const isPaidOnline = submittedOrder.paymentStatus === 'PAID' || submittedOrder.paymentMethod?.toLowerCase().includes('razorpay');
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-empty-state-card" style={{ maxWidth: '640px', width: '100%', boxSizing: 'border-box', margin: '30px auto', padding: '36px 20px' }}>
-          <div className="ws-empty-icon-wrap" style={{ background: '#ecfdf5', color: '#059669' }}>
+          <div className="ws-empty-icon-wrap" style={{ background: 'var(--cx-green-50)', color: 'var(--cx-text-success)' }}>
             <CheckCircle2 size={32} />
           </div>
-          <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: '0 0 8px 0' }}>
+          <h2 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--cx-text)', margin: '0 0 8px 0' }}>
             Wholesale Order Confirmed
           </h2>
-          <p style={{ color: '#64748b', fontSize: '13.5px', lineHeight: 1.5, marginBottom: '24px' }}>
+          <p style={{ color: 'var(--cx-text-muted)', fontSize: '13.5px', lineHeight: 1.5, marginBottom: '24px' }}>
             Your wholesale consignment order for <strong>{businessName}</strong> has been confirmed and scheduled for factory dispatch.
           </p>
 
-          <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', width: '100%', boxSizing: 'border-box', marginBottom: '24px', textAlign: 'left', fontSize: '13px' }}>
+          <div style={{ background: 'var(--cx-ink-50)', border: '1px solid var(--cx-border)', borderRadius: '12px', padding: '16px', width: '100%', boxSizing: 'border-box', marginBottom: '24px', textAlign: 'left', fontSize: '13px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', gap: '8px', flexWrap: 'wrap' }}>
-              <span style={{ color: '#64748b' }}>Order Reference:</span>
-              <strong style={{ fontFamily: 'monospace', color: '#0f172a' }}>{submittedOrder.orderNumber || submittedOrder.id}</strong>
+              <span style={{ color: 'var(--cx-text-muted)' }}>Order Reference:</span>
+              <strong style={{ fontFamily: 'monospace', color: 'var(--cx-text)' }}>{submittedOrder.orderNumber || submittedOrder.id}</strong>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', gap: '8px', flexWrap: 'wrap' }}>
-              <span style={{ color: '#64748b' }}>Total Value (inc. 18% GST):</span>
-              <strong style={{ color: '#0f172a' }}>{formatINR(submittedOrder.totalAmount || totalOrderValue)}</strong>
+              <span style={{ color: 'var(--cx-text-muted)' }}>Total Value (inc. 18% GST):</span>
+              <strong style={{ color: 'var(--cx-text)' }}>{formatINR(submittedOrder.totalAmount || totalOrderValue)}</strong>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', gap: '8px', flexWrap: 'wrap' }}>
-              <span style={{ color: '#64748b' }}>Payment Method:</span>
-              <strong style={{ color: isPaidOnline ? '#059669' : '#0284c7' }}>
+              <span style={{ color: 'var(--cx-text-muted)' }}>Payment Method:</span>
+              <strong style={{ color: isPaidOnline ? 'var(--cx-text-success)' : 'var(--cx-text-info)' }}>
                 {isPaidOnline ? 'Razorpay Secure Online (PAID)' : 'Cash on Delivery (Pay at Handover)'}
               </strong>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
-              <span style={{ color: '#64748b' }}>Warehouse Destination:</span>
-              <strong style={{ color: '#0f172a', textAlign: 'right', maxWidth: '60%', wordBreak: 'break-word' }}>
+              <span style={{ color: 'var(--cx-text-muted)' }}>Warehouse Destination:</span>
+              <strong style={{ color: 'var(--cx-text)', textAlign: 'right', maxWidth: '60%', wordBreak: 'break-word' }}>
                 {shippingLine1}, {shippingCity} - {shippingPincode}
               </strong>
             </div>
@@ -817,15 +817,15 @@ export default function WholesaleOrderBasketPage() {
   // SERVER CATALOG LOADING STATE - Wait for products to be fetched live from server
   if (catalogStatus === 'loading' || (products.length === 0 && catalogStatus !== 'empty' && catalogStatus !== 'error')) {
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-empty-state-card" style={{ maxWidth: '540px', width: '100%', boxSizing: 'border-box', margin: '40px auto', padding: '48px 24px' }}>
           <div className="ws-empty-icon-wrap" style={{ animation: 'spin 1.5s linear infinite' }}>
-            <RefreshCw size={28} style={{ color: '#e2231a' }} />
+            <RefreshCw size={28} style={{ color: 'var(--cx-text-brand)' }} />
           </div>
-          <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', margin: '16px 0 8px 0' }}>
+          <h2 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--cx-text)', margin: '16px 0 8px 0' }}>
             Fetching Wholesale Products from Server…
           </h2>
-          <p style={{ color: '#64748b', fontSize: '13px', lineHeight: 1.5, margin: 0 }}>
+          <p style={{ color: 'var(--cx-text-muted)', fontSize: '13px', lineHeight: 1.5, margin: 0 }}>
             Verifying product allocations, verified MOQs, and tier pricing from the CarXen database.
           </p>
         </div>
@@ -836,7 +836,7 @@ export default function WholesaleOrderBasketPage() {
   // SERVER CATALOG ERROR STATE
   if (catalogStatus === 'error') {
     return (
-      <div className="ws-page-container" style={{ padding: '40px 20px' }}>
+      <div role="main" className="ws-page-container" style={{ padding: '40px 20px' }}>
         <CatalogState status={catalogStatus} error={catalogError} onRetry={retryCatalog} />
       </div>
     );
@@ -845,15 +845,15 @@ export default function WholesaleOrderBasketPage() {
   // EMPTY BASKET STATE
   if (basketLineItems.length === 0) {
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-empty-state-card" style={{ maxWidth: '540px', width: '100%', boxSizing: 'border-box', margin: '30px auto', padding: '36px 20px' }}>
           <div className="ws-empty-icon-wrap">
             <WholesaleIcon name="basket" size={32} />
           </div>
-          <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: '0 0 8px 0' }}>
+          <h2 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--cx-text)', margin: '0 0 8px 0' }}>
             Wholesale Basket is Empty
           </h2>
-          <p style={{ color: '#64748b', fontSize: '13.5px', lineHeight: 1.5, marginBottom: '24px' }}>
+          <p style={{ color: 'var(--cx-text-muted)', fontSize: '13.5px', lineHeight: 1.5, marginBottom: '24px' }}>
             Select automotive parts from the procurement catalogue or use the Quick Order Matrix to build your batch order.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -871,7 +871,7 @@ export default function WholesaleOrderBasketPage() {
   }
 
   return (
-    <div className="ws-page-container">
+    <div role="main" className="ws-page-container">
       {/* Header Bar */}
       <div className="ws-header-bar">
         <div className="ws-header-titles">
@@ -889,7 +889,7 @@ export default function WholesaleOrderBasketPage() {
         </div>
 
         <div className="ws-header-actions">
-          <button type="button" onClick={() => setShowClearBasketModal(true)} className="ws-btn-secondary" style={{ color: '#dc2626' }}>
+          <button type="button" onClick={() => setShowClearBasketModal(true)} className="ws-btn-secondary" style={{ color: 'var(--cx-text-brand)' }}>
             <Trash2 size={15} />
             <span>Clear Basket</span>
           </button>
@@ -900,7 +900,7 @@ export default function WholesaleOrderBasketPage() {
       </div>
 
       {submissionError && (
-        <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '12px', padding: '14px 18px', color: '#991b1b', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div style={{ background: 'var(--cx-red-50)', border: '1px solid var(--cx-red-200)', borderRadius: '12px', padding: '14px 18px', color: 'var(--cx-text-brand)', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
           <AlertCircle size={18} />
           <span style={{ fontSize: '13px', fontWeight: 600 }}>{submissionError}</span>
         </div>
@@ -915,10 +915,10 @@ export default function WholesaleOrderBasketPage() {
             <div className="ws-basket-card">
               <div className="ws-basket-card-header">
                 <div className="ws-basket-card-title">
-                  <Package size={18} style={{ color: '#e2231a' }} />
+                  <Package size={18} style={{ color: 'var(--cx-text-brand)' }} />
                   <span>Procurement Batch Items ({basketLineItems.length} SKUs, {wholesaleBasketCount} Units)</span>
                 </div>
-                <div style={{ fontSize: '12px', color: '#64748b' }}>
+                <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)' }}>
                   Wholesale pricing applied to consignment
                 </div>
               </div>
@@ -968,22 +968,22 @@ export default function WholesaleOrderBasketPage() {
                               <span>MOQ: {moq}</span>
                             </span>
                             {p.unitsPerMasterCarton ? (
-                              <div style={{ fontSize: '10.5px', color: '#64748b', marginTop: '3px' }}>
+                              <div style={{ fontSize: '10.5px', color: 'var(--cx-text-muted)', marginTop: '3px' }}>
                                 📦 {p.unitsPerMasterCarton}/ctn
                               </div>
                             ) : null}
                             {!isMoqMet && (
-                              <div style={{ fontSize: '10.5px', color: '#dc2626', marginTop: '3px', fontWeight: 600 }}>
+                              <div style={{ fontSize: '10.5px', color: 'var(--cx-text-brand)', marginTop: '3px', fontWeight: 600 }}>
                                 Min {moq} req.
                               </div>
                             )}
                           </td>
 
                           <td style={{ textAlign: 'right' }}>
-                            <div style={{ fontWeight: 800, fontSize: '14px', color: '#0f172a' }}>
+                            <div style={{ fontWeight: 800, fontSize: '14px', color: 'var(--cx-text)' }}>
                               {formatINR(unitPrice)}
                             </div>
-                            <div style={{ fontSize: '11px', color: '#94a3b8' }}>/ unit (excl. GST)</div>
+                            <div style={{ fontSize: '11px', color: 'var(--cx-text-muted)' }}>/ unit (excl. GST)</div>
                           </td>
 
                           <td style={{ textAlign: 'center' }}>
@@ -999,7 +999,7 @@ export default function WholesaleOrderBasketPage() {
                           </td>
 
                           <td style={{ textAlign: 'right' }}>
-                            <div style={{ fontWeight: 800, fontSize: '14px', color: '#0f172a' }}>
+                            <div style={{ fontWeight: 800, fontSize: '14px', color: 'var(--cx-text)' }}>
                               {formatINR(totalPrice)}
                             </div>
                           </td>
@@ -1044,7 +1044,7 @@ export default function WholesaleOrderBasketPage() {
                           {p.unitsPerMasterCarton ? (
                             <span
                               className="ws-moq-pill"
-                              style={{ background: '#f1f5f9', color: '#475569', borderColor: '#e2e8f0', fontSize: '10px' }}
+                              style={{ background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', borderColor: 'var(--cx-border)', fontSize: '10px' }}
                             >
                               📦 {p.unitsPerMasterCarton}/ctn
                             </span>
@@ -1100,11 +1100,11 @@ export default function WholesaleOrderBasketPage() {
             <div className="ws-basket-card">
               <div className="ws-basket-card-header">
                 <div className="ws-basket-card-title">
-                  <Building2 size={18} style={{ color: '#2563eb' }} />
+                  <Building2 size={18} style={{ color: 'var(--cx-text-info)' }} />
                   <span>Commercial Entity &amp; Warehouse Dispatch Destination</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <div style={{ fontSize: '11px', background: '#ecfdf5', color: '#059669', padding: '3px 8px', borderRadius: '6px', fontWeight: 700 }}>
+                  <div style={{ fontSize: '11px', background: 'var(--cx-green-50)', color: 'var(--cx-text-success)', padding: '3px 8px', borderRadius: '6px', fontWeight: 700 }}>
                     ✓ 100% ITC Eligible GST Tax Invoice
                   </div>
                   <button
@@ -1133,72 +1133,72 @@ export default function WholesaleOrderBasketPage() {
                 {/* 3 SUMMARY CARDS: Names and identity are clean read-only; only address has the editable pen */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '12px', marginBottom: isEditingAddress ? '16px' : '0' }}>
                   {/* Entity Info Box (Managed in Business Account) */}
-                  <div style={{ background: '#f8fafc', padding: '12px 14px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                  <div style={{ background: 'var(--cx-ink-50)', padding: '12px 14px', borderRadius: '10px', border: '1px solid var(--cx-border)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
-                      <span style={{ fontSize: '10.5px', fontWeight: 800, textTransform: 'uppercase', color: '#64748b', letterSpacing: '0.04em' }}>
+                      <span style={{ fontSize: '10.5px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--cx-text-muted)', letterSpacing: '0.04em' }}>
                         Legal Entity
                       </span>
-                      <span style={{ fontSize: '10px', background: '#ecfdf5', color: '#059669', padding: '1px 6px', borderRadius: '4px', fontWeight: 700 }}>
+                      <span style={{ fontSize: '10px', background: 'var(--cx-green-50)', color: 'var(--cx-text-success)', padding: '1px 6px', borderRadius: '4px', fontWeight: 700 }}>
                         Verified Account
                       </span>
                     </div>
-                    <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#0f172a' }}>
+                    <div style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--cx-text)' }}>
                       {businessName || 'Business Name Required'}
                     </div>
                     {tradeName && (
-                      <div style={{ fontSize: '11.5px', color: '#475569', marginTop: '1px' }}>
+                      <div style={{ fontSize: '11.5px', color: 'var(--cx-text-2)', marginTop: '1px' }}>
                         Trade: {tradeName}
                       </div>
                     )}
-                    <div style={{ fontSize: '11.5px', color: '#334155', marginTop: '6px' }}>
-                      <span style={{ color: '#64748b' }}>GSTIN: </span>
+                    <div style={{ fontSize: '11.5px', color: 'var(--cx-text-2)', marginTop: '6px' }}>
+                      <span style={{ color: 'var(--cx-text-muted)' }}>GSTIN: </span>
                       <span style={{ fontFamily: 'monospace', fontWeight: 700 }}>{gstin || 'Not Provided (No ITC claim)'}</span>
                     </div>
                   </div>
 
                   {/* Contact Person Box (Managed in Business Account) */}
-                  <div style={{ background: '#f8fafc', padding: '12px 14px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                  <div style={{ background: 'var(--cx-ink-50)', padding: '12px 14px', borderRadius: '10px', border: '1px solid var(--cx-border)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
-                      <span style={{ fontSize: '10.5px', fontWeight: 800, textTransform: 'uppercase', color: '#64748b', letterSpacing: '0.04em' }}>
+                      <span style={{ fontSize: '10.5px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--cx-text-muted)', letterSpacing: '0.04em' }}>
                         Authorized Contact
                       </span>
-                      <span style={{ fontSize: '10px', background: '#f1f5f9', color: '#475569', padding: '1px 6px', borderRadius: '4px', fontWeight: 600 }}>
+                      <span style={{ fontSize: '10px', background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', padding: '1px 6px', borderRadius: '4px', fontWeight: 600 }}>
                         Primary Contact
                       </span>
                     </div>
-                    <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#0f172a' }}>
+                    <div style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--cx-text)' }}>
                       {representativeName || user?.name || 'Authorized Buyer'}
                     </div>
-                    <div style={{ fontSize: '11.5px', color: '#334155', marginTop: '4px' }}>
-                      <span style={{ color: '#64748b' }}>Phone: </span>
+                    <div style={{ fontSize: '11.5px', color: 'var(--cx-text-2)', marginTop: '4px' }}>
+                      <span style={{ color: 'var(--cx-text-muted)' }}>Phone: </span>
                       <span style={{ fontWeight: 600 }}>{phone || '—'}</span>
                     </div>
-                    <div style={{ fontSize: '11.5px', color: '#334155', marginTop: '2px' }}>
-                      <span style={{ color: '#64748b' }}>Email: </span>
+                    <div style={{ fontSize: '11.5px', color: 'var(--cx-text-2)', marginTop: '2px' }}>
+                      <span style={{ color: 'var(--cx-text-muted)' }}>Email: </span>
                       <span style={{ fontWeight: 600 }}>{email || user?.email || '—'}</span>
                     </div>
                   </div>
 
                   {/* Warehouse Destination Box (Editable with pen icon) */}
                   <div style={{ 
-                    background: isEditingAddress ? '#f0f9ff' : '#f8fafc', 
+                    background: isEditingAddress ? 'var(--cx-blue-50)' : 'var(--cx-ink-50)', 
                     padding: '12px 14px', 
                     borderRadius: '10px', 
-                    border: isEditingAddress ? '1.5px solid #0284c7' : '1px solid #e2e8f0',
+                    border: isEditingAddress ? '1.5px solid var(--cx-blue-600)' : '1px solid var(--cx-border)',
                     transition: 'all 0.2s ease'
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <span style={{ fontSize: '10.5px', fontWeight: 800, textTransform: 'uppercase', color: isEditingAddress ? '#0369a1' : '#64748b', letterSpacing: '0.04em' }}>
+                        <span style={{ fontSize: '10.5px', fontWeight: 800, textTransform: 'uppercase', color: isEditingAddress ? 'var(--cx-text-info)' : 'var(--cx-text-muted)', letterSpacing: '0.04em' }}>
                           Warehouse Destination
                         </span>
                         {isPrefilledFromPreviousOrder && (
-                          <span style={{ fontSize: '9.5px', background: '#eff6ff', color: '#2563eb', border: '1px solid #bfdbfe', padding: '1px 5px', borderRadius: '4px', fontWeight: 700 }}>
+                          <span style={{ fontSize: '9.5px', background: 'var(--cx-blue-50)', color: 'var(--cx-text-info)', border: '1px solid var(--cx-blue-200)', padding: '1px 5px', borderRadius: '4px', fontWeight: 700 }}>
                             Prefilled from Last Order
                           </span>
                         )}
                         {!shippingLine1.trim() && (
-                          <span style={{ fontSize: '9.5px', background: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca', padding: '1px 5px', borderRadius: '4px', fontWeight: 700 }}>
+                          <span style={{ fontSize: '9.5px', background: 'var(--cx-red-50)', color: 'var(--cx-text-brand)', border: '1px solid var(--cx-red-200)', padding: '1px 5px', borderRadius: '4px', fontWeight: 700 }}>
                             Required
                           </span>
                         )}
@@ -1206,23 +1206,23 @@ export default function WholesaleOrderBasketPage() {
                       <button
                         type="button"
                         onClick={() => setIsEditingAddress(!isEditingAddress)}
-                        style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#0284c7', padding: '2px' }}
+                        style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--cx-text-info)', padding: '2px' }}
                         title={isEditingAddress ? 'Close address editor' : 'Edit / switch destination address'}
                       >
                         <Edit3 size={13} />
                       </button>
                     </div>
-                    <div style={{ fontSize: '12.5px', fontWeight: 700, color: '#0f172a', lineHeight: 1.4 }}>
+                    <div style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--cx-text)', lineHeight: 1.4 }}>
                       {shippingLine1 || 'Warehouse Address Required'}
                     </div>
-                    <div style={{ fontSize: '11.5px', color: '#475569', marginTop: '3px' }}>
+                    <div style={{ fontSize: '11.5px', color: 'var(--cx-text-2)', marginTop: '3px' }}>
                       {shippingCity ? `${shippingCity}, ${shippingState} - ${shippingPincode}` : ''}
                     </div>
                     <div style={{ marginTop: '6px' }}>
                       <button
                         type="button"
                         onClick={() => setIsEditingAddress(true)}
-                        style={{ fontSize: '11px', color: '#0284c7', background: 'none', border: 'none', padding: 0, fontWeight: 700, cursor: 'pointer' }}
+                        style={{ fontSize: '11px', color: 'var(--cx-text-info)', background: 'none', border: 'none', padding: 0, fontWeight: 700, cursor: 'pointer' }}
                       >
                         {addresses.length > 1 ? `Switch Warehouse (${addresses.length} registered) →` : 'Edit Dispatch Address →'}
                       </button>
@@ -1234,22 +1234,22 @@ export default function WholesaleOrderBasketPage() {
                 {isEditingAddress && (
                   <div style={{ 
                     animation: 'wsFadeIn 0.2s ease', 
-                    background: '#f8fafc', 
+                    background: 'var(--cx-ink-50)', 
                     borderRadius: '10px', 
                     padding: '16px', 
-                    border: '1.5px solid #0284c7', 
+                    border: '1.5px solid var(--cx-blue-600)', 
                     marginTop: '12px' 
                   }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', borderBottom: '1px solid #e2e8f0', paddingBottom: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', borderBottom: '1px solid var(--cx-border)', paddingBottom: '10px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <MapPin size={16} style={{ color: '#0284c7' }} />
-                        <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>
+                        <MapPin size={16} style={{ color: 'var(--cx-text-info)' }} />
+                        <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--cx-text)' }}>
                           Select or Edit Warehouse Delivery Address
                         </span>
                       </div>
-                      <span style={{ fontSize: '11px', color: '#64748b' }}>
+                      <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)' }}>
                         Business profile &amp; GSTIN are managed in{' '}
-                        <Link href="/wholesale/account" style={{ color: '#0284c7', fontWeight: 600, textDecoration: 'none' }}>
+                        <Link href="/wholesale/account" style={{ color: 'var(--cx-text-info)', fontWeight: 600, textDecoration: 'none' }}>
                           Business Account &rarr;
                         </Link>
                       </span>
@@ -1258,12 +1258,12 @@ export default function WholesaleOrderBasketPage() {
                     {addresses.length > 0 && (
                       <div style={{ marginBottom: '16px' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                          <label style={{ fontSize: '12px', fontWeight: 700, color: '#334155' }}>
+                          <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--cx-text-2)' }}>
                             Select Registered Warehouse Destination:
                           </label>
                           <Link
                             href="/wholesale/account"
-                            style={{ fontSize: '11.5px', color: '#0284c7', fontWeight: 600, textDecoration: 'none' }}
+                            style={{ fontSize: '11.5px', color: 'var(--cx-text-info)', fontWeight: 600, textDecoration: 'none' }}
                           >
                             + Manage Warehouses
                           </Link>
@@ -1278,19 +1278,19 @@ export default function WholesaleOrderBasketPage() {
                                 onClick={() => handleSelectWarehouseAddress(addr.id)}
                               >
                                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
-                                  <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>
+                                  <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--cx-text)' }}>
                                     {addr.label || 'Warehouse'}
                                   </span>
                                   {addr.isPrimary && (
-                                    <span style={{ fontSize: '10px', background: '#ecfdf5', color: '#059669', padding: '1px 5px', borderRadius: '4px', fontWeight: 700 }}>
+                                    <span style={{ fontSize: '10px', background: 'var(--cx-green-50)', color: 'var(--cx-text-success)', padding: '1px 5px', borderRadius: '4px', fontWeight: 700 }}>
                                       Primary
                                     </span>
                                   )}
                                 </div>
-                                <p style={{ fontSize: '12px', color: '#64748b', margin: '0 0 6px 0', lineHeight: 1.4 }}>
+                                <p style={{ fontSize: '12px', color: 'var(--cx-text-muted)', margin: '0 0 6px 0', lineHeight: 1.4 }}>
                                   {addr.addressLine1}, {addr.city} - {addr.postalCode}
                                 </p>
-                                <span style={{ fontSize: '11px', color: '#475569', fontWeight: 600 }}>
+                                <span style={{ fontSize: '11px', color: 'var(--cx-text-2)', fontWeight: 600 }}>
                                   Attn: {addr.name} ({addr.phone})
                                 </span>
                               </div>
@@ -1356,27 +1356,27 @@ export default function WholesaleOrderBasketPage() {
                     </div>
 
                     {/* Save as Location Checkbox & Label */}
-                    <div style={{ marginTop: '14px', padding: '12px 14px', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px' }}>
+                    <div style={{ marginTop: '14px', padding: '12px 14px', background: 'var(--cx-green-50)', border: '1px solid var(--cx-green-200)', borderRadius: '8px' }}>
                       <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', cursor: 'pointer', margin: 0 }}>
                         <input
                           type="checkbox"
                           checked={saveAddressToAccount}
                           onChange={(e) => setSaveAddressToAccount(e.target.checked)}
-                          style={{ marginTop: '3px', accentColor: '#059669', width: '16px', height: '16px' }}
+                          style={{ marginTop: '3px', accentColor: 'var(--cx-green-600)', width: '16px', height: '16px' }}
                         />
                         <div>
-                          <span style={{ fontSize: '13px', fontWeight: 700, color: '#166534' }}>
+                          <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--cx-text-success)' }}>
                             Save as registered warehouse location in Business Account
                           </span>
-                          <p style={{ margin: '2px 0 0 0', fontSize: '11.5px', color: '#15803d', lineHeight: 1.4 }}>
+                          <p style={{ margin: '2px 0 0 0', fontSize: '11.5px', color: 'var(--cx-text-success)', lineHeight: 1.4 }}>
                             This facility will be saved to your verified account locations so future orders are instantly prefilled.
                           </p>
                         </div>
                       </label>
 
                       {saveAddressToAccount && (
-                        <div style={{ marginTop: '10px', paddingTop: '10px', borderTop: '1px solid #dcfce7' }}>
-                          <label style={{ fontSize: '11.5px', fontWeight: 700, color: '#166534', display: 'block', marginBottom: '4px' }}>
+                        <div style={{ marginTop: '10px', paddingTop: '10px', borderTop: '1px solid var(--cx-green-100)' }}>
+                          <label style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--cx-text-success)', display: 'block', marginBottom: '4px' }}>
                             Location Label / Facility Name:
                           </label>
                           <input
@@ -1385,7 +1385,7 @@ export default function WholesaleOrderBasketPage() {
                             value={warehouseLabel}
                             onChange={(e) => setWarehouseLabel(e.target.value)}
                             placeholder="e.g. Central Workshop & Warehouse"
-                            style={{ fontSize: '12.5px', padding: '6px 10px', height: '34px', background: '#fff' }}
+                            style={{ fontSize: '12.5px', padding: '6px 10px', height: '34px', background: 'var(--cx-surface)' }}
                           />
                           <div style={{ display: 'flex', gap: '6px', marginTop: '6px', flexWrap: 'wrap' }}>
                             {['Central Workshop & Warehouse', 'Regional Hub #2', 'Factory Staging Unit'].map((preset) => (
@@ -1397,9 +1397,9 @@ export default function WholesaleOrderBasketPage() {
                                   fontSize: '11px',
                                   padding: '2px 8px',
                                   borderRadius: '4px',
-                                  border: warehouseLabel === preset ? '1px solid #059669' : '1px solid #bbf7d0',
-                                  background: warehouseLabel === preset ? '#dcfce7' : '#fff',
-                                  color: warehouseLabel === preset ? '#166534' : '#475569',
+                                  border: warehouseLabel === preset ? '1px solid var(--cx-green-500)' : '1px solid var(--cx-green-200)',
+                                  background: warehouseLabel === preset ? 'var(--cx-green-100)' : 'var(--cx-surface)',
+                                  color: warehouseLabel === preset ? 'var(--cx-text-success)' : 'var(--cx-text-2)',
                                   cursor: 'pointer',
                                   fontWeight: 600,
                                 }}
@@ -1412,7 +1412,7 @@ export default function WholesaleOrderBasketPage() {
                       )}
                     </div>
 
-                    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #e2e8f0' }}>
+                    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '16px', paddingTop: '12px', borderTop: '1px solid var(--cx-border)' }}>
                       <button
                         type="button"
                         className="ws-btn-primary"
@@ -1432,10 +1432,10 @@ export default function WholesaleOrderBasketPage() {
             <div className="ws-basket-card" style={{ marginTop: '16px' }}>
               <div className="ws-basket-card-header">
                 <div className="ws-basket-card-title">
-                  <Calendar size={18} style={{ color: '#0284c7' }} />
+                  <Calendar size={18} style={{ color: 'var(--cx-text-info)' }} />
                   <span>Delivery Schedule &amp; Consignment Notes (Optional)</span>
                 </div>
-                <span style={{ fontSize: '11px', color: '#64748b' }}>
+                <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)' }}>
                   Forwarded to factory dispatch &amp; logistics team
                 </span>
               </div>
@@ -1453,8 +1453,9 @@ export default function WholesaleOrderBasketPage() {
                     />
                   </div>
                   <div className="ws-form-group">
-                    <label className="ws-form-label">Target Delivery Date</label>
+                    <label className="ws-form-label" htmlFor="ws-target-delivery">Target Delivery Date</label>
                     <input
+                      id="ws-target-delivery"
                       type="date"
                       className="ws-form-input"
                       value={requestedDeliveryDate}
@@ -1481,7 +1482,7 @@ export default function WholesaleOrderBasketPage() {
                     checked={partialShipmentAllowed}
                     onChange={(e) => setPartialShipmentAllowed(e.target.checked)}
                   />
-                  <label htmlFor="partialShip" style={{ fontSize: '12.5px', color: '#475569', cursor: 'pointer' }}>
+                  <label htmlFor="partialShip" style={{ fontSize: '12.5px', color: 'var(--cx-text-2)', cursor: 'pointer' }}>
                     Allow partial batch consignment dispatch if factory stock is tiered
                   </label>
                 </div>
@@ -1508,7 +1509,7 @@ export default function WholesaleOrderBasketPage() {
 
             {/* COUPON DISCOUNT APPLIED */}
             {couponDiscount > 0 && (
-              <div className="ws-price-row" style={{ color: '#059669' }}>
+              <div className="ws-price-row" style={{ color: 'var(--cx-text-success)' }}>
                 <span>Coupon Discount ({appliedCoupon})</span>
                 <strong>-{formatINR(couponDiscount)}</strong>
               </div>
@@ -1516,19 +1517,19 @@ export default function WholesaleOrderBasketPage() {
 
             <div className="ws-price-row">
               <span>{isCod ? 'GST (COD Consignment)' : 'GST (Applicable Slab · ITC Eligible)'}</span>
-              <strong style={isCod ? { color: '#059669' } : undefined}>{isCod ? '₹0' : formatINR(gstAmount)}</strong>
+              <strong style={isCod ? { color: 'var(--cx-text-success)' } : undefined}>{isCod ? '₹0' : formatINR(gstAmount)}</strong>
             </div>
             <div className="ws-price-row">
               <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                <Truck size={13} style={{ color: '#0284c7' }} /> Freight & Handling
+                <Truck size={13} style={{ color: 'var(--cx-text-info)' }} /> Freight & Handling
               </span>
-              <strong style={{ color: freightCost === 0 ? '#059669' : '#0f172a', fontSize: '12px' }}>
+              <strong style={{ color: freightCost === 0 ? 'var(--cx-text-success)' : 'var(--cx-text)', fontSize: '12px' }}>
                 {freightLabel}
               </strong>
             </div>
 
             {bulkySurcharge > 0 && (
-              <div className="ws-price-row" style={{ color: '#b45309' }}>
+              <div className="ws-price-row" style={{ color: 'var(--cx-text-warning)' }}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
                   <Package size={13} /> Bulky Cargo Handling Surcharge
                 </span>
@@ -1543,17 +1544,17 @@ export default function WholesaleOrderBasketPage() {
                   margin: '10px 0',
                   padding: '9px 12px',
                   borderRadius: '8px',
-                  background: '#f0f9ff',
-                  border: '1px solid #bae6fd',
+                  background: 'var(--cx-blue-50)',
+                  border: '1px solid var(--cx-blue-200)',
                   fontSize: '11px',
-                  color: '#0369a1',
+                  color: 'var(--cx-text-info)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px',
                   lineHeight: 1.4,
                 }}
               >
-                <Truck size={14} style={{ flexShrink: 0, color: '#0284c7' }} />
+                <Truck size={14} style={{ flexShrink: 0, color: 'var(--cx-text-info)' }} />
                 <span>
                   Add <strong>{formatINR(freeFreightThreshold - discountedSubtotal)}</strong> more wholesale order value to qualify for <strong>FREE Commercial Freight</strong>!
                 </span>
@@ -1562,14 +1563,14 @@ export default function WholesaleOrderBasketPage() {
 
             {/* CarXen Dedicated Logistics Fleet Notice */}
             <div className="ws-fleet-notice">
-              <ShieldCheck size={14} style={{ flexShrink: 0, color: '#0e0f12' }} />
+              <ShieldCheck size={14} style={{ flexShrink: 0, color: 'var(--cx-text)' }} />
               <span><strong>Fleet Dispatch:</strong> {estimatedDaysNotice}</span>
             </div>
 
             {/* COUPON INPUT & ASSIGNED PROMOTIONS BOX */}
             <div className="ws-coupon-box">
               <div className="ws-coupon-box-title">
-                <Tag size={13} style={{ color: '#0e0f12' }} />
+                <Tag size={13} style={{ color: 'var(--cx-text)' }} />
                 <span>Apply Wholesale Coupon</span>
               </div>
 
@@ -1600,22 +1601,22 @@ export default function WholesaleOrderBasketPage() {
               </div>
 
               {couponError && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: '#dc2626', fontSize: '11px', marginTop: '6px', lineHeight: 1.3 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--cx-text-brand)', fontSize: '11px', marginTop: '6px', lineHeight: 1.3 }}>
                   <AlertCircle size={12} style={{ flexShrink: 0 }} />
                   <span>{couponError}</span>
                 </div>
               )}
 
               {appliedCoupon && couponValidation?.valid && (
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 10px', background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: '6px', marginTop: '8px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', color: '#065f46', fontWeight: 700 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 10px', background: 'var(--cx-green-50)', border: '1px solid var(--cx-green-200)', borderRadius: '6px', marginTop: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', color: 'var(--cx-green-700)', fontWeight: 700 }}>
                     <CheckCircle2 size={13} style={{ flexShrink: 0 }} />
                     <span>&ldquo;{appliedCoupon}&rdquo; active ({couponValidation.coupon?.type === 'Percentage' ? `${couponValidation.coupon.value}% off` : `${formatINR(couponDiscount)} off`})</span>
                   </div>
                   <button
                     type="button"
                     onClick={handleRemoveCoupon}
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#059669', padding: '2px', display: 'flex', alignItems: 'center' }}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--cx-text-success)', padding: '2px', display: 'flex', alignItems: 'center' }}
                     title="Remove coupon"
                   >
                     <X size={13} />
@@ -1626,8 +1627,8 @@ export default function WholesaleOrderBasketPage() {
               {/* Quick-Click Coupons: Only 2 types allowed (Created for me, or For all customers. Max 3, sorted by discount offer) */}
               {quickClickCoupons.length > 0 && (
                 <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <Sparkles size={11} style={{ color: '#f59e0b' }} />
+                  <div style={{ fontSize: '10.5px', fontWeight: 800, color: 'var(--cx-text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <Sparkles size={11} style={{ color: 'var(--cx-amber-400)' }} />
                     <span>Quick Apply Offers:</span>
                   </div>
 
@@ -1646,12 +1647,12 @@ export default function WholesaleOrderBasketPage() {
                           gap: '8px',
                           padding: '7px 10px',
                           borderRadius: '6px',
-                          background: isApplied ? '#ecfdf5' : token.isPersonal ? '#fffbeb' : '#f8fafc',
+                          background: isApplied ? 'var(--cx-green-50)' : token.isPersonal ? 'var(--cx-amber-50)' : 'var(--cx-ink-50)',
                           border: isApplied
-                            ? '1.5px solid #10b981'
+                            ? '1.5px solid var(--cx-green-500)'
                             : token.isPersonal
-                            ? '1.5px dashed #f59e0b'
-                            : '1px dashed #cbd5e1',
+                            ? '1.5px dashed var(--cx-amber-400)'
+                            : '1px dashed var(--cx-border-strong)',
                           cursor: isApplied ? 'default' : 'pointer',
                           transition: 'all 0.15s ease',
                         }}
@@ -1662,8 +1663,8 @@ export default function WholesaleOrderBasketPage() {
                               fontFamily: 'monospace',
                               fontWeight: 800,
                               fontSize: '11.5px',
-                              color: isApplied ? '#065f46' : token.isPersonal ? '#92400e' : '#0f172a',
-                              background: isApplied ? '#d1fae5' : token.isPersonal ? '#fef3c7' : '#e2e8f0',
+                              color: isApplied ? 'var(--cx-green-700)' : token.isPersonal ? 'var(--cx-text-warning)' : 'var(--cx-text)',
+                              background: isApplied ? 'var(--cx-green-100)' : token.isPersonal ? 'var(--cx-amber-100)' : 'var(--cx-ink-100)',
                               padding: '2px 6px',
                               borderRadius: '4px',
                               flexShrink: 0,
@@ -1673,7 +1674,7 @@ export default function WholesaleOrderBasketPage() {
                           </span>
                           <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap' }}>
-                              <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a' }}>
+                              <span style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--cx-text)' }}>
                                 {token.type === 'Percentage' ? `${token.value}% OFF` : `${formatINR(token.value)} OFF`}
                               </span>
                               <span
@@ -1683,15 +1684,15 @@ export default function WholesaleOrderBasketPage() {
                                   padding: '1px 4px',
                                   borderRadius: '3px',
                                   textTransform: 'uppercase',
-                                  background: token.isPersonal ? '#fef3c7' : '#f1f5f9',
-                                  color: token.isPersonal ? '#b45309' : '#64748b',
+                                  background: token.isPersonal ? 'var(--cx-amber-100)' : 'var(--cx-ink-50)',
+                                  color: token.isPersonal ? 'var(--cx-text-warning)' : 'var(--cx-text-muted)',
                                 }}
                               >
                                 {token.isPersonal ? 'Exclusively for you' : 'For all buyers'}
                               </span>
                             </div>
                             {token.minimumOrder && token.minimumOrder > 0 ? (
-                              <span style={{ fontSize: '10px', color: '#64748b', marginTop: '1px' }}>
+                              <span style={{ fontSize: '10px', color: 'var(--cx-text-muted)', marginTop: '1px' }}>
                                 Min order {formatINR(token.minimumOrder)}
                               </span>
                             ) : null}
@@ -1700,7 +1701,7 @@ export default function WholesaleOrderBasketPage() {
 
                         <div>
                           {isApplied ? (
-                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '10.5px', fontWeight: 700, color: '#059669', background: '#ecfdf5', padding: '2px 6px', borderRadius: '4px' }}>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '10.5px', fontWeight: 700, color: 'var(--cx-text-success)', background: 'var(--cx-green-50)', padding: '2px 6px', borderRadius: '4px' }}>
                               <CheckCircle2 size={11} /> Applied
                             </span>
                           ) : (
@@ -1711,8 +1712,8 @@ export default function WholesaleOrderBasketPage() {
                                 handleApplyCoupon(token.code);
                               }}
                               style={{
-                                background: token.isPersonal ? '#f59e0b' : '#0f172a',
-                                color: '#ffffff',
+                                background: token.isPersonal ? 'var(--cx-amber-400)' : 'var(--cx-ink-950)',
+                                color: 'var(--cx-on-dark)',
                                 border: 'none',
                                 borderRadius: '4px',
                                 padding: '3px 8px',
@@ -1735,7 +1736,7 @@ export default function WholesaleOrderBasketPage() {
 
             <div className="ws-price-row total">
               <span>Commercial Invoice Value</span>
-              <span style={{ color: '#0f172a' }}>{formatINR(totalOrderValue)}</span>
+              <span style={{ color: 'var(--cx-text)' }}>{formatINR(totalOrderValue)}</span>
             </div>
 
             {/* PAYMENT METHOD SELECTION (COD & RAZORPAY JUST LIKE B2C) */}
@@ -1751,10 +1752,10 @@ export default function WholesaleOrderBasketPage() {
                   <div className="ws-radio-label">
                     <span className="ws-radio-circle" />
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: '13.5px', color: '#0f172a' }}>
+                      <div style={{ fontWeight: 700, fontSize: '13.5px', color: 'var(--cx-text)' }}>
                         Razorpay Secure Online
                       </div>
-                      <div style={{ fontSize: '11px', color: '#64748b' }}>
+                      <div style={{ fontSize: '11px', color: 'var(--cx-text-muted)' }}>
                         Instant UPI, Cards, NetBanking, QR
                       </div>
                     </div>
@@ -1780,10 +1781,10 @@ export default function WholesaleOrderBasketPage() {
                   <div className="ws-radio-label">
                     <span className="ws-radio-circle" />
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: '13.5px', color: '#0f172a' }}>
+                      <div style={{ fontWeight: 700, fontSize: '13.5px', color: 'var(--cx-text)' }}>
                         Cash on Delivery (COD)
                       </div>
-                      <div style={{ fontSize: '11px', color: '#64748b' }}>
+                      <div style={{ fontSize: '11px', color: 'var(--cx-text-muted)' }}>
                         Pay upon warehouse arrival
                       </div>
                     </div>
@@ -1804,15 +1805,15 @@ export default function WholesaleOrderBasketPage() {
             {/* Security Guarantee Box */}
             <div className="ws-security-guarantee-box">
               <div className="ws-security-row">
-                <ShieldCheck size={16} style={{ color: '#10b981', flexShrink: 0 }} />
+                <ShieldCheck size={16} style={{ color: 'var(--cx-text-success)', flexShrink: 0 }} />
                 <span>100% Genuine CarXen automotive products</span>
               </div>
               <div className="ws-security-row">
-                <Lock size={16} style={{ color: '#2563eb', flexShrink: 0 }} />
+                <Lock size={16} style={{ color: 'var(--cx-text-info)', flexShrink: 0 }} />
                 <span>RBI authorized secure Razorpay gateway</span>
               </div>
               <div className="ws-security-row">
-                <Truck size={16} style={{ color: '#f59e0b', flexShrink: 0 }} />
+                <Truck size={16} style={{ color: 'var(--cx-amber-400)', flexShrink: 0 }} />
                 <span>Transit-insured factory batch delivery</span>
               </div>
             </div>
@@ -1821,8 +1822,8 @@ export default function WholesaleOrderBasketPage() {
             {(!shippingLine1.trim() || !shippingCity.trim() || !shippingPincode.trim()) && (
               <div
                 style={{
-                  background: '#fef2f2',
-                  border: '1px solid #fecaca',
+                  background: 'var(--cx-red-50)',
+                  border: '1px solid var(--cx-red-200)',
                   borderRadius: '10px',
                   padding: '12px 14px',
                   marginTop: '16px',
@@ -1832,12 +1833,12 @@ export default function WholesaleOrderBasketPage() {
                   gap: '10px',
                 }}
               >
-                <AlertCircle size={18} style={{ color: '#dc2626', flexShrink: 0, marginTop: '2px' }} />
+                <AlertCircle size={18} style={{ color: 'var(--cx-text-brand)', flexShrink: 0, marginTop: '2px' }} />
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '13px', fontWeight: 700, color: '#991b1b' }}>
+                  <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--cx-text-brand)' }}>
                     Warehouse Delivery Address Required
                   </div>
-                  <div style={{ fontSize: '12px', color: '#b91c1c', marginTop: '2px', lineHeight: 1.4 }}>
+                  <div style={{ fontSize: '12px', color: 'var(--cx-text-brand)', marginTop: '2px', lineHeight: 1.4 }}>
                     Please provide your warehouse delivery address to verify freight routing and proceed with procurement.
                   </div>
                   <button
@@ -1851,9 +1852,9 @@ export default function WholesaleOrderBasketPage() {
                       }
                     }}
                     style={{
-                      background: '#fff',
-                      border: '1px solid #fca5a5',
-                      color: '#dc2626',
+                      background: 'var(--cx-surface)',
+                      border: '1px solid var(--cx-red-200)',
+                      color: 'var(--cx-text-brand)',
                       borderRadius: '6px',
                       padding: '4px 10px',
                       fontSize: '11.5px',
@@ -1894,7 +1895,7 @@ export default function WholesaleOrderBasketPage() {
               )}
             </button>
 
-            <div style={{ fontSize: '11px', color: '#94a3b8', textAlign: 'center', marginTop: '10px' }}>
+            <div style={{ fontSize: '11px', color: 'var(--cx-text-muted)', textAlign: 'center', marginTop: '10px' }}>
               {isCod
                 ? 'Commercial Dispatch Slip issued on COD confirmation'
                 : 'Official GST Tax Invoice (ITC eligible) issued on fulfillment'}
@@ -1909,7 +1910,7 @@ export default function WholesaleOrderBasketPage() {
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(15, 23, 42, 0.75)',
+            background: 'rgba(14, 15, 18, 0.75)',
             backdropFilter: 'blur(6px)',
             display: 'flex',
             alignItems: 'center',
@@ -1920,13 +1921,13 @@ export default function WholesaleOrderBasketPage() {
         >
           <div
             style={{
-              background: '#ffffff',
+              background: 'var(--cx-surface)',
               borderRadius: 16,
               padding: '28px 24px',
               maxWidth: 520,
               width: '100%',
               boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-              border: '1px solid #fde047',
+              border: '1px solid var(--cx-amber-400)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, marginBottom: 18 }}>
@@ -1935,8 +1936,8 @@ export default function WholesaleOrderBasketPage() {
                   width: 44,
                   height: 44,
                   borderRadius: '50%',
-                  background: '#fef3c7',
-                  color: '#d97706',
+                  background: 'var(--cx-amber-100)',
+                  color: 'var(--cx-text-warning)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1946,10 +1947,10 @@ export default function WholesaleOrderBasketPage() {
                 <AlertTriangle size={24} />
               </div>
               <div>
-                <h3 style={{ fontSize: 18, fontWeight: 800, color: '#0f172a', margin: '0 0 4px 0' }}>
+                <h3 style={{ fontSize: 18, fontWeight: 800, color: 'var(--cx-text)', margin: '0 0 4px 0' }}>
                   Confirm Wholesale Order Booking
                 </h3>
-                <p style={{ fontSize: 13, color: '#64748b', margin: 0, lineHeight: 1.4 }}>
+                <p style={{ fontSize: 13, color: 'var(--cx-text-muted)', margin: 0, lineHeight: 1.4 }}>
                   Are you sure you want to place this wholesale consignment under Cash on Delivery?
                 </p>
               </div>
@@ -1957,12 +1958,12 @@ export default function WholesaleOrderBasketPage() {
 
             <div
               style={{
-                background: '#fffbeb',
-                border: '1px solid #fef3c7',
+                background: 'var(--cx-amber-50)',
+                border: '1px solid var(--cx-amber-100)',
                 borderRadius: 10,
                 padding: '12px 14px',
                 fontSize: 12.5,
-                color: '#92400e',
+                color: 'var(--cx-text-warning)',
                 lineHeight: 1.5,
                 marginBottom: 16,
                 display: 'flex',
@@ -1970,7 +1971,7 @@ export default function WholesaleOrderBasketPage() {
                 alignItems: 'flex-start',
               }}
             >
-              <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 2, color: '#b45309' }} />
+              <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 2, color: 'var(--cx-text-warning)' }} />
               <div>
                 <strong>Factory Commitment Notice:</strong> Confirming this wholesale consignment immediately routes the order to the CarXen factory floor for production staging and transport allocation. Please ensure your receiving facility is prepared for delivery handover.
               </div>
@@ -1978,8 +1979,8 @@ export default function WholesaleOrderBasketPage() {
 
             <div
               style={{
-                background: '#f8fafc',
-                border: '1px solid #e2e8f0',
+                background: 'var(--cx-ink-50)',
+                border: '1px solid var(--cx-border)',
                 borderRadius: 10,
                 padding: '14px 16px',
                 fontSize: 12.5,
@@ -1987,35 +1988,35 @@ export default function WholesaleOrderBasketPage() {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, gap: 8, flexWrap: 'wrap' }}>
-                <span style={{ color: '#64748b' }}>Buyer Entity:</span>
-                <strong style={{ color: '#0f172a' }}>{businessName} {gstin ? `(${gstin})` : ''}</strong>
+                <span style={{ color: 'var(--cx-text-muted)' }}>Buyer Entity:</span>
+                <strong style={{ color: 'var(--cx-text)' }}>{businessName} {gstin ? `(${gstin})` : ''}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, gap: 8, flexWrap: 'wrap' }}>
-                <span style={{ color: '#64748b' }}>Consignment Batch:</span>
-                <strong style={{ color: '#0f172a' }}>{basketLineItems.length} SKUs &bull; {wholesaleBasketCount} Total Units</strong>
+                <span style={{ color: 'var(--cx-text-muted)' }}>Consignment Batch:</span>
+                <strong style={{ color: 'var(--cx-text)' }}>{basketLineItems.length} SKUs &bull; {wholesaleBasketCount} Total Units</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, gap: 8, flexWrap: 'wrap' }}>
-                <span style={{ color: '#64748b' }}>Warehouse Destination:</span>
-                <strong style={{ color: '#0f172a', textAlign: 'right', maxWidth: '60%', wordBreak: 'break-word' }}>
+                <span style={{ color: 'var(--cx-text-muted)' }}>Warehouse Destination:</span>
+                <strong style={{ color: 'var(--cx-text)', textAlign: 'right', maxWidth: '60%', wordBreak: 'break-word' }}>
                   {shippingLine1}, {shippingCity} ({shippingPincode})
                 </strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, gap: 8, flexWrap: 'wrap' }}>
-                <span style={{ color: '#64748b' }}>Payment Mode:</span>
-                <strong style={{ color: '#0284c7' }}>Cash on Delivery (Pay at Handover)</strong>
+                <span style={{ color: 'var(--cx-text-muted)' }}>Payment Mode:</span>
+                <strong style={{ color: 'var(--cx-text-info)' }}>Cash on Delivery (Pay at Handover)</strong>
               </div>
               <div
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
                   paddingTop: 10,
-                  borderTop: '1px solid #e2e8f0',
+                  borderTop: '1px solid var(--cx-border)',
                   fontWeight: 800,
                   fontSize: 14,
                 }}
               >
-                <span style={{ color: '#0f172a' }}>Total Amount Due (Cash on Delivery):</span>
-                <span style={{ color: '#e2231a' }}>{formatINR(totalOrderValue)}</span>
+                <span style={{ color: 'var(--cx-text)' }}>Total Amount Due (Cash on Delivery):</span>
+                <span style={{ color: 'var(--cx-text-brand)' }}>{formatINR(totalOrderValue)}</span>
               </div>
             </div>
 
@@ -2025,8 +2026,8 @@ export default function WholesaleOrderBasketPage() {
                 disabled={submitting}
                 onClick={() => setShowCodWarningModal(false)}
                 style={{
-                  background: '#f1f5f9',
-                  color: '#475569',
+                  background: 'var(--cx-ink-50)',
+                  color: 'var(--cx-text-2)',
                   border: 'none',
                   borderRadius: 8,
                   padding: '10px 16px',
@@ -2042,8 +2043,8 @@ export default function WholesaleOrderBasketPage() {
                 disabled={submitting}
                 onClick={executeCodOrderPlacement}
                 style={{
-                  background: '#e2231a',
-                  color: '#ffffff',
+                  background: 'var(--cx-red-500)',
+                  color: 'var(--cx-on-dark)',
                   border: 'none',
                   borderRadius: 8,
                   padding: '10px 20px',
@@ -2069,7 +2070,7 @@ export default function WholesaleOrderBasketPage() {
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(15, 23, 42, 0.75)',
+            background: 'rgba(14, 15, 18, 0.75)',
             backdropFilter: 'blur(6px)',
             display: 'flex',
             alignItems: 'center',
@@ -2080,7 +2081,7 @@ export default function WholesaleOrderBasketPage() {
         >
           <div
             style={{
-              background: '#ffffff',
+              background: 'var(--cx-surface)',
               borderRadius: 16,
               padding: '24px',
               maxWidth: 420,
@@ -2094,8 +2095,8 @@ export default function WholesaleOrderBasketPage() {
                   width: 40,
                   height: 40,
                   borderRadius: '50%',
-                  background: '#fee2e2',
-                  color: '#dc2626',
+                  background: 'var(--cx-red-100)',
+                  color: 'var(--cx-text-brand)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -2105,10 +2106,10 @@ export default function WholesaleOrderBasketPage() {
                 <Trash2 size={20} />
               </div>
               <div>
-                <h3 style={{ fontSize: 17, fontWeight: 800, color: '#0f172a', margin: '0 0 2px 0' }}>
+                <h3 style={{ fontSize: 17, fontWeight: 800, color: 'var(--cx-text)', margin: '0 0 2px 0' }}>
                   Clear Wholesale Basket?
                 </h3>
-                <p style={{ fontSize: 12.5, color: '#64748b', margin: 0 }}>
+                <p style={{ fontSize: 12.5, color: 'var(--cx-text-muted)', margin: 0 }}>
                   Are you sure you want to remove all {wholesaleBasketCount} units from your basket? This action cannot be undone.
                 </p>
               </div>
@@ -2118,8 +2119,8 @@ export default function WholesaleOrderBasketPage() {
                 type="button"
                 onClick={() => setShowClearBasketModal(false)}
                 style={{
-                  background: '#f1f5f9',
-                  color: '#475569',
+                  background: 'var(--cx-ink-50)',
+                  color: 'var(--cx-text-2)',
                   border: 'none',
                   borderRadius: 8,
                   padding: '9px 15px',
@@ -2138,8 +2139,8 @@ export default function WholesaleOrderBasketPage() {
                   showToast('Wholesale order basket cleared.');
                 }}
                 style={{
-                  background: '#dc2626',
-                  color: '#ffffff',
+                  background: 'var(--cx-red-500)',
+                  color: 'var(--cx-on-dark)',
                   border: 'none',
                   borderRadius: 8,
                   padding: '9px 16px',

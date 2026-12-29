@@ -148,7 +148,7 @@ export function VehicleMakeAutocomplete({
             right: '10px',
             top: '50%',
             transform: 'translateY(-50%)',
-            color: '#71717a',
+            color: 'var(--cx-text-muted)',
             pointerEvents: 'none',
           }}
         />
@@ -167,10 +167,10 @@ export function VehicleMakeAutocomplete({
             width: '100%',
             maxHeight: '240px',
             overflowY: 'auto',
-            background: '#ffffff',
-            border: '1px solid #e2e8f0',
+            background: 'var(--cx-surface)',
+            border: '1px solid var(--cx-border)',
             borderRadius: '10px',
-            boxShadow: '0 10px 25px rgba(15, 23, 42, 0.12)',
+            boxShadow: '0 10px 25px rgba(14, 15, 18, 0.12)',
             zIndex: 999,
             margin: 0,
             padding: '4px',
@@ -199,13 +199,13 @@ export function VehicleMakeAutocomplete({
                   borderRadius: '7px',
                   cursor: 'pointer',
                   fontSize: '13px',
-                  background: active ? '#f4f4f5' : 'transparent',
-                  color: '#18181b',
+                  background: active ? 'var(--cx-ink-50)' : 'transparent',
+                  color: 'var(--cx-text)',
                   fontWeight: active ? 600 : 500,
                 }}
               >
                 <span style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
-                  <CarFront size={13} style={{ color: '#e11d48', flexShrink: 0 }} />
+                  <CarFront size={13} style={{ color: 'var(--cx-text-brand)', flexShrink: 0 }} />
                   <span>{make}</span>
                 </span>
               </li>
@@ -371,7 +371,7 @@ export function VehicleModelAutocomplete({
               right: '10px',
               top: '50%',
               transform: 'translateY(-50%)',
-              color: '#71717a',
+              color: 'var(--cx-text-muted)',
               animation: 'spin 1s linear infinite',
               pointerEvents: 'none',
             }}
@@ -384,7 +384,7 @@ export function VehicleModelAutocomplete({
               right: '10px',
               top: '50%',
               transform: 'translateY(-50%)',
-              color: '#71717a',
+              color: 'var(--cx-text-muted)',
               pointerEvents: 'none',
             }}
           />
@@ -404,10 +404,10 @@ export function VehicleModelAutocomplete({
             width: '100%',
             maxHeight: '250px',
             overflowY: 'auto',
-            background: '#ffffff',
-            border: '1px solid #e2e8f0',
+            background: 'var(--cx-surface)',
+            border: '1px solid var(--cx-border)',
             borderRadius: '10px',
-            boxShadow: '0 10px 25px rgba(15, 23, 42, 0.12)',
+            boxShadow: '0 10px 25px rgba(14, 15, 18, 0.12)',
             zIndex: 999,
             margin: 0,
             padding: '4px',
@@ -419,8 +419,8 @@ export function VehicleModelAutocomplete({
               style={{
                 padding: '5px 10px',
                 fontSize: '11px',
-                color: '#71717a',
-                borderBottom: '1px solid #f4f4f5',
+                color: 'var(--cx-text-muted)',
+                borderBottom: '1px solid var(--cx-ink-50)',
                 marginBottom: '2px',
               }}
             >
@@ -450,8 +450,8 @@ export function VehicleModelAutocomplete({
                   borderRadius: '7px',
                   cursor: 'pointer',
                   fontSize: '13px',
-                  background: active ? '#f4f4f5' : 'transparent',
-                  color: '#18181b',
+                  background: active ? 'var(--cx-ink-50)' : 'transparent',
+                  color: 'var(--cx-text)',
                 }}
               >
                 <span style={{ fontWeight: active ? 600 : 500, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -460,7 +460,7 @@ export function VehicleModelAutocomplete({
                 <span
                   style={{
                     fontSize: '11px',
-                    color: '#71717a',
+                    color: 'var(--cx-text-muted)',
                     whiteSpace: 'nowrap',
                     flexShrink: 0,
                   }}

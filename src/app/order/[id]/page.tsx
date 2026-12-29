@@ -301,7 +301,7 @@ function OrderTrackingContent() {
   const stageStep = orderStageStep(progressStatus);
 
   return (
-    <div style={{ background: 'var(--bg, #f4f3ef)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ background: 'var(--bg)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {/* Confetti canvas */}
       <canvas ref={canvasRef} className="trk-confetti-canvas" />
 
@@ -313,7 +313,7 @@ function OrderTrackingContent() {
             <ChevronRight style={{ width: 13, height: 13 }} />
             <Link href="/account">Orders</Link>
             <ChevronRight style={{ width: 13, height: 13 }} />
-            <span style={{ color: '#0e0e10' }}>Tracking #{orderNumber}</span>
+            <span style={{ color: 'var(--cx-text)' }}>Tracking #{orderNumber}</span>
           </nav>
 
           {/* CELEBRATION CONFIRMATION BANNER */}
@@ -321,8 +321,8 @@ function OrderTrackingContent() {
             <div
               className="trk-confirm-banner"
               style={{
-                background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
-                color: '#ffffff',
+                background: 'linear-gradient(135deg, var(--cx-green-600) 0%, var(--cx-green-700) 100%)',
+                color: 'var(--cx-on-dark)',
                 borderRadius: '14px',
                 padding: '22px 26px',
                 marginBottom: '24px',
@@ -331,18 +331,18 @@ function OrderTrackingContent() {
                 justifyContent: 'space-between',
                 gap: '18px',
                 flexWrap: 'wrap',
-                boxShadow: '0 10px 25px -5px rgba(5, 150, 105, 0.25)',
+                boxShadow: '0 10px 25px -5px rgba(11, 131, 80, 0.25)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <div style={{ background: 'rgba(255,255,255,0.2)', padding: '12px', borderRadius: '12px', flexShrink: 0 }}>
-                  <CheckCircle2 size={30} color="#ffffff" />
+                <div style={{ background: 'rgba(255, 255, 255,0.2)', padding: '12px', borderRadius: '12px', flexShrink: 0 }}>
+                  <CheckCircle2 size={30} color="var(--cx-on-dark)" />
                 </div>
                 <div>
-                  <h2 style={{ fontSize: '19px', fontWeight: 800, margin: '0 0 4px 0', color: '#ffffff' }}>
+                  <h2 style={{ fontSize: '19px', fontWeight: 800, margin: '0 0 4px 0', color: 'var(--cx-on-dark)' }}>
                     Order Confirmed!
                   </h2>
-                  <p style={{ margin: 0, fontSize: '13.5px', color: 'rgba(255,255,255,0.92)', lineHeight: 1.5 }}>
+                  <p style={{ margin: 0, fontSize: '13.5px', color: 'rgba(255, 255, 255,0.92)', lineHeight: 1.5 }}>
                     Thank you for choosing CARXEN, <strong>{customerName}</strong>. Your order <strong>#{orderNumber}</strong> has been received and forwarded to our fulfillment center.
                     This receipt is permanent, reloadable, and registered to your account.
                   </p>
@@ -353,8 +353,8 @@ function OrderTrackingContent() {
                   type="button"
                   onClick={() => window.print()}
                   style={{
-                    background: '#ffffff',
-                    color: '#047857',
+                    background: 'var(--cx-surface)',
+                    color: 'var(--cx-text-success)',
                     border: 'none',
                     fontWeight: 700,
                     fontSize: '13px',
@@ -372,9 +372,9 @@ function OrderTrackingContent() {
                 <Link
                   href="/shop"
                   style={{
-                    background: 'rgba(255,255,255,0.18)',
-                    color: '#ffffff',
-                    border: '1px solid rgba(255,255,255,0.3)',
+                    background: 'rgba(255, 255, 255,0.18)',
+                    color: 'var(--cx-on-dark)',
+                    border: '1px solid rgba(255, 255, 255,0.3)',
                     fontWeight: 700,
                     fontSize: '13px',
                     padding: '9px 16px',
@@ -410,15 +410,15 @@ function OrderTrackingContent() {
 
           {loadState === 'loading' && !localOrder ? (
             <div className="trk-card" style={{ textAlign: 'center', padding: '60px 20px' }}>
-              <div style={{ fontSize: 16, fontWeight: 700, color: '#0e0e10' }}>Loading tracking details…</div>
-              <p style={{ fontSize: 13, color: '#71717a', marginTop: 4 }}>
+              <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--cx-text)' }}>Loading tracking details…</div>
+              <p style={{ fontSize: 13, color: 'var(--cx-text-muted)', marginTop: 4 }}>
                 Synchronizing with carrier network and fulfillment hub.
               </p>
             </div>
           ) : loadState === 'error' && !localOrder ? (
             <div className="trk-card" style={{ textAlign: 'center', padding: '60px 20px' }}>
-              <div style={{ fontSize: 16, fontWeight: 700, color: '#e2231a' }}>Unable to load tracking details</div>
-              <p style={{ fontSize: 13, color: '#71717a', marginTop: 4 }}>
+              <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--cx-text-brand)' }}>Unable to load tracking details</div>
+              <p style={{ fontSize: 13, color: 'var(--cx-text-muted)', marginTop: 4 }}>
                 {loadError || 'The order tracking information could not be retrieved at this moment.'}
               </p>
               <Link href="/account" className="trk-btn-outline" style={{ marginTop: 16 }}>
@@ -427,8 +427,8 @@ function OrderTrackingContent() {
             </div>
           ) : loadState === 'empty' && !localOrder && !serverOrder ? (
             <div className="trk-card" style={{ textAlign: 'center', padding: '60px 20px' }}>
-              <div style={{ fontSize: 16, fontWeight: 700, color: '#0e0e10' }}>Order Not Found</div>
-              <p style={{ fontSize: 13, color: '#71717a', marginTop: 4 }}>
+              <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--cx-text)' }}>Order Not Found</div>
+              <p style={{ fontSize: 13, color: 'var(--cx-text-muted)', marginTop: 4 }}>
                 We could not locate an active tracking entry for order #{orderNumber}.
               </p>
               <Link href="/shop" className="trk-btn-red" style={{ marginTop: 16 }}>
@@ -440,12 +440,12 @@ function OrderTrackingContent() {
               {/* Card 1: Interactive Live Tracking Timeline */}
               <div className="trk-card">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-                  <div style={{ fontSize: 14.5, fontWeight: 800, color: '#0e0e10', display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <Truck style={{ width: 18, height: 18, color: 'var(--red, #e2231a)' }} />
+                  <div style={{ fontSize: 14.5, fontWeight: 800, color: 'var(--cx-text)', display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <Truck style={{ width: 18, height: 18, color: 'var(--cx-text-brand)' }} />
                     Live Shipment Timeline
                   </div>
                   {estimatedDelivery && (
-                    <div style={{ fontSize: 12.5, fontWeight: 600, color: '#10b981' }}>
+                    <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--cx-text-success)' }}>
                       Estimated Arrival: {estimatedDelivery}
                     </div>
                   )}
@@ -478,7 +478,7 @@ function OrderTrackingContent() {
                         <div>
                           <div
                             className="trk-step-label"
-                            style={isCurrent ? { color: 'var(--red, #e2231a)' } : undefined}
+                            style={isCurrent ? { color: 'var(--cx-text-brand)' } : undefined}
                           >
                             {ORDER_STAGE_LABELS[stage]}
                           </div>
@@ -489,7 +489,7 @@ function OrderTrackingContent() {
                   })}
                 </div>
                 {progressStatus === 'CANCELLED' && (
-                  <div style={{ marginTop: 10, fontSize: 12.5, color: '#71717a' }}>
+                  <div style={{ marginTop: 10, fontSize: 12.5, color: 'var(--cx-text-muted)' }}>
                     This order was cancelled and is no longer being fulfilled.
                   </div>
                 )}
@@ -507,13 +507,13 @@ function OrderTrackingContent() {
 
                     <div className="trk-carrier-box">
                       <div className="trk-carrier-meta">
-                        <span style={{ fontSize: 11, fontWeight: 700, color: '#71717a', textTransform: 'uppercase' }}>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-muted)', textTransform: 'uppercase' }}>
                           Logistics Partner
                         </span>
                         <span className="trk-carrier-name">{carrier}</span>
                         {trackingNum ? (
                           <div className="trk-tracking-num-row">
-                            <span>Run: <b style={{ fontFamily: 'monospace', color: '#0e0e10' }}>{trackingNum}</b></span>
+                            <span>Run: <b style={{ fontFamily: 'monospace', color: 'var(--cx-text)' }}>{trackingNum}</b></span>
                             <button
                               type="button"
                               className="trk-copy-btn"
@@ -525,7 +525,7 @@ function OrderTrackingContent() {
                           </div>
                         ) : (
                           <div className="trk-tracking-num-row">
-                            <span style={{ color: '#71717a' }}>Awaiting dispatch</span>
+                            <span style={{ color: 'var(--cx-text-muted)' }}>Awaiting dispatch</span>
                           </div>
                         )}
                       </div>
@@ -547,7 +547,7 @@ function OrderTrackingContent() {
                       {estimatedDelivery && (
                         <div className="trk-info-row">
                           <span>Expected Delivery Window</span>
-                          <b style={{ color: '#10b981' }}>{estimatedDelivery}</b>
+                          <b style={{ color: 'var(--cx-text-success)' }}>{estimatedDelivery}</b>
                         </div>
                       )}
                       <div className="trk-info-row">
@@ -574,8 +574,8 @@ function OrderTrackingContent() {
                             style={{
                               fontSize: 10,
                               fontWeight: 700,
-                              color: '#10b981',
-                              background: '#ecfdf5',
+                              color: 'var(--cx-text-success)',
+                              background: 'var(--cx-green-50)',
                               padding: '2px 6px',
                               borderRadius: 4,
                             }}
@@ -603,7 +603,7 @@ function OrderTrackingContent() {
                             {it.product ? (
                               <ProductArt product={it.product} />
                             ) : (
-                              <Package style={{ width: 22, height: 22, color: '#71717a' }} />
+                              <Package style={{ width: 22, height: 22, color: 'var(--cx-text-muted)' }} />
                             )}
                           </div>
                           <div className="trk-item-info">
@@ -627,7 +627,7 @@ function OrderTrackingContent() {
                         <span>{formatINR(subtotal)}</span>
                       </div>
                       {discountAmount > 0 && (
-                        <div className="trk-cost-row" style={{ color: '#10b981', fontWeight: 600 }}>
+                        <div className="trk-cost-row" style={{ color: 'var(--cx-text-success)', fontWeight: 600 }}>
                           <span>Coupon Discount</span>
                           <span>−{formatINR(discountAmount)}</span>
                         </div>
@@ -646,22 +646,22 @@ function OrderTrackingContent() {
                         const isInter = destState !== 'delhi' && destState !== 'dl' && destState !== 'new delhi';
                         return (
                           <>
-                            <div className="trk-cost-row" style={{ fontSize: 12, color: '#64748b' }}>
+                            <div className="trk-cost-row" style={{ fontSize: 12, color: 'var(--cx-text-muted)' }}>
                               <span>Taxable Base</span>
                               <span>{formatINR(taxable)}</span>
                             </div>
                             {isInter ? (
-                              <div className="trk-cost-row" style={{ fontSize: 12, color: '#64748b' }}>
+                              <div className="trk-cost-row" style={{ fontSize: 12, color: 'var(--cx-text-muted)' }}>
                                 <span>IGST (18% Incl.)</span>
                                 <span>{formatINR(gst)}</span>
                               </div>
                             ) : (
                               <>
-                                <div className="trk-cost-row" style={{ fontSize: 12, color: '#64748b' }}>
+                                <div className="trk-cost-row" style={{ fontSize: 12, color: 'var(--cx-text-muted)' }}>
                                   <span>CGST (9% Incl.)</span>
                                   <span>{formatINR(Math.round((gst / 2) * 100) / 100)}</span>
                                 </div>
-                                <div className="trk-cost-row" style={{ fontSize: 12, color: '#64748b' }}>
+                                <div className="trk-cost-row" style={{ fontSize: 12, color: 'var(--cx-text-muted)' }}>
                                   <span>SGST (9% Incl.)</span>
                                   <span>{formatINR(Math.round((gst / 2) * 100) / 100)}</span>
                                 </div>
@@ -673,7 +673,7 @@ function OrderTrackingContent() {
 
                       <div className="trk-cost-row total">
                         <span>{['PAID', 'CAPTURED'].includes(String(paymentStatus).toUpperCase()) ? 'Total Paid' : 'Total Payable (COD)'}</span>
-                        <span style={{ color: 'var(--red, #e2231a)' }}>{formatINR(totalAmount)}</span>
+                        <span style={{ color: 'var(--cx-text-brand)' }}>{formatINR(totalAmount)}</span>
                       </div>
                     </div>
                   </div>
@@ -717,8 +717,8 @@ export default function OrderTrackingPage() {
   return (
     <Suspense
       fallback={
-        <div style={{ background: 'var(--bg, #f4f3ef)', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ fontSize: 15, fontWeight: 700, color: '#0e0e10' }}>Loading tracking details…</div>
+        <div style={{ background: 'var(--bg)', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--cx-text)' }}>Loading tracking details…</div>
         </div>
       }
     >

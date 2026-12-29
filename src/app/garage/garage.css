@@ -1,0 +1,44 @@
+/* Saved cars: one tap refills the picker below. */
+.gr-w > * {
+  min-width: 0;
+}
+
+.gr-saved {
+  display: flex;
+  gap: 10px;
+  margin: 4px 0 22px;
+  padding: 2px;
+  overflow-x: auto;
+}
+
+.gr-saved-car {
+  flex: none;
+  min-width: 168px;
+  padding: 12px 16px;
+  border: 1px solid var(--cx-border-strong);
+  border-radius: var(--cx-radius-lg);
+  background: var(--cx-surface);
+  text-align: left;
+  transition: border-color var(--cx-dur-fast) ease, box-shadow var(--cx-dur-fast) ease;
+}
+
+.gr-saved-car:hover {
+  border-color: var(--cx-ink-400);
+}
+
+.gr-saved-car.on {
+  border-color: var(--cx-brand);
+  box-shadow: 0 0 0 1px var(--cx-brand);
+}
+
+.gr-saved-car strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.gr-saved-car span {
+  font-size: 13px;
+  color: var(--cx-text-muted);
+}

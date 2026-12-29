@@ -1,22 +1,20 @@
-﻿/* =========================================================================
+/* =========================================================================
    CarXen — CarXen Editorial Editorial Product Card
    Shared across Landing ("Most loved upgrades.") & Retail /shop
    ========================================================================= */
 
 .sv-pcard {
-  --pc-ink: #0e0f12;
-  --pc-muted: rgba(14, 15, 18, 0.54);
-  --pc-line: rgba(14, 15, 18, 0.08);
-  --pc-surface: #f5f5f7;
-  --pc-red: #e2231a;
+  --pc-ink: var(--cx-text);
+  --pc-line: var(--cx-hairline);
+  --pc-surface: var(--cx-ink-50);
 
-  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--cx-font);
   display: flex;
   flex-direction: column;
   width: 100%;
   min-width: 0;
   height: 100%;
-  background: #ffffff;
+  background: var(--cx-surface);
   border: 1px solid var(--pc-line);
   border-radius: 22px;
   padding: 8px;
@@ -96,18 +94,18 @@
 .sv-pcard-badge--best {
   background: rgba(14, 15, 18, 0.84);
   border-color: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  color: var(--cx-on-dark);
 }
 
 .sv-pcard-badge-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--pc-red);
+  background: var(--cx-brand);
 }
 
 .sv-pcard-badge--new .sv-pcard-badge-dot {
-  background: #10b981;
+  background: var(--cx-green-500);
 }
 
 /* Circular glass wishlist button */
@@ -134,7 +132,7 @@
 
 .sv-pcard-hrt:hover {
   transform: scale(1.06);
-  background: #ffffff;
+  background: var(--cx-surface);
 }
 
 .sv-pcard-hrt svg {
@@ -149,13 +147,13 @@
 }
 
 .sv-pcard-hrt.on {
-  background: #ffffff;
-  color: var(--pc-red);
+  background: var(--cx-surface);
+  color: var(--cx-text-brand);
 }
 
 .sv-pcard-hrt.on svg {
-  fill: var(--pc-red);
-  stroke: var(--pc-red);
+  fill: var(--cx-text-brand);
+  stroke: var(--cx-text-brand);
 }
 
 .sv-pcard-hrt.pop {
@@ -199,7 +197,7 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--pc-muted);
+  color: var(--cx-text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -216,13 +214,13 @@
 }
 
 .sv-pcard-rating .star {
-  color: #f59e0b;
+  color: var(--cx-amber-400);
   font-size: 12px;
   line-height: 1;
 }
 
 .sv-pcard-rating .count {
-  color: var(--pc-muted);
+  color: var(--cx-text-muted);
   font-weight: 500;
 }
 
@@ -244,7 +242,7 @@
 }
 
 .sv-pcard-title:hover {
-  color: var(--pc-red);
+  color: var(--cx-text-brand);
 }
 
 .sv-pcard-spec-line {
@@ -254,7 +252,7 @@
   min-width: 0;
   font-size: 12px;
   font-weight: 500;
-  color: var(--pc-muted);
+  color: var(--cx-text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -317,7 +315,7 @@
   font-size: 12.5px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: rgba(14, 15, 18, 0.38);
+  color: var(--cx-text-muted);
   text-decoration: line-through;
 }
 
@@ -343,7 +341,7 @@
 }
 
 .sv-pcard-swatch.active {
-  border-color: #ffffff;
+  border-color: var(--cx-white);
   box-shadow: 0 0 0 1.8px var(--pc-ink);
   transform: scale(1.1);
 }
@@ -354,7 +352,7 @@
   border-radius: 100px;
   border: none;
   background: var(--pc-ink);
-  color: #ffffff;
+  color: var(--cx-on-dark);
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 600;
@@ -368,7 +366,7 @@
 }
 
 .sv-pcard-btn:hover:not(:disabled) {
-  background: var(--pc-red);
+  background: var(--cx-brand);
 }
 
 .sv-pcard-btn:active:not(:disabled) {
@@ -376,13 +374,13 @@
 }
 
 .sv-pcard-btn.ok {
-  background: #10b981;
-  color: #ffffff;
+  background: var(--cx-green-500);
+  color: var(--cx-on-dark);
 }
 
 .sv-pcard-btn:disabled {
-  background: #e5e5ea;
-  color: rgba(14, 15, 18, 0.45);
+  background: var(--cx-ink-150);
+  color: var(--cx-text-muted);
   cursor: not-allowed;
 }
 

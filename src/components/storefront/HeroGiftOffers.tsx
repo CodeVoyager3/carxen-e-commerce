@@ -1,11 +1,12 @@
 ﻿'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { ArrowUpRight, Check, Copy, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Gift, Sparkles, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
+import { useDialog } from '@/hooks/use-dialog';
 import './hero-gift-offers.css';
 
 // WebGL gift scene is client-only and code-split so it never blocks hero LCP
@@ -77,6 +78,24 @@ export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | nul
   const [backToTopVisible, setBackToTopVisible] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [countdownText, setCountdownText] = useState('');
+
+  // three.js is the heaviest thing on this page. Fetch it once the browser is
+  // idle, and not at all for reduced-motion or data-saver visitors.
+  const [sceneReady, setSceneReady] = useState(false);
+  useEffect(() => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (connection?.saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let idle = 0;
+    const load = () => setSceneReady(true);
+    const timer = window.setTimeout(() => {
+      if ('requestIdleCallback' in window) idle = window.requestIdleCallback(load, { timeout: 2000 });
+      else load();
+    }, 2500);
+    return () => {
+      window.clearTimeout(timer);
+      if (idle) window.cancelIdleCallback(idle);
+    };
+  }, []);
 
   const open = phase !== 'idle';
   const enabled = config ? config.enabled !== false : true;
@@ -173,18 +192,15 @@ export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | nul
     setFlash(false);
   };
 
-  // Escape key + scroll lock while open
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialog(dialogRef, open, handleClose);
+
   useEffect(() => {
     if (!open) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') handleClose();
-    };
-    window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
     };
   }, [open]);
 
@@ -238,7 +254,11 @@ export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | nul
         <span className="cx-gift-trigger-tip">{triggerLabel}</span>
         <span className="cx-gift-trigger-count">{offers.length}</span>
         <span className="cx-gift-trigger-canvas">
-          <GiftScene3D mode="idle" hovered={hovered} paused={open} />
+          {sceneReady ? (
+            <GiftScene3D mode="idle" hovered={hovered} paused={open} />
+          ) : (
+            <Gift className="cx-gift-static" strokeWidth={1.6} aria-hidden="true" />
+          )}
         </span>
       </button>
 
@@ -248,6 +268,7 @@ export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | nul
           <div
             className={`cx-gift-overlay ${phase === 'revealed' ? 'is-revealed' : ''}`}
             onClick={handleClose}
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label={title}

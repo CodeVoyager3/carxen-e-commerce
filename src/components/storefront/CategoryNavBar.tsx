@@ -17,7 +17,12 @@ import { useApp } from '@/context/AppContext';
 import type { StorefrontCategory } from '@/lib/storefront/types';
 import { formatSeriesLabel, type Product } from '@/data/products';
 
-const MAX_MAIN_NAV_GROUPS = 3;
+/** Inline groups by viewport width; whatever does not fit moves into "More". */
+const INLINE_GROUPS: [query: string, count: number][] = [
+  ['(min-width: 1360px)', 5],
+  ['(min-width: 1180px)', 4],
+];
+const MIN_INLINE_GROUPS = 3;
 const MORE_MENU_ID = '__more__';
 
 export function CategoryDeptIcon({
@@ -190,8 +195,8 @@ function SubcategoryVisualThumb({
 
 /**
  * CarXen Unified Sticky Department Bar & Editorial Visual Mega-Menu.
- * Caps inline navbar groups to at most 3 Main Groups (configurable in VEDA ERP,
- * defaulting to the first 3); all remaining groups live inside the 4th "More ▾" dropdown.
+ * Shows up to five main groups inline (chosen in VEDA ERP, defaulting to the
+ * first five); the rest live in the "More ▾" dropdown.
  */
 export function StorefrontCategoryBar() {
   const { categories, mainNavCategoryIds, products } = useApp();
@@ -206,7 +211,17 @@ export function StorefrontCategoryBar() {
   const isAllPartsActive =
     isShopRoute && !activeCollection && !activeGroupSlug && !activeCatSlug;
 
-  // Split live Master Groups into Main (max 3, preserving VEDA order) and More (all overflow)
+  const [inlineLimit, setInlineLimit] = useState(MIN_INLINE_GROUPS);
+  useEffect(() => {
+    const queries = INLINE_GROUPS.map(([query, count]) => ({ mq: window.matchMedia(query), count }));
+    const update = () =>
+      setInlineLimit(queries.find(({ mq }) => mq.matches)?.count ?? MIN_INLINE_GROUPS);
+    update();
+    queries.forEach(({ mq }) => mq.addEventListener('change', update));
+    return () => queries.forEach(({ mq }) => mq.removeEventListener('change', update));
+  }, []);
+
+  // Split live Master Groups into Main (preserving VEDA order) and More (all overflow)
   const { mainGroups, moreGroups } = useMemo(() => {
     if (categories.length === 0) {
       return { mainGroups: [] as StorefrontCategory[], moreGroups: [] as StorefrontCategory[] };
@@ -218,20 +233,20 @@ export function StorefrontCategoryBar() {
       resolvedMain = mainNavCategoryIds
         .map((id) => byId.get(id))
         .filter((c): c is StorefrontCategory => Boolean(c))
-        .slice(0, MAX_MAIN_NAV_GROUPS);
+        .slice(0, inlineLimit);
     }
     if (resolvedMain.length === 0 && categories.some((c) => c.isMainNav === true)) {
-      resolvedMain = categories.filter((c) => c.isMainNav === true).slice(0, MAX_MAIN_NAV_GROUPS);
+      resolvedMain = categories.filter((c) => c.isMainNav === true).slice(0, inlineLimit);
     }
     if (resolvedMain.length === 0) {
-      // Default to top 3 main categories in the navbar; any remaining overflow goes to More
-      resolvedMain = categories.slice(0, MAX_MAIN_NAV_GROUPS);
+      // Default to the first groups; any overflow goes to More
+      resolvedMain = categories.slice(0, inlineLimit);
     }
 
     const mainIdSet = new Set(resolvedMain.map((g) => g.id));
     const overflow = categories.filter((g) => !mainIdSet.has(g.id));
     return { mainGroups: resolvedMain, moreGroups: overflow };
-  }, [categories, mainNavCategoryIds]);
+  }, [categories, mainNavCategoryIds, inlineLimit]);
 
   const isMoreGroupActive = useMemo(
     () =>
@@ -353,7 +368,7 @@ export function StorefrontCategoryBar() {
 
         {categories.length > 0 && <span className="cx-catbar-divider" aria-hidden="true" />}
 
-        {/* Up to 3 Main Navbar Master Groups */}
+        {/* Main groups */}
         {mainGroups.map((group) => {
           const hasChildren = group.children.length > 0;
           const isGroupActive =
@@ -402,9 +417,9 @@ export function StorefrontCategoryBar() {
           );
         })}
 
-        {/* 4th Slot: "More ▾" Dropdown revealing overflow + all groups */}
+        {/* "More ▾" Dropdown revealing overflow + all groups */}
         {moreGroups.length > 0 && (
-          <div className="cx-catbar-item">
+          <div className="cx-catbar-item cx-catbar-more">
             <button
               type="button"
               className={`cx-catbar-trigger ${isMoreGroupActive ? 'active' : ''} ${isMoreMenuOpen ? 'open' : ''}`}
@@ -598,197 +613,5 @@ export function StorefrontCategoryBar() {
         </div>
       )}
     </nav>
-  );
-}
-
-/**
- * Landing-page Mega-Menu Trigger ("Categories ▾") integrated cleanly
- * into the hero navbar — uses the exact same CarXen Studio visual grid.
- */
-export function LandingCategoriesDropdown() {
-  const { categories, products } = useApp();
-  const [open, setOpen] = useState(false);
-  const [activeTabId, setActiveTabId] = useState<string>('');
-  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const wrapRef = useRef<HTMLDivElement>(null);
-
-  const groupsWithChildren = useMemo(
-    () => categories.filter((g) => g.children.length > 0),
-    [categories],
-  );
-
-  const activeGroup = useMemo(
-    () =>
-      categories.find((g) => g.id === activeTabId) ??
-      groupsWithChildren[0] ??
-      categories[0] ??
-      null,
-    [categories, groupsWithChildren, activeTabId],
-  );
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    const onOutside = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    document.addEventListener('mousedown', onOutside);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.removeEventListener('mousedown', onOutside);
-    };
-  }, []);
-
-  const scheduleClose = () => {
-    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    closeTimerRef.current = setTimeout(() => setOpen(false), 180);
-  };
-
-  const cancelClose = () => {
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
-  };
-
-  if (categories.length === 0) {
-    return <Link href="/shop">Categories</Link>;
-  }
-
-  return (
-    <div
-      ref={wrapRef}
-      className="cx-landing-cat-wrap"
-      onMouseEnter={() => {
-        cancelClose();
-        setOpen(true);
-      }}
-      onMouseLeave={scheduleClose}
-    >
-      <button
-        type="button"
-        className={`cx-landing-cat-btn ${open ? 'open' : ''}`}
-        aria-expanded={open}
-        onClick={() => setOpen((prev) => !prev)}
-      >
-        <span>Categories</span>
-        <ChevronDown size={13} className="cx-chev" />
-      </button>
-
-      {open && categories.length > 0 && (
-        <div
-          className="cx-landing-mega"
-          onMouseEnter={cancelClose}
-          onMouseLeave={scheduleClose}
-        >
-          <div className="cx-landing-mega-head">
-            <div>
-              <span className="cx-megamenu-eyebrow">
-                CarXen Catalogue · {categories.length} {categories.length === 1 ? 'Department' : 'Departments'}
-              </span>
-              <h3 className="cx-megamenu-title">Browse Categories</h3>
-            </div>
-            <Link
-              href="/shop"
-              className="cx-megamenu-viewall"
-              onClick={() => setOpen(false)}
-            >
-              <span>View All Parts ({products.length})</span>
-              <ArrowRight size={13} />
-            </Link>
-          </div>
-
-          <div className="cx-more-grid cx-landing-more-grid">
-            {categories.map((group) => (
-              <div key={group.id} className="cx-more-card">
-                <Link
-                  href={`/shop?group=${encodeURIComponent(group.slug)}`}
-                  className="cx-more-card-head"
-                  onClick={() => setOpen(false)}
-                >
-                  <div className="cx-more-card-head-left">
-                    <span className="cx-more-card-dot" aria-hidden="true" />
-                    <div>
-                      <div className="cx-more-card-title">{group.name}</div>
-                      <div className="cx-more-card-count">
-                        {[
-                          group.children.length > 0
-                            ? `${group.children.length} ${group.children.length === 1 ? 'category' : 'categories'}`
-                            : null,
-                          group.totalProductCount > 0
-                            ? `${group.totalProductCount} ${group.totalProductCount === 1 ? 'product' : 'products'}`
-                            : null,
-                        ]
-                          .filter(Boolean)
-                          .join(' · ') || 'Browse department'}
-                      </div>
-                    </div>
-                  </div>
-                  <ChevronRight size={15} className="cx-megamenu-arrow" />
-                </Link>
-
-                {group.children.length > 0 && (
-                  <div className="cx-more-subpills">
-                    {group.children.map((sub) => (
-                      <Link
-                        key={sub.id}
-                        href={`/shop?group=${encodeURIComponent(group.slug)}&cat=${encodeURIComponent(sub.slug)}`}
-                        className="cx-more-subpill"
-                        onClick={() => setOpen(false)}
-                      >
-                        <span>{sub.name}</span>
-                        <ChevronRight size={13} className="cx-more-subpill-arrow" />
-                      </Link>
-                    ))}
-                  </div>
-                )}
-
-                <Link
-                  href={`/shop?group=${encodeURIComponent(group.slug)}`}
-                  className="cx-more-card-footer"
-                  onClick={() => setOpen(false)}
-                >
-                  <span>Explore {group.name}</span>
-                  <ArrowRight size={12} />
-                </Link>
-              </div>
-            ))}
-          </div>
-
-          <div className="cx-megamenu-footer">
-            <div className="cx-landing-quick-links">
-              <Link
-                href="/shop?collection=new"
-                className="cx-megamenu-series-pill"
-                onClick={() => setOpen(false)}
-              >
-                <span className="cx-catbar-dot" aria-hidden="true" />
-                <span>New Arrivals</span>
-              </Link>
-              <Link
-                href="/shop?collection=bestsellers"
-                className="cx-megamenu-series-pill"
-                onClick={() => setOpen(false)}
-              >
-                <span className="cx-catbar-star" aria-hidden="true">★</span>
-                <span>Best Sellers</span>
-              </Link>
-            </div>
-            <Link
-              href="/shop"
-              className="cx-megamenu-viewall"
-              onClick={() => setOpen(false)}
-            >
-              <span>Explore Full Catalogue</span>
-              <ArrowRight size={13} />
-            </Link>
-          </div>
-        </div>
-      )}
-    </div>
   );
 }

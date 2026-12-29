@@ -18,7 +18,7 @@ export function ProductArt({ product, className, style }: ProductArtProps) {
   const imgSrc =
     product.n?.toLowerCase().includes('quilted seat bench') ||
     rawSrc?.includes('photo-1486006920555')
-      ? '/quilted-seat-bench.jpg'
+      ? '/brand/seat-bench.webp'
       : rawSrc;
 
   if (imgSrc) {

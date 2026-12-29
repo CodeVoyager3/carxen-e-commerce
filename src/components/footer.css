@@ -1,19 +1,19 @@
-﻿/* =========================================================================
+/* =========================================================================
    CarXen — CarXen Editorial Editorial Footer
    ========================================================================= */
 
 .sv-ft-outer {
   padding: clamp(16px, 2vw, 28px) clamp(10px, 1.4vw, 20px) clamp(12px, 1.6vw, 22px);
   background: transparent;
-  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--cx-font);
 }
 
 .sv-ft {
   position: relative;
   overflow: hidden;
   border-radius: clamp(22px, 2.4vw, 34px);
-  background: #0e0f12;
-  color: #ffffff;
+  background: var(--cx-ink-950);
+  color: var(--cx-on-dark);
   padding: clamp(42px, 5vw, 76px) clamp(22px, 3.6vw, 56px) clamp(24px, 2.8vw, 36px);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -78,14 +78,14 @@
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.035em;
-  color: #ffffff;
+  color: var(--cx-on-dark);
 }
 
 .sv-ft-desc {
   margin: 0;
   font-size: 14.5px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--cx-on-dark-muted);
   max-width: 44ch;
 }
 
@@ -118,19 +118,19 @@
 }
 
 .sv-ft-btn--white {
-  background: #ffffff;
-  color: #0e0f12;
+  background: var(--cx-surface);
+  color: var(--cx-text);
 }
 
 .sv-ft-btn--white:hover {
-  background: #e2231a;
-  color: #ffffff;
+  background: var(--cx-red-500);
+  color: var(--cx-on-dark);
 }
 
 .sv-ft-btn--glass {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  color: var(--cx-on-dark);
 }
 
 .sv-ft-btn--glass:hover {
@@ -158,7 +158,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.42);
+  color: var(--cx-on-dark-muted);
 }
 
 .sv-ft-soc-col .sv-ft-col-title {
@@ -192,9 +192,9 @@
 }
 
 .sv-ft-soc-btn:hover {
-  background: #e2231a;
-  border-color: #e2231a;
-  color: #ffffff;
+  background: var(--cx-red-500);
+  border-color: var(--cx-red-500);
+  color: var(--cx-on-dark);
   transform: translateY(-2px);
 }
 
@@ -215,7 +215,7 @@
 }
 
 .sv-ft-col a:hover {
-  color: #ffffff;
+  color: var(--cx-on-dark);
   transform: translateX(3px);
 }
 
@@ -249,7 +249,7 @@
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 12.5px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.48);
+  color: var(--cx-on-dark-muted);
   flex-wrap: wrap;
 }
 
@@ -267,7 +267,7 @@
 }
 
 .sv-ft-legal a:hover {
-  color: #ffffff;
+  color: var(--cx-on-dark);
 }
 
 .sv-ft-dot {

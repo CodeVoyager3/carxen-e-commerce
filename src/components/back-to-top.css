@@ -1,4 +1,4 @@
-﻿/* =========================================================================
+/* =========================================================================
    CarXen — CarXen Editorial Minimal Frosted Back-to-Top with Live Scroll Ring
    ========================================================================= */
 
@@ -15,7 +15,7 @@
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  color: #0e0f12;
+  color: var(--cx-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -39,9 +39,9 @@
 }
 
 .sv-totop:hover {
-  background: #0e0f12;
-  border-color: #0e0f12;
-  color: #ffffff;
+  background: var(--cx-ink-950);
+  border-color: var(--cx-ink-950);
+  color: var(--cx-on-dark);
   transform: translateY(-2px) scale(1.03);
 }
 
@@ -66,7 +66,7 @@
 
 .sv-totop-ring-fg {
   fill: none;
-  stroke: #0e0f12;
+  stroke: var(--cx-text);
   stroke-width: 1.75;
   stroke-linecap: round;
   transition: stroke-dashoffset 0.1s linear, stroke 0.22s ease;
@@ -77,7 +77,7 @@
 }
 
 .sv-totop:hover .sv-totop-ring-fg {
-  stroke: #e2231a;
+  stroke: var(--cx-text-brand);
 }
 
 .sv-totop-arrow {

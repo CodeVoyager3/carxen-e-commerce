@@ -9,8 +9,8 @@
 
 /* Profile Overview Card (Subtle & Clean with tasteful accents) */
 .ac-profile-card {
-  background: #ffffff;
-  border: 1px solid #e4e4e7;
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
   border-radius: 16px;
   padding: 24px 28px;
   margin-bottom: 24px;
@@ -39,8 +39,8 @@
   border-radius: 50%;
   flex-shrink: 0;
   cursor: pointer;
-  background: #18181b;
-  border: 2px solid #e2231a;
+  background: var(--cx-ink-900);
+  border: 2px solid var(--cx-red-500);
   box-shadow: 0 0 0 3px rgba(226, 35, 26, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
   transition: transform 0.2s, box-shadow 0.2s;
 }
@@ -67,9 +67,9 @@
   font-family: var(--sans, sans-serif);
   font-size: 24px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--cx-on-dark);
   letter-spacing: 0.02em;
-  background: #18181b;
+  background: var(--cx-ink-900);
 }
 
 .ac-avatar-upload-btn {
@@ -79,9 +79,9 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #e2231a;
-  border: 2px solid #ffffff;
-  color: #ffffff;
+  background: var(--cx-red-500);
+  border: 2px solid var(--cx-white);
+  color: var(--cx-on-dark);
   display: grid;
   place-items: center;
   font-size: 11px;
@@ -92,7 +92,7 @@
 
 .ac-avatar-upload-btn:hover {
   transform: scale(1.15);
-  background: #b91a12;
+  background: var(--cx-red-600);
 }
 
 .ac-user-heading {
@@ -106,22 +106,8 @@
   font-family: var(--sans, sans-serif);
   font-size: 1.35rem;
   font-weight: 600;
-  color: #09090b;
+  color: var(--cx-text);
   line-height: 1.3;
-}
-
-.ac-member-pill {
-  font-size: 11px;
-  font-weight: 600;
-  color: #b91a12;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  padding: 3px 9px;
-  border-radius: 999px;
-  letter-spacing: 0.02em;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
 }
 
 .ac-user-subtext {
@@ -130,7 +116,7 @@
   gap: 12px;
   flex-wrap: wrap;
   font-size: 13px;
-  color: #71717a;
+  color: var(--cx-text-muted);
   margin-top: 4px;
 }
 
@@ -147,32 +133,32 @@
   gap: 12px;
   margin-top: 20px;
   padding-top: 18px;
-  border-top: 1px solid #f4f4f5;
+  border-top: 1px solid var(--cx-ink-50);
 }
 
 .ac-stat-box {
-  background: #fafafa;
-  border: 1px solid #f4f4f5;
+  background: var(--cx-ink-50);
+  border: 1px solid var(--cx-ink-50);
   border-radius: 10px;
   padding: 10px 14px;
   transition: all 0.15s;
 }
 
 .ac-stat-box:hover {
-  background: #f4f4f5;
-  border-color: #e4e4e7;
+  background: var(--cx-ink-50);
+  border-color: var(--cx-border);
 }
 
 .ac-stat-number {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #09090b;
+  color: var(--cx-text);
   line-height: 1.2;
 }
 
 .ac-stat-tag {
   font-size: 11px;
-  color: #71717a;
+  color: var(--cx-text-muted);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -187,7 +173,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: #f4f4f5;
+  background: var(--cx-ink-50);
   padding: 4px;
   border-radius: 12px;
   margin-bottom: 24px;
@@ -200,7 +186,7 @@
   border-radius: 8px;
   font-size: 13.5px;
   font-weight: 500;
-  color: #52525b;
+  color: var(--cx-text-2);
   background: transparent;
   border: 1px solid transparent;
   cursor: pointer;
@@ -232,13 +218,13 @@
 }
 
 .ac-tab-item:hover {
-  color: #09090b;
+  color: var(--cx-text);
 }
 
 .ac-tab-item.active {
-  color: #09090b;
-  background: #ffffff;
-  border-color: #e4e4e7;
+  color: var(--cx-text);
+  background: var(--cx-surface);
+  border-color: var(--cx-border);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   font-weight: 600;
 }
@@ -248,20 +234,20 @@
   font-weight: 600;
   padding: 1px 6px;
   border-radius: 999px;
-  background: #e4e4e7;
-  color: #52525b;
+  background: var(--cx-ink-150);
+  color: var(--cx-text-2);
 }
 
 .ac-tab-item.active .ac-tab-badge {
-  background: #e2231a;
-  color: #ffffff;
+  background: var(--cx-red-500);
+  color: var(--cx-on-dark);
 }
 
 /* Standardized Buttons (High Contrast & Clear) */
 .ac-btn-dark {
-  background: #18181b !important;
-  color: #ffffff !important;
-  border: 1px solid #18181b !important;
+  background: var(--cx-ink-900) !important;
+  color: var(--cx-on-dark) !important;
+  border: 1px solid var(--cx-ink-900) !important;
   padding: 8px 16px;
   border-radius: 8px;
   font-size: 13.5px;
@@ -275,15 +261,15 @@
 }
 
 .ac-btn-dark:hover {
-  background: #27272a !important;
-  border-color: #27272a !important;
+  background: var(--cx-ink-800) !important;
+  border-color: var(--cx-ink-800) !important;
 }
 
 /* Signature CARXEN Red CTA Button */
 .ac-btn-red {
-  background: #e2231a !important;
-  color: #ffffff !important;
-  border: 1px solid #b91a12 !important;
+  background: var(--cx-red-500) !important;
+  color: var(--cx-on-dark) !important;
+  border: 1px solid var(--cx-red-600) !important;
   padding: 8px 16px;
   border-radius: 8px;
   font-size: 13.5px;
@@ -298,14 +284,14 @@
 }
 
 .ac-btn-red:hover {
-  background: #cc1f17 !important;
+  background: var(--cx-red-500) !important;
   box-shadow: 0 4px 12px rgba(226, 35, 26, 0.3);
 }
 
 .ac-btn-outline {
-  background: #ffffff !important;
-  color: #18181b !important;
-  border: 1px solid #d4d4d8 !important;
+  background: var(--cx-surface) !important;
+  color: var(--cx-text) !important;
+  border: 1px solid var(--cx-border-strong) !important;
   padding: 8px 16px;
   border-radius: 8px;
   font-size: 13.5px;
@@ -319,14 +305,14 @@
 }
 
 .ac-btn-outline:hover {
-  background: #f4f4f5 !important;
-  border-color: #a1a1aa !important;
+  background: var(--cx-ink-50) !important;
+  border-color: var(--cx-ink-300) !important;
 }
 
 .ac-btn-danger {
-  background: #ffffff !important;
-  color: #dc2626 !important;
-  border: 1px solid #fecaca !important;
+  background: var(--cx-surface) !important;
+  color: var(--cx-text-brand) !important;
+  border: 1px solid var(--cx-red-200) !important;
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 12.5px;
@@ -339,13 +325,13 @@
 }
 
 .ac-btn-danger:hover {
-  background: #fef2f2 !important;
+  background: var(--cx-red-50) !important;
 }
 
 .ac-btn-subtle-red {
-  background: #ffffff !important;
-  color: #dc2626 !important;
-  border: 1px solid #fca5a5 !important;
+  background: var(--cx-surface) !important;
+  color: var(--cx-text-brand) !important;
+  border: 1px solid var(--cx-red-200) !important;
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 12.5px;
@@ -358,14 +344,14 @@
 }
 
 .ac-btn-subtle-red:hover {
-  background: #fef2f2 !important;
-  border-color: #dc2626 !important;
+  background: var(--cx-red-50) !important;
+  border-color: var(--cx-red-500) !important;
 }
 
 /* Order Cards (Subtle & Concise) */
 .ac-order-tile {
-  background: #ffffff;
-  border: 1px solid #e4e4e7;
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
   border-radius: 12px;
   padding: 20px;
   margin-bottom: 16px;
@@ -374,7 +360,7 @@
 }
 
 .ac-order-tile:hover {
-  border-color: #d4d4d8;
+  border-color: var(--cx-border-strong);
 }
 
 .ac-order-top-bar {
@@ -384,19 +370,19 @@
   flex-wrap: wrap;
   gap: 12px;
   padding-bottom: 14px;
-  border-bottom: 1px solid #f4f4f5;
+  border-bottom: 1px solid var(--cx-ink-50);
 }
 
 .ac-order-num {
   font-family: var(--mono, monospace);
   font-size: 13.5px;
   font-weight: 600;
-  color: #09090b;
+  color: var(--cx-text);
   transition: color 0.15s;
 }
 
 .ac-order-num:hover {
-  color: #e2231a;
+  color: var(--cx-text-brand);
 }
 
 .ac-status-pill {
@@ -410,40 +396,34 @@
 }
 
 .ac-status-pill.delivered {
-  background: #f0fdf4;
-  color: #166534;
-  border: 1px solid #bbf7d0;
-}
-
-.ac-status-pill.out_for_delivery {
-  background: #fef2f2;
-  color: #b91a12;
-  border: 1px solid #fecaca;
+  background: var(--cx-green-50);
+  color: var(--cx-text-success);
+  border: 1px solid var(--cx-green-200);
 }
 
 .ac-status-pill.shipped {
-  background: #eff6ff;
-  color: #1d4ed8;
-  border: 1px solid #bfdbfe;
+  background: var(--cx-blue-50);
+  color: var(--cx-text-info);
+  border: 1px solid var(--cx-blue-200);
 }
 
 .ac-status-pill.processing, .ac-status-pill.confirmed, .ac-status-pill.packed {
-  background: #fffbeb;
-  color: #92400e;
-  border: 1px solid #fef08a;
+  background: var(--cx-amber-50);
+  color: var(--cx-text-warning);
+  border: 1px solid var(--cx-amber-200);
 }
 
 .ac-status-pill.cancelled {
-  background: #f4f4f5;
-  color: #52525b;
-  border: 1px solid #e4e4e7;
+  background: var(--cx-ink-50);
+  color: var(--cx-text-2);
+  border: 1px solid var(--cx-border);
 }
 
 .ac-pulse-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #e2231a;
+  background: var(--cx-red-500);
   animation: acPulse 1.6s infinite;
 }
 
@@ -470,29 +450,29 @@
 .ac-node-bar {
   height: 4px;
   border-radius: 2px;
-  background: #e4e4e7;
+  background: var(--cx-ink-150);
   transition: background 0.2s;
 }
 
 .ac-tracker-node.filled .ac-node-bar {
-  background: #e2231a;
+  background: var(--cx-red-500);
 }
 
 .ac-node-lbl {
   font-size: 11.5px;
-  color: #71717a;
+  color: var(--cx-text-muted);
   font-weight: 500;
 }
 
 .ac-tracker-node.filled .ac-node-lbl {
-  color: #09090b;
+  color: var(--cx-text);
   font-weight: 600;
 }
 
 /* Courier mini box */
 .ac-courier-mini {
-  background: #fafafa;
-  border: 1px solid #f4f4f5;
+  background: var(--cx-ink-50);
+  border: 1px solid var(--cx-ink-50);
   border-radius: 8px;
   padding: 10px 14px;
   font-size: 12.5px;
@@ -512,8 +492,8 @@
 }
 
 .ac-address-box {
-  background: #ffffff;
-  border: 1px solid #e4e4e7;
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
   border-radius: 12px;
   padding: 18px;
   display: flex;
@@ -524,15 +504,15 @@
 }
 
 .ac-address-box:hover {
-  border-color: #d4d4d8;
+  border-color: var(--cx-border-strong);
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
 }
 
 .ac-address-box.is-default {
-  border-left: 3.5px solid #e2231a;
-  border-top: 1px solid #e4e4e7;
-  border-right: 1px solid #e4e4e7;
-  border-bottom: 1px solid #e4e4e7;
+  border-left: 3.5px solid var(--cx-red-500);
+  border-top: 1px solid var(--cx-border);
+  border-right: 1px solid var(--cx-border);
+  border-bottom: 1px solid var(--cx-border);
 }
 
 /* Modals */
@@ -549,7 +529,7 @@
 }
 
 .ac-dialog-card {
-  background: #ffffff;
+  background: var(--cx-surface);
   border-radius: 16px;
   max-width: 500px;
   width: 100%;
@@ -589,7 +569,7 @@
 .ac-field label {
   font-size: 12px;
   font-weight: 600;
-  color: #3f3f46;
+  color: var(--cx-text-2);
 }
 
 .ac-field input, .ac-field select {
@@ -599,16 +579,16 @@
   height: 40px;
   padding: 0 12px;
   border-radius: 8px;
-  border: 1px solid #d4d4d8;
-  background: #ffffff;
+  border: 1px solid var(--cx-border-strong);
+  background: var(--cx-surface);
   font-size: 13.5px;
-  color: #09090b;
+  color: var(--cx-text);
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .ac-field input:focus, .ac-field select:focus {
-  border-color: #e2231a;
+  border-color: var(--cx-red-500);
   box-shadow: 0 0 0 3px rgba(226, 35, 26, 0.1);
 }
 
@@ -709,28 +689,28 @@
    DELIVERED ORDERS HIGHLIGHT & REVIEWS ACTIONS
    -------------------------------------------------------------------------- */
 .ac-delivered-filter-chip {
-  background: #f0fdf4 !important;
-  color: #15803d !important;
-  border: 1.5px solid #86efac !important;
+  background: var(--cx-green-50) !important;
+  color: var(--cx-text-success) !important;
+  border: 1.5px solid var(--cx-green-200) !important;
   font-weight: 600 !important;
   transition: all 0.15s ease;
 }
 
 .ac-delivered-filter-chip:hover {
-  background: #dcfce7 !important;
-  border-color: #4ade80 !important;
+  background: var(--cx-green-100) !important;
+  border-color: var(--cx-green-400) !important;
 }
 
 .ac-delivered-filter-chip.active {
-  background: #16a34a !important;
-  color: #ffffff !important;
-  border-color: #16a34a !important;
-  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+  background: var(--cx-green-500) !important;
+  color: var(--cx-on-dark) !important;
+  border-color: var(--cx-green-500) !important;
+  box-shadow: 0 2px 8px rgba(11, 131, 80, 0.25);
 }
 
 .ac-delivered-filter-chip.active .ac-delivered-badge-pill {
   background: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  color: var(--cx-on-dark);
 }
 
 .ac-delivered-badge-pill {
@@ -738,15 +718,15 @@
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 999px;
-  background: #bbf7d0;
-  color: #14532d;
+  background: var(--cx-green-200);
+  color: var(--cx-green-700);
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
 .ac-delivered-spotlight-bar {
-  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-  border: 1px solid #86efac;
+  background: linear-gradient(135deg, var(--cx-green-50) 0%, var(--cx-green-100) 100%);
+  border: 1px solid var(--cx-green-200);
   border-radius: 12px;
   padding: 14px 18px;
   margin-bottom: 18px;
@@ -755,25 +735,25 @@
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.08);
+  box-shadow: 0 2px 8px rgba(11, 131, 80, 0.08);
 }
 
 .ac-delivered-icon-badge {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #16a34a;
+  background: var(--cx-green-500);
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+  box-shadow: 0 2px 6px rgba(11, 131, 80, 0.3);
 }
 
 .ac-order-tile.is-delivered {
-  border: 1.5px solid #86efac;
-  box-shadow: 0 2px 10px rgba(34, 197, 94, 0.06);
+  border: 1.5px solid var(--cx-green-200);
+  box-shadow: 0 2px 10px rgba(11, 131, 80, 0.06);
   position: relative;
-  background: #ffffff;
+  background: var(--cx-surface);
 }
 
 .ac-delivered-ribbon {
@@ -782,8 +762,8 @@
   gap: 5px;
   padding: 3px 10px;
   border-radius: 6px;
-  background: #dcfce7;
-  color: #15803d;
+  background: var(--cx-green-100);
+  color: var(--cx-text-success);
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -806,9 +786,9 @@
   gap: 5px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #15803d;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
+  color: var(--cx-text-success);
+  background: var(--cx-green-50);
+  border: 1px solid var(--cx-green-200);
   padding: 2px 8px;
   border-radius: 6px;
 }
@@ -835,8 +815,8 @@
 }
 
 .ac-vehicle-card {
-  background: #ffffff;
-  border: 1px solid #e4e4e7;
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
   border-radius: 12px;
   padding: 14px 16px;
   display: flex;
@@ -849,13 +829,13 @@
 }
 
 .ac-vehicle-card:hover {
-  border-color: #a1a1aa;
+  border-color: var(--cx-ink-300);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 .ac-vehicle-card.is-active {
-  border: 2px solid #e2231a;
-  background: #fffdfd;
+  border: 2px solid var(--cx-red-500);
+  background: var(--cx-white);
   box-shadow: 0 4px 14px rgba(226, 35, 26, 0.08);
 }
 
@@ -870,13 +850,13 @@
 .ac-vehicle-card-title {
   font-size: 13.5px;
   font-weight: 700;
-  color: #09090b;
+  color: var(--cx-text);
   line-height: 1.3;
 }
 
 .ac-vehicle-card-sub {
   font-size: 12px;
-  color: #71717a;
+  color: var(--cx-text-muted);
   margin-top: 3px;
 }
 
@@ -886,9 +866,9 @@
   gap: 4px;
   font-size: 10.5px;
   font-weight: 700;
-  color: #e2231a;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
+  color: var(--cx-text-brand);
+  background: var(--cx-red-50);
+  border: 1px solid var(--cx-red-200);
   padding: 2px 7px;
   border-radius: 999px;
   letter-spacing: 0.02em;
@@ -902,12 +882,12 @@
   gap: 6px;
   margin-top: 14px;
   padding-top: 10px;
-  border-top: 1px solid #f4f4f5;
+  border-top: 1px solid var(--cx-ink-50);
 }
 
 .ac-add-vehicle-card {
-  background: #fafafa;
-  border: 2px dashed #d4d4d8;
+  background: var(--cx-ink-50);
+  border: 2px dashed var(--cx-border-strong);
   border-radius: 12px;
   padding: 20px 16px;
   display: flex;
@@ -922,8 +902,8 @@
 }
 
 .ac-add-vehicle-card:hover {
-  background: #f4f4f5;
-  border-color: #e2231a;
+  background: var(--cx-ink-50);
+  border-color: var(--cx-red-500);
   transform: translateY(-2px);
 }
 
@@ -931,8 +911,8 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #fee2e2;
-  color: #e2231a;
+  background: var(--cx-red-100);
+  color: var(--cx-text-brand);
   display: grid;
   place-items: center;
   margin-bottom: 8px;
@@ -941,7 +921,7 @@
 
 .ac-add-vehicle-card:hover .ac-add-vehicle-icon {
   transform: scale(1.1);
-  background: #e2231a;
-  color: #ffffff;
+  background: var(--cx-red-500);
+  color: var(--cx-on-dark);
 }
 

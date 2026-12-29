@@ -297,13 +297,13 @@ export function ProductImageLightbox({
         width: '100vw',
         height: '100vh',
         zIndex: 999999,
-        backgroundColor: 'rgba(8, 9, 11, 0.96)',
+        backgroundColor: 'rgba(14, 15, 18, 0.96)',
         backdropFilter: 'blur(20px)',
         WebkitBackdropFilter: 'blur(20px)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        color: '#ffffff',
+        color: 'var(--cx-on-dark)',
         overflow: 'hidden',
       }}
       onMouseUp={handleMouseUp}
@@ -518,7 +518,7 @@ export function ProductImageLightbox({
               Angle {activeIndex + 1} of {images.length}
             </span>
             <span> • </span>
-            <span style={{ color: '#ffffff' }}>{currentImage?.title}</span>
+            <span style={{ color: 'var(--cx-on-dark)' }}>{currentImage?.title}</span>
           </div>
 
           <div className="desktop-hint">

@@ -157,7 +157,7 @@ export function Footer() {
             <div className="sv-ft-brand-head">
               <Link href="/" className="sv-ft-logo" aria-label="CARXEN Homepage">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/logo.png" alt="CARXEN" />
+                <img src="/logo.webp" alt="CARXEN" />
               </Link>
               <h2 className="sv-ft-headline">Engineered for every drive.</h2>
               <p className="sv-ft-desc">{brandDescription}</p>

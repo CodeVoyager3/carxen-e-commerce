@@ -1,0 +1,149 @@
+/* ==========================================================================
+   CARXEN DESIGN TOKENS: the single source of truth for colour, type, shape,
+   elevation, motion and layering. Every stylesheet and inline style resolves to
+   these. Do not add raw hex values elsewhere; add or reuse a token here.
+
+   Literal hex is only acceptable where CSS variables cannot reach: printable
+   invoices, the Razorpay modal theme, product swatch data, WebGL and <meta>.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Primitives: ink (neutral), one cool-graphite ramp ---- */
+  --cx-white: #ffffff;
+  --cx-ink-50: #f5f5f7;
+  --cx-ink-100: #ececf0;
+  --cx-ink-150: #e2e3e8;
+  --cx-ink-200: #d3d5db;
+  --cx-ink-300: #b3b6bf;
+  --cx-ink-400: #8b8f9a;
+  --cx-ink-500: #636772;
+  --cx-ink-600: #4b4e58;
+  --cx-ink-700: #363941;
+  --cx-ink-800: #23252b;
+  --cx-ink-900: #16181d;
+  --cx-ink-950: #0e0f12;
+
+  /* ---- Primitives: crimson (brand) ---- */
+  --cx-red-50: #fef2f1;
+  --cx-red-100: #fde3e1;
+  --cx-red-200: #f9c6c2;
+  --cx-red-400: #ff7168;
+  --cx-red-500: #e2231a;
+  --cx-red-600: #c81b13;
+  --cx-red-700: #a5150e;
+  --cx-red-800: #7d120d;
+
+  /* ---- Primitives: status ---- */
+  --cx-green-50: #edf9f3;
+  --cx-green-100: #d5f1e2;
+  --cx-green-200: #a8dfc2;
+  --cx-green-400: #45cf90;
+  --cx-green-500: #0b8350;
+  --cx-green-600: #08704a;
+  --cx-green-700: #075a3c;
+  --cx-amber-50: #fff8ea;
+  --cx-amber-100: #fdecc8;
+  --cx-amber-200: #f5d58f;
+  --cx-amber-400: #f5a623;
+  --cx-amber-600: #8f5207;
+  --cx-amber-700: #743f05;
+  --cx-blue-50: #f1f5fa;
+  --cx-blue-100: #dfe8f3;
+  --cx-blue-200: #c0d1e6;
+  --cx-blue-400: #7fb0e8;
+  --cx-blue-600: #2a5b93;
+  --cx-blue-700: #1f4672;
+
+  /* ---- Semantic: surfaces ---- */
+  --cx-canvas: var(--cx-ink-50);
+  --cx-canvas-2: var(--cx-ink-100);
+  --cx-surface: var(--cx-white);
+  --cx-surface-dark: var(--cx-ink-950);
+  --cx-surface-dark-2: var(--cx-ink-900);
+
+  /* ---- Semantic: text (all AA on canvas and surface) ---- */
+  --cx-text: var(--cx-ink-950);
+  --cx-text-2: var(--cx-ink-600);
+  --cx-text-muted: var(--cx-ink-500);
+  --cx-text-brand: var(--cx-red-600);
+  --cx-text-success: var(--cx-green-600);
+  --cx-text-warning: var(--cx-amber-600);
+  --cx-text-info: var(--cx-blue-600);
+  --cx-on-dark: var(--cx-white);
+  --cx-on-dark-muted: #a6a9b3;
+
+  /* ---- Semantic: lines ---- */
+  --cx-border: var(--cx-ink-150);
+  --cx-border-strong: var(--cx-ink-200);
+  --cx-hairline: rgba(14, 15, 18, 0.09);
+  --cx-hairline-dark: rgba(255, 255, 255, 0.11);
+
+  /* ---- Semantic: brand ---- */
+  --cx-brand: var(--cx-red-500);
+  --cx-brand-hover: var(--cx-red-600);
+  --cx-brand-glow: rgba(226, 35, 26, 0.28);
+  --cx-focus: var(--cx-red-500);
+
+  /* ---- Typography ---- */
+  --cx-font: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cx-font-mono: var(--font-mono), 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --cx-text-xs: 0.75rem;
+  --cx-text-sm: 0.8125rem;
+  --cx-text-md: 0.9375rem;
+  --cx-text-lg: 1.125rem;
+  --cx-title-sm: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --cx-title-md: clamp(1.6rem, 1.3rem + 1.3vw, 2.25rem);
+  --cx-title-lg: clamp(2rem, 1.4rem + 2.8vw, 3.75rem);
+
+  /* ---- Shape ---- */
+  --cx-radius-sm: 8px;
+  --cx-radius-md: 12px;
+  --cx-radius-lg: 16px;
+  --cx-radius-xl: 22px;
+  --cx-radius-2xl: 32px;
+  --cx-radius-pill: 999px;
+
+  /* ---- Elevation ---- */
+  --cx-shadow-xs: 0 1px 2px rgba(14, 15, 18, 0.05);
+  --cx-shadow-sm: 0 4px 12px -2px rgba(14, 15, 18, 0.07);
+  --cx-shadow-md: 0 14px 30px -10px rgba(14, 15, 18, 0.14);
+  --cx-shadow-lg: 0 28px 60px -18px rgba(14, 15, 18, 0.24);
+
+  /* ---- Motion ---- */
+  --cx-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --cx-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --cx-dur-fast: 160ms;
+  --cx-dur-base: 280ms;
+  --cx-dur-slow: 640ms;
+
+  /* ---- Controls ---- */
+  --cx-tap: 44px;
+}
+
+/* --------------------------------------------------------------------------
+   Dark surfaces. The same semantic names resolve to their on-dark values, so a
+   component keeps AA contrast wherever it is placed. Register new dark panels
+   here, or put .cx-on-dark on them.
+   -------------------------------------------------------------------------- */
+.cx-on-dark,
+.cx-catbar-inner,
+.cx-bottom-nav,
+.sv-ft,
+.sv-cover,
+.sv-auth-visual,
+.shop-hero-banner,
+.gr-v,
+.ps-overlay-pill,
+.ac-profile-card,
+.ws-dock-bar,
+.b2b-approved-hero {
+  --cx-text-2: var(--cx-ink-200);
+  --cx-text-muted: var(--cx-on-dark-muted);
+  --cx-text-brand: var(--cx-red-400);
+  --cx-text-success: var(--cx-green-400);
+  --cx-text-warning: var(--cx-amber-400);
+  --cx-text-info: var(--cx-blue-400);
+  --cx-focus: var(--cx-white);
+}

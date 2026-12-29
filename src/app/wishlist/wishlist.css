@@ -29,13 +29,13 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--steel, #5d5d64);
+  color: var(--cx-text-2);
   margin-bottom: 8px;
 }
 
 .wl-eyebrow svg {
-  color: var(--red, #e2231a);
-  fill: var(--red, #e2231a);
+  color: var(--cx-text-brand);
+  fill: var(--cx-brand);
 }
 
 .wl-title-row {
@@ -49,7 +49,7 @@
   font-size: clamp(26px, 3.2vw, 34px);
   font-weight: 800;
   letter-spacing: -0.025em;
-  color: var(--ink, #0e0e0f);
+  color: var(--ink);
   line-height: 1.15;
   margin: 0;
 }
@@ -63,20 +63,20 @@
   font-size: 11.5px;
   font-weight: 700;
   background: rgba(226, 35, 26, 0.08);
-  color: var(--red, #e2231a);
+  color: var(--cx-text-brand);
   border: 1px solid rgba(226, 35, 26, 0.22);
 }
 
 .wl-subtitle {
   font-size: 13.5px;
-  color: var(--steel, #5d5d64);
+  color: var(--cx-text-2);
   line-height: 1.5;
   margin-top: 8px;
   max-width: 600px;
 }
 
 .wl-subtitle strong {
-  color: var(--ink, #0e0e0f);
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -94,18 +94,18 @@
   height: 38px;
   padding: 0 14px;
   border-radius: 10px;
-  background: #ffffff;
-  border: 1px solid var(--line, #dcdbd5);
+  background: var(--cx-surface);
+  border: 1px solid var(--line);
   font-family: var(--sans);
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--steel, #5d5d64);
+  color: var(--cx-text-2);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .wl-btn-clear:hover {
-  color: var(--red, #e2231a);
+  color: var(--cx-text-brand);
   border-color: rgba(226, 35, 26, 0.3);
   background: rgba(226, 35, 26, 0.04);
 }
@@ -117,8 +117,8 @@
   height: 38px;
   padding: 0 18px;
   border-radius: 10px;
-  background: var(--red, #e2231a);
-  color: #ffffff;
+  background: var(--cx-brand);
+  color: var(--cx-on-dark);
   border: none;
   font-family: var(--sans);
   font-size: 12.5px;
@@ -129,14 +129,14 @@
 }
 
 .wl-btn-move-all:hover {
-  background: #c91d15;
+  background: var(--cx-red-600);
   box-shadow: 0 4px 16px rgba(226, 35, 26, 0.42);
   transform: translateY(-1px);
 }
 
 .wl-separator {
   height: 1px;
-  background: var(--line, #dcdbd5);
+  background: var(--line);
   margin: 18px 0 26px;
   opacity: 0.8;
 }
@@ -148,8 +148,8 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
-  background: #ffffff;
-  border: 1px solid var(--line, #dcdbd5);
+  background: var(--cx-surface);
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 14px 20px;
   margin-bottom: 28px;
@@ -167,7 +167,7 @@
   height: 38px;
   border-radius: 10px;
   background: rgba(226, 35, 26, 0.08);
-  color: var(--red, #e2231a);
+  color: var(--cx-text-brand);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -179,25 +179,25 @@
   gap: 6px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--ink, #0e0e0f);
+  color: var(--ink);
 }
 
 .wl-green-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #2ecc71;
-  box-shadow: 0 0 6px rgba(46, 204, 113, 0.8);
+  background: var(--cx-green-500);
+  box-shadow: 0 0 6px rgba(69, 207, 144, 0.8);
 }
 
 .wl-fitment-desc {
   font-size: 12px;
-  color: var(--steel, #5d5d64);
+  color: var(--cx-text-2);
   margin-top: 2px;
 }
 
 .wl-fitment-desc a {
-  color: var(--red, #e2231a);
+  color: var(--cx-text-brand);
   font-weight: 600;
   text-decoration: none;
 }
@@ -211,7 +211,7 @@
   flex-direction: column;
   align-items: flex-end;
   padding-left: 20px;
-  border-left: 1px solid var(--line, #dcdbd5);
+  border-left: 1px solid var(--line);
 }
 
 @media (max-width: 640px) {
@@ -228,21 +228,21 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--mute, #8d8d93);
+  color: var(--cx-text-muted);
 }
 
 .wl-val-price {
   font-size: 18px;
   font-weight: 800;
-  color: var(--ink, #0e0e0f);
+  color: var(--ink);
 }
 
 /* Empty State Card */
 .wl-empty-card {
   max-width: 540px;
   margin: 36px auto;
-  background: #ffffff;
-  border: 1px solid var(--line, #dcdbd5);
+  background: var(--cx-surface);
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: 44px 32px;
   text-align: center;
@@ -257,20 +257,20 @@
   border: 1px solid rgba(226, 35, 26, 0.18);
   display: grid;
   place-items: center;
-  color: var(--red, #e2231a);
+  color: var(--cx-text-brand);
   margin: 0 auto 18px;
 }
 
 .wl-empty-title {
   font-size: 20px;
   font-weight: 800;
-  color: var(--ink, #0e0e0f);
+  color: var(--ink);
   margin-bottom: 8px;
 }
 
 .wl-empty-text {
   font-size: 13.5px;
-  color: var(--steel, #5d5d64);
+  color: var(--cx-text-2);
   line-height: 1.55;
   margin-bottom: 24px;
 }
@@ -290,8 +290,8 @@
   height: 42px;
   padding: 0 20px;
   border-radius: 12px;
-  background: var(--red, #e2231a);
-  color: #ffffff;
+  background: var(--cx-brand);
+  color: var(--cx-on-dark);
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
@@ -302,7 +302,7 @@
 }
 
 .wl-btn-primary:hover {
-  background: #c91d15;
+  background: var(--cx-red-600);
   transform: translateY(-1px);
   box-shadow: 0 4px 16px rgba(226, 35, 26, 0.45);
 }
@@ -314,9 +314,9 @@
   height: 42px;
   padding: 0 18px;
   border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid var(--line, #dcdbd5);
-  color: var(--ink, #0e0e0f);
+  background: var(--cx-surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -326,14 +326,14 @@
 
 .wl-btn-secondary:hover {
   border-color: var(--ink);
-  background: #f4f3ef;
+  background: var(--cx-ink-100);
 }
 
 /* Recommended Section */
 .wl-recom-wrap {
   margin-top: 52px;
   padding-top: 36px;
-  border-top: 1px solid var(--line, #dcdbd5);
+  border-top: 1px solid var(--line);
 }
 
 .wl-recom-head {
@@ -349,14 +349,14 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--mute, #8d8d93);
+  color: var(--cx-text-muted);
   margin-bottom: 4px;
 }
 
 .wl-recom-title {
   font-size: 18px;
   font-weight: 800;
-  color: var(--ink, #0e0e0f);
+  color: var(--ink);
   margin: 0;
 }
 
@@ -366,7 +366,7 @@
   gap: 4px;
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--red, #e2231a);
+  color: var(--cx-text-brand);
   text-decoration: none;
 }
 

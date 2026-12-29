@@ -7,7 +7,6 @@ import { useApp } from '@/context/AppContext';
 import { getB2CProfilePromotions } from '@/lib/storefront/coupons';
 import { WholesaleIcon, WholesaleMark } from '@/components/wholesale/WholesaleIcon';
 import {
-  LandingCategoriesDropdown,
   StorefrontCategoryBar,
 } from '@/components/storefront/CategoryNavBar';
 import { RefreshCw, ChevronLeft, ChevronRight, Copy, Check, X, ArrowRight } from 'lucide-react';
@@ -332,7 +331,7 @@ function HeaderContent() {
         <header className="wholesale-mobile-header" aria-label="Dealer Navigation">
           <div className="wholesale-mobile-header-left">
             <Link href="/" className="logo logo-link" aria-label="CARXEN Homepage">
-              <img src="/logo.png" alt="CARXEN" className="logo-img" />
+              <img src="/logo.webp" alt="CARXEN" className="logo-img" />
             </Link>
           </div>
           <div className="wholesale-mobile-header-right">
@@ -377,7 +376,7 @@ function HeaderContent() {
           {/* Brand Area with CARXEN LOGO and Collapse/Expand Toggle */}
           <div className="wholesale-sidebar-brand">
             <Link href="/" className="wholesale-sidebar-brand-link" aria-label="CARXEN Homepage">
-              <img src="/logo.png" alt="CARXEN" className="wholesale-sidebar-logo-img" />
+              <img src="/logo.webp" alt="CARXEN" className="wholesale-sidebar-logo-img" />
             </Link>
             <button
               type="button"
@@ -644,33 +643,13 @@ function HeaderContent() {
         </div>
       )}
 
-      <header id="hdr" className={`${isScrolled ? 'sc' : ''} ${isLandingPage ? 'is-landing-header' : 'is-store-header'}`}>
+      <header id="hdr" className={`${isScrolled ? 'sc' : ''} is-store-header`}>
           <div className="wrap hd">
             <Link href="/" className="logo logo-link" aria-label="CARXEN Homepage">
-              <img src="/logo.png" alt="CARXEN" className="logo-img" />
+              <img src="/logo.webp" alt="CARXEN" className="logo-img" />
             </Link>
 
-            {/* LANDING PAGE: Section Anchor Navigation + Autofurnish Mega-Menu */}
-            {isLandingPage ? (
-              <nav className="main">
-                <LandingCategoriesDropdown />
-                {storefrontConfig?.featuredCategories?.enabled !== false && (
-                  <Link href="/#categories">Featured</Link>
-                )}
-                <Link href="/#craft">Craft</Link>
-                <Link href="/#shop">Explore</Link>
-                {storefrontConfig?.fitment?.enabled !== false && (
-                  <Link href="/#fitment">Vehicles</Link>
-                )}
-                {storefrontConfig?.reviews?.enabled !== false && (
-                  <Link href="/#reviews">Reviews</Link>
-                )}
-                {storefrontConfig?.support?.enabled !== false && (
-                  <Link href="/#support">Support</Link>
-                )}
-              </nav>
-            ) : (
-              /* SHOP / STORE PAGES: Centered Search Bar */
+            {/* Centred search */}
               <div className="hd-center-search">
                 <form className="hd-search hd-search-expanded" onSubmit={handleSearchSubmit}>
                   <svg viewBox="0 0 24 24">
@@ -706,51 +685,9 @@ function HeaderContent() {
                   )}
                 </form>
               </div>
-            )}
 
             {/* Retail Tools */}
-            <div className="hd-tools" style={isLandingPage ? { marginLeft: 'auto' } : undefined}>
-              {/* Workspace Switcher to Dealer Portal - only on landing page */}
-              {isLandingPage && (
-                <Link
-                  href="/wholesale"
-                  className="wholesale-workspace-switch-btn"
-                  title="Authorized Dealer Portal (Trade & B2B Commercial Only)"
-                  onClick={() => setWorkspaceMode('wholesale')}
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="13"
-                    height="13"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    className="wholesale-switch-icon"
-                  >
-                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                  </svg>
-                  <span className="wholesale-switch-text">
-                    <span className="ws-text-full">Dealer Portal</span>
-                    <span className="ws-text-short">Dealer</span>
-                  </span>
-                  <span className="wholesale-switch-arrow" aria-hidden="true">↗</span>
-                </Link>
-              )}
-
-              {isLandingPage && (
-                <Link href="/shop" className="tool mobile-search-access" aria-label="Search products">
-                  <svg viewBox="0 0 24 24">
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="M20 20l-4-4" />
-                  </svg>
-                </Link>
-              )}
-              {!isLandingPage && (
-                <>
+            <div className="hd-tools">
                   <Link
                     href="/account?tab=garage"
                     className="tool vehicle-tool"
@@ -833,15 +770,6 @@ function HeaderContent() {
                       </span>
                     )}
                   </Link>
-                </>
-              )}
-
-              {/* 'Shop now' button: only on landing page; removed on shop page */}
-              {isLandingPage && (
-                <Link href="/shop" className="sn">
-                  Shop now
-                </Link>
-              )}
 
               <button className="tool burger" id="burger" onClick={openMobileMenu} aria-label="Menu">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -851,7 +779,7 @@ function HeaderContent() {
             </div>
           </div>
       </header>
-      {!isLandingPage && <StorefrontCategoryBar />}
+      <StorefrontCategoryBar />
     </div>
   );
 }
@@ -864,7 +792,7 @@ export function Header() {
           <header id="hdr" style={{ height: '72px' }}>
             <div className="wrap hd">
               <Link href="/" className="logo logo-link" aria-label="CARXEN Homepage">
-                <img src="/logo.png" alt="CARXEN" className="logo-img" />
+                <img src="/logo.webp" alt="CARXEN" className="logo-img" />
               </Link>
             </div>
           </header>

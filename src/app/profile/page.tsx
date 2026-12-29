@@ -14,7 +14,7 @@ function ProfileRedirectContent() {
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
-      <p style={{ color: '#71717a', fontSize: '14px', fontFamily: 'monospace' }}>
+      <p style={{ color: 'var(--cx-text-muted)', fontSize: '14px', fontFamily: 'monospace' }}>
         Loading your profile &amp; garage...
       </p>
     </div>

@@ -212,13 +212,13 @@ export default function WholesaleOrderDetailPage() {
 
   if (authLoading || (!user && !error)) {
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-empty-state-card" style={{ maxWidth: '500px', margin: '60px auto', textAlign: 'center' }}>
           <div className="ws-empty-icon-wrap" style={{ animation: 'spin 1.5s linear infinite' }}>
-            <Clock size={28} style={{ color: '#e2231a' }} />
+            <Clock size={28} style={{ color: 'var(--cx-text-brand)' }} />
           </div>
           <h2 style={{ fontSize: '18px', fontWeight: 800, marginTop: '16px' }}>Loading Order Dossier…</h2>
-          <p style={{ color: '#64748b', fontSize: '13px' }}>Verifying authenticated consignment credentials.</p>
+          <p style={{ color: 'var(--cx-text-muted)', fontSize: '13px' }}>Verifying authenticated consignment credentials.</p>
         </div>
       </div>
     );
@@ -226,15 +226,15 @@ export default function WholesaleOrderDetailPage() {
 
   if (error && !activeOrder) {
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-empty-state-card" style={{ maxWidth: '540px', margin: '40px auto', padding: '36px 24px', textAlign: 'center' }}>
-          <div className="ws-empty-icon-wrap" style={{ background: '#fef2f2', color: '#dc2626' }}>
+          <div className="ws-empty-icon-wrap" style={{ background: 'var(--cx-red-50)', color: 'var(--cx-text-brand)' }}>
             <AlertCircle size={32} />
           </div>
-          <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: '16px 0 8px 0' }}>
+          <h2 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--cx-text)', margin: '16px 0 8px 0' }}>
             Order Dossier Not Available
           </h2>
-          <p style={{ color: '#64748b', fontSize: '13.5px', lineHeight: 1.5, marginBottom: '24px' }}>
+          <p style={{ color: 'var(--cx-text-muted)', fontSize: '13.5px', lineHeight: 1.5, marginBottom: '24px' }}>
             {error}
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
@@ -250,13 +250,13 @@ export default function WholesaleOrderDetailPage() {
 
   if (!activeOrder && loading) {
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-empty-state-card" style={{ maxWidth: '500px', margin: '60px auto', textAlign: 'center' }}>
           <div className="ws-empty-icon-wrap" style={{ animation: 'spin 1.5s linear infinite' }}>
-            <Clock size={28} style={{ color: '#e2231a' }} />
+            <Clock size={28} style={{ color: 'var(--cx-text-brand)' }} />
           </div>
           <h2 style={{ fontSize: '18px', fontWeight: 800, marginTop: '16px' }}>Fetching Consignment Details…</h2>
-          <p style={{ color: '#64748b', fontSize: '13px' }}>Querying CarXen Factory Logistics records.</p>
+          <p style={{ color: 'var(--cx-text-muted)', fontSize: '13px' }}>Querying CarXen Factory Logistics records.</p>
         </div>
       </div>
     );
@@ -330,13 +330,13 @@ export default function WholesaleOrderDetailPage() {
   const hoursLeft = Math.max(0, Math.ceil(6 - hoursElapsed));
 
   return (
-    <div className="ws-page-container">
+    <div role="main" className="ws-page-container">
       {/* Print Specific CSS */}
       <style jsx global>{`
         @media print {
           body {
-            background: #fff !important;
-            color: #000 !important;
+            background: var(--cx-surface) !important;
+            color: var(--cx-text) !important;
           }
           nav, header, .wholesale-sidebar, .ws-header-actions, .cx-bottom-nav, .ws-action-bar-no-print {
             display: none !important;
@@ -353,14 +353,15 @@ export default function WholesaleOrderDetailPage() {
         }
       `}</style>
 
+      <h1 className="cx-sr-only">Order {orderNumber}</h1>
       {/* Breadcrumb & Navigation */}
       <div className="ws-breadcrumb-kicker" style={{ marginBottom: '14px' }}>
-        <Link href="/wholesale/orders" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#64748b', textDecoration: 'none' }}>
+        <Link href="/wholesale/orders" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--cx-text-muted)', textDecoration: 'none' }}>
           <ChevronLeft size={14} />
           <span>Procurement Workspace / Wholesale Orders</span>
         </Link>
-        <span style={{ color: '#cbd5e1' }}>/</span>
-        <span style={{ color: '#0f172a', fontWeight: 600 }}>{orderNumber}</span>
+        <span style={{ color: 'var(--cx-ink-200)' }}>/</span>
+        <span style={{ color: 'var(--cx-text)', fontWeight: 600 }}>{orderNumber}</span>
       </div>
 
       {/* CONFIRMED CELEBRATION BANNER (Shown when ?confirmed=1 or placed) */}
@@ -368,8 +369,8 @@ export default function WholesaleOrderDetailPage() {
         <div
           className="ws-action-bar-no-print"
           style={{
-            background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
-            color: '#ffffff',
+            background: 'linear-gradient(135deg, var(--cx-green-600) 0%, var(--cx-green-700) 100%)',
+            color: 'var(--cx-on-dark)',
             borderRadius: '14px',
             padding: '24px 28px',
             marginBottom: '24px',
@@ -378,18 +379,18 @@ export default function WholesaleOrderDetailPage() {
             justifyContent: 'space-between',
             gap: '20px',
             flexWrap: 'wrap',
-            boxShadow: '0 10px 25px -5px rgba(5, 150, 105, 0.25)',
+            boxShadow: '0 10px 25px -5px rgba(11, 131, 80, 0.25)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ background: 'rgba(255,255,255,0.2)', padding: '12px', borderRadius: '12px' }}>
-              <CheckCircle2 size={32} color="#ffffff" />
+            <div style={{ background: 'rgba(255, 255, 255,0.2)', padding: '12px', borderRadius: '12px' }}>
+              <CheckCircle2 size={32} color="var(--cx-on-dark)" />
             </div>
             <div>
-              <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 4px 0', color: '#ffffff' }}>
+              <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 4px 0', color: 'var(--cx-on-dark)' }}>
                 Wholesale Consignment Confirmed!
               </h2>
-              <p style={{ margin: 0, fontSize: '13.5px', color: 'rgba(255,255,255,0.92)', lineHeight: 1.5 }}>
+              <p style={{ margin: 0, fontSize: '13.5px', color: 'rgba(255, 255, 255,0.92)', lineHeight: 1.5 }}>
                 Order <strong>{orderNumber}</strong> has been transmitted directly to CarXen Factory Logistics.
                 This confirmation receipt is permanent and bookmarkable.
               </p>
@@ -400,8 +401,8 @@ export default function WholesaleOrderDetailPage() {
               type="button"
               onClick={() => window.print()}
               style={{
-                background: '#ffffff',
-                color: '#047857',
+                background: 'var(--cx-surface)',
+                color: 'var(--cx-text-success)',
                 border: 'none',
                 fontWeight: 700,
                 fontSize: '13px',
@@ -419,9 +420,9 @@ export default function WholesaleOrderDetailPage() {
             <Link
               href="/wholesale/catalog"
               style={{
-                background: 'rgba(255,255,255,0.15)',
-                color: '#ffffff',
-                border: '1px solid rgba(255,255,255,0.3)',
+                background: 'rgba(255, 255, 255,0.15)',
+                color: 'var(--cx-on-dark)',
+                border: '1px solid rgba(255, 255, 255,0.3)',
                 fontWeight: 600,
                 fontSize: '13px',
                 padding: '10px 18px',
@@ -442,7 +443,7 @@ export default function WholesaleOrderDetailPage() {
       {/* Main Order Dossier Card */}
       <div className="ws-order-card" style={{ marginBottom: '24px' }}>
         {/* Header */}
-        <div className="ws-order-header" style={{ padding: '20px 24px', borderBottom: '1px solid #f1f5f9' }}>
+        <div className="ws-order-header" style={{ padding: '20px 24px', borderBottom: '1px solid var(--cx-ink-50)' }}>
           <div className="ws-order-title-group" style={{ gap: '12px', flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span className="ws-order-num" style={{ fontSize: '18px', fontWeight: 800 }}>
@@ -456,7 +457,7 @@ export default function WholesaleOrderDetailPage() {
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
-                  color: copied ? '#059669' : '#94a3b8',
+                  color: copied ? 'var(--cx-text-success)' : 'var(--cx-text-muted)',
                   padding: '2px',
                   display: 'inline-flex',
                 }}
@@ -474,15 +475,15 @@ export default function WholesaleOrderDetailPage() {
               <span
                 style={{
                   fontSize: '12px',
-                  color: '#dc2626',
+                  color: 'var(--cx-text-brand)',
                   fontWeight: 700,
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '4px',
                   padding: '4px 10px',
-                  background: '#fef2f2',
+                  background: 'var(--cx-red-50)',
                   borderRadius: '6px',
-                  border: '1px solid #fecaca',
+                  border: '1px solid var(--cx-red-200)',
                 }}
               >
                 <XCircle size={14} />
@@ -491,9 +492,9 @@ export default function WholesaleOrderDetailPage() {
             ) : status === 'DELIVERED' ? (
               <span
                 style={{
-                  background: 'var(--ws-emerald-subtle)',
-                  color: 'var(--ws-emerald)',
-                  border: '1px solid #a7f3d0',
+                  background: 'var(--cx-green-50)',
+                  color: 'var(--cx-text-success)',
+                  border: '1px solid var(--cx-green-200)',
                   padding: '4px 10px',
                   borderRadius: '6px',
                   fontSize: '12px',
@@ -509,9 +510,9 @@ export default function WholesaleOrderDetailPage() {
             ) : (
               <span
                 style={{
-                  background: '#fef3c7',
-                  color: '#92400e',
-                  border: '1px solid #fde68a',
+                  background: 'var(--cx-amber-100)',
+                  color: 'var(--cx-text-warning)',
+                  border: '1px solid var(--cx-amber-200)',
                   padding: '4px 10px',
                   borderRadius: '6px',
                   fontSize: '12px',
@@ -543,9 +544,9 @@ export default function WholesaleOrderDetailPage() {
                 fontWeight: 700,
                 padding: '4px 10px',
                 borderRadius: '6px',
-                background: isPaid ? '#ecfdf5' : '#f0f9ff',
-                color: isPaid ? '#047857' : '#0369a1',
-                border: isPaid ? '1px solid #a7f3d0' : '1px solid #bae6fd',
+                background: isPaid ? 'var(--cx-green-50)' : 'var(--cx-blue-50)',
+                color: isPaid ? 'var(--cx-text-success)' : 'var(--cx-text-info)',
+                border: isPaid ? '1px solid var(--cx-green-200)' : '1px solid var(--cx-blue-200)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '5px',
@@ -577,9 +578,9 @@ export default function WholesaleOrderDetailPage() {
                   fontSize: '12.5px',
                   padding: '6px 14px',
                   minHeight: '34px',
-                  color: '#dc2626',
-                  borderColor: '#fca5a5',
-                  backgroundColor: '#fff',
+                  color: 'var(--cx-text-brand)',
+                  borderColor: 'var(--cx-red-200)',
+                  backgroundColor: 'var(--cx-surface)',
                 }}
               >
                 <XCircle size={14} />
@@ -602,7 +603,7 @@ export default function WholesaleOrderDetailPage() {
                   fontSize: '12.5px',
                   padding: '6px 14px',
                   minHeight: '34px',
-                  color: '#475569',
+                  color: 'var(--cx-text-2)',
                 }}
               >
                 <HelpCircle size={14} />
@@ -624,7 +625,7 @@ export default function WholesaleOrderDetailPage() {
 
         {/* Milestone Timeline */}
         {!isCancelled && (
-          <div style={{ padding: '24px 24px 16px 24px', background: '#fafaf9', borderBottom: '1px solid #f1f5f9' }}>
+          <div style={{ padding: '24px 24px 16px 24px', background: 'var(--cx-ink-50)', borderBottom: '1px solid var(--cx-ink-50)' }}>
             <div className="ws-timeline-stepper">
               <div className="ws-timeline-track" />
               {STAGES.map((stg) => {
@@ -652,14 +653,14 @@ export default function WholesaleOrderDetailPage() {
         <div style={{ padding: '24px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
           {/* Left Column: Line Items */}
           <div>
-            <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', margin: '0 0 14px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <PackageCheck size={18} color="#e2231a" />
+            <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--cx-text)', margin: '0 0 14px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <PackageCheck size={18} color="var(--cx-text-brand)" />
               <span>Consignment Batch Items ({items.length} SKUs)</span>
             </h3>
 
-            <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden' }}>
+            <div style={{ border: '1px solid var(--cx-border)', borderRadius: '10px', overflow: 'hidden' }}>
               {items.length === 0 ? (
-                <div style={{ padding: '20px', textAlign: 'center', color: '#64748b', fontSize: '13px' }}>
+                <div style={{ padding: '20px', textAlign: 'center', color: 'var(--cx-text-muted)', fontSize: '13px' }}>
                   No line items recorded for this consignment.
                 </div>
               ) : (
@@ -674,23 +675,23 @@ export default function WholesaleOrderDetailPage() {
                     <div
                       key={item.id || idx}
                       className="ws-order-item-strip"
-                      style={{ padding: '14px 16px', borderBottom: idx === items.length - 1 ? 'none' : '1px solid #f1f5f9' }}
+                      style={{ padding: '14px 16px', borderBottom: idx === items.length - 1 ? 'none' : '1px solid var(--cx-ink-50)' }}
                     >
                       <div className="ws-order-item-left">
-                        <span className="ws-order-item-name" style={{ fontSize: '14px', fontWeight: 600, color: '#0f172a' }}>
+                        <span className="ws-order-item-name" style={{ fontSize: '14px', fontWeight: 600, color: 'var(--cx-text)' }}>
                           {itemName}
                         </span>
-                        <div style={{ display: 'flex', gap: '10px', marginTop: '4px', fontSize: '12px', color: '#64748b' }}>
+                        <div style={{ display: 'flex', gap: '10px', marginTop: '4px', fontSize: '12px', color: 'var(--cx-text-muted)' }}>
                           <span className="ws-order-item-sku">{sku}</span>
                           <span>·</span>
                           <span>{formatINR(unitPrice)} / unit (excl. GST)</span>
                         </div>
                       </div>
                       <div className="ws-order-item-right" style={{ textAlign: 'right' }}>
-                        <div style={{ fontSize: '12.5px', color: '#475569' }}>
+                        <div style={{ fontSize: '12.5px', color: 'var(--cx-text-2)' }}>
                           <strong>{qty}</strong> pcs
                         </div>
-                        <div style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', marginTop: '2px' }}>
+                        <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--cx-text)', marginTop: '2px' }}>
                           {formatINR(lineTotal)}
                         </div>
                       </div>
@@ -701,27 +702,27 @@ export default function WholesaleOrderDetailPage() {
             </div>
 
             {/* Warehouse Destination & PO Notes */}
-            <div style={{ marginTop: '20px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '16px' }}>
+            <div style={{ marginTop: '20px', background: 'var(--cx-ink-50)', border: '1px solid var(--cx-border)', borderRadius: '10px', padding: '16px' }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginBottom: '12px' }}>
-                <MapPin size={18} color="#64748b" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <MapPin size={18} color="var(--cx-text-muted)" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <div>
-                  <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--cx-text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     Warehouse Delivery Destination
                   </div>
-                  <div style={{ fontSize: '13.5px', color: '#0f172a', fontWeight: 500, marginTop: '2px' }}>
+                  <div style={{ fontSize: '13.5px', color: 'var(--cx-text)', fontWeight: 500, marginTop: '2px' }}>
                     {addrText}
                   </div>
                 </div>
               </div>
 
               {activeOrder.notes && (
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', paddingTop: '10px', borderTop: '1px solid #e2e8f0' }}>
-                  <FileText size={18} color="#64748b" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', paddingTop: '10px', borderTop: '1px solid var(--cx-border)' }}>
+                  <FileText size={18} color="var(--cx-text-muted)" style={{ flexShrink: 0, marginTop: '2px' }} />
                   <div>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                    <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--cx-text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                       Consignment & Factory Notes
                     </div>
-                    <div style={{ fontSize: '13px', color: '#475569', marginTop: '2px', lineHeight: 1.4 }}>
+                    <div style={{ fontSize: '13px', color: 'var(--cx-text-2)', marginTop: '2px', lineHeight: 1.4 }}>
                       {activeOrder.notes}
                     </div>
                   </div>
@@ -732,50 +733,50 @@ export default function WholesaleOrderDetailPage() {
 
           {/* Right Column: Financial & Tax Breakdown */}
           <div>
-            <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', margin: '0 0 14px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <FileText size={18} color="#e2231a" />
+            <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--cx-text)', margin: '0 0 14px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <FileText size={18} color="var(--cx-text-brand)" />
               <span>Commercial Tax Invoice Breakdown</span>
             </h3>
 
-            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '18px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '13.5px', color: '#475569' }}>
+            <div style={{ background: 'var(--cx-surface)', border: '1px solid var(--cx-border)', borderRadius: '10px', padding: '18px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '13.5px', color: 'var(--cx-text-2)' }}>
                 <span>Wholesale Base Subtotal:</span>
-                <span style={{ fontWeight: 600, color: '#0f172a' }}>{formatINR(subtotal)}</span>
+                <span style={{ fontWeight: 600, color: 'var(--cx-text)' }}>{formatINR(subtotal)}</span>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '13.5px', color: '#475569' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '13.5px', color: 'var(--cx-text-2)' }}>
                 <span>{taxAmount > 0 ? 'GST (ITC Eligible):' : 'GST (COD Consignment):'}</span>
-                <span style={{ fontWeight: 600, color: '#0f172a' }}>{formatINR(taxAmount)}</span>
+                <span style={{ fontWeight: 600, color: 'var(--cx-text)' }}>{formatINR(taxAmount)}</span>
               </div>
 
               {discountAmount > 0 && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '13.5px', color: '#059669' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '13.5px', color: 'var(--cx-text-success)' }}>
                   <span>Verified Campaign Discount:</span>
                   <span style={{ fontWeight: 700 }}>- {formatINR(discountAmount)}</span>
                 </div>
               )}
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '14px', fontSize: '13.5px', color: '#475569' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '14px', fontSize: '13.5px', color: 'var(--cx-text-2)' }}>
                 <span>Factory Dedicated Freight:</span>
-                <span style={{ fontWeight: 700, color: shippingAmount > 0 ? '#0f172a' : '#059669' }}>
+                <span style={{ fontWeight: 700, color: shippingAmount > 0 ? 'var(--cx-text)' : 'var(--cx-text-success)' }}>
                   {shippingAmount > 0 ? formatINR(shippingAmount) : 'FREE (B2B Partner)'}
                 </span>
               </div>
 
-              <div style={{ borderTop: '2px dashed #e2e8f0', paddingTop: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ borderTop: '2px dashed var(--cx-border)', paddingTop: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
-                  <div style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a' }}>Commercial Invoice Total</div>
-                  <div style={{ fontSize: '11px', color: '#64748b' }}>
+                  <div style={{ fontSize: '15px', fontWeight: 800, color: 'var(--cx-text)' }}>Commercial Invoice Total</div>
+                  <div style={{ fontSize: '11px', color: 'var(--cx-text-muted)' }}>
                     {taxAmount > 0 ? 'Includes applicable GST with full ITC eligibility' : 'Cash on Delivery consignment (excl. GST)'}
                   </div>
                 </div>
-                <div style={{ fontSize: '20px', fontWeight: 900, color: '#0f172a' }}>
+                <div style={{ fontSize: '20px', fontWeight: 900, color: 'var(--cx-text)' }}>
                   {formatINR(totalAmount)}
                 </div>
               </div>
               {shipmentInfo && (shipmentInfo.carrier || shipmentInfo.trackingNumber) && (
-                <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid #e2e8f0', fontSize: '12.5px', color: '#475569' }}>
-                  <div style={{ fontWeight: 700, color: '#0f172a', marginBottom: '4px' }}>Shipment & Tracking</div>
+                <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid var(--cx-border)', fontSize: '12.5px', color: 'var(--cx-text-2)' }}>
+                  <div style={{ fontWeight: 700, color: 'var(--cx-text)', marginBottom: '4px' }}>Shipment & Tracking</div>
                   {shipmentInfo.carrier ? <div>Carrier: <strong>{shipmentInfo.carrier}</strong></div> : null}
                   {shipmentInfo.trackingNumber ? <div>Tracking #: <strong>{shipmentInfo.trackingNumber}</strong></div> : null}
                 </div>
@@ -783,23 +784,23 @@ export default function WholesaleOrderDetailPage() {
             </div>
 
             {/* Buyer Snapshot & Partner Verification Card */}
-            <div style={{ marginTop: '20px', background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '18px' }}>
-              <h4 style={{ fontSize: '13px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em', margin: '0 0 12px 0' }}>
+            <div style={{ marginTop: '20px', background: 'var(--cx-surface)', border: '1px solid var(--cx-border)', borderRadius: '10px', padding: '18px' }}>
+              <h4 style={{ fontSize: '13px', fontWeight: 700, color: 'var(--cx-text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', margin: '0 0 12px 0' }}>
                 Verified Wholesale Buyer Info
               </h4>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', fontSize: '13.5px' }}>
-                <Building2 size={16} color="#64748b" />
-                <strong style={{ color: '#0f172a' }}>{buyerBusiness}</strong>
+                <Building2 size={16} color="var(--cx-text-muted)" />
+                <strong style={{ color: 'var(--cx-text)' }}>{buyerBusiness}</strong>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', fontSize: '13px', color: '#475569' }}>
-                <ShieldCheck size={16} color="#059669" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', fontSize: '13px', color: 'var(--cx-text-2)' }}>
+                <ShieldCheck size={16} color="var(--cx-text-success)" />
                 <span>GSTIN: <strong>{buyerGstin}</strong></span>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#475569' }}>
-                <Calendar size={16} color="#64748b" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--cx-text-2)' }}>
+                <Calendar size={16} color="var(--cx-text-muted)" />
                 <span>Order Placed: {formattedDate}</span>
               </div>
             </div>
@@ -813,7 +814,7 @@ export default function WholesaleOrderDetailPage() {
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(15, 23, 42, 0.65)',
+            backgroundColor: 'rgba(14, 15, 18, 0.65)',
             zIndex: 9999,
             display: 'flex',
             alignItems: 'center',
@@ -824,7 +825,7 @@ export default function WholesaleOrderDetailPage() {
         >
           <div
             style={{
-              backgroundColor: '#fff',
+              backgroundColor: 'var(--cx-surface)',
               borderRadius: '16px',
               maxWidth: '480px',
               width: '100%',
@@ -833,20 +834,20 @@ export default function WholesaleOrderDetailPage() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-              <div style={{ background: '#fef2f2', padding: '10px', borderRadius: '10px', color: '#dc2626' }}>
+              <div style={{ background: 'var(--cx-red-50)', padding: '10px', borderRadius: '10px', color: 'var(--cx-text-brand)' }}>
                 <AlertCircle size={24} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#0f172a' }}>
+                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: 'var(--cx-text)' }}>
                   Cancel Consignment {orderNumber}?
                 </h3>
-                <span style={{ fontSize: '12px', color: '#dc2626', fontWeight: 600 }}>
+                <span style={{ fontSize: '12px', color: 'var(--cx-text-brand)', fontWeight: 600 }}>
                   Within 6-Hour Relief Window ({hoursLeft}h remaining)
                 </span>
               </div>
             </div>
 
-            <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: 1.5, margin: '0 0 20px 0' }}>
+            <p style={{ fontSize: '13.5px', color: 'var(--cx-text-2)', lineHeight: 1.5, margin: '0 0 20px 0' }}>
               Are you sure you want to cancel this wholesale consignment? Factory material allocation and logistics reservations will be immediately released.
             </p>
 
@@ -865,8 +866,8 @@ export default function WholesaleOrderDetailPage() {
                 onClick={handleConfirmCancel}
                 disabled={isCancelling}
                 style={{
-                  background: '#dc2626',
-                  color: '#fff',
+                  background: 'var(--cx-red-500)',
+                  color: 'var(--cx-on-dark)',
                   border: 'none',
                   borderRadius: '8px',
                   fontWeight: 700,

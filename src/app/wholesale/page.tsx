@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
+import { DialogOverlay } from '@/components/ui/DialogOverlay';
 import { formatINR } from '@/data/products';
 import { isWholesaleBuyerMatch } from '@/lib/storefront/coupons';
 import { HERO_FRAMES } from '@/data/heroFrames';
@@ -400,6 +401,51 @@ export default function WholesaleDashboardPage() {
     }
   };
 
+  // Hooks must run on every render, so these stay above the early returns below.
+  const [copiedPromoCode, setCopiedPromoCode] = useState<string | null>(null);
+
+  // Filter active B2B promotions specifically eligible for this signed-in dealer (individual + dealer-wide)
+  const dealerPromotions = React.useMemo(() => {
+    const buyerCtx = {
+      isWholesaleApproved: true,
+      businessName: b2bProfile?.businessName || null,
+      tradeName: b2bProfile?.tradeName || null,
+      name: user?.name || null,
+      email: user?.email || null,
+      userId: user?.id || null,
+    };
+
+    return (Array.isArray(coupons) ? coupons : [])
+      .filter((c) => {
+        if (!c || c.status !== 'Active') return false;
+        const isB2bAudience =
+          c.audience === 'Wholesale buyers' ||
+          c.audience === 'Individual Wholesale Buyer' ||
+          c.audience === 'Dealer accounts';
+        if (!isB2bAudience) return false;
+        const isTargeted = Boolean(
+          c.targetWholesaleBuyerEmail ||
+            c.targetWholesaleBuyerName ||
+            c.targetWholesaleBuyerId ||
+            c.audience === 'Individual Wholesale Buyer',
+        );
+        if (isTargeted) {
+          return isWholesaleBuyerMatch(c, buyerCtx);
+        }
+        return true;
+      })
+      .map((c) => ({
+        ...c,
+        isPersonal: Boolean(
+          c.targetWholesaleBuyerEmail ||
+            c.targetWholesaleBuyerName ||
+            c.targetWholesaleBuyerId ||
+            c.audience === 'Individual Wholesale Buyer',
+        ),
+      }))
+      .sort((a, b) => Number(b.isPersonal) - Number(a.isPersonal));
+  }, [coupons, b2bProfile?.businessName, b2bProfile?.tradeName, user?.name, user?.email, user?.id]);
+
   // 1. Auth Gate
   if (!authLoading && !user) return null;
 
@@ -416,7 +462,7 @@ export default function WholesaleDashboardPage() {
     !isEditingApplication
   ) {
     return (
-      <div className="sv-b2b-gate-canvas">
+      <div role="main" className="sv-b2b-gate-canvas">
         <div className="sv-b2b-gate-grid">
           {/* LEFT: Sculpted Obsidian Editorial Visual Card */}
           <div className="sv-b2b-gate-visual">
@@ -447,7 +493,7 @@ export default function WholesaleDashboardPage() {
             <div className="sv-b2b-gate-vtop">
               <Link href="/" className="sv-b2b-gate-logo" aria-label="CARXEN Homepage">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/logo.png" alt="CARXEN" />
+                <img src="/logo.webp" alt="CARXEN" />
               </Link>
               <span className="sv-b2b-gate-pill">
                 <i />
@@ -457,7 +503,7 @@ export default function WholesaleDashboardPage() {
 
             <div className="sv-b2b-gate-vfoot">
               <h2>
-                Built for authorized dealers<span style={{ color: '#e2231a' }}>.</span>
+                Built for authorized dealers<span style={{ color: 'var(--cx-text-brand)' }}>.</span>
               </h2>
               <p>
                 Factory-direct wholesale supply for automotive showrooms, detailing studios, and accessory retailers across India.
@@ -564,7 +610,7 @@ export default function WholesaleDashboardPage() {
   // 2. Application Gate: Unregistered Partner Onboarding or Editing
   if ((!isWholesaleApproved && !isWholesalePending && !isUnderInquiry && !isDeclined) || isEditingApplication) {
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-header-bar">
           <div className="ws-header-titles">
             <div className="ws-breadcrumb-kicker">
@@ -611,7 +657,7 @@ export default function WholesaleDashboardPage() {
         )}
 
         {errorMessage && (
-          <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '12px', padding: '14px 18px', color: '#991b1b', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ background: 'var(--cx-red-50)', border: '1px solid var(--cx-red-200)', borderRadius: '12px', padding: '14px 18px', color: 'var(--cx-text-brand)', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
             <AlertCircle size={18} />
             <span style={{ fontSize: '13.5px' }}>{errorMessage}</span>
           </div>
@@ -622,14 +668,14 @@ export default function WholesaleDashboardPage() {
           <div className="ws-form-card">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
               <div>
-                <h2 style={{ fontSize: '19px', fontWeight: 800, margin: '0 0 4px 0', color: '#0f172a' }}>
+                <h2 style={{ fontSize: '19px', fontWeight: 800, margin: '0 0 4px 0', color: 'var(--cx-text)' }}>
                   Business Registration Details
                 </h2>
-                <p style={{ margin: 0, fontSize: '13px', color: '#64748b' }}>
+                <p style={{ margin: 0, fontSize: '13px', color: 'var(--cx-text-muted)' }}>
                   Enter verified commercial details for CarXen dealership onboarding.
                 </p>
               </div>
-              <span style={{ fontSize: '11px', fontWeight: 700, padding: '4px 10px', borderRadius: '6px', background: '#f1f5f9', color: '#475569' }}>
+              <span style={{ fontSize: '11px', fontWeight: 700, padding: '4px 10px', borderRadius: '6px', background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)' }}>
                 Fields with * are mandatory
               </span>
             </div>
@@ -731,7 +777,7 @@ export default function WholesaleDashboardPage() {
                       GSTIN Number <span className="ws-field-subtext">(Optional, for Tax Invoice &amp; ITC)</span>
                     </label>
                     {formData.gstin ? (
-                      <span style={{ fontSize: '11px', color: formData.gstin.length === 15 ? '#059669' : '#d97706', fontWeight: 600 }}>
+                      <span style={{ fontSize: '11px', color: formData.gstin.length === 15 ? 'var(--cx-text-success)' : 'var(--cx-text-warning)', fontWeight: 600 }}>
                         {formData.gstin.length}/15
                       </span>
                     ) : null}
@@ -741,7 +787,7 @@ export default function WholesaleDashboardPage() {
                     maxLength={15}
                     className="ws-input-text mono"
                     style={{
-                      border: formData.gstin && formData.gstin.length > 0 && formData.gstin.length < 15 ? '1px solid #f59e0b' : undefined,
+                      border: formData.gstin && formData.gstin.length > 0 && formData.gstin.length < 15 ? '1px solid var(--cx-amber-400)' : undefined,
                     }}
                     placeholder="e.g. 07AAAAA0000A1Z5"
                     value={formData.gstin}
@@ -761,12 +807,12 @@ export default function WholesaleDashboardPage() {
                     }}
                   />
                   {formData.gstin.length > 0 && formData.gstin.length < 15 && (
-                    <span style={{ display: 'block', fontSize: '11px', color: '#d97706', marginTop: '4px' }}>
+                    <span style={{ display: 'block', fontSize: '11px', color: 'var(--cx-text-warning)', marginTop: '4px' }}>
                       GSTIN must be 15 alphanumeric characters ({formData.gstin.length}/15)
                     </span>
                   )}
                   {formData.gstin.length === 15 && (
-                    <span style={{ display: 'block', fontSize: '11px', color: '#059669', marginTop: '4px' }}>
+                    <span style={{ display: 'block', fontSize: '11px', color: 'var(--cx-text-success)', marginTop: '4px' }}>
                       ✓ 15-character GSTIN verified format
                     </span>
                   )}
@@ -778,7 +824,7 @@ export default function WholesaleDashboardPage() {
                       PAN Number <span className="ws-field-subtext">(Optional)</span>
                     </label>
                     {formData.pan ? (
-                      <span style={{ fontSize: '11px', color: formData.pan.length === 10 && PAN_REGEX.test(formData.pan) ? '#059669' : '#d97706', fontWeight: 600 }}>
+                      <span style={{ fontSize: '11px', color: formData.pan.length === 10 && PAN_REGEX.test(formData.pan) ? 'var(--cx-text-success)' : 'var(--cx-text-warning)', fontWeight: 600 }}>
                         {formData.pan.length}/10
                       </span>
                     ) : null}
@@ -788,24 +834,24 @@ export default function WholesaleDashboardPage() {
                     maxLength={10}
                     className="ws-input-text mono"
                     style={{
-                      border: formData.pan && formData.pan.length > 0 && (formData.pan.length < 10 || !PAN_REGEX.test(formData.pan)) ? '1px solid #f59e0b' : undefined,
+                      border: formData.pan && formData.pan.length > 0 && (formData.pan.length < 10 || !PAN_REGEX.test(formData.pan)) ? '1px solid var(--cx-amber-400)' : undefined,
                     }}
                     placeholder="ABCDE1234F"
                     value={formData.pan}
                     onChange={(e) => setFormData({ ...formData, pan: sanitizePan(e.target.value) })}
                   />
                   {formData.pan.length > 0 && formData.pan.length < 10 && (
-                    <span style={{ display: 'block', fontSize: '11px', color: '#d97706', marginTop: '4px' }}>
+                    <span style={{ display: 'block', fontSize: '11px', color: 'var(--cx-text-warning)', marginTop: '4px' }}>
                       PAN must be 10 characters ({formData.pan.length}/10)
                     </span>
                   )}
                   {formData.pan.length === 10 && !PAN_REGEX.test(formData.pan) && (
-                    <span style={{ display: 'block', fontSize: '11px', color: '#dc2626', marginTop: '4px' }}>
+                    <span style={{ display: 'block', fontSize: '11px', color: 'var(--cx-text-brand)', marginTop: '4px' }}>
                       Format: 5 letters, 4 numbers, 1 letter (e.g. ABCDE1234F)
                     </span>
                   )}
                   {formData.pan.length === 10 && PAN_REGEX.test(formData.pan) && (
-                    <span style={{ display: 'block', fontSize: '11px', color: '#059669', marginTop: '4px' }}>
+                    <span style={{ display: 'block', fontSize: '11px', color: 'var(--cx-text-success)', marginTop: '4px' }}>
                       ✓ Valid PAN format
                     </span>
                   )}
@@ -914,7 +960,7 @@ export default function WholesaleDashboardPage() {
                       PIN Code <span className="ws-field-req">*</span>
                     </label>
                     {formData.pincode ? (
-                      <span style={{ fontSize: '11px', color: formData.pincode.length === 6 ? '#059669' : '#d97706', fontWeight: 600 }}>
+                      <span style={{ fontSize: '11px', color: formData.pincode.length === 6 ? 'var(--cx-text-success)' : 'var(--cx-text-warning)', fontWeight: 600 }}>
                         {formData.pincode.length}/6
                       </span>
                     ) : null}
@@ -939,9 +985,9 @@ export default function WholesaleDashboardPage() {
 
               {/* Section 6: Business / Visiting Card Upload (COMPULSORY) */}
               <div id="ws-card-upload-anchor" className="ws-form-section-title" style={{ marginTop: '26px' }}>
-                <CreditCard size={15} color="#e2231a" />
-                <span style={{ color: '#0f172a' }}>5. Business / Visiting Card Document</span>
-                <span style={{ marginLeft: 'auto', fontSize: '10.5px', background: '#fee2e2', color: '#dc2626', fontWeight: 700, padding: '2px 8px', borderRadius: '4px' }}>
+                <CreditCard size={15} color="var(--cx-text-brand)" />
+                <span style={{ color: 'var(--cx-text)' }}>5. Business / Visiting Card Document</span>
+                <span style={{ marginLeft: 'auto', fontSize: '10.5px', background: 'var(--cx-red-100)', color: 'var(--cx-text-brand)', fontWeight: 700, padding: '2px 8px', borderRadius: '4px' }}>
                   Compulsory *
                 </span>
               </div>
@@ -1007,9 +1053,9 @@ export default function WholesaleDashboardPage() {
                     <div className="ws-card-upload-inner">
                       <div className="ws-card-upload-icon">
                         {cardUploadLoading ? (
-                          <div style={{ width: '22px', height: '22px', border: '2px solid #cbd5e1', borderTopColor: '#0f172a', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+                          <div style={{ width: '22px', height: '22px', border: '2px solid var(--cx-border-strong)', borderTopColor: 'var(--cx-ink-950)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
                         ) : (
-                          <UploadCloud size={26} color="#0f172a" />
+                          <UploadCloud size={26} color="var(--cx-text)" />
                         )}
                       </div>
                       <div>
@@ -1030,7 +1076,7 @@ export default function WholesaleDashboardPage() {
                           <Camera size={14} />
                           <span>Select Card Photo (JPG, PNG, WebP)</span>
                         </button>
-                        <span style={{ fontSize: '11px', color: '#94a3b8' }}>Max 10MB · Auto-compressed</span>
+                        <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)' }}>Max 10MB · Auto-compressed</span>
                       </div>
                     </div>
                   </div>
@@ -1052,11 +1098,11 @@ export default function WholesaleDashboardPage() {
                     {/* File Details */}
                     <div className="ws-card-preview-details">
                       <div className="ws-card-preview-badges">
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontWeight: 700, padding: '2px 8px', borderRadius: '4px', background: '#ecfdf5', color: '#059669', border: '1px solid #a7f3d0' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontWeight: 700, padding: '2px 8px', borderRadius: '4px', background: 'var(--cx-green-50)', color: 'var(--cx-text-success)', border: '1px solid var(--cx-green-200)' }}>
                           <CheckCircle2 size={12} /> Card Attached
                         </span>
                         {visitingCard.size ? (
-                          <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 600 }}>
+                          <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)', fontWeight: 600 }}>
                             ~{Math.round(visitingCard.size / 1024)} KB
                           </span>
                         ) : null}
@@ -1094,7 +1140,7 @@ export default function WholesaleDashboardPage() {
                           type="button"
                           className="ws-btn-secondary"
                           onClick={() => setVisitingCard(null)}
-                          style={{ fontSize: '12px', padding: '5px 12px', minHeight: '32px', color: '#dc2626', borderColor: '#fecaca' }}
+                          style={{ fontSize: '12px', padding: '5px 12px', minHeight: '32px', color: 'var(--cx-text-brand)', borderColor: 'var(--cx-red-200)' }}
                         >
                           <Trash2 size={13} />
                           <span>Remove</span>
@@ -1105,7 +1151,7 @@ export default function WholesaleDashboardPage() {
                 )}
 
                 {cardUploadError && (
-                  <div style={{ marginTop: '8px', fontSize: '12px', color: '#dc2626', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <div style={{ marginTop: '8px', fontSize: '12px', color: 'var(--cx-text-brand)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <AlertCircle size={14} />
                     <span>{cardUploadError}</span>
                   </div>
@@ -1135,7 +1181,7 @@ export default function WholesaleDashboardPage() {
                   <Send size={17} style={{ flexShrink: 0 }} />
                   <span>{submitting ? 'Verifying & Submitting Application…' : 'Submit Dealership Application'}</span>
                 </button>
-                <p style={{ textAlign: 'center', fontSize: '11.5px', color: '#64748b', marginTop: '10px', marginBottom: 0 }}>
+                <p style={{ textAlign: 'center', fontSize: '11.5px', color: 'var(--cx-text-muted)', marginTop: '10px', marginBottom: 0 }}>
                   By submitting, you confirm that the entered trade details and visiting card are authentic representations of your automotive business.
                 </p>
               </div>
@@ -1148,36 +1194,36 @@ export default function WholesaleDashboardPage() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                <div style={{ color: '#059669', flexShrink: 0, marginTop: '2px' }}>
+                <div style={{ color: 'var(--cx-text-success)', flexShrink: 0, marginTop: '2px' }}>
                   <WholesaleIcon name="shield" size={20} />
                 </div>
                 <div>
-                  <strong style={{ fontSize: '13.5px', display: 'block', color: '#0f172a' }}>Instant Checkout &amp; COD</strong>
-                  <span style={{ fontSize: '12.5px', color: '#64748b', lineHeight: 1.45 }}>
+                  <strong style={{ fontSize: '13.5px', display: 'block', color: 'var(--cx-text)' }}>Instant Checkout &amp; COD</strong>
+                  <span style={{ fontSize: '12.5px', color: 'var(--cx-text-muted)', lineHeight: 1.45 }}>
                     Seamless checkout with Razorpay online payment (UPI, cards, NetBanking) and Cash on Delivery at your warehouse.
                   </span>
                 </div>
               </div>
 
               <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                <div style={{ color: '#059669', flexShrink: 0, marginTop: '2px' }}>
+                <div style={{ color: 'var(--cx-text-success)', flexShrink: 0, marginTop: '2px' }}>
                   <WholesaleIcon name="tier" size={20} />
                 </div>
                 <div>
-                  <strong style={{ fontSize: '13.5px', display: 'block', color: '#0f172a' }}>Dealer Pricing</strong>
-                  <span style={{ fontSize: '12.5px', color: '#64748b', lineHeight: 1.45 }}>
+                  <strong style={{ fontSize: '13.5px', display: 'block', color: 'var(--cx-text)' }}>Dealer Pricing</strong>
+                  <span style={{ fontSize: '12.5px', color: 'var(--cx-text-muted)', lineHeight: 1.45 }}>
                     Direct dealer bulk rates applied across all catalogue SKUs once approved.
                   </span>
                 </div>
               </div>
 
               <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                <div style={{ color: '#059669', flexShrink: 0, marginTop: '2px' }}>
+                <div style={{ color: 'var(--cx-text-success)', flexShrink: 0, marginTop: '2px' }}>
                   <WholesaleIcon name="truck" size={20} />
                 </div>
                 <div>
-                  <strong style={{ fontSize: '13.5px', display: 'block', color: '#0f172a' }}>Direct Factory Dispatch</strong>
-                  <span style={{ fontSize: '12.5px', color: '#64748b', lineHeight: 1.45 }}>
+                  <strong style={{ fontSize: '13.5px', display: 'block', color: 'var(--cx-text)' }}>Direct Factory Dispatch</strong>
+                  <span style={{ fontSize: '12.5px', color: 'var(--cx-text-muted)', lineHeight: 1.45 }}>
                     Priority manufacturing batches directly packed and dispatched from CarXen production lines.
                   </span>
                 </div>
@@ -1188,12 +1234,17 @@ export default function WholesaleDashboardPage() {
 
         {/* Visiting Card Lightbox Modal */}
         {previewLightboxOpen && visitingCard && (
-          <div className="ws-card-lightbox-overlay" onClick={() => setPreviewLightboxOpen(false)}>
+          <DialogOverlay
+            className="ws-card-lightbox-overlay"
+            label="Visiting card preview"
+            onClose={() => setPreviewLightboxOpen(false)}
+            closeOnBackdrop
+          >
             <div className="ws-card-lightbox-modal" onClick={(e) => e.stopPropagation()}>
               <div className="ws-card-lightbox-header">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <CreditCard size={18} color="#e2231a" />
-                  <strong style={{ fontSize: '14px', color: '#0f172a' }}>
+                  <CreditCard size={18} color="var(--cx-text-brand)" />
+                  <strong style={{ fontSize: '14px', color: 'var(--cx-text)' }}>
                     Business / Visiting Card Preview
                   </strong>
                 </div>
@@ -1210,7 +1261,7 @@ export default function WholesaleDashboardPage() {
                 <img src={visitingCard.url} alt={visitingCard.name || 'Visiting card'} />
               </div>
             </div>
-          </div>
+          </DialogOverlay>
         )}
       </div>
     );
@@ -1225,7 +1276,7 @@ export default function WholesaleDashboardPage() {
     const declineReason = b2bProfile?.rejectionReason || 'Application did not meet wholesale partner eligibility requirements or trade details could not be validated.';
 
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-review-wrapper">
           {/* Top Header Card with Reference Badge */}
           <div className="ws-review-header-card">
@@ -1371,7 +1422,7 @@ export default function WholesaleDashboardPage() {
           <div className="ws-review-tracker-card">
             <div className="ws-review-tracker-title">
               <div className="ws-tracker-title-left">
-                <Clock size={16} color="#d97706" />
+                <Clock size={16} color="var(--cx-text-warning)" />
                 <span>Verification Milestones & Progress</span>
               </div>
               <div className="ws-review-sla-badge">
@@ -1401,12 +1452,12 @@ export default function WholesaleDashboardPage() {
 
               {/* Step 2: Dynamic State */}
               {isUnderInquiry ? (
-                <div className="ws-review-step active" style={{ borderColor: '#7dd3fc', background: '#f0f9ff' }}>
+                <div className="ws-review-step active" style={{ borderColor: 'var(--cx-blue-400)', background: 'var(--cx-blue-50)' }}>
                   <div className="ws-step-top">
-                    <div className="ws-review-step-icon" style={{ background: '#0284c7', color: '#fff' }}>
+                    <div className="ws-review-step-icon" style={{ background: 'var(--cx-blue-600)', color: 'var(--cx-on-dark)' }}>
                       <MessageSquare size={16} />
                     </div>
-                    <span className="ws-step-status-tag" style={{ background: 'rgba(2, 132, 199, 0.15)', color: '#0284c7', borderColor: 'rgba(56, 189, 248, 0.4)' }}>
+                    <span className="ws-step-status-tag" style={{ background: 'rgba(42, 91, 147, 0.15)', color: 'var(--cx-text-info)', borderColor: 'rgba(127, 176, 232, 0.4)' }}>
                       02 · Clarification Needed
                     </span>
                   </div>
@@ -1416,12 +1467,12 @@ export default function WholesaleDashboardPage() {
                   </div>
                 </div>
               ) : isDeclined ? (
-                <div className="ws-review-step active" style={{ borderColor: '#fecdd3', background: '#fff1f2' }}>
+                <div className="ws-review-step active" style={{ borderColor: 'var(--cx-red-100)', background: 'var(--cx-red-50)' }}>
                   <div className="ws-step-top">
-                    <div className="ws-review-step-icon" style={{ background: '#e11d48', color: '#fff' }}>
+                    <div className="ws-review-step-icon" style={{ background: 'var(--cx-red-500)', color: 'var(--cx-on-dark)' }}>
                       <XCircle size={16} />
                     </div>
-                    <span className="ws-step-status-tag" style={{ background: 'rgba(225, 29, 72, 0.12)', color: '#e11d48', borderColor: 'rgba(253, 164, 175, 0.5)' }}>
+                    <span className="ws-step-status-tag" style={{ background: 'rgba(226, 35, 26, 0.12)', color: 'var(--cx-text-brand)', borderColor: 'rgba(249, 198, 194, 0.5)' }}>
                       02 · Declined
                     </span>
                   </div>
@@ -1509,7 +1560,7 @@ export default function WholesaleDashboardPage() {
                           </span>
                         </>
                       ) : (
-                        <span style={{ fontSize: '12.5px', color: '#64748b' }}>Unregistered / Sole Proprietor</span>
+                        <span style={{ fontSize: '12.5px', color: 'var(--cx-text-muted)' }}>Unregistered / Sole Proprietor</span>
                       )}
                     </div>
                   </div>
@@ -1533,9 +1584,9 @@ export default function WholesaleDashboardPage() {
                     <span className="ws-data-tile-label">Dealer Access</span>
                     <span className="ws-data-tile-value">
                       {isUnderInquiry ? (
-                        <span style={{ color: '#0284c7', fontWeight: 600 }}>Clarification Required</span>
+                        <span style={{ color: 'var(--cx-text-info)', fontWeight: 600 }}>Clarification Required</span>
                       ) : isDeclined ? (
-                        <span style={{ color: '#e11d48', fontWeight: 600 }}>Declined (Revision Allowed)</span>
+                        <span style={{ color: 'var(--cx-text-brand)', fontWeight: 600 }}>Declined (Revision Allowed)</span>
                       ) : (
                         'Full Catalogue Access (Pending)'
                       )}
@@ -1554,17 +1605,17 @@ export default function WholesaleDashboardPage() {
                               <img
                                 src={dossierCard.url}
                                 alt="Visiting card"
-                                style={{ width: '56px', height: '36px', objectFit: 'cover', borderRadius: '6px', border: '1px solid #cbd5e1', cursor: 'pointer', background: '#0f172a' }}
+                                style={{ width: '56px', height: '36px', objectFit: 'cover', borderRadius: '6px', border: '1px solid var(--cx-border-strong)', cursor: 'pointer', background: 'var(--cx-ink-950)' }}
                                 onClick={() => {
                                   setVisitingCard(dossierCard);
                                   setPreviewLightboxOpen(true);
                                 }}
                               />
                               <div>
-                                <span style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#059669' }}>
+                                <span style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--cx-text-success)' }}>
                                   ✓ Business Card on File
                                 </span>
-                                <span style={{ fontSize: '11px', color: '#64748b' }}>
+                                <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)' }}>
                                   {dossierCard.name || 'visiting-card.webp'}
                                 </span>
                               </div>
@@ -1583,7 +1634,7 @@ export default function WholesaleDashboardPage() {
                             </button>
                           </div>
                         ) : (
-                          <span style={{ fontSize: '12px', color: '#dc2626', fontWeight: 600 }}>
+                          <span style={{ fontSize: '12px', color: 'var(--cx-text-brand)', fontWeight: 600 }}>
                             No card attached
                           </span>
                         )}
@@ -1684,12 +1735,17 @@ export default function WholesaleDashboardPage() {
 
         {/* Visiting Card Lightbox Modal */}
         {previewLightboxOpen && visitingCard && (
-          <div className="ws-card-lightbox-overlay" onClick={() => setPreviewLightboxOpen(false)}>
+          <DialogOverlay
+            className="ws-card-lightbox-overlay"
+            label="Visiting card preview"
+            onClose={() => setPreviewLightboxOpen(false)}
+            closeOnBackdrop
+          >
             <div className="ws-card-lightbox-modal" onClick={(e) => e.stopPropagation()}>
               <div className="ws-card-lightbox-header">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <CreditCard size={18} color="#e2231a" />
-                  <strong style={{ fontSize: '14px', color: '#0f172a' }}>
+                  <CreditCard size={18} color="var(--cx-text-brand)" />
+                  <strong style={{ fontSize: '14px', color: 'var(--cx-text)' }}>
                     Business / Visiting Card Preview
                   </strong>
                 </div>
@@ -1706,7 +1762,7 @@ export default function WholesaleDashboardPage() {
                 <img src={visitingCard.url} alt={visitingCard.name || 'Visiting card'} />
               </div>
             </div>
-          </div>
+          </DialogOverlay>
         )}
       </div>
     );
@@ -1761,55 +1817,11 @@ export default function WholesaleDashboardPage() {
     },
   ];
 
-  const [copiedPromoCode, setCopiedPromoCode] = useState<string | null>(null);
-
   const dealerFirstName = (user?.name || '').trim().split(/\s+/)[0] || businessName;
   const greetingLine =
     timeGreeting.headline === 'Working late'
       ? `Working late, ${dealerFirstName}?`
       : `${timeGreeting.headline}, ${dealerFirstName}.`;
-
-  // Filter active B2B promotions specifically eligible for this signed-in dealer (individual + dealer-wide)
-  const dealerPromotions = React.useMemo(() => {
-    const buyerCtx = {
-      isWholesaleApproved: true,
-      businessName: b2bProfile?.businessName || null,
-      tradeName: b2bProfile?.tradeName || null,
-      name: user?.name || null,
-      email: user?.email || null,
-      userId: user?.id || null,
-    };
-
-    return (Array.isArray(coupons) ? coupons : [])
-      .filter((c) => {
-        if (!c || c.status !== 'Active') return false;
-        const isB2bAudience =
-          c.audience === 'Wholesale buyers' ||
-          c.audience === 'Individual Wholesale Buyer' ||
-          c.audience === 'Dealer accounts';
-        if (!isB2bAudience) return false;
-        const isTargeted = Boolean(
-          c.targetWholesaleBuyerEmail ||
-            c.targetWholesaleBuyerName ||
-            c.targetWholesaleBuyerId ||
-            c.audience === 'Individual Wholesale Buyer',
-        );
-        if (isTargeted) {
-          return isWholesaleBuyerMatch(c, buyerCtx);
-        }
-        return true;
-      })
-      .map((c) => ({
-        ...c,
-        isPersonal: Boolean(
-          c.targetWholesaleBuyerEmail ||
-            c.targetWholesaleBuyerName ||
-            c.targetWholesaleBuyerId ||
-            c.audience === 'Individual Wholesale Buyer',
-        ),
-      }))
-      .sort((a, b) => Number(b.isPersonal) - Number(a.isPersonal));
-  }, [coupons, b2bProfile?.businessName, b2bProfile?.tradeName, user?.name, user?.email, user?.id]);
 
   const handleCopyDealerPromo = async (code: string) => {
     try {
@@ -1831,7 +1843,7 @@ export default function WholesaleDashboardPage() {
   };
 
   return (
-    <div className="ws-page-container">
+    <div role="main" className="ws-page-container">
       {/* Top Welcome Bento (CarXen Editorial Live Procurement Pulse) */}
       <div className="ws-bento-grid">
         <div className="ws-hero-card-clean ws-hero-pulse-card">
@@ -1847,7 +1859,7 @@ export default function WholesaleDashboardPage() {
               )}
             </div>
 
-            <h2 className="ws-hero-greeting-title">{greetingLine}</h2>
+            <h1 className="ws-hero-greeting-title">{greetingLine}</h1>
             <p className="ws-hero-greeting-sub">{timeGreeting.subline}</p>
 
             <div className="ws-hero-actions">
@@ -1902,7 +1914,7 @@ export default function WholesaleDashboardPage() {
         <div className="ws-table-card" style={{ padding: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-              <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', color: '#64748b', letterSpacing: '0.06em' }}>
+              <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', color: 'var(--cx-text-muted)', letterSpacing: '0.06em' }}>
                 Account Snapshot
               </span>
               <WholesaleIcon name="shield" size={18} />
@@ -1910,20 +1922,20 @@ export default function WholesaleDashboardPage() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#64748b' }}>Account Privilege:</span>
-                <strong style={{ color: '#0f172a' }}>{tierName}</strong>
+                <span style={{ color: 'var(--cx-text-muted)' }}>Account Privilege:</span>
+                <strong style={{ color: 'var(--cx-text)' }}>{tierName}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#64748b' }}>Online Payment:</span>
-                <strong style={{ color: '#059669' }}>Not Required</strong>
+                <span style={{ color: 'var(--cx-text-muted)' }}>Online Payment:</span>
+                <strong style={{ color: 'var(--cx-text-success)' }}>Not Required</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#64748b' }}>GSTIN (ITC):</span>
-                <strong style={{ fontFamily: 'monospace', color: '#0f172a' }}>{b2bProfile?.gstin || 'Unregistered / Not Provided'}</strong>
+                <span style={{ color: 'var(--cx-text-muted)' }}>GSTIN (ITC):</span>
+                <strong style={{ fontFamily: 'monospace', color: 'var(--cx-text)' }}>{b2bProfile?.gstin || 'Unregistered / Not Provided'}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#64748b' }}>Dispatch Window:</span>
-                <strong style={{ color: '#0f172a' }}>24–48 Hours</strong>
+                <span style={{ color: 'var(--cx-text-muted)' }}>Dispatch Window:</span>
+                <strong style={{ color: 'var(--cx-text)' }}>24–48 Hours</strong>
               </div>
             </div>
           </div>
@@ -2009,10 +2021,10 @@ export default function WholesaleDashboardPage() {
       {/* Workspace Shortcuts */}
       <div style={{ marginBottom: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
-          <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#e2231a', display: 'block' }}>
+          <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--cx-text-brand)', display: 'block' }}>
             Workspace Modules
           </span>
-          <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: '4px 0 0 0' }}>
+          <h2 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--cx-text)', margin: '4px 0 0 0' }}>
             Procurement & Management
           </h2>
         </div>
@@ -2025,7 +2037,7 @@ export default function WholesaleDashboardPage() {
               <div className="ws-shortcut-icon">
                 <WholesaleIcon name={item.icon} size={20} />
               </div>
-              <ArrowRight size={16} color="#94a3b8" />
+              <ArrowRight size={16} color="var(--cx-text-muted)" />
             </div>
             <h3>{item.title}</h3>
             <p>{item.description}</p>

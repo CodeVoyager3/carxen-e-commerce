@@ -1,13 +1,13 @@
-﻿/* =========================================================================
+/* =========================================================================
    CarXen — Luxury Distraction-Free Checkout (The Good CRO + CarXen Editorial Style)
    Architecture: Enclosed Header · Full-Height 57/43 Split (White / #F5F5F7)
    ========================================================================= */
 
 .inf-ck-page-bg {
   min-height: 100vh !important;
-  background: #ffffff !important;
-  color: #0e0f12 !important;
-  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background: var(--cx-surface) !important;
+  color: var(--cx-text) !important;
+  font-family: var(--cx-font) !important;
 }
 
 .inf-ck-main {
@@ -15,7 +15,7 @@
   flex: 1 1 auto !important;
   display: flex !important;
   flex-direction: column !important;
-  background: linear-gradient(90deg, #ffffff 0%, #ffffff 57%, #f5f5f7 57%, #f5f5f7 100%) !important;
+  background: linear-gradient(90deg, var(--cx-surface) 0%, var(--cx-surface) 57%, var(--cx-ink-50) 57%, var(--cx-ink-50) 100%) !important;
 }
 
 .inf-ck-shell {
@@ -64,9 +64,9 @@
   height: 34px;
   padding: 0 13px;
   border-radius: 100px;
-  background: #f5f5f7;
+  background: var(--cx-ink-50);
   border: 1px solid rgba(14, 15, 18, 0.08);
-  color: #0e0f12;
+  color: var(--cx-text);
   font-size: 12.5px;
   font-weight: 600;
   text-decoration: none;
@@ -74,9 +74,9 @@
 }
 
 .inf-ck-back-link:hover {
-  background: #0e0f12;
-  border-color: #0e0f12;
-  color: #ffffff;
+  background: var(--cx-ink-950);
+  border-color: var(--cx-ink-950);
+  color: var(--cx-on-dark);
 }
 
 .inf-ck-logo img {
@@ -92,16 +92,16 @@
   font-family: inherit !important;
   font-size: 13px !important;
   font-weight: 500 !important;
-  color: rgba(14, 15, 18, 0.42) !important;
+  color: var(--cx-text-muted) !important;
 }
 
 .inf-ck-step.active {
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
   font-weight: 700 !important;
 }
 
 .inf-ck-step.done {
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
   font-weight: 600 !important;
 }
 
@@ -111,25 +111,25 @@
   border-radius: 100px !important;
   font-size: 11px !important;
   font-weight: 700 !important;
-  background: #f5f5f7 !important;
+  background: var(--cx-ink-50) !important;
   border: 1px solid rgba(14, 15, 18, 0.12) !important;
-  color: rgba(14, 15, 18, 0.5) !important;
+  color: var(--cx-text-muted) !important;
 }
 
 .inf-ck-step.active .inf-ck-step-badge {
-  background: #0e0f12 !important;
-  border-color: #0e0f12 !important;
-  color: #ffffff !important;
+  background: var(--cx-ink-950) !important;
+  border-color: var(--cx-ink-950) !important;
+  color: var(--cx-on-dark) !important;
 }
 
 .inf-ck-step.done .inf-ck-step-badge {
-  background: #10b981 !important;
-  border-color: #10b981 !important;
-  color: #ffffff !important;
+  background: var(--cx-green-500) !important;
+  border-color: var(--cx-green-500) !important;
+  color: var(--cx-on-dark) !important;
 }
 
 .inf-ck-step-chevron {
-  color: rgba(14, 15, 18, 0.24) !important;
+  color: var(--cx-text-muted) !important;
 }
 
 /* ── 2. True Full-Height 57 / 43 Split-Screen Grid (Flush Top-to-Footer, 0 Gap) ── */
@@ -149,7 +149,7 @@
 /* Left Column: Pure White Checkout Flow (Compact Above-the-Fold Rhythm) */
 .inf-ck-left-col {
   padding: 20px clamp(28px, 4vw, 60px) 22px clamp(24px, 4vw, 60px) !important;
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-end !important;
@@ -165,7 +165,7 @@
   position: relative !important;
   top: 0 !important;
   padding: 20px clamp(24px, 3.6vw, 52px) 22px clamp(28px, 3.6vw, 52px) !important;
-  background: #f5f5f7 !important;
+  background: var(--cx-ink-50) !important;
   border-left: 1px solid rgba(14, 15, 18, 0.08) !important;
   display: flex !important;
   flex-direction: column !important;
@@ -222,13 +222,13 @@
 .inf-ck-left-col [class*='ship-opt'].selected,
 .inf-ck-left-col [class*='delivery'].active,
 .inf-ck-left-col [class*='delivery'].selected {
-  border-color: #0e0f12 !important;
-  background: #f5f5f7 !important;
-  box-shadow: 0 0 0 1px #0e0f12 !important;
+  border-color: var(--cx-ink-950) !important;
+  background: var(--cx-ink-50) !important;
+  box-shadow: 0 0 0 1px var(--cx-ink-950) !important;
 }
 
 .inf-ck-ship-summary {
-  background: #f5f5f7 !important;
+  background: var(--cx-ink-50) !important;
   border: 1px solid rgba(14, 15, 18, 0.07) !important;
   border-radius: 14px !important;
   box-shadow: none !important;
@@ -254,7 +254,7 @@
   font-family: inherit !important;
   font-weight: 700 !important;
   letter-spacing: -0.025em !important;
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
 }
 
 .inf-ck-sec-title {
@@ -262,10 +262,8 @@
 }
 
 /* ── 3. Clean Quiet Payment Cards (No Loud Red Box Clutter) ─ */
-.inf-ck-pay-card,
-.inf-ck-radio-card,
-.inf-ck-method-card {
-  background: #ffffff !important;
+.inf-ck-pay-card {
+  background: var(--cx-surface) !important;
   border: 1px solid rgba(14, 15, 18, 0.12) !important;
   border-radius: 18px !important;
   box-shadow: none !important;
@@ -273,18 +271,14 @@
 }
 
 .inf-ck-pay-card.active,
-.inf-ck-pay-card.selected,
-.inf-ck-radio-card.active,
-.inf-ck-radio-card.selected,
-.inf-ck-method-card.active,
-.inf-ck-method-card.selected {
-  border: 1.5px solid #0e0f12 !important;
+.inf-ck-pay-card.selected {
+  border: 1.5px solid var(--cx-ink-950) !important;
   box-shadow: 0 12px 28px -22px rgba(14, 15, 18, 0.22) !important;
 }
 
 .inf-ck-pay-detail-container,
 .inf-ck-cod-container {
-  background: #f5f5f7 !important;
+  background: var(--cx-ink-50) !important;
   border: none !important;
   border-radius: 12px !important;
   padding: 12px !important;
@@ -302,17 +296,17 @@
 
 .inf-ck-gateway-note,
 .inf-ck-cod-tip {
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
   border: 1px solid rgba(14, 15, 18, 0.07) !important;
   border-radius: 12px !important;
   font-size: 12.5px !important;
-  color: rgba(14, 15, 18, 0.65) !important;
+  color: var(--cx-text-muted) !important;
 }
 
 .inf-ck-badge-recommend {
   border-radius: 100px !important;
-  background: #0e0f12 !important;
-  color: #ffffff !important;
+  background: var(--cx-ink-950) !important;
+  color: var(--cx-on-dark) !important;
   font-family: inherit !important;
   font-size: 10.5px !important;
   font-weight: 600 !important;
@@ -322,20 +316,19 @@
 
 .inf-ck-badge-available {
   border-radius: 100px !important;
-  background: rgba(16, 185, 129, 0.1) !important;
-  color: #047857 !important;
-  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+  background: rgba(11, 131, 80, 0.1) !important;
+  color: var(--cx-text-success) !important;
+  border: 1px solid rgba(11, 131, 80, 0.2) !important;
   font-family: inherit !important;
   font-weight: 600 !important;
 }
 
 .inf-ck-mini-brand-tag,
-.inf-ck-method-tag,
 .inf-ck-promo-tag {
   border-radius: 100px !important;
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
   border: 1px solid rgba(14, 15, 18, 0.1) !important;
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
   font-family: inherit !important;
   font-size: 11px !important;
   font-weight: 600 !important;
@@ -356,8 +349,8 @@
   height: 46px !important;
   border-radius: 12px !important;
   border: 1px solid rgba(14, 15, 18, 0.14) !important;
-  background: #ffffff !important;
-  color: #0e0f12 !important;
+  background: var(--cx-surface) !important;
+  color: var(--cx-text) !important;
   font-family: inherit !important;
   font-size: 14px !important;
   font-weight: 500 !important;
@@ -366,26 +359,24 @@
 }
 
 .inf-ck-input:focus {
-  border-color: #0e0f12 !important;
+  border-color: var(--cx-ink-950) !important;
   box-shadow: 0 0 0 3px rgba(14, 15, 18, 0.07) !important;
 }
 
 .inf-ck-item-thumb-wrap {
   border-radius: 12px !important;
   overflow: hidden !important;
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
   border: 1px solid rgba(14, 15, 18, 0.08) !important;
 }
 
 .inf-ck-item-stepper {
   border-radius: 100px !important;
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
   border: 1px solid rgba(14, 15, 18, 0.1) !important;
 }
 
-.inf-ck-item-price,
-.inf-ck-sum-val,
-.inf-ck-total-val {
+.inf-ck-item-price {
   font-variant-numeric: tabular-nums !important;
   font-family: inherit !important;
 }
@@ -395,9 +386,9 @@
 .inf-ck-pay-btn {
   height: 48px !important;
   border-radius: 100px !important;
-  background: #0e0f12 !important;
-  border: 1px solid #0e0f12 !important;
-  color: #ffffff !important;
+  background: var(--cx-ink-950) !important;
+  border: 1px solid var(--cx-ink-950) !important;
+  color: var(--cx-on-dark) !important;
   font-family: inherit !important;
   font-size: 14.5px !important;
   font-weight: 600 !important;
@@ -414,30 +405,30 @@
 .inf-ck-promo-btn:hover:not(:disabled),
 .inf-ck-btn-primary:hover:not(:disabled),
 .inf-ck-pay-btn:hover:not(:disabled) {
-  background: #e2231a !important;
-  border-color: #e2231a !important;
+  background: var(--cx-red-500) !important;
+  border-color: var(--cx-red-500) !important;
 }
 
 .inf-ck-btn-secondary {
   height: 46px !important;
   border-radius: 100px !important;
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
   border: 1px solid rgba(14, 15, 18, 0.15) !important;
-  color: #0e0f12 !important;
+  color: var(--cx-text) !important;
   font-family: inherit !important;
   font-weight: 600 !important;
 }
 
 .inf-ck-btn-secondary:hover:not(:disabled) {
-  background: #f5f5f7 !important;
-  border-color: #0e0f12 !important;
+  background: var(--cx-ink-50) !important;
+  border-color: var(--cx-ink-950) !important;
 }
 
 /* Step 3 Order Confirmation Card */
 .inf-ck-confirm-card {
   max-width: 720px !important;
   margin: 36px auto !important;
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
   border: 1px solid rgba(14, 15, 18, 0.08) !important;
   border-radius: 26px !important;
   box-shadow: 0 24px 60px -32px rgba(14, 15, 18, 0.16) !important;
@@ -445,12 +436,12 @@
 
 /* ── 5. Minimal Distraction-Free Checkout Footer ────────── */
 .inf-ck-min-footer {
-  background: #ffffff;
+  background: var(--cx-surface);
   border-top: 1px solid rgba(14, 15, 18, 0.08);
   padding: 10px clamp(20px, 4vw, 64px);
   font-size: 12px;
   font-weight: 500;
-  color: rgba(14, 15, 18, 0.48);
+  color: var(--cx-text-muted);
 }
 
 .inf-ck-min-footer-inner {
@@ -470,27 +461,27 @@
 }
 
 .inf-ck-min-footer-links a {
-  color: rgba(14, 15, 18, 0.62);
+  color: var(--cx-text-muted);
   text-decoration: none;
 }
 
 .inf-ck-min-footer-links a:hover {
-  color: #0e0f12;
+  color: var(--cx-text);
   text-decoration: underline;
 }
 
 /* ── Responsive (<= 960px) ──────────────────────────────── */
 @media (max-width: 960px) {
   .inf-ck-page-bg {
-    background: #f5f5f7 !important;
+    background: var(--cx-ink-50) !important;
   }
 
   .inf-ck-main {
-    background: #f5f5f7 !important;
+    background: var(--cx-ink-50) !important;
   }
 
   .inf-ck-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 
   .inf-ck-left-col {

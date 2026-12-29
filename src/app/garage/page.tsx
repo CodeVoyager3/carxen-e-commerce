@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useApp } from '@/context/AppContext';
+import { Footer } from '@/components/Footer';
+import './garage.css';
 import { fitsVehicle } from '@/lib/storefront/fitment';
 import {
   VehicleMakeAutocomplete,
@@ -14,7 +16,7 @@ import { getYearsForRange } from '@/data/indian-vehicles-master';
 
 export default function GaragePage() {
   const router = useRouter();
-  const { car, setVehicle, storefrontConfig, products } = useApp();
+  const { car, setVehicle, storefrontConfig, products, garageVehicles } = useApp();
 
   const [brand, setBrand] = useState(car?.b || '');
   const [model, setModel] = useState(car?.m || '');
@@ -22,10 +24,30 @@ export default function GaragePage() {
   const [fuel, setFuel] = useState(car?.f || 'Petrol');
   const [selectedModelMeta, setSelectedModelMeta] = useState<VehicleCatalogModelOption | null>(null);
 
+  // The saved car arrives after this page first renders, so fill the form then,
+  // but never over something the visitor has already started choosing.
+  const touchedRef = useRef(false);
+  useEffect(() => {
+    if (!car || touchedRef.current) return;
+    setBrand(car.b || '');
+    setModel(car.m || '');
+    setYear(car.y || '');
+    setFuel(car.f || 'Petrol');
+  }, [car]);
+
+  const pickSavedVehicle = (vehicle: { b: string; m: string; y: string; f: string }) => {
+    touchedRef.current = true;
+    setSelectedModelMeta(null);
+    setBrand(vehicle.b);
+    setModel(vehicle.m);
+    setYear(vehicle.y);
+    setFuel(vehicle.f);
+  };
+
   const fitmentConfig = storefrontConfig?.fitment;
   const fitmentImage =
     fitmentConfig?.image ||
-    'https://images.unsplash.com/photo-1625690180114-5530b1304127?auto=format&fit=crop&w=1200&q=85';
+    '/brand/seats-front.webp';
 
   const years = getYearsForRange(selectedModelMeta?.yearFrom, selectedModelMeta?.yearTo);
   const fuels = selectedModelMeta?.fuels?.length
@@ -84,13 +106,14 @@ export default function GaragePage() {
   };
 
   return (
-    <div className="gr-w">
-      <div className="gr-p">
+    <>
+    <div className="gr-w" role="main">
+      <div className="gr-p" onChange={() => { touchedRef.current = true; }} onClick={() => { touchedRef.current = true; }}>
         <div className="gr-top">
           <div className="gr-top-heading">
-            <h2 className="disp">
+            <h1 className="disp">
               What do you drive<span className="red">?</span>
-            </h2>
+            </h1>
             <p className="gr-s">
               Pick your car once to see exact-fit parts.
             </p>
@@ -102,11 +125,31 @@ export default function GaragePage() {
           </button>
         </div>
 
-        <div className="gr-steps">
+        <div className="gr-steps" role="img" aria-label={`${stepCount} of 3 details selected`}>
           <i className={stepCount >= 1 ? 'on' : ''} />
           <i className={stepCount >= 2 ? 'on' : ''} />
           <i className={stepCount >= 3 ? 'on' : ''} />
         </div>
+
+        {garageVehicles.length > 0 && (
+          <div className="gr-saved" role="group" aria-label="Saved vehicles">
+            {garageVehicles.map((vehicle) => {
+              const selected = vehicle.b === brand && vehicle.m === model && vehicle.y === year;
+              return (
+                <button
+                  key={vehicle.id}
+                  type="button"
+                  className={`gr-saved-car ${selected ? 'on' : ''}`}
+                  aria-pressed={selected}
+                  onClick={() => pickSavedVehicle(vehicle)}
+                >
+                  <strong>{vehicle.nickname || `${vehicle.b} ${vehicle.m}`}</strong>
+                  <span>{[vehicle.y, vehicle.f].filter(Boolean).join(' · ')}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         <p className="gr-h">Brand</p>
         <div style={{ marginBottom: '12px' }}>
@@ -115,13 +158,13 @@ export default function GaragePage() {
             placeholder="Search brand (e.g. Maruti Suzuki, Hyundai, BMW)..."
             style={{
               width: '100%',
-              height: '40px',
+              height: '46px',
               borderRadius: '10px',
-              border: '1px solid #d4d4d8',
+              border: '1px solid var(--cx-border-strong)',
               padding: '0 12px',
-              fontSize: '13.5px',
-              background: '#ffffff',
-              color: '#09090b',
+              fontSize: '16px',
+              background: 'var(--cx-surface)',
+              color: 'var(--cx-text)',
             }}
             onChange={(nextBrand) => {
               setBrand(nextBrand);
@@ -144,13 +187,13 @@ export default function GaragePage() {
             placeholder={brand ? `Search ${brand} model...` : 'Pick a brand first, or type model...'}
             style={{
               width: '100%',
-              height: '40px',
+              height: '46px',
               borderRadius: '10px',
-              border: '1px solid #d4d4d8',
+              border: '1px solid var(--cx-border-strong)',
               padding: '0 12px',
-              fontSize: '13.5px',
-              background: '#ffffff',
-              color: '#09090b',
+              fontSize: '16px',
+              background: 'var(--cx-surface)',
+              color: 'var(--cx-text)',
             }}
             onChange={(nextModel) => setModel(nextModel)}
             onSelectModel={(opt) => {
@@ -173,6 +216,8 @@ export default function GaragePage() {
             years.map((y) => (
               <button
                 key={y}
+                type="button"
+                aria-pressed={year === y}
                 className={`pill ${year === y ? 'on' : ''}`}
                 onClick={() => setYear(y)}
               >
@@ -189,6 +234,8 @@ export default function GaragePage() {
           {fuels.map((f) => (
             <button
               key={f}
+              type="button"
+              aria-pressed={fuel === f}
               className={`pill ${fuel === f ? 'on' : ''}`}
               onClick={() => setFuel(f)}
             >
@@ -302,5 +349,7 @@ export default function GaragePage() {
         </div>
       </div>
     </div>
+    <Footer />
+    </>
   );
 }

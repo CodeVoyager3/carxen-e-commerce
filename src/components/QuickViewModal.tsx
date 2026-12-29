@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
+import { useDialog } from '@/hooks/use-dialog';
 import { useApp } from '@/context/AppContext';
 import { formatINR } from '@/data/products';
 import { ProductArt } from './ProductArt';
@@ -9,20 +10,8 @@ export function QuickViewModal() {
   const { quickViewProduct, closeQuickView, addToCart, openCart } = useApp();
   const [selectedColorIdx, setSelectedColorIdx] = useState(0);
 
-  useEffect(() => {
-    setSelectedColorIdx(0);
-  }, [quickViewProduct?.id]);
-
-  useEffect(() => {
-    if (!quickViewProduct) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        closeQuickView();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [quickViewProduct, closeQuickView]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialog(dialogRef, Boolean(quickViewProduct), closeQuickView);
 
   if (!quickViewProduct) return null;
 
@@ -55,7 +44,7 @@ export function QuickViewModal() {
   return (
     <>
       <div className="scrim on" onClick={closeQuickView} />
-      <div className="qvm on" id="qvm" role="dialog" aria-modal="true" onClick={(e) => {
+      <div className="qvm on" id="qvm" ref={dialogRef} role="dialog" aria-modal="true" aria-label={p.n} onClick={(e) => {
         if (e.target === e.currentTarget) closeQuickView();
       }}>
         <div className="qvc">
@@ -82,14 +71,14 @@ export function QuickViewModal() {
             <span className="pz" id="qp">
               {formatINR(activePrice)}{' '}
               {activeOriginalPrice && activeOriginalPrice > activePrice ? (
-                <s style={{ color: 'var(--mute)', fontSize: '15px', fontWeight: 500 }}>
+                <s style={{ color: 'var(--cx-text-muted)', fontSize: '15px', fontWeight: 500 }}>
                   {formatINR(activeOriginalPrice)}
                 </s>
               ) : null}
             </span>
             {colors.length > 0 ? (
               <div style={{ marginTop: '10px', marginBottom: '6px' }}>
-                <div style={{ fontSize: '12px', color: 'var(--mute)', marginBottom: '6px' }}>
+                <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)', marginBottom: '6px' }}>
                   Colour: <strong style={{ color: 'var(--ink)' }}>{activeColor?.name}</strong>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -104,8 +93,8 @@ export function QuickViewModal() {
                         height: '24px',
                         borderRadius: '999px',
                         background: c.hex,
-                        border: idx === selectedColorIdx ? '2px solid var(--ink)' : '1px solid rgba(0,0,0,0.2)',
-                        boxShadow: idx === selectedColorIdx ? '0 0 0 2px #fff inset' : 'none',
+                        border: idx === selectedColorIdx ? '2px solid var(--ink)' : '1px solid rgba(0, 0, 0,0.2)',
+                        boxShadow: idx === selectedColorIdx ? '0 0 0 2px var(--cx-surface) inset' : 'none',
                         cursor: 'pointer',
                       }}
                     />
@@ -119,7 +108,7 @@ export function QuickViewModal() {
                   fontSize: '12px',
                   fontWeight: 700,
                   marginTop: '4px',
-                  color: activeStockCount <= 0 ? '#dc2626' : '#d97706',
+                  color: activeStockCount <= 0 ? 'var(--cx-text-brand)' : 'var(--cx-text-warning)',
                 }}
               >
                 {activeStockCount <= 0 ? 'Out of Stock' : `Only ${activeStockCount} left in stock`}

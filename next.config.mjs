@@ -29,7 +29,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/hero-mobile.mp4',
+        source: '/:file(hero-mobile.mp4|hero-desktop.mp4|logo.webp|brand/.*)',
         headers: [
           {
             key: 'Cache-Control',

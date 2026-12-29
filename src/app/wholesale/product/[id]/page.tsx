@@ -197,7 +197,7 @@ export default function WholesaleProductDetailPage() {
 
   if (!product) {
     return (
-      <div className="ws-page-container">
+      <div role="main" className="ws-page-container">
         <div className="ws-header-bar">
           <div className="ws-header-titles">
             <Link href="/wholesale/catalog" className="ws-breadcrumb-kicker">
@@ -485,7 +485,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
   const partnerTier = 'Verified Wholesale Partner';
 
   return (
-    <div className="ws-page-container">
+    <div role="main" className="ws-page-container">
       {/* Sleek Top Navigation Bar */}
       <div className="ws-pdp-top-nav">
         <Link href="/wholesale/catalog" className="ws-breadcrumb-back-link">
@@ -604,7 +604,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
             {galleryPerspectives.length > THUMBS_PER_ROW && (
               <div className="ws-pdp-thumbs-header">
                 <div className="ws-pdp-thumbs-header-title">
-                  <Car size={13} style={{ color: 'var(--ws-red, #dc2626)' }} />
+                  <Car size={13} style={{ color: 'var(--cx-text-brand)' }} />
                   <span>Vehicle Perspectives ({galleryPerspectives.length})</span>
                 </div>
                 <div className="ws-pdp-thumbs-header-nav">
@@ -734,7 +734,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
             <div className="ws-specs-summary-grid">
               <div className="ws-spec-summary-item">
                 <div className="ws-spec-summary-label">
-                  <FileText size={13} style={{ color: '#2563eb' }} />
+                  <FileText size={13} style={{ color: 'var(--cx-text-info)' }} />
                   <span>GST &amp; ITC</span>
                 </div>
                 <strong className="ws-spec-summary-val">
@@ -743,7 +743,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
               </div>
               <div className="ws-spec-summary-item">
                 <div className="ws-spec-summary-label">
-                  <Wrench size={13} style={{ color: '#e2231a' }} />
+                  <Wrench size={13} style={{ color: 'var(--cx-text-brand)' }} />
                   <span>Installation</span>
                 </div>
                 <strong className="ws-spec-summary-val">
@@ -754,7 +754,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
               </div>
               <div className="ws-spec-summary-item">
                 <div className="ws-spec-summary-label">
-                  <Package size={13} style={{ color: '#d97706' }} />
+                  <Package size={13} style={{ color: 'var(--cx-text-warning)' }} />
                   <span>Master Outer Carton</span>
                 </div>
                 <strong className="ws-spec-summary-val">
@@ -766,7 +766,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
               </div>
               <div className="ws-spec-summary-item">
                 <div className="ws-spec-summary-label">
-                  <ShieldCheck size={13} style={{ color: '#059669' }} />
+                  <ShieldCheck size={13} style={{ color: 'var(--cx-text-success)' }} />
                   <span>{b2bWarrantyLabel ? 'Warranty' : b2bMaterialLabel ? 'Material' : product.s ? 'Series' : 'Brand'}</span>
                 </div>
                 <strong className="ws-spec-summary-val">
@@ -786,16 +786,16 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
             <div className="ws-pdp-card-assurance-strip">
               {b2bWarrantyLabel ? (
                 <div className="ws-card-assurance-item">
-                  <ShieldCheck size={14} style={{ color: '#059669' }} />
+                  <ShieldCheck size={14} style={{ color: 'var(--cx-text-success)' }} />
                   <span>{b2bWarrantyLabel} Warranty</span>
                 </div>
               ) : null}
               <div className="ws-card-assurance-item">
-                <Truck size={14} style={{ color: '#e2231a' }} />
+                <Truck size={14} style={{ color: 'var(--cx-text-brand)' }} />
                 <span>{b2bEstimatedDays}</span>
               </div>
               <div className="ws-card-assurance-item">
-                <CheckCircle2 size={14} style={{ color: '#2563eb' }} />
+                <CheckCircle2 size={14} style={{ color: 'var(--cx-text-info)' }} />
                 <span>{b2bFreightSummary}</span>
               </div>
             </div>
@@ -880,7 +880,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
                         )}
                       </div>
                       <div className="ws-tier-min-qty">{tier.minQty}+ Units</div>
-                      <div className="ws-tier-price">{formatINR(tier.unitPrice)} <span style={{ fontSize: '11px', fontWeight: 500, color: '#64748b' }}>/ u</span></div>
+                      <div className="ws-tier-price">{formatINR(tier.unitPrice)} <span style={{ fontSize: '11px', fontWeight: 500, color: 'var(--cx-text-muted)' }}>/ u</span></div>
                       <div className="ws-tier-margin">
                         <span>{tier.marginPercent}% Margin</span>
                         {tier.discountPercent > 0 && (
@@ -954,11 +954,11 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
                       ? `Pack of ${getWholesaleQtyRules(product).packSize} enforced (Min ${getWholesaleQtyRules(product).minQty} units)`
                       : `MOQ: ${moq} units per batch`}
                     {isOutOfStock ? (
-                      <strong style={{ color: '#dc2626', marginLeft: 8 }}>· Out of Stock</strong>
+                      <strong style={{ color: 'var(--cx-text-brand)', marginLeft: 8 }}>· Out of Stock</strong>
                     ) : insufficientForMoq ? (
-                      <strong style={{ color: '#c2410c', marginLeft: 8 }}>· Only {maxCustomQty} left (below MOQ)</strong>
+                      <strong style={{ color: 'var(--cx-text-brand)', marginLeft: 8 }}>· Only {maxCustomQty} left (below MOQ)</strong>
                     ) : isCustom && maxCustomQty !== null ? (
-                      <strong style={{ color: maxCustomQty <= 15 ? '#b45309' : '#059669', marginLeft: 8 }}>
+                      <strong style={{ color: maxCustomQty <= 15 ? 'var(--cx-text-warning)' : 'var(--cx-text-success)', marginLeft: 8 }}>
                         · {maxCustomQty} units in stock
                       </strong>
                     ) : null}
@@ -990,7 +990,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
                   type="button"
                   disabled
                   className="ws-btn-primary ws-pdp-main-btn"
-                  style={{ opacity: 0.6, cursor: 'not-allowed', background: '#cbd5e1', color: '#475569' }}
+                  style={{ opacity: 0.6, cursor: 'not-allowed', background: 'var(--cx-ink-200)', color: 'var(--cx-text-2)' }}
                 >
                   <span>
                     {isOutOfStock
@@ -1191,8 +1191,8 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
               </div>
 
               {(product.d || (Array.isArray(product.descriptionBlocks) && product.descriptionBlocks.length > 0)) && (
-                <div style={{ marginTop: '28px', paddingTop: '24px', borderTop: '1px solid #e2e8f0' }}>
-                  <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#0f172a', marginBottom: '14px' }}>
+                <div style={{ marginTop: '28px', paddingTop: '24px', borderTop: '1px solid var(--cx-border)' }}>
+                  <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--cx-text)', marginBottom: '14px' }}>
                     Product Overview &amp; Merchandising Story
                   </h3>
                   <ModularDescription
@@ -1224,26 +1224,26 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
                   {fitmentData.kind === 'vehicle' ? (
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px', marginBottom: '16px' }}>
                       {fitmentData.brand && (
-                        <div className="ws-spec-item" style={{ background: '#ffffff', padding: '12px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                        <div className="ws-spec-item" style={{ background: 'var(--cx-surface)', padding: '12px', borderRadius: '10px', border: '1px solid var(--cx-border)' }}>
                           <span className="ws-spec-key">Vehicle Brand</span>
                           <span className="ws-spec-val" style={{ fontWeight: 700 }}>{fitmentData.brand}</span>
                         </div>
                       )}
                       {fitmentData.model && (
-                        <div className="ws-spec-item" style={{ background: '#ffffff', padding: '12px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                        <div className="ws-spec-item" style={{ background: 'var(--cx-surface)', padding: '12px', borderRadius: '10px', border: '1px solid var(--cx-border)' }}>
                           <span className="ws-spec-key">Vehicle Model</span>
                           <span className="ws-spec-val" style={{ fontWeight: 700 }}>{fitmentData.model}</span>
                         </div>
                       )}
                       {fitmentData.detail && (
-                        <div className="ws-spec-item" style={{ background: '#ffffff', padding: '12px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                        <div className="ws-spec-item" style={{ background: 'var(--cx-surface)', padding: '12px', borderRadius: '10px', border: '1px solid var(--cx-border)' }}>
                           <span className="ws-spec-key">Generation / Year</span>
                           <span className="ws-spec-val" style={{ fontWeight: 700 }}>{fitmentData.detail}</span>
                         </div>
                       )}
                     </div>
                   ) : (
-                    <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: 1.6, marginBottom: '16px' }}>
+                    <p style={{ fontSize: '13.5px', color: 'var(--cx-text-2)', lineHeight: 1.6, marginBottom: '16px' }}>
                       This item features universal automotive proportions designed to fit standard passenger cars, hatchbacks, sedans, and SUVs without vehicle-specific cutting or alterations.
                     </p>
                   )}
@@ -1251,19 +1251,19 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
 
                 <div className="ws-fitment-check-grid">
                   <div className="ws-fitment-check-item">
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--cx-text-success)" />
                     <span>{product.customFit !== false ? 'Vehicle-specific custom fitment' : 'Universal automotive compatibility'}</span>
                   </div>
                   <div className="ws-fitment-check-item">
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--cx-text-success)" />
                     <span>Direct installation, no vehicle modification required</span>
                   </div>
                   <div className="ws-fitment-check-item">
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--cx-text-success)" />
                     <span>Factory quality-checked for commercial dealership supply</span>
                   </div>
                   <div className="ws-fitment-check-item">
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--cx-text-success)" />
                     <span>B2B bulk order &amp; stockroom ready</span>
                   </div>
                 </div>
@@ -1316,12 +1316,12 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
                   })}
                 </div>
               ) : (
-                <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '24px', textAlign: 'center' }}>
-                  <Wrench size={28} style={{ color: '#94a3b8', margin: '0 auto 10px', display: 'block' }} />
-                  <p style={{ margin: '0 0 6px 0', fontSize: '14px', fontWeight: 600, color: '#334155' }}>
+                <div style={{ background: 'var(--cx-ink-50)', border: '1px solid var(--cx-border)', borderRadius: '12px', padding: '24px', textAlign: 'center' }}>
+                  <Wrench size={28} style={{ color: 'var(--cx-text-muted)', margin: '0 auto 10px', display: 'block' }} />
+                  <p style={{ margin: '0 0 6px 0', fontSize: '14px', fontWeight: 600, color: 'var(--cx-text-2)' }}>
                     Standard Workshop Accessory Fitment
                   </p>
-                  <p style={{ margin: 0, fontSize: '13px', color: '#64748b' }}>
+                  <p style={{ margin: 0, fontSize: '13px', color: 'var(--cx-text-muted)' }}>
                     Specific step-by-step instructions have not been published for this item in Veda yet. Refer to standard dealership fitment procedures or contact the commercial support desk for technician assistance.
                   </p>
                 </div>
@@ -1342,7 +1342,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
                     <ul>
                       {packageContents.map((item, idx) => (
                         <li key={idx}>
-                          <CheckCircle2 size={14} color="#059669" style={{ display: 'inline', marginRight: '6px', verticalAlign: '-2px' }} />
+                          <CheckCircle2 size={14} color="var(--cx-text-success)" style={{ display: 'inline', marginRight: '6px', verticalAlign: '-2px' }} />
                           {item.name}
                         </li>
                       ))}
@@ -1382,12 +1382,12 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
                       </li>
                     ) : null}
                     {product.enforceCartonMultiples && (
-                      <li style={{ color: '#b91c1c', fontWeight: 600 }}>
+                      <li style={{ color: 'var(--cx-text-brand)', fontWeight: 600 }}>
                         Carton Multiples Enforced: Wholesale orders must be in multiples of {product.unitsPerMasterCarton || product.b2bMoq || 5} units.
                       </li>
                     )}
                     {product.enforceInnerBoxMultiples && (
-                      <li style={{ color: '#b91c1c', fontWeight: 600 }}>
+                      <li style={{ color: 'var(--cx-text-brand)', fontWeight: 600 }}>
                         Inner Box Multiples Enforced: Wholesale orders must be in multiples of {product.unitsPerInnerBox || product.b2bMoq || 5} units.
                       </li>
                     )}
@@ -1441,7 +1441,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
             <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 4px 0' }}>
               Complementary Procurement Parts
             </h2>
-            <p style={{ fontSize: '13px', color: '#64748b', margin: 0 }}>
+            <p style={{ fontSize: '13px', color: 'var(--cx-text-muted)', margin: 0 }}>
               Popular cross-selling items frequently ordered together with {product.n}
             </p>
           </div>
@@ -1527,7 +1527,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
                   type="button"
                   disabled
                   className="ws-btn-primary"
-                  style={{ height: '38px', fontSize: '13px', padding: '0 18px', opacity: 0.6, cursor: 'not-allowed', background: '#cbd5e1', color: '#475569' }}
+                  style={{ height: '38px', fontSize: '13px', padding: '0 18px', opacity: 0.6, cursor: 'not-allowed', background: 'var(--cx-ink-200)', color: 'var(--cx-text-2)' }}
                 >
                   <span>{isOutOfStock ? 'Out of Stock' : `Only ${maxCustomQty} (< MOQ)`}</span>
                 </button>

@@ -1,9 +1,11 @@
 ﻿import type { Metadata, Viewport } from 'next';
 import { Figtree, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import '@/styles/tokens.css';
 import './globals.css';
 import '@/components/storefront/category-nav.css';
 import '@/components/storefront/header-editorial.css';
 import '@/components/storefront/mobile-editorial.css';
+import { MotionProvider } from '@/components/motion/MotionProvider';
 import { AppProvider } from '@/context/AppContext';
 import { SvgDefs } from '@/components/SvgDefs';
 import { Header } from '@/components/Header';
@@ -113,7 +115,7 @@ const WEBSITE_SCHEMA = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#e2231a',
+  themeColor: '#0e0f12',
   width: 'device-width',
   initialScale: 1,
 };
@@ -145,10 +147,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${figtree.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${figtree.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Skips the intro curtain before first paint when it already played this session. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('cx_intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.intro='seen'}catch(e){}",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_SCHEMA) }}
@@ -161,13 +168,16 @@ export default function RootLayout({
       <body>
         <AppProvider>
           <StorefrontLivePreviewBridge />
+          <a href="#page-content" className="cx-skip-link">
+            Skip to main content
+          </a>
           <Preloader />
           <CustomCursor />
           <ScrollProgress />
           <SvgDefs />
           <Header />
           <MobileMenu />
-          {children}
+          <MotionProvider>{children}</MotionProvider>
           <CartDrawer />
           <QuickViewModal />
           <B2BSupportModal />

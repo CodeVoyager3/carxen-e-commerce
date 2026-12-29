@@ -1,0 +1,108 @@
+/* Retail mobile menu: search, live categories, then account shortcuts. */
+.cx-mm {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 8px 0 24px;
+}
+
+.cx-mm-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 18px;
+  border: 1px solid var(--cx-hairline-dark);
+  border-radius: var(--cx-radius-pill);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--cx-on-dark-muted);
+}
+
+.cx-mm-search:focus-within {
+  border-color: var(--cx-red-400);
+}
+
+.cx-mm-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--cx-white);
+  /* 16px stops iOS zooming into the field */
+  font-size: 16px;
+}
+
+.cx-mm-search input::placeholder {
+  color: var(--cx-on-dark-muted);
+}
+
+/* `.menu nav a` in globals sets the old oversized list; these override it. */
+.menu .cx-mm nav {
+  padding: 0;
+}
+
+.menu .cx-mm-shop a {
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+  padding: 8px 2px;
+  font-size: clamp(19px, 5.4vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-transform: none;
+}
+
+.menu .cx-mm-shop a svg {
+  flex: none;
+  color: var(--cx-on-dark-muted);
+}
+
+.menu .cx-mm nav.cx-mm-account {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.menu .cx-mm-account a {
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1px solid var(--cx-hairline-dark);
+  border-radius: var(--cx-radius-lg);
+  background: var(--cx-ink-900);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  transition-delay: 0.3s;
+}
+
+.menu .cx-mm-account svg {
+  flex: none;
+  color: var(--cx-red-400);
+}
+
+.menu .cx-mm nav.cx-mm-foot {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.menu .cx-mm-foot a {
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cx-on-dark-muted);
+  transition-delay: 0.36s;
+}

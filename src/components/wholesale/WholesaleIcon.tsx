@@ -222,12 +222,12 @@ export function WholesaleMark({ size = 36, className }: { size?: number; classNa
       style={{ display: 'inline-block', verticalAlign: 'middle', flexShrink: 0 }}
     >
       {/* Sleek rounded-2xl square with premium gradient border feel */}
-      <rect x="1.5" y="1.5" width="37" height="37" rx="10" fill="#0f172a" />
-      <rect x="1.5" y="1.5" width="37" height="37" rx="10" stroke="#334155" strokeWidth="1" />
+      <rect x="1.5" y="1.5" width="37" height="37" rx="10" fill="var(--cx-text)" />
+      <rect x="1.5" y="1.5" width="37" height="37" rx="10" stroke="var(--cx-text-2)" strokeWidth="1" />
       {/* Factory roof & structure */}
       <path
         d="M10 27V16l6-4 6 4 8-5.3V27H10Z"
-        stroke="#ffffff"
+        stroke="var(--cx-on-dark)"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -235,14 +235,14 @@ export function WholesaleMark({ size = 36, className }: { size?: number; classNa
       {/* Garage bay door */}
       <path
         d="M17 27v-6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 23 21v6"
-        stroke="#e2231a"
+        stroke="var(--cx-text-brand)"
         strokeWidth="1.8"
         strokeLinecap="round"
       />
       {/* CarXen Spark Accent */}
       <path
         d="m28 10 1 2.5L31.5 13.5 29 14.5 28 17l-1-2.5-2.5-1L27 12.5 28 10Z"
-        fill="#e2231a"
+        fill="var(--cx-text-brand)"
       />
     </svg>
   );

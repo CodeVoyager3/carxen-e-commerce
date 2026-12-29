@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
+import { DialogOverlay } from '@/components/ui/DialogOverlay';
 import { formatINR, Product } from '@/data/products';
 import { WholesaleIcon } from '@/components/wholesale/WholesaleIcon';
 import {
@@ -384,7 +385,7 @@ export default function WholesaleQuotesPage() {
 
 
   return (
-    <div className="ws-page-container">
+    <div role="main" className="ws-page-container">
       {/* Header Bar */}
       <div className="ws-header-bar">
         <div className="ws-header-titles">
@@ -515,21 +516,21 @@ export default function WholesaleQuotesPage() {
 
                 {/* Items preview */}
                 <div className="ws-pack-preview-box">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '6px', marginBottom: '6px', borderBottom: '1px solid #e2e8f0', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '6px', marginBottom: '6px', borderBottom: '1px solid var(--cx-border)', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', color: 'var(--cx-text-muted)' }}>
                     <span>SKU Item</span>
                     <span>Units</span>
                   </div>
                   {list.items.map((item, idx) => (
                     <div key={idx} className="ws-pack-item-line">
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', minWidth: 0, paddingRight: '8px' }}>
-                        <span style={{ color: '#1e293b', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <span style={{ color: 'var(--cx-text)', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {item.name}
                         </span>
-                        <span style={{ fontSize: '11px', fontFamily: 'monospace', color: '#64748b' }}>
+                        <span style={{ fontSize: '11px', fontFamily: 'monospace', color: 'var(--cx-text-muted)' }}>
                           {item.sku}
                         </span>
                       </div>
-                      <span style={{ color: '#0f172a', fontWeight: 800, whiteSpace: 'nowrap' }}>
+                      <span style={{ color: 'var(--cx-text)', fontWeight: 800, whiteSpace: 'nowrap' }}>
                         {item.quantity} pcs
                       </span>
                     </div>
@@ -540,10 +541,10 @@ export default function WholesaleQuotesPage() {
               <div className="ws-pack-footer">
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
-                    <span style={{ fontSize: '11px', color: '#64748b', textTransform: 'uppercase', fontWeight: 600 }}>
+                    <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>
                       Est. Wholesale
                     </span>
-                    <span style={{ fontSize: '11.5px', color: '#059669', fontWeight: 700 }}>
+                    <span style={{ fontSize: '11.5px', color: 'var(--cx-text-success)', fontWeight: 700 }}>
                       · {list.estimatedUnits} units
                     </span>
                   </div>
@@ -568,7 +569,11 @@ export default function WholesaleQuotesPage() {
 
       {/* Edit / Create Assortment Modal */}
       {showEditModal && (
-        <div className="ws-modal-overlay">
+        <DialogOverlay
+          className="ws-modal-overlay"
+          label="Edit assortment"
+          onClose={() => setShowEditModal(false)}
+        >
           <div className="ws-modal-card">
             <div className="ws-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -577,8 +582,8 @@ export default function WholesaleQuotesPage() {
                     width: '36px',
                     height: '36px',
                     borderRadius: '8px',
-                    background: '#eff6ff',
-                    color: '#2563eb',
+                    background: 'var(--cx-blue-50)',
+                    color: 'var(--cx-text-info)',
                     display: 'grid',
                     placeItems: 'center',
                   }}
@@ -586,10 +591,10 @@ export default function WholesaleQuotesPage() {
                   <Edit3 size={18} />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: '#0f172a' }}>
+                  <h3 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: 'var(--cx-text)' }}>
                     {editingId ? 'Edit Procurement Assortment' : 'Create Custom Assortment'}
                   </h3>
-                  <p style={{ fontSize: '12px', color: '#64748b', margin: 0 }}>
+                  <p style={{ fontSize: '12px', color: 'var(--cx-text-muted)', margin: 0 }}>
                     Customize items, tags, and production batches for one-click PO generation
                   </p>
                 </div>
@@ -597,7 +602,7 @@ export default function WholesaleQuotesPage() {
               <button
                 type="button"
                 onClick={() => setShowEditModal(false)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--cx-text-muted)' }}
               >
                 <X size={18} />
               </button>
@@ -642,13 +647,13 @@ export default function WholesaleQuotesPage() {
                       <span>Assortment Line Items ({modalItems.length} SKUs)</span>
                       <span className="ws-form-label-req">*</span>
                     </label>
-                    <span style={{ fontSize: '12px', color: '#059669', fontWeight: 700 }}>
+                    <span style={{ fontSize: '12px', color: 'var(--cx-text-success)', fontWeight: 700 }}>
                       Live Total: {modalLiveTotals.units} units · {formatINR(modalLiveTotals.value)}
                     </span>
                   </div>
 
                   {modalItems.length === 0 ? (
-                    <div style={{ padding: '16px', background: '#f8fafc', border: '1px dashed #cbd5e1', borderRadius: '8px', textAlign: 'center', fontSize: '13px', color: '#64748b' }}>
+                    <div style={{ padding: '16px', background: 'var(--cx-ink-50)', border: '1px dashed var(--cx-border-strong)', borderRadius: '8px', textAlign: 'center', fontSize: '13px', color: 'var(--cx-text-muted)' }}>
                       No SKU items added yet. Use the selector below to add products.
                     </div>
                   ) : (
@@ -670,15 +675,15 @@ export default function WholesaleQuotesPage() {
                           return (
                             <tr key={idx}>
                               <td>
-                                <div style={{ fontWeight: 700, color: '#0f172a' }}>{item.name}</div>
-                                <div style={{ fontSize: '11px', fontFamily: 'monospace', color: '#64748b' }}>{item.sku}</div>
+                                <div style={{ fontWeight: 700, color: 'var(--cx-text)' }}>{item.name}</div>
+                                <div style={{ fontSize: '11px', fontFamily: 'monospace', color: 'var(--cx-text-muted)' }}>{item.sku}</div>
                               </td>
                               <td>
                                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
                                   <button
                                     type="button"
                                     onClick={() => handleUpdateModalItemQty(idx, item.quantity - 5)}
-                                    style={{ width: '24px', height: '24px', borderRadius: '4px', border: '1px solid #cbd5e1', background: '#ffffff', cursor: 'pointer', fontWeight: 700 }}
+                                    style={{ width: '24px', height: '24px', borderRadius: '4px', border: '1px solid var(--cx-border-strong)', background: 'var(--cx-surface)', cursor: 'pointer', fontWeight: 700 }}
                                   >
                                     -
                                   </button>
@@ -704,25 +709,25 @@ export default function WholesaleQuotesPage() {
                                         handleUpdateModalItemQty(idx, 1);
                                       }
                                     }}
-                                    style={{ width: '54px', height: '28px', textAlign: 'center', border: '1px solid #cbd5e1', borderRadius: '8px', fontWeight: 700 }}
+                                    style={{ width: '54px', height: '28px', textAlign: 'center', border: '1px solid var(--cx-border-strong)', borderRadius: '8px', fontWeight: 700 }}
                                   />
                                   <button
                                     type="button"
                                     onClick={() => handleUpdateModalItemQty(idx, item.quantity + 5)}
-                                    style={{ width: '24px', height: '24px', borderRadius: '4px', border: '1px solid #cbd5e1', background: '#ffffff', cursor: 'pointer', fontWeight: 700 }}
+                                    style={{ width: '24px', height: '24px', borderRadius: '4px', border: '1px solid var(--cx-border-strong)', background: 'var(--cx-surface)', cursor: 'pointer', fontWeight: 700 }}
                                   >
                                     +
                                   </button>
                                 </div>
                               </td>
-                              <td style={{ textAlign: 'right', fontWeight: 700, color: '#0f172a' }}>
+                              <td style={{ textAlign: 'right', fontWeight: 700, color: 'var(--cx-text)' }}>
                                 {formatINR(lineTotal)}
                               </td>
                               <td style={{ textAlign: 'center' }}>
                                 <button
                                   type="button"
                                   onClick={() => handleRemoveModalItem(idx)}
-                                  style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', padding: '4px' }}
+                                  style={{ background: 'none', border: 'none', color: 'var(--cx-text-brand)', cursor: 'pointer', padding: '4px' }}
                                   title="Remove item"
                                 >
                                   <X size={15} />
@@ -737,9 +742,9 @@ export default function WholesaleQuotesPage() {
                 </div>
 
                 {/* Add New Item Section */}
-                <div style={{ background: '#f8fafc', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                <div style={{ background: 'var(--cx-ink-50)', padding: '16px', borderRadius: '10px', border: '1px solid var(--cx-border)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-                    <span style={{ fontSize: '13px', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <span style={{ fontSize: '13px', fontWeight: 800, color: 'var(--cx-text)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <PackagePlus size={16} className="text-emerald-600" />
                       <span>Add Products to Assortment</span>
                     </span>
@@ -779,7 +784,7 @@ export default function WholesaleQuotesPage() {
                     </select>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>Qty:</span>
+                      <span style={{ fontSize: '12px', color: 'var(--cx-text-muted)', fontWeight: 600 }}>Qty:</span>
                       <input
                         type="number"
                         min={1}
@@ -820,7 +825,7 @@ export default function WholesaleQuotesPage() {
                   {showCatalogBrowser && (
                     <div className="ws-catalog-picker-panel">
                       <div style={{ position: 'relative' }}>
-                        <Search size={14} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
+                        <Search size={14} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--cx-text-muted)' }} />
                         <input
                           type="text"
                           className="ws-search-input"
@@ -845,18 +850,18 @@ export default function WholesaleQuotesPage() {
                               <div key={p.id} className="ws-catalog-picker-item">
                                 <div className="ws-catalog-picker-info">
                                   <div className="ws-catalog-picker-thumb">
-                                    <ShoppingBag size={16} style={{ color: '#0f172a' }} />
+                                    <ShoppingBag size={16} style={{ color: 'var(--cx-text)' }} />
                                   </div>
                                   <div style={{ minWidth: 0 }}>
                                     <div className="ws-catalog-picker-name" title={p.n}>{p.n}</div>
                                     <div className="ws-catalog-picker-meta">
-                                      <span style={{ fontWeight: 700, color: '#059669' }}>{formatINR(unitPrice)}</span>
+                                      <span style={{ fontWeight: 700, color: 'var(--cx-text-success)' }}>{formatINR(unitPrice)}</span>
                                       <span>•</span>
                                       <span>MOQ: {moq} pcs</span>
                                       {existingCount > 0 && (
                                         <>
                                           <span>•</span>
-                                          <span style={{ color: '#2563eb', fontWeight: 700 }}>In List: {existingCount} pcs</span>
+                                          <span style={{ color: 'var(--cx-text-info)', fontWeight: 700 }}>In List: {existingCount} pcs</span>
                                         </>
                                       )}
                                     </div>
@@ -883,10 +888,10 @@ export default function WholesaleQuotesPage() {
 
               <div className="ws-modal-footer">
                 <div>
-                  <span style={{ fontSize: '11px', color: '#64748b', textTransform: 'uppercase', display: 'block', fontWeight: 600 }}>
+                  <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)', textTransform: 'uppercase', display: 'block', fontWeight: 600 }}>
                     Assortment Total ({modalLiveTotals.units} units)
                   </span>
-                  <span style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a' }}>
+                  <span style={{ fontSize: '18px', fontWeight: 800, color: 'var(--cx-text)' }}>
                     {formatINR(modalLiveTotals.value)}
                   </span>
                 </div>
@@ -908,21 +913,26 @@ export default function WholesaleQuotesPage() {
               </div>
             </form>
           </div>
-        </div>
+        </DialogOverlay>
       )}
 
       {/* How to Use Assortments Modal */}
       {showHowToModal && (
-        <div className="ws-modal-overlay">
+        <DialogOverlay
+          className="ws-modal-overlay"
+          label="How saved assortments work"
+          onClose={() => setShowHowToModal(false)}
+          closeOnBackdrop
+        >
           <div
             style={{
-              background: '#ffffff',
+              background: 'var(--cx-surface)',
               borderRadius: '20px',
               maxWidth: '660px',
               width: '100%',
               padding: '28px 32px',
               boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--cx-border)',
               maxHeight: '90vh',
               overflowY: 'auto',
             }}
@@ -934,9 +944,9 @@ export default function WholesaleQuotesPage() {
                     width: '44px',
                     height: '44px',
                     borderRadius: '12px',
-                    background: '#f0fdf4',
-                    color: '#16a34a',
-                    border: '1px solid #bbf7d0',
+                    background: 'var(--cx-green-50)',
+                    color: 'var(--cx-text-success)',
+                    border: '1px solid var(--cx-green-200)',
                     display: 'grid',
                     placeItems: 'center',
                     flexShrink: 0,
@@ -945,10 +955,10 @@ export default function WholesaleQuotesPage() {
                   <BookOpen size={22} />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '18px', fontWeight: 800, margin: 0, color: '#0f172a' }}>
+                  <h3 style={{ fontSize: '18px', fontWeight: 800, margin: 0, color: 'var(--cx-text)' }}>
                     How to Use Procurement Assortments
                   </h3>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748b' }}>
+                  <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: 'var(--cx-text-muted)' }}>
                     Fast-track your dealership restocking and repeat purchase orders.
                   </p>
                 </div>
@@ -956,7 +966,7 @@ export default function WholesaleQuotesPage() {
               <button
                 type="button"
                 onClick={() => setShowHowToModal(false)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', padding: '4px' }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--cx-text-muted)', padding: '4px' }}
                 aria-label="Close modal"
               >
                 <X size={20} />
@@ -970,9 +980,9 @@ export default function WholesaleQuotesPage() {
                   display: 'flex',
                   gap: '14px',
                   padding: '14px 16px',
-                  background: '#f8fafc',
+                  background: 'var(--cx-ink-50)',
                   borderRadius: '12px',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid var(--cx-border)',
                 }}
               >
                 <div
@@ -980,8 +990,8 @@ export default function WholesaleQuotesPage() {
                     width: '30px',
                     height: '30px',
                     borderRadius: '50%',
-                    background: '#0f172a',
-                    color: '#ffffff',
+                    background: 'var(--cx-ink-950)',
+                    color: 'var(--cx-on-dark)',
                     display: 'grid',
                     placeItems: 'center',
                     fontSize: '13px',
@@ -992,10 +1002,10 @@ export default function WholesaleQuotesPage() {
                   1
                 </div>
                 <div style={{ flex: 1 }}>
-                  <h4 style={{ margin: '0 0 4px 0', fontSize: '13.5px', fontWeight: 700, color: '#0f172a' }}>
+                  <h4 style={{ margin: '0 0 4px 0', fontSize: '13.5px', fontWeight: 700, color: 'var(--cx-text)' }}>
                     1-Click Load into Order Basket
                   </h4>
-                  <p style={{ margin: 0, fontSize: '12.5px', color: '#475569', lineHeight: 1.5 }}>
+                  <p style={{ margin: 0, fontSize: '12.5px', color: 'var(--cx-text-2)', lineHeight: 1.5 }}>
                     Click <strong>&ldquo;Load into Basket &rarr;&rdquo;</strong> on any assortment card to instantly transfer all product SKUs and pre-configured quantities into your Wholesale Order Basket.
                   </p>
                 </div>
@@ -1007,9 +1017,9 @@ export default function WholesaleQuotesPage() {
                   display: 'flex',
                   gap: '14px',
                   padding: '14px 16px',
-                  background: '#f8fafc',
+                  background: 'var(--cx-ink-50)',
                   borderRadius: '12px',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid var(--cx-border)',
                 }}
               >
                 <div
@@ -1017,8 +1027,8 @@ export default function WholesaleQuotesPage() {
                     width: '30px',
                     height: '30px',
                     borderRadius: '50%',
-                    background: '#0f172a',
-                    color: '#ffffff',
+                    background: 'var(--cx-ink-950)',
+                    color: 'var(--cx-on-dark)',
                     display: 'grid',
                     placeItems: 'center',
                     fontSize: '13px',
@@ -1029,10 +1039,10 @@ export default function WholesaleQuotesPage() {
                   2
                 </div>
                 <div style={{ flex: 1 }}>
-                  <h4 style={{ margin: '0 0 4px 0', fontSize: '13.5px', fontWeight: 700, color: '#0f172a' }}>
+                  <h4 style={{ margin: '0 0 4px 0', fontSize: '13.5px', fontWeight: 700, color: 'var(--cx-text)' }}>
                     Save Frequent Orders as Templates
                   </h4>
-                  <p style={{ margin: 0, fontSize: '12.5px', color: '#475569', lineHeight: 1.5 }}>
+                  <p style={{ margin: 0, fontSize: '12.5px', color: 'var(--cx-text-2)', lineHeight: 1.5 }}>
                     Whenever you build an order basket, click <strong>&ldquo;Save Basket as Assortment&rdquo;</strong> at the top to save that exact SKU combination as a permanent template for future reorders.
                   </p>
                 </div>
@@ -1044,9 +1054,9 @@ export default function WholesaleQuotesPage() {
                   display: 'flex',
                   gap: '14px',
                   padding: '14px 16px',
-                  background: '#f8fafc',
+                  background: 'var(--cx-ink-50)',
                   borderRadius: '12px',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid var(--cx-border)',
                 }}
               >
                 <div
@@ -1054,8 +1064,8 @@ export default function WholesaleQuotesPage() {
                     width: '30px',
                     height: '30px',
                     borderRadius: '50%',
-                    background: '#0f172a',
-                    color: '#ffffff',
+                    background: 'var(--cx-ink-950)',
+                    color: 'var(--cx-on-dark)',
                     display: 'grid',
                     placeItems: 'center',
                     fontSize: '13px',
@@ -1066,10 +1076,10 @@ export default function WholesaleQuotesPage() {
                   3
                 </div>
                 <div style={{ flex: 1 }}>
-                  <h4 style={{ margin: '0 0 4px 0', fontSize: '13.5px', fontWeight: 700, color: '#0f172a' }}>
+                  <h4 style={{ margin: '0 0 4px 0', fontSize: '13.5px', fontWeight: 700, color: 'var(--cx-text)' }}>
                     Edit, Duplicate & Customize Anytime
                   </h4>
-                  <p style={{ margin: 0, fontSize: '12.5px', color: '#475569', lineHeight: 1.5 }}>
+                  <p style={{ margin: 0, fontSize: '12.5px', color: 'var(--cx-text-2)', lineHeight: 1.5 }}>
                     Use the <strong>pencil (edit)</strong> icon to adjust quantities or add/remove catalog items. Use <strong>duplicate</strong> to clone a template for different branch locations or client requirements.
                   </p>
                 </div>
@@ -1081,9 +1091,9 @@ export default function WholesaleQuotesPage() {
                   display: 'flex',
                   gap: '14px',
                   padding: '14px 16px',
-                  background: '#f8fafc',
+                  background: 'var(--cx-ink-50)',
                   borderRadius: '12px',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid var(--cx-border)',
                 }}
               >
                 <div
@@ -1091,8 +1101,8 @@ export default function WholesaleQuotesPage() {
                     width: '30px',
                     height: '30px',
                     borderRadius: '50%',
-                    background: '#0f172a',
-                    color: '#ffffff',
+                    background: 'var(--cx-ink-950)',
+                    color: 'var(--cx-on-dark)',
                     display: 'grid',
                     placeItems: 'center',
                     fontSize: '13px',
@@ -1103,10 +1113,10 @@ export default function WholesaleQuotesPage() {
                   4
                 </div>
                 <div style={{ flex: 1 }}>
-                  <h4 style={{ margin: '0 0 4px 0', fontSize: '13.5px', fontWeight: 700, color: '#0f172a' }}>
+                  <h4 style={{ margin: '0 0 4px 0', fontSize: '13.5px', fontWeight: 700, color: 'var(--cx-text)' }}>
                     Instant Volume Tier Pricing & Checkout
                   </h4>
-                  <p style={{ margin: 0, fontSize: '12.5px', color: '#475569', lineHeight: 1.5 }}>
+                  <p style={{ margin: 0, fontSize: '12.5px', color: 'var(--cx-text-2)', lineHeight: 1.5 }}>
                     In your Wholesale Order Basket, line items automatically compute tiered bulk discounts and GST invoicing so you can checkout or submit an official proforma purchase order immediately.
                   </p>
                 </div>
@@ -1119,12 +1129,12 @@ export default function WholesaleQuotesPage() {
                 alignItems: 'center',
                 gap: '10px',
                 padding: '12px 16px',
-                background: '#f0fdf4',
-                border: '1px solid #bbf7d0',
+                background: 'var(--cx-green-50)',
+                border: '1px solid var(--cx-green-200)',
                 borderRadius: '10px',
                 marginBottom: '20px',
                 fontSize: '12.5px',
-                color: '#15803d',
+                color: 'var(--cx-text-success)',
               }}
             >
               <Sparkles size={18} style={{ flexShrink: 0 }} />
@@ -1144,20 +1154,25 @@ export default function WholesaleQuotesPage() {
               </button>
             </div>
           </div>
-        </div>
+        </DialogOverlay>
       )}
       {/* Delete Confirmation Modal */}
       {deleteTarget && (
-        <div className="ws-modal-overlay" style={{ zIndex: 10000 }}>
+        <DialogOverlay
+          className="ws-modal-overlay"
+          label="Delete assortment"
+          onClose={() => setDeleteTarget(null)}
+          style={{ zIndex: 10000 }}
+        >
           <div
             style={{
-              background: '#ffffff',
+              background: 'var(--cx-surface)',
               borderRadius: '16px',
               maxWidth: '460px',
               width: '100%',
               padding: '24px',
               boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-              border: '1px solid #fee2e2',
+              border: '1px solid var(--cx-red-100)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', marginBottom: '16px' }}>
@@ -1166,9 +1181,9 @@ export default function WholesaleQuotesPage() {
                   width: '42px',
                   height: '42px',
                   borderRadius: '10px',
-                  background: '#fef2f2',
-                  color: '#dc2626',
-                  border: '1px solid #fecaca',
+                  background: 'var(--cx-red-50)',
+                  color: 'var(--cx-text-brand)',
+                  border: '1px solid var(--cx-red-200)',
                   display: 'grid',
                   placeItems: 'center',
                   flexShrink: 0,
@@ -1177,10 +1192,10 @@ export default function WholesaleQuotesPage() {
                 <Trash2 size={20} />
               </div>
               <div>
-                <h3 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: '#0f172a' }}>
+                <h3 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: 'var(--cx-text)' }}>
                   Delete Assortment Template?
                 </h3>
-                <p style={{ margin: '6px 0 0 0', fontSize: '13px', color: '#64748b', lineHeight: 1.5 }}>
+                <p style={{ margin: '6px 0 0 0', fontSize: '13px', color: 'var(--cx-text-muted)', lineHeight: 1.5 }}>
                   Are you sure you want to permanently delete <strong>&ldquo;{deleteTarget.title}&rdquo;</strong>? This template will be permanently removed from your enterprise account in the database.
                 </p>
               </div>
@@ -1188,15 +1203,15 @@ export default function WholesaleQuotesPage() {
 
             <div
               style={{
-                background: '#f8fafc',
+                background: 'var(--cx-ink-50)',
                 padding: '10px 14px',
                 borderRadius: '8px',
                 marginBottom: '20px',
                 fontSize: '12.5px',
-                color: '#475569',
+                color: 'var(--cx-text-2)',
                 display: 'flex',
                 justifyContent: 'space-between',
-                border: '1px solid #e2e8f0',
+                border: '1px solid var(--cx-border)',
               }}
             >
               <span>Contents:</span>
@@ -1217,13 +1232,13 @@ export default function WholesaleQuotesPage() {
                 className="ws-btn-primary"
                 onClick={handleConfirmDelete}
                 disabled={isDeleting}
-                style={{ backgroundColor: '#dc2626', borderColor: '#b91c1c' }}
+                style={{ backgroundColor: 'var(--cx-red-500)', borderColor: 'var(--cx-red-600)' }}
               >
                 {isDeleting ? 'Deleting…' : 'Delete Assortment'}
               </button>
             </div>
           </div>
-        </div>
+        </DialogOverlay>
       )}
     </div>
   );

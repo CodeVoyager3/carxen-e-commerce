@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useApp } from '@/context/AppContext';
@@ -8,6 +8,7 @@ import { formatINR, resolveStorefrontProductById } from '@/data/products';
 import { CatalogState } from './CatalogState';
 import { ProductArt } from './ProductArt';
 import { getProductPath } from '@/lib/product-url';
+import { useDialog } from '@/hooks/use-dialog';
 import {
   ShoppingBag,
   X,
@@ -93,6 +94,9 @@ export function CartDrawer() {
       .slice(0, 2);
   }, [products, cart, cartEntries]);
 
+  const drawerRef = useRef<HTMLElement>(null);
+  useDialog(drawerRef, isCartOpen, closeCart);
+
   const handleCheckout = () => {
     if (cartCount > 0 && catalogStatus !== 'ready') {
       showToast('Waiting for the catalog to load');
@@ -125,7 +129,10 @@ export function CartDrawer() {
       <aside
         className={`drawer cx-cart-drawer ${isCartOpen ? 'on open' : ''}`}
         id="drawer"
-        aria-label="Shopping Cart Drawer"
+        ref={drawerRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping cart"
       >
         {/* Header */}
         <div className="cx-cart-header" id="dh">
@@ -344,7 +351,7 @@ export function CartDrawer() {
                 </span>
               </div>
               {bulkySurcharge > 0 && (
-                <div className="cx-cart-summary-row" style={{ color: '#b45309', fontSize: 13 }}>
+                <div className="cx-cart-summary-row" style={{ color: 'var(--cx-text-warning)', fontSize: 13 }}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                     <Package className="w-3.5 h-3.5" /> Bulky Item Handling
                   </span>

@@ -9,7 +9,7 @@ function renderStructuredText(body?: string, bullets?: string[]) {
   const cleanBullets = (bullets ?? []).map((b) => b.trim()).filter(Boolean);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '14px', lineHeight: 1.7, color: 'var(--steel, #5d5d64)' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '14px', lineHeight: 1.7, color: 'var(--cx-text-2)' }}>
       {paragraphs.map((p, i) => (
         <p key={i} style={{ margin: 0 }}>
           {p}
@@ -25,7 +25,7 @@ function renderStructuredText(body?: string, bullets?: string[]) {
                   width: '6px',
                   height: '6px',
                   borderRadius: '999px',
-                  backgroundColor: 'var(--red, #e2231a)',
+                  backgroundColor: 'var(--cx-brand)',
                   flexShrink: 0,
                 }}
               />
@@ -53,13 +53,13 @@ export function ModularDescription({
   if (!Array.isArray(blocks) || blocks.length === 0) {
     if (!cleanFallback) {
       return (
-        <p style={{ fontSize: '13.5px', lineHeight: '1.7', color: 'var(--steel, #5d5d64)' }}>
+        <p style={{ fontSize: '13.5px', lineHeight: '1.7', color: 'var(--cx-text-2)' }}>
           No description has been published for this item yet.
         </p>
       );
     }
     return (
-      <p style={{ fontSize: '13.5px', lineHeight: '1.7', color: 'var(--steel, #5d5d64)' }}>
+      <p style={{ fontSize: '13.5px', lineHeight: '1.7', color: 'var(--cx-text-2)' }}>
         {cleanFallback}
       </p>
     );
@@ -68,7 +68,7 @@ export function ModularDescription({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       {cleanFallback && (
-        <p style={{ fontSize: '14px', lineHeight: '1.7', color: 'var(--steel, #5d5d64)', margin: 0 }}>
+        <p style={{ fontSize: '14px', lineHeight: '1.7', color: 'var(--cx-text-2)', margin: 0 }}>
           {cleanFallback}
         </p>
       )}
@@ -86,7 +86,7 @@ export function ModularDescription({
                   maxHeight: '440px',
                   objectFit: 'cover',
                   borderRadius: '14px',
-                  border: '1px solid rgba(15, 23, 42, 0.08)',
+                  border: '1px solid rgba(14, 15, 18, 0.08)',
                   display: 'block',
                 }}
               />
@@ -95,7 +95,7 @@ export function ModularDescription({
                   style={{
                     marginTop: '8px',
                     fontSize: '12px',
-                    color: 'var(--steel, #5d5d64)',
+                    color: 'var(--cx-text-2)',
                     textAlign: 'center',
                     fontStyle: 'italic',
                   }}
@@ -116,7 +116,7 @@ export function ModularDescription({
                     margin: 0,
                     fontSize: '17px',
                     fontWeight: 700,
-                    color: 'var(--ink, #0e0e0f)',
+                    color: 'var(--ink)',
                     letterSpacing: '-0.01em',
                   }}
                 >
@@ -138,8 +138,8 @@ export function ModularDescription({
               gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
               gap: '24px',
               alignItems: 'center',
-              background: 'rgba(15, 23, 42, 0.02)',
-              border: '1px solid rgba(15, 23, 42, 0.06)',
+              background: 'rgba(14, 15, 18, 0.02)',
+              border: '1px solid rgba(14, 15, 18, 0.06)',
               borderRadius: '14px',
               padding: '18px',
             }}
@@ -166,7 +166,7 @@ export function ModularDescription({
                     margin: 0,
                     fontSize: '17px',
                     fontWeight: 700,
-                    color: 'var(--ink, #0e0e0f)',
+                    color: 'var(--ink)',
                     letterSpacing: '-0.01em',
                   }}
                 >

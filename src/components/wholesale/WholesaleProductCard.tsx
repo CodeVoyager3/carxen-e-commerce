@@ -169,25 +169,25 @@ export function WholesaleProductCard({
           {isOutOfStock ? (
             <span
               className="ws-card-badge"
-              style={{ background: '#fef2f2', color: '#dc2626', borderColor: '#fecaca' }}
+              style={{ background: 'var(--cx-red-50)', color: 'var(--cx-text-brand)', borderColor: 'var(--cx-red-200)' }}
             >
-              <span className="ws-card-badge-dot" style={{ background: '#dc2626' }} />
+              <span className="ws-card-badge-dot" style={{ background: 'var(--cx-red-500)' }} />
               <span>Out of Stock</span>
             </span>
           ) : insufficientForMoq ? (
             <span
               className="ws-card-badge"
-              style={{ background: '#fff7ed', color: '#c2410c', borderColor: '#fed7aa' }}
+              style={{ background: 'var(--cx-amber-50)', color: 'var(--cx-text-brand)', borderColor: 'var(--cx-amber-200)' }}
             >
-              <span className="ws-card-badge-dot" style={{ background: '#ea580c' }} />
+              <span className="ws-card-badge-dot" style={{ background: 'var(--cx-amber-400)' }} />
               <span>Only {maxCustomQty} Left</span>
             </span>
           ) : isCustom && maxCustomQty !== null && maxCustomQty <= 15 ? (
             <span
               className="ws-card-badge"
-              style={{ background: '#fffbeb', color: '#b45309', borderColor: '#fde68a' }}
+              style={{ background: 'var(--cx-amber-50)', color: 'var(--cx-text-warning)', borderColor: 'var(--cx-amber-200)' }}
             >
-              <span className="ws-card-badge-dot" style={{ background: '#d97706' }} />
+              <span className="ws-card-badge-dot" style={{ background: 'var(--cx-amber-400)' }} />
               <span>Only {maxCustomQty} Left</span>
             </span>
           ) : null}
@@ -328,7 +328,7 @@ export function WholesaleProductCard({
                 type="button"
                 disabled
                 className="ws-card-add-btn"
-                style={{ opacity: 0.55, cursor: 'not-allowed', background: '#f1f5f9', color: '#64748b', borderColor: '#cbd5e1' }}
+                style={{ opacity: 0.55, cursor: 'not-allowed', background: 'var(--cx-ink-50)', color: 'var(--cx-text-muted)', borderColor: 'var(--cx-border-strong)' }}
                 title={
                   isOutOfStock
                     ? 'Currently out of stock'

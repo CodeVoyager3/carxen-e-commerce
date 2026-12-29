@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useDialog } from '@/hooks/use-dialog';
 import { useApp } from '@/context/AppContext';
 import { formatSeriesLabel, isCustomFit } from '@/data/products';
 import {
@@ -304,6 +305,9 @@ function ShopContent() {
     }
     return null;
   }, [groupSlug, categoryTree, activeSubCategoryObj]);
+
+  const filterRef = useRef<HTMLElement>(null);
+  useDialog(filterRef, isFilterOpen, () => setIsFilterOpen(false));
 
   useEffect(() => {
     if (!isFilterOpen) return;
@@ -704,7 +708,8 @@ function ShopContent() {
     (activeMasterGroupObj?.artKey && isUrl(activeMasterGroupObj.artKey) ? activeMasterGroupObj.artKey : null);
 
   return (
-    <div className="in-shop">
+    <>
+    <div role="main" className="in-shop">
       {/* 1. HERO BANNER DIRECTLY BELOW UNIFIED NAVBAR */}
       <section className="shop-hero-banner" aria-label="Shop hero banner">
         <div
@@ -716,7 +721,7 @@ function ShopContent() {
           <span className="shop-hero-eyebrow">{heroEyebrow}</span>
           <h1 className="shop-hero-title">
             {heroTitleText}
-            <span style={{ color: 'var(--red, #e2231a)' }}>.</span>
+            <span style={{ color: 'var(--cx-text-brand)' }}>.</span>
           </h1>
           <p className="shop-hero-subtitle">{heroSubtitleText}</p>
         </div>
@@ -735,6 +740,7 @@ function ShopContent() {
 
           {/* LEFT COLUMN: REFINEMENT FILTERS (No repeated desktop department tree!) */}
           <aside
+            ref={filterRef}
             className={`shop-sidebar-card ${isFilterOpen ? 'open' : ''}`}
             aria-label="Product filters"
             role={isFilterOpen ? 'dialog' : undefined}
@@ -751,7 +757,7 @@ function ShopContent() {
                       style={{
                         background: 'none',
                         border: 'none',
-                        color: '#e2231a',
+                        color: 'var(--cx-text-brand)',
                         fontSize: '12px',
                         fontWeight: 600,
                         cursor: 'pointer',
@@ -784,7 +790,7 @@ function ShopContent() {
                     aria-expanded={expandedSections.departments}
                   >
                     <div className="shop-filter-group-title">
-                      <FolderTree style={{ width: 13, height: 13, color: '#0f172a' }} />
+                      <FolderTree style={{ width: 13, height: 13, color: 'var(--cx-text)' }} />
                       <span>Departments</span>
                     </div>
                     {expandedSections.departments ? (
@@ -907,7 +913,7 @@ function ShopContent() {
                     aria-expanded={expandedSections.vehicle}
                   >
                     <div className="shop-filter-group-title">
-                      <CarFront style={{ width: 13, height: 13, color: '#0f172a' }} />
+                      <CarFront style={{ width: 13, height: 13, color: 'var(--cx-text)' }} />
                       <span>Vehicle Brand</span>
                     </div>
                     {expandedSections.vehicle ? (
@@ -957,7 +963,7 @@ function ShopContent() {
                     aria-expanded={expandedSections.fit}
                   >
                     <div className="shop-filter-group-title">
-                      <CarFront style={{ width: 13, height: 13, color: '#0f172a' }} />
+                      <CarFront style={{ width: 13, height: 13, color: 'var(--cx-text)' }} />
                       <span>Fit Type</span>
                     </div>
                     {expandedSections.fit ? (
@@ -1013,9 +1019,9 @@ function ShopContent() {
                     aria-expanded={expandedSections.price}
                   >
                     <div className="shop-filter-group-title">
-                      <svg viewBox="0 0 24 24" width="13" height="13" fill="#0f172a">
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="var(--cx-text)">
                         <circle cx="12" cy="12" r="10" />
-                        <text x="12" y="16.5" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="700" fontFamily="sans-serif">₹</text>
+                        <text x="12" y="16.5" textAnchor="middle" fill="var(--cx-on-dark)" fontSize="12" fontWeight="700" fontFamily="sans-serif">₹</text>
                       </svg>
                       <span>Price</span>
                     </div>
@@ -1061,7 +1067,7 @@ function ShopContent() {
                     aria-expanded={expandedSections.series}
                   >
                     <div className="shop-filter-group-title">
-                      <Layers style={{ width: 13, height: 13, color: '#0f172a' }} />
+                      <Layers style={{ width: 13, height: 13, color: 'var(--cx-text)' }} />
                       <span>Product Series</span>
                     </div>
                     {expandedSections.series ? (
@@ -1197,9 +1203,9 @@ function ShopContent() {
                       marginLeft: '8px',
                       padding: '3px 10px',
                       borderRadius: '999px',
-                      border: '1px solid rgba(225, 29, 72, 0.28)',
-                      background: 'rgba(225, 29, 72, 0.06)',
-                      color: '#be123c',
+                      border: '1px solid rgba(226, 35, 26, 0.28)',
+                      background: 'rgba(226, 35, 26, 0.06)',
+                      color: 'var(--cx-text-brand)',
                       fontSize: '12px',
                       fontWeight: 600,
                       cursor: 'pointer',
@@ -1445,8 +1451,9 @@ function ShopContent() {
         </div>
       </section>
 
-      <Footer />
     </div>
+    <Footer />
+    </>
   );
 }
 

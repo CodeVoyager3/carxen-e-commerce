@@ -1,12 +1,12 @@
-﻿/* =========================================================================
+/* =========================================================================
    CarXen — CarXen Editorial Editorial Retail Shop Page (/shop)
    Tokens: #FFFFFF · #F5F5F7 · #0E0F12 · #E2231A · Figtree · Pill Controls
    ========================================================================= */
 
 .in-shop {
-  background: #f5f5f7 !important;
-  color: #0e0f12;
-  font-family: var(--font-figtree), 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--cx-ink-50) !important;
+  color: var(--cx-text);
+  font-family: var(--cx-font);
   min-height: 100vh;
   padding-top: 16px;
 }
@@ -20,7 +20,7 @@
   border-radius: clamp(20px, 2.2vw, 30px);
   min-height: clamp(180px, 22vw, 240px);
   overflow: hidden;
-  background: #0e0f12 !important;
+  background: var(--cx-ink-950) !important;
   display: flex;
   align-items: flex-end;
   padding: clamp(24px, 3vw, 44px) clamp(22px, 3.2vw, 48px);
@@ -77,7 +77,7 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.035em;
-  color: #ffffff;
+  color: var(--cx-on-dark);
 }
 
 .in-shop .shop-hero-subtitle {
@@ -90,7 +90,7 @@
 
 /* ── 2. Main Layout Container ───────────────────────────── */
 .in-shop .shop-main-section {
-  background: #f5f5f7 !important;
+  background: var(--cx-ink-50) !important;
   width: 100%;
   max-width: none !important;
   margin: 0 !important;
@@ -113,7 +113,7 @@
 
 /* Vehicle Filter Bar harmonized with CarXen Editorial cards */
 .in-shop .vfb-card {
-  background: #ffffff !important;
+  background: var(--cx-surface) !important;
   border: 1px solid rgba(14, 15, 18, 0.08) !important;
   border-radius: 18px !important;
   box-shadow: none !important;
@@ -124,8 +124,8 @@
 .in-shop .vfb-card select {
   border-radius: 12px !important;
   border: 1px solid rgba(14, 15, 18, 0.1) !important;
-  background: #f5f5f7 !important;
-  color: #0e0f12 !important;
+  background: var(--cx-ink-50) !important;
+  color: var(--cx-text) !important;
   font-family: inherit !important;
 }
 
@@ -133,7 +133,7 @@
 .in-shop .shop-sidebar-card {
   position: sticky;
   top: 86px;
-  background: #ffffff;
+  background: var(--cx-surface);
   border: 1px solid rgba(14, 15, 18, 0.08);
   border-radius: 22px;
   padding: 18px 18px 20px;
@@ -151,7 +151,7 @@
   font-size: 16px !important;
   font-weight: 700;
   letter-spacing: -0.025em;
-  color: #0e0f12;
+  color: var(--cx-text);
 }
 
 .in-shop .shop-filter-group {
@@ -173,7 +173,7 @@
   border: none;
   padding: 2px 0 10px;
   cursor: pointer;
-  color: #0e0f12;
+  color: var(--cx-text);
   font-family: inherit;
 }
 
@@ -184,13 +184,13 @@
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #0e0f12;
+  color: var(--cx-text);
 }
 
 .in-shop .shop-filter-chevron {
   width: 15px;
   height: 15px;
-  color: rgba(14, 15, 18, 0.45);
+  color: var(--cx-text-muted);
 }
 
 /* Signature CarXen Editorial Pill Chips */
@@ -200,8 +200,8 @@
   gap: 4px;
   border-radius: 100px !important;
   border: 1px solid rgba(14, 15, 18, 0.09) !important;
-  background: #f5f5f7 !important;
-  color: #0e0f12 !important;
+  background: var(--cx-ink-50) !important;
+  color: var(--cx-text) !important;
   font-family: inherit;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -210,23 +210,23 @@
 }
 
 .in-shop .shop-pill-chip:hover {
-  background: #ececf0 !important;
+  background: var(--cx-ink-100) !important;
   border-color: rgba(14, 15, 18, 0.18) !important;
 }
 
 .in-shop .shop-pill-chip.active {
-  background: #0e0f12 !important;
-  border-color: #0e0f12 !important;
-  color: #ffffff !important;
+  background: var(--cx-ink-950) !important;
+  border-color: var(--cx-ink-950) !important;
+  color: var(--cx-on-dark) !important;
 }
 
 .in-shop .shop-pill-chip .count {
-  opacity: 0.56;
+  opacity: 0.75;
   font-weight: 500;
 }
 
 .in-shop .shop-pill-chip.active .count {
-  opacity: 0.72;
+  opacity: 0.8;
 }
 
 /* ── 4. Results Toolbar & Sort ──────────────────────────── */
@@ -235,7 +235,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  background: #ffffff;
+  background: var(--cx-surface);
   border: 1px solid rgba(14, 15, 18, 0.08);
   border-radius: 18px;
   padding: 12px 16px;
@@ -249,7 +249,7 @@
   gap: 6px;
   font-size: 13.5px;
   font-weight: 600;
-  color: rgba(14, 15, 18, 0.5);
+  color: var(--cx-text-muted);
 }
 
 .in-shop .shop-breadcrumb-btn {
@@ -259,16 +259,16 @@
   font-family: inherit;
   font-size: inherit;
   font-weight: 600;
-  color: rgba(14, 15, 18, 0.55);
+  color: var(--cx-text-muted);
   cursor: pointer;
 }
 
 .in-shop .shop-breadcrumb-btn:hover {
-  color: #0e0f12;
+  color: var(--cx-text);
 }
 
 .in-shop .shop-breadcrumb-current {
-  color: #0e0f12;
+  color: var(--cx-text);
   font-weight: 700;
 }
 
@@ -276,10 +276,10 @@
   font-size: 12.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: rgba(14, 15, 18, 0.5);
+  color: var(--cx-text-muted);
   padding: 3px 10px;
   border-radius: 100px;
-  background: #f5f5f7;
+  background: var(--cx-ink-50);
 }
 
 .in-shop .shop-sort-select,
@@ -288,52 +288,24 @@
   padding: 0 32px 0 14px;
   border-radius: 100px !important;
   border: 1px solid rgba(14, 15, 18, 0.12) !important;
-  background-color: #f5f5f7 !important;
-  color: #0e0f12 !important;
+  background-color: var(--cx-ink-50) !important;
+  color: var(--cx-text) !important;
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
 
-.in-shop .shop-search-input,
-.in-shop .shop-inline-search input {
-  border-radius: 100px !important;
-  border: 1px solid rgba(14, 15, 18, 0.1) !important;
-  background: #f5f5f7 !important;
-  font-family: inherit;
-  color: #0e0f12 !important;
-}
-
 /* Sibling Subcategory Pills */
-.in-shop .shop-subcat-pill {
-  border-radius: 100px !important;
-  border: 1px solid rgba(14, 15, 18, 0.09) !important;
-  background: #ffffff !important;
-  color: #0e0f12 !important;
-  font-family: inherit;
-  font-weight: 600;
-}
-
-.in-shop .shop-subcat-pill.active {
-  background: #0e0f12 !important;
-  border-color: #0e0f12 !important;
-  color: #ffffff !important;
-}
 
 /* ── 5. Spacious CarXen Editorial Product Grid ───────────────────── */
-.in-shop .shop-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
 
 /* ── 6. Mobile Drawer & Actions Polish ──────────────────── */
 .in-shop .mobile-filter-reset-action {
   border-radius: 100px !important;
   border: 1px solid rgba(14, 15, 18, 0.16) !important;
-  background: #ffffff !important;
-  color: #0e0f12 !important;
+  background: var(--cx-surface) !important;
+  color: var(--cx-text) !important;
   font-family: inherit;
   font-weight: 600;
 }
@@ -341,32 +313,17 @@
 .in-shop .mobile-filter-apply-action {
   border-radius: 100px !important;
   border: none !important;
-  background: #0e0f12 !important;
-  color: #ffffff !important;
+  background: var(--cx-ink-950) !important;
+  color: var(--cx-on-dark) !important;
   font-family: inherit;
   font-weight: 600;
 }
 
 .in-shop .mobile-filter-apply-action:hover {
-  background: #e2231a !important;
-}
-
-.in-shop .mobile-filter-btn {
-  border-radius: 100px !important;
-  border: 1px solid rgba(14, 15, 18, 0.12) !important;
-  background: #ffffff !important;
-  color: #0e0f12 !important;
-  font-family: inherit;
-  font-weight: 600;
+  background: var(--cx-red-500) !important;
 }
 
 /* ── Responsive ─────────────────────────────────────────── */
-@media (max-width: 1180px) {
-  .in-shop .shop-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-}
 
 @media (max-width: 960px) {
   .in-shop .shop-layout {
@@ -389,9 +346,17 @@
   }
 }
 
-@media (max-width: 540px) {
-  .in-shop .shop-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+@media (max-width: 900px) {
+  .in-shop .shop-sidebar-card .shop-filter-group {
+    padding-inline: 14px;
+  }
+}
+
+/* The filters become a slide-over at 1024px (globals.css), so the results must
+   take the full row there. The two-column rule above otherwise kept squeezing
+   them into the empty sidebar track on iPads in landscape. */
+@media (max-width: 1024px) {
+  .in-shop .shop-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

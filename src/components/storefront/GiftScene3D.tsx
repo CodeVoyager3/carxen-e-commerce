@@ -413,7 +413,7 @@ export default function GiftScene3D({
   return (
     <Canvas
       className={className}
-      dpr={[1, 2]}
+      dpr={[1, 1.5]}
       frameloop={paused ? 'never' : 'always'}
       gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
       camera={{ position: cameraPos, fov: 34, near: 0.1, far: 50 }}
