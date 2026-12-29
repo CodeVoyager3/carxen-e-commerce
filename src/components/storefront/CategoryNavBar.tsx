@@ -17,7 +17,12 @@ import { useApp } from '@/context/AppContext';
 import type { StorefrontCategory } from '@/lib/storefront/types';
 import { formatSeriesLabel, type Product } from '@/data/products';
 
-const MAX_MAIN_NAV_GROUPS = 5;
+/** Inline groups by viewport width; whatever does not fit moves into "More". */
+const INLINE_GROUPS: [query: string, count: number][] = [
+  ['(min-width: 1360px)', 5],
+  ['(min-width: 1180px)', 4],
+];
+const MIN_INLINE_GROUPS = 3;
 const MORE_MENU_ID = '__more__';
 
 export function CategoryDeptIcon({
@@ -206,6 +211,16 @@ export function StorefrontCategoryBar() {
   const isAllPartsActive =
     isShopRoute && !activeCollection && !activeGroupSlug && !activeCatSlug;
 
+  const [inlineLimit, setInlineLimit] = useState(MIN_INLINE_GROUPS);
+  useEffect(() => {
+    const queries = INLINE_GROUPS.map(([query, count]) => ({ mq: window.matchMedia(query), count }));
+    const update = () =>
+      setInlineLimit(queries.find(({ mq }) => mq.matches)?.count ?? MIN_INLINE_GROUPS);
+    update();
+    queries.forEach(({ mq }) => mq.addEventListener('change', update));
+    return () => queries.forEach(({ mq }) => mq.removeEventListener('change', update));
+  }, []);
+
   // Split live Master Groups into Main (preserving VEDA order) and More (all overflow)
   const { mainGroups, moreGroups } = useMemo(() => {
     if (categories.length === 0) {
@@ -218,20 +233,20 @@ export function StorefrontCategoryBar() {
       resolvedMain = mainNavCategoryIds
         .map((id) => byId.get(id))
         .filter((c): c is StorefrontCategory => Boolean(c))
-        .slice(0, MAX_MAIN_NAV_GROUPS);
+        .slice(0, inlineLimit);
     }
     if (resolvedMain.length === 0 && categories.some((c) => c.isMainNav === true)) {
-      resolvedMain = categories.filter((c) => c.isMainNav === true).slice(0, MAX_MAIN_NAV_GROUPS);
+      resolvedMain = categories.filter((c) => c.isMainNav === true).slice(0, inlineLimit);
     }
     if (resolvedMain.length === 0) {
       // Default to the first groups; any overflow goes to More
-      resolvedMain = categories.slice(0, MAX_MAIN_NAV_GROUPS);
+      resolvedMain = categories.slice(0, inlineLimit);
     }
 
     const mainIdSet = new Set(resolvedMain.map((g) => g.id));
     const overflow = categories.filter((g) => !mainIdSet.has(g.id));
     return { mainGroups: resolvedMain, moreGroups: overflow };
-  }, [categories, mainNavCategoryIds]);
+  }, [categories, mainNavCategoryIds, inlineLimit]);
 
   const isMoreGroupActive = useMemo(
     () =>
@@ -404,7 +419,7 @@ export function StorefrontCategoryBar() {
 
         {/* "More ▾" Dropdown revealing overflow + all groups */}
         {moreGroups.length > 0 && (
-          <div className="cx-catbar-item">
+          <div className="cx-catbar-item cx-catbar-more">
             <button
               type="button"
               className={`cx-catbar-trigger ${isMoreGroupActive ? 'active' : ''} ${isMoreMenuOpen ? 'open' : ''}`}

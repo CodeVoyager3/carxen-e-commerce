@@ -230,7 +230,7 @@
 
 @media (max-width: 860px) {
   .trk-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -523,5 +523,17 @@
     box-shadow: none !important;
     border: 1px solid var(--cx-border-strong) !important;
     break-inside: avoid;
+  }
+}
+
+@media (max-width: 420px) {
+  .trk-info-row {
+    flex-wrap: wrap;
+    gap: 2px 12px;
+  }
+
+  .trk-info-row > :last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 }

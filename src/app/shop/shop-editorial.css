@@ -351,3 +351,12 @@
     padding-inline: 14px;
   }
 }
+
+/* The filters become a slide-over at 1024px (globals.css), so the results must
+   take the full row there. The two-column rule above otherwise kept squeezing
+   them into the empty sidebar track on iPads in landscape. */
+@media (max-width: 1024px) {
+  .in-shop .shop-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

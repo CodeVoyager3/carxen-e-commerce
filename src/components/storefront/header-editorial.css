@@ -352,3 +352,21 @@
   border-color: var(--cx-white) !important;
   color: var(--cx-text) !important;
 }
+
+/* The trigger already carries the pill padding; doubling it pushed "More" out of view. */
+.cx-catbar-item:has(> .cx-catbar-trigger) {
+  padding: 0 !important;
+}
+
+.cx-catbar-item:has(> .cx-catbar-trigger):hover {
+  background: transparent !important;
+}
+
+/* Long category names scroll underneath; "More" always stays reachable. */
+.cx-catbar-item.cx-catbar-more {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  background: var(--cx-ink-950) !important;
+  box-shadow: -14px 0 14px -4px var(--cx-ink-950);
+}

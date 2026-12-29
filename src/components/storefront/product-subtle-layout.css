@@ -32,7 +32,7 @@
    -------------------------------------------------------------------------- */
 .ps-hero-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
   align-items: start;
   margin-bottom: 48px;
@@ -982,11 +982,11 @@
     font-size: 14px;
   }
   .ps-specs-micro-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
   .ps-card-assurance-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     text-align: left;
   }
@@ -2174,7 +2174,7 @@
 
 @media (max-width: 640px) {
   .ps-specs-table-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2439,3 +2439,25 @@
 
 /* Package Contents */
 
+
+/* Smallest phones and 400% zoom */
+@media (max-width: 360px) {
+  .ps-cta-tier-primary {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .ps-btn-add-cart {
+    order: 3;
+    flex: 1 0 100% !important;
+  }
+
+  .ps-overlay-pill:not(.ps-custom-fit) {
+    display: none;
+  }
+
+  .ps-info-tabs-bar {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

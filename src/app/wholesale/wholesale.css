@@ -8086,3 +8086,24 @@ textarea.ws-form-control {
 /* ==========================================================================
    Commercial Dealer Trade Pre-Screening Gate
    ========================================================================== */
+/* The sidebar stays on screen down to 901px, but the 1040px rules above drop the
+   offset that makes room for it. Keep that offset while the sidebar is visible. */
+@media (min-width: 901px) and (max-width: 1040px) {
+  body:has(.wholesale-sidebar) .ws-page-container {
+    margin-left: 195px !important;
+    width: auto !important;
+    max-width: calc(100% - 195px) !important;
+  }
+
+  body:has(.wholesale-sidebar.collapsed) .ws-page-container {
+    margin-left: 70px !important;
+    max-width: calc(100% - 70px) !important;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 960px) {
+  body:has(.wholesale-sidebar:not(.collapsed)) .ws-page-container {
+    margin-left: 175px !important;
+    max-width: calc(100% - 175px) !important;
+  }
+}

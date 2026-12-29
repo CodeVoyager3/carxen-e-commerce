@@ -17,7 +17,7 @@
 ## ✨ Features
 
 - **Precision Landing Experience**:
-  - High-impact typography with Anton, DM Sans, and IBM Plex Mono.
+  - Figtree typography with JetBrains Mono for technical details.
   - Interactive 3D tilt hero card, smooth stats count-up, and spinning orb exploration button.
   - 4-layer exploded view SVG anatomy detailing craftsmanship (Leatherette, 8mm foam, 3D knit, anti-slip backing).
   - Live technical wireframe blueprint vehicle with laser scanning animation.
@@ -62,6 +62,20 @@
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Styling**: Curated Vanilla CSS with custom tokens and micro-interactions
 - **State Management**: React Context with LocalStorage persistence
+
+### Design system
+
+- **Tokens**: `src/styles/tokens.css` is the only place colours, type, radii,
+  shadows and timings are defined. Use the `--cx-*` variables; do not add raw hex
+  values. Register new dark panels in that file so muted and accent text keep AA
+  contrast on them.
+- **Motion**: `src/components/motion` holds Lenis smooth scrolling, route
+  transitions and scroll reveals. Add `data-reveal` to any block to reveal it.
+  Landing scenes (GSAP) live in `useLandingMotion.ts`. Everything is disabled when
+  the visitor asks for reduced motion.
+- **Dialogs**: use `DialogOverlay` for modals, or the `useDialog` hook for drawers,
+  to get focus handling, Escape and scroll lock.
+- **Brand imagery**: `public/brand` holds stills cut from CarXen's hero footage.
 
 ### UI component setup
 
