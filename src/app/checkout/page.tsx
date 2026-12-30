@@ -495,7 +495,7 @@ export default function CheckoutPage() {
     }
   };
 
-  // Auto-apply pending coupon copied from the 3D Gift Box or Profile Offers tab
+  // Auto-apply pending coupon copied from the home page gift or Profile Offers tab
   useEffect(() => {
     if (typeof window === 'undefined' || !coupons.length || appliedCoupon) return;
     try {

@@ -4,7 +4,7 @@
    these. Do not add raw hex values elsewhere; add or reuse a token here.
 
    Literal hex is only acceptable where CSS variables cannot reach: printable
-   invoices, the Razorpay modal theme, product swatch data, WebGL and <meta>.
+   invoices, the Razorpay modal theme, product swatch data and <meta>.
    ========================================================================== */
 
 :root {

@@ -2517,7 +2517,7 @@ function AccountContent() {
                     ) : (
                       <div className="ac-offer-empty-card">
                         <p>
-                          No private member promotions are active for your account right now. Open storewide promotions are always available inside the 3D Gift Box on the home page.
+                          No private member promotions are active for your account right now. Open storewide promotions are always available in the gift on the home page.
                         </p>
                         <Link href="/shop" className="ac-offer-shop-btn">
                           <span>Browse Store</span>
