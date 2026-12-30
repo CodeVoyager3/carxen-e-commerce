@@ -1,7 +1,7 @@
 .pg-stage {
   position: relative;
   overflow: hidden;
-  border-radius: clamp(0px, 2vw, 28px);
+  border-radius: var(--cx-radius-lg);
   background: var(--cx-surface);
 }
 
@@ -46,9 +46,9 @@
   width: 48px;
   height: 48px;
   margin-top: -24px;
-  border-radius: 50%;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-surface);
-  box-shadow: var(--cx-shadow-sm);
+  box-shadow: none;
   opacity: 0;
   transition: opacity 0.2s ease;
 }
@@ -80,7 +80,7 @@
   width: clamp(56px, 6vw, 84px);
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-surface);
   opacity: 0.6;
   transition: opacity 0.2s ease, box-shadow 0.2s ease;
@@ -110,7 +110,7 @@
 
   .pg-thumbs button {
     width: 48px;
-    border-radius: 10px;
+    border-radius: var(--cx-radius-md);
   }
 }
 

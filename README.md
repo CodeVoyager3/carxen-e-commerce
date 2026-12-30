@@ -69,6 +69,17 @@
   shadows and timings are defined. Use the `--cx-*` variables; do not add raw hex
   values. Register new dark panels in that file so muted and accent text keep AA
   contrast on them.
+- **The seam**: a red contrast stitch (`--cx-seam`) is the brand's signature. It
+  marks what is active, hovered or joined. It is never a border around a box.
+- **Shape and surface**: corners are nearly square (`--cx-radius-*`); circles are for
+  round things only. No glass, glows, drop shadows on cards, or all-caps labels.
+- **Type**: Archivo throughout; page headings use its wide cut (`--cx-wide`).
+- **Kit**: `src/components/kit` holds the shared interactions, adapted from React Bits
+  and beUI (licences in `LICENSES.md`). Restyle a library part to our tokens there
+  before using it on a page.
+- **Component libraries over MCP**: `.mcp.json` connects shadcn, beUI and Arc;
+  `components.json` maps `@react-bits`, `@beui` and `@uiarc`. This project has no
+  Tailwind, so pick the `-TS-CSS` variants from React Bits. Arc asks for a free login.
 - **One main action per screen**: `cx-btn--primary` (red) is reserved for the next
   step we want a customer to take. Everything else is secondary or a plain link.
 - **Phones first**: `MobileHeader` and `BottomNav` are the only fixed bars, and both

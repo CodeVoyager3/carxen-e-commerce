@@ -22,7 +22,7 @@
   background: var(--cx-ink-950);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  box-shadow: none;
 }
 
 .cx-catbar-inner {
@@ -83,7 +83,7 @@
   right: 12px;
   bottom: 0;
   height: 2px;
-  border-radius: 2px 2px 0 0;
+  border-radius: var(--cx-radius-sm) var(--cx-radius-sm) 0 0;
   background: var(--cx-red-500);
   transform: scaleX(0);
   transform-origin: center;
@@ -117,7 +117,7 @@
 
 .cx-catbar-star {
   color: var(--cx-amber-400);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
 }
 
@@ -144,12 +144,11 @@
   left: 0;
   right: 0;
   z-index: 340;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(226, 35, 26, 0.07), transparent 55%),
+  background: radial-gradient(circle at 50% 0%, rgba(226, 35, 26, 0.07), transparent 55%),
     linear-gradient(180deg, var(--cx-ink-900) 0%, var(--cx-ink-950) 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 30px 68px rgba(0, 0, 0, 0.56);
+  box-shadow: var(--cx-shadow-lg);
   color: var(--cx-on-dark);
   animation: cxMegaFadeIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -184,10 +183,8 @@
 .cx-megamenu-eyebrow {
   display: block;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--cx-on-dark-muted);
   margin-bottom: 4px;
 }
@@ -219,7 +216,7 @@
   align-items: center;
   gap: 14px;
   padding: 11px 14px;
-  border-radius: 14px;
+  border-radius: var(--cx-radius-lg);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.07);
   text-decoration: none;
@@ -242,7 +239,7 @@
   justify-content: center;
   width: 52px;
   height: 52px;
-  border-radius: 11px;
+  border-radius: var(--cx-radius-md);
   background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08) 76%);
   border: 1px solid rgba(255, 255, 255, 0.12);
   overflow: hidden;
@@ -262,7 +259,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 7px;
+  border-radius: var(--cx-radius-md);
 }
 
 .cx-megamenu-thumb svg {
@@ -292,7 +289,7 @@
 .cx-megamenu-card-meta {
   display: block;
   margin-top: 3px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--cx-on-dark-muted);
   font-family: var(--mono);
 }
@@ -328,10 +325,8 @@
 }
 
 .cx-megamenu-footer-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--cx-on-dark-muted);
   font-family: var(--mono);
 }
@@ -341,7 +336,7 @@
   align-items: center;
   gap: 5px;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: var(--cx-radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(255, 255, 255, 0.88);
@@ -362,7 +357,7 @@
   align-items: center;
   gap: 6px;
   padding: 7px 15px;
-  border-radius: 999px;
+  border-radius: var(--cx-radius-pill);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--cx-on-dark);
@@ -392,7 +387,7 @@
   flex-direction: column;
   gap: 12px;
   padding: 18px 18px 14px;
-  border-radius: 16px;
+  border-radius: var(--cx-radius-lg);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.02) 100%);
   border: 1px solid rgba(255, 255, 255, 0.085);
   transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
@@ -402,7 +397,7 @@
 .cx-more-card.active {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%);
   border-color: rgba(226, 35, 26, 0.45);
-  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.75);
+  box-shadow: none;
 }
 
 .cx-more-card-head {
@@ -426,7 +421,7 @@
 .cx-more-card-dot {
   width: 7px;
   height: 7px;
-  border-radius: 999px;
+  border-radius: var(--cx-radius-pill);
   margin-top: 6px;
   flex-shrink: 0;
   background: var(--cx-red-500);
@@ -444,8 +439,7 @@
 .cx-more-card-count {
   margin-top: 2px;
   font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
+  font-size: 12px;
   color: var(--cx-on-dark-muted);
   white-space: nowrap;
 }
@@ -462,7 +456,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 7px 10px;
-  border-radius: 9px;
+  border-radius: var(--cx-radius-md);
   background: transparent;
   border: 1px solid transparent;
   color: rgba(255, 255, 255, 0.78);
@@ -502,7 +496,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.62);
   text-decoration: none;
@@ -536,8 +530,8 @@
   margin-bottom: 16px;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.025);
+  border-radius: var(--cx-radius-lg);
+  box-shadow: var(--cx-shadow-lg);
   flex-wrap: wrap;
 }
 
@@ -579,11 +573,11 @@
 
 .shop-results-count {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--cx-text-2);
   padding: 3px 9px;
-  border-radius: 999px;
+  border-radius: var(--cx-radius-pill);
   background: var(--bg);
   border: 1px solid var(--line);
   white-space: nowrap;
@@ -608,7 +602,7 @@
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: var(--cx-radius-pill);
   border: 1px solid var(--line);
   background: var(--paper);
   color: var(--cx-text-2);
@@ -650,7 +644,7 @@
   justify-content: space-between;
   width: 100%;
   padding: 7px 10px;
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   border: 1px solid transparent;
   background: transparent;
   color: var(--ink);
@@ -671,7 +665,7 @@
 }
 
 .shop-tree-master {
-  border-radius: 11px;
+  border-radius: var(--cx-radius-md);
   border: 1px solid var(--bg2, var(--cx-border));
   background: var(--cx-ink-50);
   overflow: hidden;
@@ -719,7 +713,7 @@
   justify-content: center;
   width: 22px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: var(--cx-radius-sm);
   border: none;
   background: transparent;
   color: var(--cx-text-2);
@@ -742,11 +736,11 @@
   gap: 6px;
   width: 100%;
   padding: 5px 8px;
-  border-radius: 8px;
+  border-radius: var(--cx-radius-md);
   border: none;
   background: transparent;
   font-family: var(--sans);
-  font-size: 11.8px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--cx-text-2);
   cursor: pointer;
@@ -761,7 +755,7 @@
 }
 
 .shop-tree-cnt {
-  font-size: 10px;
+  font-size: 12px;
   font-family: var(--mono);
   opacity: 0.72;
   flex-shrink: 0;

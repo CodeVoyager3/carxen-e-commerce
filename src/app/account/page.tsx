@@ -956,7 +956,7 @@ function AccountContent() {
                 margin: '50px auto',
                 background: 'var(--cx-surface)',
                 border: '1px solid var(--cx-border)',
-                borderRadius: '16px',
+                borderRadius: 'var(--cx-radius-lg)',
                 padding: '36px 30px',
                 textAlign: 'center',
                 boxShadow: '0 4px 12px rgba(0, 0, 0,0.04)',
@@ -1277,7 +1277,7 @@ function AccountContent() {
                           width: '100%',
                           height: '36px',
                           padding: '0 12px',
-                          borderRadius: '8px',
+                          borderRadius: 'var(--cx-radius-md)',
                           border: '1px solid var(--cx-border-strong)',
                           fontSize: '13px',
                           background: 'var(--cx-surface)',
@@ -1291,7 +1291,7 @@ function AccountContent() {
                       style={{
                         background: 'var(--cx-surface)',
                         border: '1px solid var(--cx-border)',
-                        borderRadius: '12px',
+                        borderRadius: 'var(--cx-radius-md)',
                         padding: '40px 20px',
                         textAlign: 'center',
                       }}
@@ -1443,7 +1443,7 @@ function AccountContent() {
                                         style={{
                                           width: '42px',
                                           height: '42px',
-                                          borderRadius: '8px',
+                                          borderRadius: 'var(--cx-radius-md)',
                                           background: 'var(--cx-ink-50)',
                                           overflow: 'hidden',
                                           flexShrink: 0,
@@ -1463,7 +1463,7 @@ function AccountContent() {
                                         <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--cx-text)', lineHeight: '1.3' }}>
                                           {it.name}
                                         </div>
-                                        <div style={{ fontSize: '11.5px', color: 'var(--cx-text-muted)', marginTop: '2px' }}>
+                                        <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)', marginTop: '2px' }}>
                                           Qty: {it.quantity} · {formatINR(it.unitPrice)}
                                         </div>
                                       </div>
@@ -1487,7 +1487,7 @@ function AccountContent() {
                                             type="button"
                                             className="ac-btn-outline"
                                             onClick={() => handleOpenReviewModal(it, order)}
-                                            style={{ height: '28px', fontSize: '11.5px', padding: '0 8px' }}
+                                            style={{ height: '28px', fontSize: '12px', padding: '0 8px' }}
                                             title="Edit your review"
                                           >
                                             <Pencil size={11} />
@@ -1497,7 +1497,7 @@ function AccountContent() {
                                             type="button"
                                             className="ac-btn-danger"
                                             onClick={() => handleDeleteCustomerReview(it.productId, it.name)}
-                                            style={{ height: '28px', fontSize: '11.5px', padding: '0 8px' }}
+                                            style={{ height: '28px', fontSize: '12px', padding: '0 8px' }}
                                             title="Delete your review"
                                           >
                                             <Trash2 size={11} />
@@ -1511,7 +1511,7 @@ function AccountContent() {
                                           onClick={() => handleOpenReviewModal(it, order)}
                                           style={{
                                             height: '28px',
-                                            fontSize: '11.5px',
+                                            fontSize: '12px',
                                             padding: '0 10px',
                                             borderColor: 'var(--cx-green-200)',
                                             color: 'var(--cx-text-success)',
@@ -1562,7 +1562,7 @@ function AccountContent() {
                                       background: 'var(--cx-red-50)',
                                       border: '1px solid var(--cx-red-200)',
                                       padding: '5px 10px',
-                                      borderRadius: '6px',
+                                      borderRadius: 'var(--cx-radius-sm)',
                                       display: 'inline-flex',
                                       alignItems: 'center',
                                       gap: '4px',
@@ -1588,7 +1588,7 @@ function AccountContent() {
                                       color: 'var(--cx-text-brand)',
                                       background: 'var(--cx-surface)',
                                       border: '1px solid var(--cx-red-200)',
-                                      borderRadius: '8px',
+                                      borderRadius: 'var(--cx-radius-md)',
                                       cursor: 'pointer',
                                       display: 'inline-flex',
                                       alignItems: 'center',
@@ -1614,13 +1614,13 @@ function AccountContent() {
                                      }}
                                      style={{
                                        height: '32px',
-                                       fontSize: '11.5px',
+                                       fontSize: '12px',
                                        fontWeight: 600,
                                        padding: '0 10px',
                                        color: 'var(--cx-text-2)',
                                        background: 'var(--cx-ink-50)',
                                        border: '1px solid var(--cx-border)',
-                                       borderRadius: '8px',
+                                       borderRadius: 'var(--cx-radius-md)',
                                        display: 'inline-flex',
                                        alignItems: 'center',
                                        gap: '5px',
@@ -1705,7 +1705,7 @@ function AccountContent() {
                       style={{
                         background: 'var(--cx-surface)',
                         border: '1px solid var(--cx-border)',
-                        borderRadius: '14px',
+                        borderRadius: 'var(--cx-radius-lg)',
                         padding: '22px',
                         marginBottom: '22px',
                         boxShadow: '0 4px 16px rgba(14, 15, 18, 0.05)',
@@ -1878,14 +1878,14 @@ function AccountContent() {
                   {/* Primary Address */}
                   {primaryAddress ? (
                     <div style={{ marginBottom: '20px' }}>
-                      <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--cx-text-brand)', textTransform: 'uppercase', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--cx-text-brand)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <MapPin size={12} />
                         Primary Delivery Address
                       </div>
                       <div className="ac-address-box is-default">
                         <div>
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                            <span style={{ fontSize: '11px', fontWeight: 600, background: 'var(--cx-red-50)', color: 'var(--cx-text-brand)', border: '1px solid var(--cx-red-200)', padding: '2px 8px', borderRadius: '4px' }}>
+                            <span style={{ fontSize: '12px', fontWeight: 600, background: 'var(--cx-red-50)', color: 'var(--cx-text-brand)', border: '1px solid var(--cx-red-200)', padding: '2px 8px', borderRadius: 'var(--cx-radius-sm)' }}>
                               ★ {primaryAddress.label} · Default
                             </span>
                             <span style={{ fontSize: '12px', color: 'var(--cx-text-success)', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
@@ -1925,7 +1925,7 @@ function AccountContent() {
                       style={{
                         background: 'var(--cx-surface)',
                         border: '1px dashed var(--cx-border-strong)',
-                        borderRadius: '12px',
+                        borderRadius: 'var(--cx-radius-md)',
                         padding: '32px 20px',
                         textAlign: 'center',
                         marginBottom: '24px',
@@ -1951,7 +1951,7 @@ function AccountContent() {
 
                   {/* Secondary Addresses */}
                   <div>
-                    <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--cx-text-muted)', textTransform: 'uppercase', marginBottom: '8px' }}>
+                    <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--cx-text-muted)', marginBottom: '8px' }}>
                       Secondary Addresses ({secondaryAddresses.length})
                     </div>
 
@@ -1960,7 +1960,7 @@ function AccountContent() {
                         style={{
                           background: 'var(--cx-surface)',
                           border: '1px dashed var(--cx-border-strong)',
-                          borderRadius: '12px',
+                          borderRadius: 'var(--cx-radius-md)',
                           padding: '28px',
                           textAlign: 'center',
                         }}
@@ -1985,7 +1985,7 @@ function AccountContent() {
                           <div key={addr.id} className="ac-address-box">
                             <div>
                               <div style={{ marginBottom: '6px' }}>
-                                <span style={{ fontSize: '11px', fontWeight: 600, background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', padding: '2px 8px', borderRadius: '4px' }}>
+                                <span style={{ fontSize: '12px', fontWeight: 600, background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', padding: '2px 8px', borderRadius: 'var(--cx-radius-sm)' }}>
                                   {addr.label}
                                 </span>
                               </div>
@@ -2059,14 +2059,14 @@ function AccountContent() {
                     style={{
                       background: 'var(--cx-surface)',
                       border: '1px solid var(--cx-border)',
-                      borderRadius: '14px',
+                      borderRadius: 'var(--cx-radius-lg)',
                       padding: '22px',
                       marginBottom: '20px',
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px' }}>
                       <div>
-                        <div style={{ fontSize: '11px', fontWeight: 600, color: car ? 'var(--cx-text-success)' : 'var(--cx-text-muted)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <div style={{ fontSize: '12px', fontWeight: 600, color: car ? 'var(--cx-text-success)' : 'var(--cx-text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                           <ShieldCheck size={13} color={car ? 'var(--cx-text-success)' : 'var(--cx-text-muted)'} />
                           {car ? 'ACTIVE VEHICLE & FITMENT GUARANTEE' : 'NO VEHICLE SELECTED'}
                         </div>
@@ -2110,7 +2110,7 @@ function AccountContent() {
                       style={{
                         background: 'var(--cx-surface)',
                         border: '1px solid var(--cx-border)',
-                        borderRadius: '14px',
+                        borderRadius: 'var(--cx-radius-lg)',
                         padding: '22px',
                         marginBottom: '22px',
                         boxShadow: '0 4px 16px rgba(14, 15, 18, 0.05)',
@@ -2122,7 +2122,7 @@ function AccountContent() {
                             style={{
                               width: '36px',
                               height: '36px',
-                              borderRadius: '10px',
+                              borderRadius: 'var(--cx-radius-md)',
                               background: 'var(--cx-red-50)',
                               color: 'var(--cx-text-brand)',
                               display: 'flex',
@@ -2304,7 +2304,7 @@ function AccountContent() {
                     style={{
                       background: 'var(--cx-surface)',
                       border: '1px solid var(--cx-border)',
-                      borderRadius: '14px',
+                      borderRadius: 'var(--cx-radius-lg)',
                       padding: '20px',
                     }}
                   >
@@ -2365,12 +2365,12 @@ function AccountContent() {
                                   type="button"
                                   className="ac-btn-subtle-red"
                                   onClick={() => setVehicle({ b: veh.b, m: veh.m, y: veh.y, f: veh.f })}
-                                  style={{ height: '26px', fontSize: '11.5px', padding: '0 8px' }}
+                                  style={{ height: '26px', fontSize: '12px', padding: '0 8px' }}
                                 >
                                   Select
                                 </button>
                               ) : (
-                                <span style={{ fontSize: '11px', color: 'var(--cx-text-success)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                                <span style={{ fontSize: '12px', color: 'var(--cx-text-success)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
                                   <Check size={12} /> In Use
                                 </span>
                               )}
@@ -2413,7 +2413,7 @@ function AccountContent() {
                         <b style={{ fontSize: '13px', color: 'var(--cx-text)', display: 'block', marginBottom: '2px' }}>
                           Add New Vehicle
                         </b>
-                        <small style={{ color: 'var(--cx-text-muted)', fontSize: '11px' }}>
+                        <small style={{ color: 'var(--cx-text-muted)', fontSize: '12px' }}>
                           Register another car
                         </small>
                       </button>
@@ -2539,7 +2539,7 @@ function AccountContent() {
                     style={{
                       background: 'var(--cx-surface)',
                       border: '1px solid var(--cx-border)',
-                      borderRadius: '14px',
+                      borderRadius: 'var(--cx-radius-lg)',
                       padding: '20px',
                     }}
                   >
@@ -2719,7 +2719,7 @@ function AccountContent() {
               </button>
             </div>
 
-            <div style={{ background: 'var(--cx-red-50)', border: '1px solid var(--cx-red-200)', borderRadius: '8px', padding: '12px', marginBottom: '16px' }}>
+            <div style={{ background: 'var(--cx-red-50)', border: '1px solid var(--cx-red-200)', borderRadius: 'var(--cx-radius-md)', padding: '12px', marginBottom: '16px' }}>
               <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--cx-text-brand)', display: 'flex', alignItems: 'center', gap: '5px' }}>
                 <span className="ac-pulse-dot" />
                 {trackingModalOrder.statusMessage || 'In Transit'}
@@ -2742,7 +2742,7 @@ function AccountContent() {
                       {idx === 0 && <span className="ac-pulse-dot" />}
                       {ORDER_EVENT_LABELS[event.type] || event.type.replace(/_/g, ' ').toLowerCase()}
                     </div>
-                    <div style={{ fontSize: '11.5px', color: 'var(--cx-text-muted)' }}>
+                    <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)' }}>
                       {new Date(event.at).toLocaleString('en-IN', {
                         day: 'numeric',
                         month: 'short',
@@ -2756,7 +2756,7 @@ function AccountContent() {
               ) : trackingModalOrder.status === 'CANCELLED' ? (
                 <div>
                   <div style={{ fontWeight: 600, fontSize: '13px', color: 'var(--cx-text)' }}>Order cancelled</div>
-                  <div style={{ fontSize: '11.5px', color: 'var(--cx-text-muted)' }}>
+                  <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)' }}>
                     Placed on{' '}
                     {new Date(trackingModalOrder.placedAt).toLocaleDateString('en-IN', {
                       day: 'numeric',
@@ -2784,13 +2784,13 @@ function AccountContent() {
                         {reached && <Check size={13} strokeWidth={3} color="var(--cx-text-success)" />}
                         {ORDER_STAGE_LABELS[stage]}
                         {isCurrent && (
-                          <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--cx-text-brand)', textTransform: 'uppercase' }}>
+                          <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--cx-text-brand)', }}>
                             Current
                           </span>
                         )}
                       </div>
                       {idx === 0 && reached && (
-                        <div style={{ fontSize: '11.5px', color: 'var(--cx-text-muted)' }}>
+                        <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)' }}>
                           {new Date(trackingModalOrder.placedAt).toLocaleString('en-IN', {
                             day: 'numeric',
                             month: 'short',
@@ -2838,19 +2838,19 @@ function AccountContent() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid var(--cx-border)', paddingBottom: '14px' }}>
               <div>
                 <img src="/logo.webp" alt="CARXEN" style={{ height: '34px', width: 'auto', display: 'block', marginBottom: '6px' }} />
-                <div style={{ fontSize: '11px', color: 'var(--cx-text-muted)', lineHeight: '1.4' }}>
+                <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)', lineHeight: '1.4' }}>
                   GSTIN: 07AABCC8920D1ZE<br />
                   939/2, Tilak Gali, Kashmere Gate, Delhi - 110006
                 </div>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--cx-text-brand)', textTransform: 'uppercase' }}>
+                <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--cx-text-brand)', }}>
                   TAX INVOICE
                 </div>
                 <div style={{ fontSize: '13.5px', fontWeight: 600 }}>
                   INV-{invoiceModalOrder.orderNumber}
                 </div>
-                <div style={{ fontSize: '11.5px', color: 'var(--cx-text-muted)' }}>
+                <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)' }}>
                   Date: {new Date(invoiceModalOrder.placedAt).toLocaleDateString('en-IN')}
                 </div>
               </div>
@@ -2995,8 +2995,8 @@ function AccountContent() {
               </button>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', background: 'var(--cx-ink-50)', borderRadius: '10px', border: '1px solid var(--cx-border)', marginBottom: '16px' }}>
-              <div style={{ width: '42px', height: '42px', borderRadius: '6px', background: 'var(--cx-surface)', overflow: 'hidden', flexShrink: 0, display: 'grid', placeItems: 'center', border: '1px solid var(--cx-border)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', background: 'var(--cx-ink-50)', borderRadius: 'var(--cx-radius-md)', border: '1px solid var(--cx-border)', marginBottom: '16px' }}>
+              <div style={{ width: '42px', height: '42px', borderRadius: 'var(--cx-radius-sm)', background: 'var(--cx-surface)', overflow: 'hidden', flexShrink: 0, display: 'grid', placeItems: 'center', border: '1px solid var(--cx-border)' }}>
                 {reviewModalData.productImage ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={reviewModalData.productImage} alt={reviewModalData.productName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -3011,7 +3011,7 @@ function AccountContent() {
                 <Link
                   href={getProductPath(reviewModalData.productId, reviewModalData.productName)}
                   target="_blank"
-                  style={{ fontSize: '11.5px', color: 'var(--cx-text-brand)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}
+                  style={{ fontSize: '12px', color: 'var(--cx-text-brand)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}
                 >
                   <span>See product details</span>
                   <ExternalLink size={11} />
@@ -3069,7 +3069,7 @@ function AccountContent() {
                   style={{
                     width: '100%',
                     padding: '10px 12px',
-                    borderRadius: '8px',
+                    borderRadius: 'var(--cx-radius-md)',
                     border: '1px solid var(--cx-border-strong)',
                     fontSize: '13px',
                     outline: 'none',
@@ -3119,7 +3119,7 @@ function AccountContent() {
           <div
             style={{
               background: 'var(--cx-surface)',
-              borderRadius: '16px',
+              borderRadius: 'var(--cx-radius-lg)',
               padding: '24px',
               maxWidth: '440px',
               width: '100%',
@@ -3144,7 +3144,7 @@ function AccountContent() {
                 <AlertTriangle size={22} />
               </div>
               <div>
-                <h3 style={{ fontSize: '17px', fontWeight: 800, color: 'var(--cx-text)', margin: '0 0 4px 0' }}>
+                <h3 style={{ fontSize: '17px', fontWeight: 700, color: 'var(--cx-text)', margin: '0 0 4px 0' }}>
                   Cancel Order #{cancelModalOrder.orderNumber}?
                 </h3>
                 <p style={{ fontSize: '12.5px', color: 'var(--cx-text-muted)', margin: 0, lineHeight: 1.4 }}>
@@ -3157,7 +3157,7 @@ function AccountContent() {
               style={{
                 background: 'var(--cx-ink-50)',
                 border: '1px solid var(--cx-border)',
-                borderRadius: '10px',
+                borderRadius: 'var(--cx-radius-md)',
                 padding: '12px 14px',
                 fontSize: '12.5px',
                 marginBottom: '20px',
@@ -3188,7 +3188,7 @@ function AccountContent() {
                   background: 'var(--cx-ink-50)',
                   color: 'var(--cx-text-2)',
                   border: 'none',
-                  borderRadius: '8px',
+                  borderRadius: 'var(--cx-radius-md)',
                   padding: '9px 16px',
                   fontSize: '13px',
                   fontWeight: 600,
@@ -3210,7 +3210,7 @@ function AccountContent() {
                   background: 'var(--cx-red-500)',
                   color: 'var(--cx-on-dark)',
                   border: 'none',
-                  borderRadius: '8px',
+                  borderRadius: 'var(--cx-radius-md)',
                   padding: '9px 18px',
                   fontSize: '13px',
                   fontWeight: 700,

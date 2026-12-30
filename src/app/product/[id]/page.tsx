@@ -24,6 +24,9 @@ import {
 } from '@/lib/storefront/fitment';
 import { rankSimilarProducts } from '@/lib/storefront/similar-products';
 import { CatalogState } from '@/components/CatalogState';
+import { ActionLabel } from '@/components/kit/ActionLabel';
+import { DigitRoll } from '@/components/kit/DigitRoll';
+import { HeartButton } from '@/components/kit/HeartButton';
 import { ProductArt } from '@/components/ProductArt';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductGallery } from '@/components/product/ProductGallery';
@@ -44,7 +47,6 @@ import {
   Check,
   CheckCircle2,
   ChevronRight,
-  Heart,
   Info,
   Lock,
   Minus,
@@ -340,7 +342,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
 
   const [activeThumbIndex, setActiveThumbIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-  const [isFavPopping, setIsFavPopping] = useState(false);
+  const [justAdded, setJustAdded] = useState(false);
 
   const [quantity, setQuantity] = useState(1);
 
@@ -511,7 +513,10 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
   const handleAddToCart = () => {
     if (isOutOfStock) return;
     addToCart(effectiveVariantId, quantity);
-    openCart();
+    // Let the button confirm first; the cart then slides in as the receipt.
+    setJustAdded(true);
+    window.setTimeout(openCart, 380);
+    window.setTimeout(() => setJustAdded(false), 1500);
   };
 
   const handleBuyNow = () => {
@@ -778,21 +783,12 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
               filter={tintFilter}
               fallback={<ProductArt product={product} />}
             >
-              <button
-                type="button"
-                className={`pdp-save ${isFavPopping ? 'pop' : ''}`}
-                onClick={() => {
-                  if (!isFav(product.id)) {
-                    setIsFavPopping(true);
-                    setTimeout(() => setIsFavPopping(false), 700);
-                  }
-                  toggleFav(product.id);
-                }}
-                aria-pressed={isFav(product.id)}
-                aria-label="Save to wishlist"
-              >
-                <Heart size={21} aria-hidden="true" />
-              </button>
+              <HeartButton
+                className="pdp-save"
+                on={isFav(product.id)}
+                label="Save to wishlist"
+                onToggle={() => toggleFav(product.id)}
+              />
             </ProductGallery>
           </div>
 
@@ -862,7 +858,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 >
                   <Minus size={18} aria-hidden="true" />
                 </button>
-                <span aria-live="polite">{quantity}</span>
+                <span aria-live="polite"><DigitRoll value={quantity} /></span>
                 <button
                   type="button"
                   disabled={isOutOfStock || (maxCustomQty !== null && quantity >= maxCustomQty)}
@@ -880,7 +876,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 disabled={isOutOfStock}
                 onClick={handleAddToCart}
               >
-                {isOutOfStock ? 'Out of stock' : 'Add to cart'}
+                {isOutOfStock ? 'Out of stock' : <ActionLabel done={justAdded} doneText="Added">Add to cart</ActionLabel>}
               </button>
               {!isOutOfStock && (
                 <button type="button" className="cx-btn cx-btn--secondary pdp-now-btn" onClick={handleBuyNow}>
@@ -1085,7 +1081,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
 
                 <div className="ps-bundle-summary-pricing">
                   <div className="ps-bundle-final-price">{formatINR(bundleTotal)}</div>
-                  <div style={{ fontSize: '11.5px', color: 'var(--cx-text-2)', marginTop: '4px' }}>
+                  <div style={{ fontSize: '12px', color: 'var(--cx-text-2)', marginTop: '4px' }}>
                     Sum of the selected item prices.
                   </div>
                 </div>
@@ -1348,7 +1344,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                             <VerifiedBadge size={15} tooltipText="Verified purchase" />
                           )}
                           {rev.status === 'PENDING' && (
-                            <span style={{ fontSize: '10.5px', background: 'var(--cx-amber-100)', color: 'var(--cx-text-warning)', padding: '1px 6px', borderRadius: '4px', fontWeight: 600 }}>
+                            <span style={{ fontSize: '12px', background: 'var(--cx-amber-100)', color: 'var(--cx-text-warning)', padding: '1px 6px', borderRadius: 'var(--cx-radius-sm)', fontWeight: 600 }}>
                               Pending Moderation
                             </span>
                           )}
@@ -1367,9 +1363,9 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                             background: 'var(--cx-ink-50)',
                             color: 'var(--cx-text)',
                             border: '1px solid var(--cx-border-strong)',
-                            borderRadius: '4px',
+                            borderRadius: 'var(--cx-radius-sm)',
                             padding: '3px 8px',
-                            fontSize: '11px',
+                            fontSize: '12px',
                             fontWeight: 600,
                             cursor: 'pointer',
                           }}
@@ -1387,7 +1383,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                   <p className="ps-review-body-text">{rev.body}</p>
 
                   {rev.adminReply && (
-                    <div style={{ marginTop: '10px', padding: '10px 12px', background: 'var(--cx-ink-50)', borderLeft: '3px solid var(--cx-blue-600)', borderRadius: '4px', fontSize: '12px' }}>
+                    <div style={{ marginTop: '10px', padding: '10px 12px', background: 'var(--cx-ink-50)', borderLeft: '3px solid var(--cx-blue-600)', borderRadius: 'var(--cx-radius-sm)', fontSize: '12px' }}>
                       <div style={{ fontWeight: 600, color: 'var(--cx-text)', marginBottom: '2px' }}>CarXen Official Response</div>
                       <div style={{ color: 'var(--cx-text-2)' }}>{rev.adminReply}</div>
                     </div>
@@ -1560,7 +1556,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
       {/* Phones: the one buying action, always in the same place. */}
       <div className="pdp-bar">
         <p>
-          <strong>{formatINR(totalPrice)}</strong>
+          <strong><DigitRoll value={formatINR(totalPrice)} /></strong>
           <span>{quantity > 1 ? `${quantity} items` : activeColor?.name || 'Incl. taxes'}</span>
         </p>
         <button
@@ -1569,7 +1565,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
           disabled={isOutOfStock}
           onClick={handleAddToCart}
         >
-          {isOutOfStock ? 'Out of stock' : 'Add to cart'}
+          {isOutOfStock ? 'Out of stock' : <ActionLabel done={justAdded} doneText="Added">Add to cart</ActionLabel>}
         </button>
       </div>
 

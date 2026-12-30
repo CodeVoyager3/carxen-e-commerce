@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { Product } from '@/data/products';
 import { formatINR } from '@/data/products';
+import { ActionLabel } from '@/components/kit/ActionLabel';
+import { HeartButton } from '@/components/kit/HeartButton';
 import { ProductArt } from '@/components/ProductArt';
 import { getProductPath } from '@/lib/product-url';
 import './product-card.css';
@@ -110,17 +112,6 @@ export function ProductCard({
     setTimeout(() => setIsAdding(false), 800);
   };
 
-  const [isPopping, setIsPopping] = useState(false);
-
-  const handleFavClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!isFav) {
-      setIsPopping(true);
-      setTimeout(() => setIsPopping(false), 700);
-    }
-    onToggleFav(product.id);
-  };
-
   // At most one tag on the photo, and only when it changes the decision. The
   // discount belongs with the price.
   const badge = isOutOfStock
@@ -154,17 +145,12 @@ export function ProductCard({
           }}
         />
         {badge && <span className="sv-pcard-badge">{badge}</span>}
-        <button
-          className={`sv-pcard-hrt ${isFav ? 'on' : ''} ${isPopping ? 'pop' : ''}`}
-          onClick={handleFavClick}
-          aria-pressed={isFav}
-          aria-label={`Save ${product.n} to wishlist`}
-          type="button"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 20s-7-4.6-9-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21 11c-2 4.4-9 9-9 9z" />
-          </svg>
-        </button>
+        <HeartButton
+          className="sv-pcard-hrt"
+          on={isFav}
+          label={`Save ${product.n} to wishlist`}
+          onToggle={() => onToggleFav(product.id)}
+        />
         {/* Mouse and keyboard shortcut. On touch the card opens the product, where
             colour and fit are confirmed before buying. */}
         {!isOutOfStock && (
@@ -174,7 +160,7 @@ export function ProductCard({
             onClick={handleAddClick}
             aria-label={`Add ${product.n} to cart`}
           >
-            {isAdding ? 'Added' : 'Add to cart'}
+            <ActionLabel done={isAdding} doneText="Added">Add to cart</ActionLabel>
           </button>
         )}
       </div>

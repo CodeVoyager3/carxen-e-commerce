@@ -24,7 +24,7 @@ function renderStructuredText(body?: string, bullets?: string[]) {
                   marginTop: '9px',
                   width: '6px',
                   height: '6px',
-                  borderRadius: '999px',
+                  borderRadius: 'var(--cx-radius-pill)',
                   backgroundColor: 'var(--cx-brand)',
                   flexShrink: 0,
                 }}
@@ -85,7 +85,7 @@ export function ModularDescription({
                   width: '100%',
                   maxHeight: '440px',
                   objectFit: 'cover',
-                  borderRadius: '14px',
+                  borderRadius: 'var(--cx-radius-lg)',
                   border: '1px solid rgba(14, 15, 18, 0.08)',
                   display: 'block',
                 }}
@@ -140,7 +140,7 @@ export function ModularDescription({
               alignItems: 'center',
               background: 'rgba(14, 15, 18, 0.02)',
               border: '1px solid rgba(14, 15, 18, 0.06)',
-              borderRadius: '14px',
+              borderRadius: 'var(--cx-radius-lg)',
               padding: '18px',
             }}
           >
@@ -153,7 +153,7 @@ export function ModularDescription({
                     width: '100%',
                     maxHeight: '300px',
                     objectFit: 'cover',
-                    borderRadius: '10px',
+                    borderRadius: 'var(--cx-radius-md)',
                     display: 'block',
                   }}
                 />

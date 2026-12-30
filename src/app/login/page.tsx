@@ -227,7 +227,7 @@ function LoginForm() {
               style={{
                 background: 'var(--cx-ink-50)',
                 border: '1px solid rgba(14, 15, 18, 0.08)',
-                borderRadius: '22px',
+                borderRadius: 'var(--cx-radius-xl)',
                 padding: '28px 24px',
                 textAlign: 'center',
               }}
@@ -290,7 +290,7 @@ function LoginForm() {
                     padding: '5px 12px',
                     background: 'var(--cx-ink-950)',
                     color: 'var(--cx-on-dark)',
-                    borderRadius: '100px',
+                    borderRadius: 'var(--cx-radius-pill)',
                     fontSize: '12px',
                     fontWeight: 600,
                     marginBottom: '12px',
@@ -309,7 +309,7 @@ function LoginForm() {
                     padding: '5px 12px',
                     background: 'rgba(226, 35, 26, 0.1)',
                     color: 'var(--cx-text-brand)',
-                    borderRadius: '100px',
+                    borderRadius: 'var(--cx-radius-pill)',
                     fontSize: '12px',
                     fontWeight: 600,
                     marginBottom: '12px',
@@ -327,7 +327,7 @@ function LoginForm() {
                     padding: '5px 12px',
                     background: 'var(--cx-amber-100)',
                     color: 'var(--cx-text-warning)',
-                    borderRadius: '100px',
+                    borderRadius: 'var(--cx-radius-pill)',
                     fontSize: '12px',
                     fontWeight: 600,
                     marginBottom: '12px',
@@ -379,7 +379,7 @@ function LoginForm() {
                 <div
                   style={{
                     padding: '12px 14px',
-                    borderRadius: '14px',
+                    borderRadius: 'var(--cx-radius-lg)',
                     background: 'var(--cx-red-50)',
                     border: '1px solid var(--cx-red-200)',
                     color: 'var(--cx-text-brand)',
@@ -414,7 +414,7 @@ function LoginForm() {
                 <div
                   style={{
                     padding: '12px 14px',
-                    borderRadius: '14px',
+                    borderRadius: 'var(--cx-radius-lg)',
                     background: 'var(--cx-green-50)',
                     border: '1px solid var(--cx-green-200)',
                     color: 'var(--cx-green-700)',

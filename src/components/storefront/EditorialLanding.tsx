@@ -3,10 +3,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import useEmblaCarousel from 'embla-carousel-react';
-import { ArrowRight, CarFront, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { HERO_FRAMES } from '@/data/heroFrames';
 import { ProductCard } from '@/components/ProductCard';
+import { AccordionGallery } from '@/components/kit/AccordionGallery';
+import { Magnet } from '@/components/kit/Magnet';
+import { SeamThread } from '@/components/kit/SeamThread';
+import { SlidingTabs } from '@/components/kit/SlidingTabs';
+import { VelocityBand } from '@/components/kit/VelocityBand';
 import { AddonSections } from '@/components/storefront/AddonSections';
 import { InstagramReelsSection } from '@/components/storefront/InstagramReelsSection';
 import { HeroGiftOffers } from '@/components/storefront/HeroGiftOffers';
@@ -16,33 +21,20 @@ import { HomeCategories } from '@/components/storefront/HomeCategories';
 import { LandingHeader } from '@/components/storefront/LandingHeader';
 import { useLandingMotion } from '@/components/storefront/useLandingMotion';
 import { useDialog } from '@/hooks/use-dialog';
+import { INDIAN_VEHICLES_MASTER } from '@/data/indian-vehicles-master';
 import { normalizeCategoryKey } from '@/lib/storefront/categories';
 import { normalizeHostedImageUrl } from '@/lib/image-url';
 import './editorial-landing.css';
 import './home.css';
+import './landing.css';
 
 const HERO_BG_VIDEO_MOBILE = '/hero-mobile.mp4';
 const HERO_BG_VIDEO_DESKTOP = '/hero-desktop.mp4';
 
-// Stills cut from CarXen's own hero footage (public/brand).
-const MOSAIC_IMAGES = [
-  '/brand/cockpit.webp',
-  '/brand/seat-quilted.webp',
-  '/brand/mat-ribbed.webp',
-  '/brand/steering-stitch.webp',
-  '/brand/seats-front.webp',
-  '/brand/armrest-stitch.webp',
-  '/brand/quilted-panel.webp',
-  '/brand/neck-pillow.webp',
-  '/brand/floor-mat.webp',
-  '/brand/cabin-console.webp',
-  '/brand/boot-organiser.webp',
-  '/brand/seat-bolster.webp',
-  '/brand/armrest.webp',
-  '/brand/lumbar.webp',
-];
+// Stills cut from CarXen's own footage (public/brand).
+const CRAFT_IMAGES = ['/brand/seat-quilted.webp', '/brand/quilted-panel.webp', '/brand/armrest-stitch.webp'];
 
-const HIGHLIGHT_IMAGES = ['/brand/seat-bolster.webp', '/brand/quilted-panel.webp', '/brand/armrest-stitch.webp'];
+const MAKES = Object.keys(INDIAN_VEHICLES_MASTER).slice(0, 12);
 
 const DEFAULT_ADVANTAGES = [
   {
@@ -194,15 +186,12 @@ export function EditorialLanding() {
   const reviewsConfig = storefrontConfig?.reviews;
   const supportConfig = storefrontConfig?.support;
 
-  const mosaicSlots = useMemo(() => {
-    const custom = Array.isArray(heroConfig?.mosaicImages)
-      ? heroConfig.mosaicImages
-          .slice(0, 14)
-          .map((raw: unknown) => (typeof raw === 'string' ? normalizeHostedImageUrl(raw.trim()) : ''))
-          .filter(Boolean)
-      : [];
-    const pool = custom.length > 0 ? custom : MOSAIC_IMAGES;
-    return Array.from({ length: 14 }, (_, idx) => pool[idx % pool.length]);
+  // Photos chosen in Storefront Studio win over the built-in stills.
+  const craftImages = useMemo(() => {
+    const custom = (Array.isArray(heroConfig?.mosaicImages) ? heroConfig.mosaicImages : [])
+      .map((raw: unknown) => (typeof raw === 'string' ? normalizeHostedImageUrl(raw.trim()) : ''))
+      .filter(Boolean);
+    return CRAFT_IMAGES.map((still, i) => custom[i] || still);
   }, [heroConfig?.mosaicImages]);
 
   const highlightCards = useMemo(() => {
@@ -256,7 +245,6 @@ export function EditorialLanding() {
 
   const rootRef = useRef<HTMLElement | null>(null);
   const introRef = useRef<HTMLElement | null>(null);
-  const advSecRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   // Responsive hero video source + IntersectionObserver auto-pause + prefers-reduced-motion guard
@@ -400,33 +388,7 @@ export function EditorialLanding() {
     }));
   }, [categoriesConfig]);
 
-  const [activeAdv, setActiveAdv] = useState(0);
-  const [advImgFallback, setAdvImgFallback] = useState<Record<string, number>>({});
-  const currentAdv = advantageItems[activeAdv] || advantageItems[0];
-
-  useLandingMotion({
-    rootRef,
-    heroSettled,
-    slideCount: advantageItems.length,
-    onSlide: setActiveAdv,
-  });
-
-  const handleAdvTabClick = (idx: number) => {
-    setActiveAdv(idx);
-    if (typeof window !== 'undefined' && window.innerWidth >= 992 && advSecRef.current) {
-      const rect = advSecRef.current.getBoundingClientRect();
-      const secTop = window.scrollY + rect.top;
-      const scrollable = Math.max(0, advSecRef.current.offsetHeight - window.innerHeight);
-      if (scrollable > 0) {
-        const count = advantageItems.length;
-        const targetProgress = Math.min(0.98, (idx + 0.15) / count);
-        window.scrollTo({
-          top: secTop + scrollable * targetProgress,
-          behavior: 'smooth',
-        });
-      }
-    }
-  };
+  useLandingMotion({ rootRef, heroSettled });
 
   // Featured Products Tabs + Embla
   const [catalogTab, setCatalogTab] = useState<'best' | 'new'>('best');
@@ -536,7 +498,6 @@ export function EditorialLanding() {
     'Precision-fitted seat covers, 7D all-weather floor mats, and tactile steering grips, crafted directly for 100+ vehicles.'
   ).trim();
   const heroPrimaryCta = (heroConfig?.ctaLabel || 'Shop Collection').trim();
-  const heroSecondaryCta = (heroConfig?.secondaryCtaLabel || 'Find Your Car').trim();
   const showHighlights = highlightsConfig?.enabled !== false;
   const showCategories = categoriesConfig?.enabled !== false;
 
@@ -549,205 +510,102 @@ export function EditorialLanding() {
     >
       <LandingHeader onFindCar={() => setCarModalOpen(true)} />
 
-      {/* 01 + 02 · PINNED HERO → 3-ROW PILL MOSAIC (Exact CarXen Editorial GSAP Scrub) */}
-      <section className="sv-intro" ref={introRef} aria-label="Hero">
-        <div className="sv-intro-camera">
-          {/* 3-Row Pill Lifestyle Mosaic revealed on scroll (14 slots around center video pill) */}
-          <div className="sv-route" aria-hidden="true">
-            <div className="sv-route-row sv-route-row--top">
-              {mosaicSlots.slice(0, 5).map((src, i) => (
-                <div key={`t-${i}`} className="sv-route-pill" style={{ backgroundImage: `url(${src})` }} />
-              ))}
-            </div>
-            <div className="sv-route-row sv-route-row--mid">
-              <div className="sv-route-pill" style={{ backgroundImage: `url(${mosaicSlots[5]})` }} />
-              <div className="sv-route-pill" style={{ backgroundImage: `url(${mosaicSlots[6]})` }} />
-              <div className="sv-route-spacer" />
-              <div className="sv-route-pill" style={{ backgroundImage: `url(${mosaicSlots[7]})` }} />
-              <div className="sv-route-pill" style={{ backgroundImage: `url(${mosaicSlots[8]})` }} />
-            </div>
-            <div className="sv-route-row sv-route-row--bot">
-              {mosaicSlots.slice(9, 14).map((src, i) => (
-                <div key={`b-${i}`} className="sv-route-pill" style={{ backgroundImage: `url(${src})` }} />
-              ))}
-            </div>
-          </div>
+      <section className="hm-hero cx-on-dark" ref={introRef} aria-label="Hero">
+        <div className="hm-hero-media" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={HERO_FRAMES[0]} alt="" fetchPriority="high" decoding="sync" />
+          {!prefersReducedMotion && (
+            <video
+              ref={videoRef}
+              key={heroVideoSrc}
+              src={heroVideoSrc}
+              poster={HERO_FRAMES[0]}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              disablePictureInPicture
+              disableRemotePlayback
+              onContextMenu={(e) => e.preventDefault()}
+              tabIndex={-1}
+            />
+          )}
+        </div>
 
-          {/* Pure Full-Bleed Rounded Video Hero */}
-          <div className="sv-cover">
-            <div className="sv-cover-mask">
-              <img
-                src={HERO_FRAMES[0]}
-                alt=""
-                aria-hidden="true"
-                className="sv-cover-video"
-                fetchPriority="high"
-                decoding="sync"
-              />
-              {!prefersReducedMotion && (
-                <video
-                  ref={videoRef}
-                  key={heroVideoSrc}
-                  className="sv-cover-video"
-                  src={heroVideoSrc}
-                  poster={HERO_FRAMES[0]}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  disablePictureInPicture
-                  disableRemotePlayback
-                  controlsList="nodownload noplaybackrate noremoteplayback"
-                  onContextMenu={(e) => e.preventDefault()}
-                  aria-hidden="true"
-                />
-              )}
-              <div className="sv-cover-shade" />
-
-              <div className="sv-cover-content">
-                <h1 className="sv-cover-h1">{heroTitle}</h1>
-                <p className="sv-cover-sub">{heroSubtitle}</p>
-                <div className="sv-cover-actions">
-                  <Link href="/shop" className="cx-btn cx-btn--primary">
-                    <span>{heroPrimaryCta}</span>
-                    <ArrowRight size={16} />
-                  </Link>
-                  <button
-                    type="button"
-                    className="sv-pill-btn sv-pill-btn--glass sv-cover-find"
-                    onClick={() => setCarModalOpen(true)}
-                  >
-                    <CarFront size={16} />
-                    <span>{heroSecondaryCta}</span>
-                  </button>
-                </div>
-              </div>
-            </div>
+        <div className="hm-hero-copy">
+          <h1 className="hm-hero-title">
+            {heroTitle.split(/\s+/).map((word: string, i: number) => (
+              <React.Fragment key={i}>
+                {i > 0 && ' '}
+                <span className="hm-word"><span style={{ '--i': i } as React.CSSProperties}>{word}</span></span>
+              </React.Fragment>
+            ))}
+          </h1>
+          <div className="hm-hero-foot">
+            <p>{heroSubtitle}</p>
+            <Magnet>
+              <Link href="/shop" className="cx-btn cx-btn--primary hm-hero-cta">
+                {heroPrimaryCta} <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </Magnet>
           </div>
+        </div>
+      </section>
+
+      <section className="hm-finder cx-on-dark" aria-labelledby="home-finder-title">
+        <span className="cx-seam hm-finder-seam" aria-hidden="true" />
+        <div className="sv-wrap hm-finder-row">
+          <h2 id="home-finder-title">What do you drive?</h2>
+          <CarFinderForm idPrefix="home" />
         </div>
       </section>
 
       <HomeCategories />
 
-      <section className="cx-home-finder" aria-labelledby="home-finder-title">
-        <div className="sv-wrap">
-          <div className="cx-finder-card cx-on-dark">
-            <div>
-              <h2 id="home-finder-title">What do you drive?</h2>
-              <p>Tell us once. We’ll show only the parts that fit.</p>
-            </div>
-            <CarFinderForm idPrefix="home" />
-          </div>
-        </div>
-      </section>
-
       <HeroGiftOffers config={storefrontConfig?.heroOffers} />
 
-      {/* PROMOTIONAL ADD-ONS (From Veda Studio if enabled) */}
+      {/* Promotional add-ons from the studio, when enabled */}
       <AddonSections addons={addonsConfig} />
 
-      {/* 05 · AIRY FEATURED PRODUCTS CAROUSEL */}
       {featuredProducts.length > 0 && (
         <section className="sv-catalog-sec" id="featured-catalog" aria-label="Featured catalog">
           <div className="sv-wrap">
             <div className="sv-catalog-top">
               <DisplayHeading text={catalogTab === 'best' ? 'Most loved upgrades.' : 'Fresh off the line.'} />
-
               <div className="sv-cat-controls">
-                <div className="sv-seg-tabs" role="group" aria-label="Choose a collection">
-                  <button
-                    type="button"
-                    aria-pressed={catalogTab === 'best'}
-                    className={`sv-seg-tab ${catalogTab === 'best' ? 'active' : ''}`}
-                    onClick={() => setCatalogTab('best')}
-                  >
-                    Best Sellers
+                <SlidingTabs
+                  label="Choose a collection"
+                  value={catalogTab}
+                  onChange={setCatalogTab}
+                  options={[
+                    { value: 'best', label: 'Best sellers' },
+                    { value: 'new', label: 'New arrivals' },
+                  ]}
+                />
+                <div className="hm-arrows">
+                  <button type="button" onClick={() => emblaApi?.scrollPrev()} aria-label="Previous">
+                    <ChevronLeft size={22} />
                   </button>
-                  <button
-                    type="button"
-                    aria-pressed={catalogTab === 'new'}
-                    className={`sv-seg-tab ${catalogTab === 'new' ? 'active' : ''}`}
-                    onClick={() => setCatalogTab('new')}
-                  >
-                    New Arrivals
+                  <button type="button" onClick={() => emblaApi?.scrollNext()} aria-label="Next">
+                    <ChevronRight size={22} />
                   </button>
                 </div>
-
-                <button
-                  type="button"
-                  className="sv-round-btn"
-                  onClick={() => emblaApi?.scrollPrev()}
-                  aria-label="Previous"
-                >
-                  <ChevronLeft size={18} />
-                </button>
-                <button
-                  type="button"
-                  className="sv-round-btn"
-                  onClick={() => emblaApi?.scrollNext()}
-                  aria-label="Next"
-                >
-                  <ChevronRight size={18} />
-                </button>
-
-                <Link
-                  href="/shop"
-                  className="sv-pill-btn sv-pill-btn--dark sv-pill-btn--sm"
-                >
-                  <span>View all</span>
-                  <ArrowRight size={15} />
-                </Link>
-              </div>
-            </div>
-
-            <div className="sv-embla-vp" ref={emblaRef}>
-              <div className="sv-embla-tr">
-                {featuredProducts.map((p) => (
-                  <div key={p.id} className="sv-embla-sl">
-                    <ProductCard
-                      product={p}
-                      isFav={isFav(p.id)}
-                      onToggleFav={toggleFav}
-                      onAddToCart={addToCart}
-                      onOpenCart={openCart}
-                    />
-                  </div>
-                ))}
               </div>
             </div>
           </div>
-        </section>
-      )}
 
-      {/* 03 · CarXen Editorial TALL RADIAL-GLOW STAT CARDS */}
-      {showHighlights && (
-        <section className="sv-glow-sec" id="benefits" aria-label="Engineering highlights">
-          <div className="sv-wrap">
-            <div className="sv-glow-header">
-              <DisplayHeading text={highlightsConfig?.title || 'Built without compromise.'} />
-              <p className="sv-display-sub">
-                {highlightsConfig?.subtitle ||
-                  'Every CarXen panel is laser-measured, four-layer bonded, and dispatched straight from our manufacturing floor.'}
-              </p>
-            </div>
-
-            <div className="sv-glow-grid">
-              {highlightCards.map((card, idx) => (
-                <div className="sv-glow-card" key={card.id}>
-                  <div
-                    className="sv-glow-bg"
-                    aria-hidden="true"
-                    style={{ backgroundImage: `url(${HIGHLIGHT_IMAGES[idx % HIGHLIGHT_IMAGES.length]})` }}
+          <div className="sv-embla-vp" ref={emblaRef}>
+            <div className="sv-embla-tr">
+              {featuredProducts.map((p) => (
+                <div key={p.id} className="sv-embla-sl">
+                  <ProductCard
+                    product={p}
+                    isFav={isFav(p.id)}
+                    onToggleFav={toggleFav}
+                    onAddToCart={addToCart}
+                    onOpenCart={openCart}
                   />
-                  <div className="sv-glow-value">
-                    <span className="sv-glow-big">{card.value}</span>
-                    <span className="sv-glow-unit">{card.unit}</span>
-                  </div>
-                  <div className="sv-glow-desc">
-                    <strong>{card.title}</strong>
-                    <p>{card.description}</p>
-                  </div>
                 </div>
               ))}
             </div>
@@ -755,92 +613,56 @@ export function EditorialLanding() {
         </section>
       )}
 
-      {/* 04 · ASYMMETRIC 31vw / 68vw EDITORIAL SHOWCASE (Scroll-Driven Exact CarXen Editorial .advantages) */}
-      {showCategories && (
-      <section className="sv-adv-sec" id="categories" ref={advSecRef} aria-label="Explore categories">
-        <div className="sv-adv-sticky">
-          <div className="sv-adv-grid">
-            <div className="sv-adv-left">
-              <div className="sv-adv-head">
-                <div className="sv-adv-step">
-                  <span>{String(activeAdv + 1).padStart(2, '0')}</span>
-                  <span className="sv-adv-step-sep">/</span>
-                  <span>{String(advantageItems.length).padStart(2, '0')}</span>
+      <VelocityBand items={MAKES} label="Made to fit cars from" />
+
+      {showHighlights && (
+        <section className="hm-craft cx-on-dark" id="benefits" aria-label="How we make it">
+          <SeamThread />
+          <div className="sv-wrap">
+            <div className="hm-craft-head">
+              <DisplayHeading text={highlightsConfig?.title || 'Built without compromise.'} />
+              <p>
+                {highlightsConfig?.subtitle ||
+                  'Every CarXen panel is laser-measured, four-layer bonded, and dispatched straight from our manufacturing floor.'}
+              </p>
+            </div>
+            {highlightCards.map((card, idx) => (
+              <div className="hm-craft-row" key={card.id}>
+                <div className="hm-craft-photo" data-stitch={idx % 2 ? 'left' : 'right'}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={craftImages[idx % craftImages.length]} alt="" loading="lazy" decoding="async" />
                 </div>
-                <DisplayHeading text={categoriesConfig?.title || 'Designed for every drive.'} />
-              </div>
-
-              <div className="sv-adv-tabs" role="group" aria-label="Product ranges">
-                <span className="sv-adv-rail" aria-hidden="true"><i /></span>
-                {advantageItems.map((item, idx) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    aria-pressed={activeAdv === idx}
-                    className={`sv-adv-tab ${activeAdv === idx ? 'active' : ''}`}
-                    onClick={() => handleAdvTabClick(idx)}
-                  >
-                    <span className="sv-adv-marker" aria-hidden="true"><i /></span>
-                    <span>{item.tab}</span>
-                  </button>
-                ))}
-              </div>
-
-              <div className="sv-adv-foot">
-                <strong>{currentAdv.title}</strong>
-                <p>{currentAdv.description}</p>
-                <div>
-                  <Link
-                    href={
-                      currentAdv.filter === 'all'
-                        ? '/shop'
-                        : `/shop?cat=${encodeURIComponent(normalizeCategoryKey(currentAdv.filter))}`
-                    }
-                    className="sv-pill-btn sv-pill-btn--dark sv-pill-btn--sm"
-                  >
-                    <span>Explore {currentAdv.tab}</span>
-                    <ArrowRight size={15} />
-                  </Link>
+                <div className="hm-craft-copy">
+                  <p className="hm-craft-figure">{card.value} <span>{card.unit}</span></p>
+                  <h3>{card.title}</h3>
+                  <p>{card.description}</p>
                 </div>
               </div>
-            </div>
-
-            <div className="sv-adv-right">
-              {advantageItems.map((item, idx) => {
-                const fallbackLevel = advImgFallback[item.id] || 0;
-                const resolvedSrc =
-                  fallbackLevel === 0
-                    ? item.image
-                    : fallbackLevel === 1
-                      ? DEFAULT_ADVANTAGES[idx % DEFAULT_ADVANTAGES.length].image
-                      : HERO_FRAMES[0];
-
-                return (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    key={item.id}
-                    src={resolvedSrc}
-                    alt={item.tab}
-                    className={`sv-adv-img ${activeAdv === idx ? 'active' : ''}`}
-                    loading="lazy"
-                    decoding="async"
-                    aria-hidden={activeAdv !== idx}
-                    onError={() => {
-                      setAdvImgFallback((prev) => {
-                        const cur = prev[item.id] || 0;
-                        if (cur >= 2) return prev;
-                        return { ...prev, [item.id]: cur + 1 };
-                      });
-                    }}
-                  />
-                );
-              })}
-              <div className="sv-adv-img-shade" />
-              <span className="sv-adv-img-badge">{currentAdv.badge}</span>
-            </div>
+            ))}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {showCategories && (
+        <section className="hm-ranges" id="categories" aria-label="Our ranges">
+          <div className="sv-wrap">
+            <DisplayHeading text={categoriesConfig?.title || 'Designed for every drive.'} />
+            <AccordionGallery
+              panels={advantageItems.map((item, idx) => ({
+                id: item.id,
+                title: item.tab,
+                text: item.description,
+                cta: item.filter === 'all' ? 'Shop all parts' : `Shop ${item.tab}`,
+                href:
+                  item.filter === 'all'
+                    ? '/shop'
+                    : `/shop?cat=${encodeURIComponent(normalizeCategoryKey(item.filter))}`,
+                image: item.image,
+                fallback: DEFAULT_ADVANTAGES[idx % DEFAULT_ADVANTAGES.length].image,
+              }))}
+            />
+          </div>
+        </section>
       )}
 
       {/* 06 · WATCH IN ACTION — INSTAGRAM REELS (Zero-Storage Behold.so Feed) */}
@@ -901,7 +723,6 @@ export function EditorialLanding() {
               </div>
 
               <div className="sv-rev-stage">
-                <div className="sv-rev-quote-icon" aria-hidden="true">“</div>
                 <div className="sv-rev-stack">
                   {reviewItems.map((rev: any, idx: number) => {
                     const activeIdx = reviewIdx % reviewItems.length;
@@ -915,7 +736,6 @@ export function EditorialLanding() {
                       >
                         <p className="sv-rev-text">{rev.text}</p>
                         <div className="sv-rev-person">
-                          <span className="sv-rev-avatar">{rev.avatar}</span>
                           <div>
                             <strong>{rev.author}</strong>
                             <span>{rev.sub}</span>
@@ -1004,9 +824,8 @@ export function EditorialLanding() {
                 />
                 <button
                   type="submit"
-                  className="sv-pill-btn sv-pill-btn--dark"
+                  className="cx-btn cx-btn--secondary"
                   disabled={supportSending}
-                  style={{ width: '100%', height: '48px' }}
                 >
                   <span>{supportSending ? 'Sending…' : 'Send message'}</span>
                   <ArrowRight size={15} />

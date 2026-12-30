@@ -7,8 +7,6 @@
   position: fixed;
   inset: 0;
   background: rgba(14, 15, 18, 0.45);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   z-index: 750;
   opacity: 0;
   pointer-events: none;
@@ -35,7 +33,7 @@
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
   display: flex;
   flex-direction: column;
-  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.16);
+  box-shadow: var(--cx-shadow-lg);
   color: var(--ink);
 }
 
@@ -81,14 +79,14 @@
   color: var(--cx-text-2);
   font-size: 12px;
   font-weight: 600;
-  border-radius: 999px;
+  border-radius: var(--cx-radius-pill);
   border: 1px solid var(--cx-border);
 }
 
 .cx-cart-close-btn {
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: var(--cx-radius-md);
   display: grid;
   place-items: center;
   background: var(--cx-ink-50);
@@ -140,7 +138,7 @@
 .cx-cart-progress-track {
   height: 6px;
   background: var(--cx-ink-150);
-  border-radius: 999px;
+  border-radius: var(--cx-radius-pill);
   overflow: hidden;
   position: relative;
 }
@@ -148,7 +146,7 @@
 .cx-cart-progress-fill {
   height: 100%;
   background: linear-gradient(90deg, var(--cx-red-500) 0%, var(--cx-red-400) 100%);
-  border-radius: 999px;
+  border-radius: var(--cx-radius-pill);
   transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -176,7 +174,7 @@
 
 .cx-cart-body::-webkit-scrollbar-thumb {
   background: var(--cx-ink-200);
-  border-radius: 999px;
+  border-radius: var(--cx-radius-pill);
 }
 
 /* --------------------------------------------------------------------------
@@ -188,14 +186,14 @@
   padding: 14px;
   background: var(--cx-surface);
   border: 1px solid var(--cx-border);
-  border-radius: 14px;
+  border-radius: var(--cx-radius-lg);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   position: relative;
 }
 
 .cx-cart-card:hover {
   border-color: var(--cx-border-strong);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
 }
 
 .cx-cart-card-thumb {
@@ -203,7 +201,7 @@
   height: 76px;
   aspect-ratio: 1;
   background: var(--cx-ink-50);
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   overflow: hidden;
   border: 1px solid var(--cx-border);
   flex-shrink: 0;
@@ -216,7 +214,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: var(--cx-radius-md);
   transition: transform 0.3s ease;
 }
 
@@ -286,7 +284,7 @@
   align-items: center;
   background: var(--cx-ink-50);
   border: 1px solid var(--cx-border);
-  border-radius: 8px;
+  border-radius: var(--cx-radius-md);
   overflow: hidden;
 }
 
@@ -328,7 +326,7 @@
   color: var(--cx-text-muted);
   cursor: pointer;
   padding: 4px 6px;
-  border-radius: 6px;
+  border-radius: var(--cx-radius-sm);
   transition: all 0.15s ease;
 }
 
@@ -345,7 +343,7 @@
   padding: 14px 16px;
   background: var(--cx-ink-50);
   border: 1px dashed var(--cx-border-strong);
-  border-radius: 14px;
+  border-radius: var(--cx-radius-lg);
 }
 
 .cx-cart-upsells-header {
@@ -356,8 +354,6 @@
   font-weight: 700;
   color: var(--cx-text-2);
   margin-bottom: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .cx-cart-upsells-list {
@@ -373,7 +369,7 @@
   padding: 8px 10px;
   background: var(--cx-surface);
   border: 1px solid var(--cx-border);
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   transition: border-color 0.15s ease;
 }
 
@@ -384,7 +380,7 @@
 .cx-cart-upsell-thumb {
   width: 42px;
   height: 42px;
-  border-radius: 7px;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-ink-50);
   overflow: hidden;
   flex-shrink: 0;
@@ -441,8 +437,8 @@
   background: var(--cx-ink-950);
   color: var(--cx-on-dark);
   border: none;
-  border-radius: 7px;
-  font-size: 11.5px;
+  border-radius: var(--cx-radius-md);
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -469,7 +465,7 @@
 .cx-cart-empty-icon-wrap {
   width: 76px;
   height: 76px;
-  border-radius: 50%;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-ink-50);
   border: 1px solid var(--cx-border);
   display: grid;
@@ -500,7 +496,7 @@
   padding: 18px 22px 22px;
   background: var(--cx-surface);
   border-top: 1px solid var(--line);
-  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--cx-shadow-lg);
   flex-shrink: 0;
 }
 

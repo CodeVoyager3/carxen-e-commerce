@@ -1,13 +1,12 @@
 'use client';
 
-import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, CarFront, Search, ShoppingBag, UserRound } from 'lucide-react';
+import { ArrowUpRight, Search, ShoppingBag, UserRound } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
+import { DigitRoll } from '@/components/kit/DigitRoll';
 import { SearchOverlay } from './SearchOverlay';
 import './landing-header.css';
-
-const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 const PAGE_LINKS = [
   { href: '#benefits', label: 'Highlights' },
@@ -17,7 +16,7 @@ const PAGE_LINKS = [
   { href: '#support', label: 'Help & FAQs' },
 ];
 
-/** Floating glass header for the landing page: menu, logo, and store tools. */
+/** Landing page header: menu, logo and store tools over the film. */
 export function LandingHeader({ onFindCar }: { onFindCar: () => void }) {
   const { categories, cartCount, openCart, user, car } = useApp();
   const activeCar = user ? car : null;
@@ -25,32 +24,21 @@ export function LandingHeader({ onFindCar }: { onFindCar: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [pastHero, setPastHero] = useState(false);
-  const [panelHeight, setPanelHeight] = useState(0);
 
   const boxRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
 
-  // Solid pills once the page scrolls onto light sections.
+  // A solid bar once the page scrolls onto light sections.
   useEffect(() => {
-    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.22);
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.72);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  // The panel holds live categories, so its height is measured, not assumed.
-  useIsoLayoutEffect(() => {
-    if (!menuOpen || !panelRef.current) return;
-    const measure = () => setPanelHeight(panelRef.current?.offsetHeight ?? 0);
-    measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, [menuOpen, categories.length]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -73,12 +61,11 @@ export function LandingHeader({ onFindCar }: { onFindCar: () => void }) {
   return (
     <>
       {/* A div, because globals.css styles the bare `header` element for store pages. */}
-      <div role="banner" className={`sv-hdr ${pastHero || menuOpen ? 'is-dark' : ''}`}>
+      <div role="banner" className={`sv-hdr ${pastHero ? 'is-solid' : ''}`}>
         <div className="sv-hdr-row">
           <div
             ref={boxRef}
             className={`sv-menu-box ${menuOpen ? 'is-open' : ''}`}
-            style={menuOpen && panelHeight ? { height: panelHeight + 42 } : undefined}
           >
             <button
               ref={triggerRef}
@@ -94,7 +81,7 @@ export function LandingHeader({ onFindCar }: { onFindCar: () => void }) {
               </span>
             </button>
 
-            <div ref={panelRef} id={panelId} className="sv-menu-panel">
+            <div id={panelId} className="sv-menu-panel">
               <nav className="sv-menu-col" aria-label="Shop by category">
                 <p className="sv-menu-title">Shop</p>
                 <Link href="/shop" onClick={closeMenu}>All parts</Link>
@@ -129,7 +116,6 @@ export function LandingHeader({ onFindCar }: { onFindCar: () => void }) {
 
           <div className="sv-hdr-right">
             <button type="button" className="sv-hdr-pill sv-hdr-pill-secondary" onClick={onFindCar}>
-              <CarFront size={15} aria-hidden="true" />
               <span>{activeCar?.m ? `${activeCar.b} ${activeCar.m}` : 'Find your car'}</span>
             </button>
             <button
@@ -156,13 +142,9 @@ export function LandingHeader({ onFindCar }: { onFindCar: () => void }) {
             >
               <ShoppingBag size={17} aria-hidden="true" />
               {cartCount > 0 && (
-                <span className="sv-hdr-count" aria-hidden="true">{cartCount > 99 ? '99+' : cartCount}</span>
+                <span className="sv-hdr-count" aria-hidden="true"><DigitRoll value={cartCount > 99 ? '99+' : cartCount} /></span>
               )}
             </button>
-            <Link href="/shop" className="sv-hdr-pill sv-hdr-shop sv-hdr-desktop">
-              <span>Shop</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </Link>
           </div>
         </div>
       </div>

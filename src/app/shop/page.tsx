@@ -843,7 +843,7 @@ function ShopContent() {
                                   <img
                                     src={group.artKey}
                                     alt=""
-                                    style={{ width: '15px', height: '15px', borderRadius: '3px', objectFit: 'cover', flexShrink: 0 }}
+                                    style={{ width: '15px', height: '15px', borderRadius: 'var(--cx-radius-sm)', objectFit: 'cover', flexShrink: 0 }}
                                   />
                                 )}
                                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -884,7 +884,7 @@ function ShopContent() {
                                         <img
                                           src={isUrl(sub.artKey) ? sub.artKey : group.artKey!}
                                           alt=""
-                                          style={{ width: '13px', height: '13px', borderRadius: '3px', objectFit: 'cover', flexShrink: 0 }}
+                                          style={{ width: '13px', height: '13px', borderRadius: 'var(--cx-radius-sm)', objectFit: 'cover', flexShrink: 0 }}
                                         />
                                       )}
                                       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -929,7 +929,7 @@ function ShopContent() {
                         type="button"
                         onClick={() => handleVehicleBrandChange('all')}
                         className={`shop-pill-chip ${selectedVehicleBrand === 'all' ? 'active' : ''}`}
-                        style={{ padding: '4px 10px', fontSize: '11px' }}
+                        style={{ padding: '4px 10px', fontSize: '12px' }}
                       >
                         <span>All Brands</span>
                       </button>
@@ -942,7 +942,7 @@ function ShopContent() {
                             onClick={() => handleVehicleBrandChange(isSelected ? 'all' : brandName)}
                             className={`shop-pill-chip ${isSelected ? 'active' : ''}`}
                             title={`Filter by ${brandName}`}
-                            style={{ padding: '4px 10px', fontSize: '11px' }}
+                            style={{ padding: '4px 10px', fontSize: '12px' }}
                           >
                             <span>{brandName}</span>
                             <span className="count">({count})</span>
@@ -979,7 +979,7 @@ function ShopContent() {
                         type="button"
                         className={`shop-pill-chip ${fitType === 'all' ? 'active' : ''}`}
                         onClick={() => setFitType('all')}
-                        style={{ padding: '5px 13px', fontSize: '11.5px' }}
+                        style={{ padding: '5px 13px', fontSize: '12px' }}
                       >
                         All
                       </button>
@@ -988,7 +988,7 @@ function ShopContent() {
                           type="button"
                           className={`shop-pill-chip ${fitType === 'c' ? 'active' : ''}`}
                           onClick={() => setFitType('c')}
-                          style={{ padding: '5px 13px', fontSize: '11.5px' }}
+                          style={{ padding: '5px 13px', fontSize: '12px' }}
                         >
                           <span>Custom fit</span>
                           <span className="count">({fitCounts.custom})</span>
@@ -999,7 +999,7 @@ function ShopContent() {
                           type="button"
                           className={`shop-pill-chip ${fitType === 'u' ? 'active' : ''}`}
                           onClick={() => setFitType('u')}
-                          style={{ padding: '5px 13px', fontSize: '11.5px' }}
+                          style={{ padding: '5px 13px', fontSize: '12px' }}
                         >
                           <span>Universal</span>
                           <span className="count">({fitCounts.universal})</span>
@@ -1038,7 +1038,7 @@ function ShopContent() {
                         type="button"
                         className={`shop-pill-chip ${priceTier === 'all' ? 'active' : ''}`}
                         onClick={() => setPriceTier('all')}
-                        style={{ padding: '5px 13px', fontSize: '11.5px' }}
+                        style={{ padding: '5px 13px', fontSize: '12px' }}
                       >
                         Any
                       </button>
@@ -1048,7 +1048,7 @@ function ShopContent() {
                           type="button"
                           className={`shop-pill-chip ${priceTier === band.id ? 'active' : ''}`}
                           onClick={() => setPriceTier(band.id)}
-                          style={{ padding: '5px 13px', fontSize: '11.5px' }}
+                          style={{ padding: '5px 13px', fontSize: '12px' }}
                         >
                           {band.label}
                         </button>
@@ -1083,7 +1083,7 @@ function ShopContent() {
                         type="button"
                         className={`shop-pill-chip ${seriesFilter === 'all' ? 'active' : ''}`}
                         onClick={() => handleSeriesChange('all')}
-                        style={{ padding: '5px 13px', fontSize: '11.5px' }}
+                        style={{ padding: '5px 13px', fontSize: '12px' }}
                       >
                         All
                       </button>
@@ -1093,7 +1093,7 @@ function ShopContent() {
                           type="button"
                           className={`shop-pill-chip ${seriesFilter.toLowerCase() === series.toLowerCase() ? 'active' : ''}`}
                           onClick={() => handleSeriesChange(series)}
-                          style={{ padding: '5px 13px', fontSize: '11.5px' }}
+                          style={{ padding: '5px 13px', fontSize: '12px' }}
                         >
                           <span>{formatSeriesLabel(series)}</span>
                           <span className="count">({count})</span>
@@ -1203,7 +1203,7 @@ function ShopContent() {
                       gap: '4px',
                       marginLeft: '8px',
                       padding: '3px 10px',
-                      borderRadius: '999px',
+                      borderRadius: 'var(--cx-radius-pill)',
                       border: '1px solid rgba(226, 35, 26, 0.28)',
                       background: 'rgba(226, 35, 26, 0.06)',
                       color: 'var(--cx-text-brand)',
@@ -1311,7 +1311,7 @@ function ShopContent() {
                     <img
                       src={activeMasterGroupObj.artKey}
                       alt=""
-                      style={{ width: '15px', height: '15px', borderRadius: '3px', objectFit: 'cover' }}
+                      style={{ width: '15px', height: '15px', borderRadius: 'var(--cx-radius-sm)', objectFit: 'cover' }}
                     />
                   )}
                   <span>All {activeMasterGroupObj.name}</span>
@@ -1332,12 +1332,12 @@ function ShopContent() {
                         <img
                           src={chipThumb}
                           alt=""
-                          style={{ width: '15px', height: '15px', borderRadius: '3px', objectFit: 'cover' }}
+                          style={{ width: '15px', height: '15px', borderRadius: 'var(--cx-radius-sm)', objectFit: 'cover' }}
                         />
                       )}
                       <span>{sub.name}</span>
                       {sub.productCount > 0 && (
-                        <span style={{ opacity: 0.65, fontSize: '11px' }}>({sub.productCount})</span>
+                        <span style={{ opacity: 0.65, fontSize: '12px' }}>({sub.productCount})</span>
                       )}
                     </button>
                   );
@@ -1437,7 +1437,7 @@ function ShopContent() {
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '8px',
-                        borderRadius: '99px',
+                        borderRadius: 'var(--cx-radius-pill)',
                         padding: '10px 22px',
                       }}
                     >

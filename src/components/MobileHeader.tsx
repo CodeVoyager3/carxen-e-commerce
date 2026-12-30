@@ -1,5 +1,6 @@
 'use client';
 
+import { DigitRoll } from '@/components/kit/DigitRoll';
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -85,7 +86,7 @@ export function MobileHeader() {
           >
             <ShoppingBag size={21} aria-hidden="true" />
             {cartCount > 0 && (
-              <span className="cx-mh-count" aria-hidden="true">{cartCount > 99 ? '99+' : cartCount}</span>
+              <span className="cx-mh-count" aria-hidden="true"><DigitRoll value={cartCount > 99 ? '99+' : cartCount} /></span>
             )}
           </button>
         </div>

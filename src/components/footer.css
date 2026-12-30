@@ -11,27 +11,11 @@
 .sv-ft {
   position: relative;
   overflow: hidden;
-  border-radius: clamp(22px, 2.4vw, 34px);
+  border-radius: var(--cx-radius-lg);
   background: var(--cx-ink-950);
   color: var(--cx-on-dark);
   padding: clamp(42px, 5vw, 76px) clamp(22px, 3.6vw, 56px) clamp(24px, 2.8vw, 36px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.sv-ft-glow {
-  position: absolute;
-  right: -120px;
-  top: -160px;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(226, 35, 26, 0.22) 0%,
-    rgba(226, 35, 26, 0.06) 42%,
-    rgba(14, 15, 18, 0) 72%
-  );
-  pointer-events: none;
 }
 
 .sv-ft-inner {
@@ -72,15 +56,6 @@
   display: block;
 }
 
-.sv-ft-headline {
-  margin: 0;
-  font-size: clamp(1.75rem, 3.2vw, 2.85rem);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  color: var(--cx-on-dark);
-}
-
 .sv-ft-desc {
   margin: 0;
   font-size: 14.5px;
@@ -94,48 +69,6 @@
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-}
-
-.sv-ft-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 46px;
-  padding: 0 24px;
-  border-radius: 100px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  text-decoration: none;
-  border: 1px solid transparent;
-  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
-}
-
-.sv-ft-btn:active {
-  transform: scale(0.97);
-}
-
-.sv-ft-btn--white {
-  background: var(--cx-surface);
-  color: var(--cx-text);
-}
-
-.sv-ft-btn--white:hover {
-  background: var(--cx-red-500);
-  color: var(--cx-on-dark);
-}
-
-.sv-ft-btn--glass {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.16);
-  color: var(--cx-on-dark);
-}
-
-.sv-ft-btn--glass:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.28);
 }
 
 /* ── Middle Links Grid ──────────────────────────────────── */
@@ -154,10 +87,8 @@
 
 .sv-ft-col-title {
   margin: 0 0 14px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--cx-on-dark-muted);
 }
 
@@ -175,7 +106,7 @@
 .sv-ft-soc-btn {
   width: 40px;
   height: 40px;
-  border-radius: 100px;
+  border-radius: var(--cx-radius-pill);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -220,24 +151,6 @@
 }
 
 /* ── Signature Oversized Editorial Wordmark ─────────────── */
-.sv-ft-wordmark {
-  margin: clamp(8px, 1.5vw, 18px) 0 clamp(18px, 2.2vw, 28px);
-  font-size: clamp(3.8rem, 15.5vw, 14.5rem);
-  font-weight: 700;
-  line-height: 0.82;
-  letter-spacing: -0.055em;
-  text-align: center;
-  user-select: none;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.03) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
 /* ── Bottom Legal Strip ─────────────────────────────────── */
 .sv-ft-bottom {
@@ -292,19 +205,13 @@
   }
 
   .sv-ft {
-    border-radius: 22px;
+    border-radius: var(--cx-radius-xl);
     padding: 34px 20px 24px;
   }
 
   .sv-ft-mid {
     grid-template-columns: 1fr 1fr;
     gap: 24px 16px;
-  }
-
-  .sv-ft-btn {
-    height: 42px;
-    padding: 0 18px;
-    font-size: 13.5px;
   }
 
   .sv-ft-bottom {
@@ -318,9 +225,7 @@
    tab bar and hero already say. */
 @media (max-width: 760px) {
   .sv-ft-actions,
-  .sv-ft-wordmark,
-  .sv-ft-legal,
-  .sv-ft-headline {
+  .sv-ft-legal {
     display: none;
   }
 

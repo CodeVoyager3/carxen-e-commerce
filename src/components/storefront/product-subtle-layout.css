@@ -67,7 +67,7 @@
 .ps-btn-add-cart {
   height: 48px;
   flex: 1;
-  border-radius: 12px;
+  border-radius: var(--cx-radius-md);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: linear-gradient(135deg, var(--cx-ink-950) 0%, var(--cx-ink-800) 100%);
   color: var(--cx-on-dark);
@@ -76,14 +76,14 @@
   justify-content: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: 0 4px 14px -1px rgba(14, 15, 18, 0.28);
+  box-shadow: none;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   padding: 0 16px;
 }
 
 .ps-btn-add-cart:hover {
   background: linear-gradient(135deg, var(--cx-ink-800) 0%, var(--cx-ink-700) 100%);
-  box-shadow: 0 8px 22px -2px rgba(14, 15, 18, 0.38);
+  box-shadow: none;
   transform: translateY(-1px);
 }
 
@@ -99,11 +99,11 @@
   width: 100%;
   font-size: 14px;
   font-weight: 700;
-  border-radius: 12px;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-red-500);
   border: 1px solid var(--cx-red-600);
   color: var(--cx-on-dark);
-  box-shadow: 0 2px 8px rgba(226, 35, 26, 0.18);
+  box-shadow: none;
   transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
   display: inline-flex;
   align-items: center;
@@ -115,7 +115,7 @@
 
 .ps-btn-buy-now:hover {
   background: var(--cx-red-600);
-  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.24);
+  box-shadow: none;
   transform: translateY(-1px);
 }
 
@@ -153,15 +153,15 @@
   margin: 40px 0 48px;
   background: var(--cx-surface);
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: var(--cx-radius-xl);
   padding: 32px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+  box-shadow: none;
 }
 
 @media (max-width: 768px) {
   .ps-bundle-section {
     padding: 20px 16px;
-    border-radius: 18px;
+    border-radius: var(--cx-radius-lg);
     margin: 32px 0 36px;
   }
 }
@@ -179,17 +179,15 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--cx-text-brand);
   margin-bottom: 4px;
 }
 
 .ps-bundle-title {
   font-size: clamp(18px, 2.2vw, 22px);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink);
   letter-spacing: -0.02em;
   margin-bottom: 4px;
@@ -236,7 +234,7 @@
   color: var(--cx-text-muted);
   width: 28px;
   height: 28px;
-  border-radius: 999px;
+  border-radius: var(--cx-radius-pill);
   background: var(--bg);
   border: 1px solid var(--line);
   align-self: center;
@@ -255,12 +253,12 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 999px;
+  border-radius: var(--cx-radius-pill);
   background: var(--bg);
   border: 1px solid var(--line);
   align-self: center;
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--cx-text-2);
   flex-shrink: 0;
 }
@@ -277,7 +275,7 @@
   min-width: 180px;
   background: var(--cx-surface);
   border: 1.5px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--cx-radius-lg);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -288,7 +286,7 @@
 
 .ps-bundle-card:hover {
   border-color: var(--cx-ink-300);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
   transform: translateY(-2px);
 }
 
@@ -326,7 +324,7 @@
 .ps-bundle-custom-check {
   width: 20px;
   height: 20px;
-  border-radius: 6px;
+  border-radius: var(--cx-radius-sm);
   border: 1.5px solid var(--cx-ink-300);
   background: var(--cx-surface);
   display: grid;
@@ -341,30 +339,29 @@
 }
 
 .ps-bundle-badge-current {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   padding: 2px 8px;
   background: var(--ink);
   color: var(--cx-on-dark);
-  border-radius: 999px;
-  letter-spacing: 0.02em;
+  border-radius: var(--cx-radius-pill);
 }
 
 .ps-bundle-badge-category {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   padding: 2px 8px;
   background: var(--bg);
   color: var(--cx-text-2);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--cx-radius-pill);
   text-transform: capitalize;
 }
 
 .ps-bundle-thumb-wrap {
   width: 100%;
   aspect-ratio: 16 / 11;
-  border-radius: 12px;
+  border-radius: var(--cx-radius-md);
   overflow: hidden;
   background: var(--bg);
   border: 1px solid var(--line);
@@ -418,7 +415,7 @@
 
 .ps-bundle-price {
   font-size: 14.5px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink);
 }
 
@@ -433,19 +430,19 @@
   width: 310px;
   background: var(--cx-ink-50);
   border: 1.5px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--cx-radius-lg);
   padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   flex-shrink: 0;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+  box-shadow: none;
 }
 
 @media (max-width: 1024px) {
   .ps-bundle-summary-panel {
     width: 100%;
-    border-radius: 16px;
+    border-radius: var(--cx-radius-lg);
   }
 }
 
@@ -459,8 +456,6 @@
 .ps-bundle-summary-label {
   font-size: 13px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--cx-text-2);
 }
 
@@ -476,7 +471,7 @@
 
 .ps-bundle-final-price {
   font-size: 24px;
-  font-weight: 850;
+  font-weight: 700;
   color: var(--cx-text-brand);
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -485,7 +480,7 @@
 .ps-bundle-action-btn {
   width: 100%;
   height: 48px;
-  border-radius: 14px;
+  border-radius: var(--cx-radius-lg);
   background: var(--ink);
   color: var(--cx-on-dark);
   border: none;
@@ -496,7 +491,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 14px rgba(14, 15, 18, 0.18);
+  box-shadow: none;
   transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
   margin-bottom: 16px;
 }
@@ -504,7 +499,7 @@
 .ps-bundle-action-btn:hover:not(:disabled) {
   background: var(--cx-ink-800);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(14, 15, 18, 0.25);
+  box-shadow: none;
 }
 
 .ps-bundle-action-btn:disabled {
@@ -578,13 +573,13 @@
   gap: 8px;
   height: 42px;
   padding: 0 20px;
-  border-radius: 99px;
+  border-radius: var(--cx-radius-pill);
   background: var(--ink);
   color: var(--cx-on-dark);
   font-size: 13px;
   font-weight: 600;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: none;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   text-decoration: none;
@@ -593,7 +588,7 @@
 .ps-write-review-btn:hover {
   background: var(--cx-ink-800);
   transform: translateY(-1.5px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  box-shadow: none;
 }
 
 .ps-write-review-btn:active {
@@ -606,10 +601,10 @@
 }
 
 .ps-verified-pill-tag {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   padding: 2px 8px;
-  border-radius: 99px;
+  border-radius: var(--cx-radius-pill);
   background: rgba(11, 131, 80, 0.2);
   color: var(--cx-text-success);
   margin-left: 2px;
@@ -617,10 +612,10 @@
 }
 
 .ps-lock-pill-tag {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   padding: 2px 8px;
-  border-radius: 99px;
+  border-radius: var(--cx-radius-pill);
   background: rgba(255, 255, 255, 0.15);
   color: var(--cx-ink-200);
   margin-left: 2px;
@@ -635,7 +630,6 @@
 
 .ps-overall-stars {
   color: var(--cx-amber-400);
-  letter-spacing: 2px;
   font-size: 16px;
 }
 
@@ -657,7 +651,6 @@
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
   z-index: 1000;
   display: grid;
   place-items: center;
@@ -674,9 +667,9 @@
   width: 100%;
   max-width: 480px;
   background: var(--cx-surface);
-  border-radius: 20px;
+  border-radius: var(--cx-radius-lg);
   border: 1px solid var(--line);
-  box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--cx-shadow-lg);
   overflow: hidden;
   animation: slideUpModal 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -698,7 +691,7 @@
 .ps-modal-shield-icon {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-amber-100);
   display: grid;
   place-items: center;
@@ -715,7 +708,7 @@
 .ps-modal-close {
   width: 28px;
   height: 28px;
-  border-radius: 50%;
+  border-radius: var(--cx-radius-md);
   display: grid;
   place-items: center;
   background: none;
@@ -747,7 +740,7 @@
   gap: 12px;
   padding: 12px;
   background: var(--cx-ink-50);
-  border-radius: 12px;
+  border-radius: var(--cx-radius-md);
   border: 1px solid var(--line);
   margin-bottom: 14px;
 }
@@ -755,7 +748,7 @@
 .ps-modal-thumb {
   width: 48px;
   height: 48px;
-  border-radius: 8px;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-surface);
   overflow: hidden;
   display: grid;
@@ -787,7 +780,7 @@
 }
 
 .ps-modal-status-chip {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--cx-text-brand);
 }
@@ -813,7 +806,7 @@
 .ps-filter-chip {
   height: 32px;
   padding: 0 14px;
-  border-radius: 9999px;
+  border-radius: var(--cx-radius-pill);
   border: 1px solid var(--line);
   background-color: var(--cx-surface);
   color: var(--cx-text-2);
@@ -846,10 +839,10 @@
 
 .ps-review-item-card {
   padding: 18px 20px;
-  border-radius: 16px;
+  border-radius: var(--cx-radius-lg);
   background: var(--cx-surface);
   border: 1px solid var(--line);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -876,7 +869,6 @@
 .ps-review-item-stars {
   color: var(--cx-amber-400);
   font-size: 12px;
-  letter-spacing: 1px;
 }
 
 .ps-review-user-name {
@@ -901,10 +893,10 @@
 .ps-review-writer-card {
   margin-top: 20px;
   padding: 24px;
-  border-radius: 20px;
+  border-radius: var(--cx-radius-lg);
   background: var(--cx-surface);
   border: 1px solid var(--line);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
 }
 
 .ps-review-writer-header {
@@ -939,7 +931,7 @@
   width: 100%;
   height: 42px;
   padding: 0 14px;
-  border-radius: 12px;
+  border-radius: var(--cx-radius-md);
   border: 1.5px solid var(--line);
   background: var(--cx-surface);
   font-size: 13px;
@@ -957,7 +949,7 @@
 .ps-review-textarea-field {
   width: 100%;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--cx-radius-md);
   border: 1.5px solid var(--line);
   background: var(--cx-surface);
   font-size: 13px;
@@ -1012,7 +1004,7 @@
   .ps-page-wrapper { padding-top: 4px; }
   .ps-inner-wrap { padding: 12px 14px 30px; }
   .ps-btn-add-cart, .ps-btn-buy-now { min-height: 48px; }
-  .ps-bundle-section { padding: 18px 14px; border-radius: 16px; }
+  .ps-bundle-section { padding: 18px 14px; border-radius: var(--cx-radius-lg); }
   .ps-bundle-header { align-items: flex-start; flex-direction: column; gap: 6px; }
   .ps-reviews-header-bar { gap: 12px; align-items: flex-start; flex-direction: column; }
   .ps-write-review-btn { width: 100%; justify-content: center; min-height: 44px; }
@@ -1049,7 +1041,7 @@
 .ps-reviews-page-btn {
   height: 34px;
   padding: 0 14px;
-  border-radius: 8px;
+  border-radius: var(--cx-radius-md);
   border: 1px solid var(--line);
   background: var(--cx-surface);
   color: var(--ink);
@@ -1072,7 +1064,7 @@
   padding: 36px 20px;
   text-align: center;
   background: var(--cx-surface);
-  border-radius: 16px;
+  border-radius: var(--cx-radius-lg);
   border: 1px dashed var(--line);
   color: var(--cx-text-2);
 }
@@ -1084,23 +1076,6 @@
 /* --------------------------------------------------------------------------
    PRODUCT INFORMATION & TECHNICAL DEEP-DIVE HUB
    -------------------------------------------------------------------------- */
-.ps-info-hub-section {
-  margin: 44px 0 36px;
-  background: var(--cx-surface);
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 32px 36px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-  scroll-margin-top: 90px;
-}
-
-@media (max-width: 768px) {
-  .ps-info-hub-section {
-    padding: 20px 16px;
-    border-radius: 18px;
-    margin: 30px 0 24px;
-  }
-}
 
 /* Nav Tabs */
 
@@ -1122,7 +1097,7 @@
   padding: 8px 16px;
   background: var(--cx-brand);
   color: var(--cx-on-dark);
-  border-radius: 999px;
+  border-radius: var(--cx-radius-pill);
   font-size: 12.5px;
   font-weight: 700;
   text-decoration: none;

@@ -173,8 +173,8 @@ export default function WholesaleOrdersPage() {
               color: 'var(--cx-text-brand)',
               border: '1px solid var(--cx-red-200)',
               padding: '3px 9px',
-              borderRadius: '6px',
-              fontSize: '11.5px',
+              borderRadius: 'var(--cx-radius-sm)',
+              fontSize: '12px',
               fontWeight: 700,
               display: 'inline-flex',
               alignItems: 'center',
@@ -194,8 +194,8 @@ export default function WholesaleOrdersPage() {
               color: 'var(--cx-text-warning)',
               border: '1px solid var(--cx-amber-200)',
               padding: '3px 9px',
-              borderRadius: '6px',
-              fontSize: '11.5px',
+              borderRadius: 'var(--cx-radius-sm)',
+              fontSize: '12px',
               fontWeight: 700,
               display: 'inline-flex',
               alignItems: 'center',
@@ -214,8 +214,8 @@ export default function WholesaleOrdersPage() {
               color: 'var(--cx-text-success)',
               border: '1px solid var(--cx-green-200)',
               padding: '3px 9px',
-              borderRadius: '6px',
-              fontSize: '11.5px',
+              borderRadius: 'var(--cx-radius-sm)',
+              fontSize: '12px',
               fontWeight: 700,
               display: 'inline-flex',
               alignItems: 'center',
@@ -234,8 +234,8 @@ export default function WholesaleOrdersPage() {
               color: 'var(--cx-text-2)',
               border: '1px solid var(--cx-border-strong)',
               padding: '3px 9px',
-              borderRadius: '6px',
-              fontSize: '11.5px',
+              borderRadius: 'var(--cx-radius-sm)',
+              fontSize: '12px',
               fontWeight: 700,
             }}
           >
@@ -390,7 +390,7 @@ export default function WholesaleOrdersPage() {
                         gap: '4px',
                         padding: '5px 10px',
                         background: 'var(--cx-red-50)',
-                        borderRadius: '6px',
+                        borderRadius: 'var(--cx-radius-sm)',
                         border: '1px solid var(--cx-red-200)',
                       }}
                     >
@@ -443,7 +443,7 @@ export default function WholesaleOrdersPage() {
                               color: 'var(--cx-text-2)',
                               background: 'var(--cx-surface)',
                               border: '1px solid var(--cx-border-strong)',
-                              borderRadius: '8px',
+                              borderRadius: 'var(--cx-radius-md)',
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '6px',
@@ -537,7 +537,7 @@ export default function WholesaleOrdersPage() {
                 </div>
 
                 {ord.notes && (
-                  <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)', margin: '8px 0', background: 'var(--cx-ink-50)', padding: '6px 12px', borderRadius: '6px', border: '1px solid var(--cx-border)' }}>
+                  <div style={{ fontSize: '12px', color: 'var(--cx-text-muted)', margin: '8px 0', background: 'var(--cx-ink-50)', padding: '6px 12px', borderRadius: 'var(--cx-radius-sm)', border: '1px solid var(--cx-border)' }}>
                     <span style={{ fontWeight: 700, color: 'var(--cx-text-2)' }}>Logistics &amp; PO Notes: </span>
                     <span>{ord.notes}</span>
                   </div>
@@ -575,7 +575,7 @@ export default function WholesaleOrdersPage() {
           <div
             style={{
               backgroundColor: 'var(--cx-surface)',
-              borderRadius: '16px',
+              borderRadius: 'var(--cx-radius-lg)',
               maxWidth: '480px',
               width: '100%',
               padding: '24px',
@@ -588,7 +588,7 @@ export default function WholesaleOrdersPage() {
                 style={{
                   width: '44px',
                   height: '44px',
-                  borderRadius: '12px',
+                  borderRadius: 'var(--cx-radius-md)',
                   backgroundColor: 'var(--cx-red-100)',
                   color: 'var(--cx-text-brand)',
                   display: 'flex',
@@ -617,7 +617,7 @@ export default function WholesaleOrdersPage() {
               style={{
                 backgroundColor: 'var(--cx-ink-50)',
                 padding: '12px 14px',
-                borderRadius: '8px',
+                borderRadius: 'var(--cx-radius-md)',
                 marginBottom: '20px',
                 border: '1px solid var(--cx-border)',
                 fontSize: '13px',
@@ -640,7 +640,7 @@ export default function WholesaleOrdersPage() {
                 onClick={() => setCancelModalOrder(null)}
                 style={{
                   padding: '9px 16px',
-                  borderRadius: '8px',
+                  borderRadius: 'var(--cx-radius-md)',
                   border: '1px solid var(--cx-border-strong)',
                   background: 'var(--cx-surface)',
                   fontSize: '13.5px',
@@ -657,7 +657,7 @@ export default function WholesaleOrdersPage() {
                 onClick={handleConfirmCancel}
                 style={{
                   padding: '9px 18px',
-                  borderRadius: '8px',
+                  borderRadius: 'var(--cx-radius-md)',
                   border: 'none',
                   background: 'var(--cx-red-500)',
                   color: 'var(--cx-on-dark)',

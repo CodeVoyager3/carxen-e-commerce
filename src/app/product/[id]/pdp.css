@@ -44,24 +44,8 @@
 
 .pdp-save {
   position: absolute;
-  right: 14px;
-  top: 14px;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: var(--cx-surface);
-  box-shadow: var(--cx-shadow-xs);
-}
-
-.pdp-save[aria-pressed='true'] svg {
-  fill: var(--cx-brand);
-  stroke: var(--cx-brand);
-}
-
-.pdp-save.pop svg {
-  animation: sv-hrt-pop 0.45s var(--cx-ease-out);
+  right: 10px;
+  top: 10px;
 }
 
 .pdp-title {
@@ -218,7 +202,7 @@
   cursor: default;
 }
 
-.pdp-qty span {
+.pdp-qty > span {
   min-width: 24px;
   text-align: center;
   font-size: 16px;
@@ -327,7 +311,7 @@
   width: 14px;
   height: 2px;
   margin-top: -1px;
-  border-radius: 2px;
+  border-radius: var(--cx-radius-sm);
   background: currentColor;
 }
 
@@ -508,7 +492,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .pdp-bar span {
+  .pdp-bar p > span {
     display: block;
     overflow: hidden;
     text-overflow: ellipsis;

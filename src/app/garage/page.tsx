@@ -154,7 +154,7 @@ export default function GaragePage() {
             style={{
               width: '100%',
               height: '46px',
-              borderRadius: '10px',
+              borderRadius: 'var(--cx-radius-md)',
               border: '1px solid var(--cx-border-strong)',
               padding: '0 12px',
               fontSize: '16px',
@@ -183,7 +183,7 @@ export default function GaragePage() {
             style={{
               width: '100%',
               height: '46px',
-              borderRadius: '10px',
+              borderRadius: 'var(--cx-radius-md)',
               border: '1px solid var(--cx-border-strong)',
               padding: '0 12px',
               fontSize: '16px',

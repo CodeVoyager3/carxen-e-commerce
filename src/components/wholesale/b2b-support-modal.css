@@ -28,8 +28,6 @@
   inset: 0;
   z-index: 99999;
   background: rgba(14, 15, 18, 0.68);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -43,9 +41,9 @@
   width: 100%;
   max-width: 530px;
   background: var(--cx-surface);
-  border-radius: 18px;
+  border-radius: var(--cx-radius-lg);
   border: 1px solid var(--cx-border);
-  box-shadow: 0 25px 60px -15px rgba(14, 15, 18, 0.3), 0 0 0 1px rgba(14, 15, 18, 0.05);
+  box-shadow: 0 0 0 1px rgba(14, 15, 18, 0.05), var(--cx-shadow-lg);
   overflow: hidden;
   animation: b2bSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   display: flex;
@@ -73,7 +71,7 @@
 .b2b-modal-icon-badge {
   width: 42px;
   height: 42px;
-  border-radius: 12px;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-red-100);
   color: var(--cx-text-brand);
   display: grid;
@@ -105,12 +103,10 @@
   background: var(--cx-green-50);
   color: var(--cx-text-success);
   border: 1px solid var(--cx-green-200);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   padding: 2px 7px;
-  border-radius: 9999px;
+  border-radius: var(--cx-radius-pill);
   line-height: 1;
 }
 
@@ -126,7 +122,7 @@
   border: none;
   cursor: pointer;
   color: var(--cx-text-muted);
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   width: 32px;
   height: 32px;
   display: grid;
@@ -161,7 +157,7 @@
   border: 1px solid var(--cx-red-200);
   color: var(--cx-text-brand);
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.4;
@@ -180,11 +176,9 @@
 }
 
 .b2b-form-label {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--cx-text-2);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -230,7 +224,7 @@
   height: 42px;
   background: var(--cx-ink-50);
   border: 1px solid var(--cx-border-strong);
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   padding: 0 14px 0 38px;
   font-size: 13px;
   font-weight: 500;
@@ -261,7 +255,7 @@
   height: 42px;
   background: var(--cx-ink-50);
   border: 1px solid var(--cx-border-strong);
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   padding: 0 36px 0 14px;
   font-size: 13px;
   font-weight: 500;
@@ -298,7 +292,7 @@
   min-height: 96px;
   background: var(--cx-ink-50);
   border: 1px solid var(--cx-border-strong);
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   padding: 10px 14px;
   font-size: 13px;
   font-weight: 500;
@@ -343,7 +337,7 @@
 }
 
 .b2b-modal-note {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--cx-text-muted);
   line-height: 1.4;
 }
@@ -358,7 +352,7 @@
 .b2b-btn-cancel {
   height: 38px;
   padding: 0 16px;
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   border: 1px solid var(--cx-border-strong);
   background: var(--cx-surface);
   color: var(--cx-text-2);
@@ -377,7 +371,7 @@
 .b2b-btn-submit {
   height: 38px;
   padding: 0 18px;
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   border: none;
   background: var(--cx-red-500);
   color: var(--cx-on-dark);
@@ -388,7 +382,7 @@
   gap: 7px;
   cursor: pointer;
   transition: all 0.15s ease;
-  box-shadow: 0 2px 6px rgba(226, 35, 26, 0.25);
+  box-shadow: none;
   font-family: inherit;
 }
 
@@ -414,7 +408,7 @@
 .b2b-success-icon-wrap {
   width: 58px;
   height: 58px;
-  border-radius: 16px;
+  border-radius: var(--cx-radius-lg);
   background: var(--cx-green-50);
   color: var(--cx-text-success);
   display: grid;
@@ -441,7 +435,7 @@
   margin-top: 10px;
   height: 40px;
   padding: 0 30px;
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   border: none;
   background: var(--cx-ink-950);
   color: var(--cx-on-dark);

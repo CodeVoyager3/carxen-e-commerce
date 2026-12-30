@@ -11,14 +11,13 @@
 
 .addon-card-shell {
   position: relative;
-  background:
-    radial-gradient(circle at 85% 15%, rgba(226, 35, 26, 0.12), transparent 40%),
+  background: radial-gradient(circle at 85% 15%, rgba(226, 35, 26, 0.12), transparent 40%),
     radial-gradient(circle at 15% 85%, rgba(255, 255, 255, 0.03), transparent 35%),
     linear-gradient(135deg, var(--cx-ink-950) 0%, var(--cx-ink-900) 52%, var(--cx-ink-950) 100%);
   color: var(--cx-ink-50);
-  border-radius: 32px;
+  border-radius: var(--cx-radius-xl);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(226, 35, 26, 0.08);
+  box-shadow: 0 0 0 1px rgba(226, 35, 26, 0.08);
   overflow: hidden;
   isolation: isolate;
   transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
@@ -26,15 +25,14 @@
 
 .addon-card-shell:hover {
   border-color: rgba(226, 35, 26, 0.28);
-  box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.65), 0 0 30px rgba(226, 35, 26, 0.12);
+  box-shadow: none;
 }
 
 .addon-card-shell::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 60px 60px;
   mask-image: radial-gradient(ellipse at center, var(--cx-ink-950) 40%, transparent 85%);
@@ -63,15 +61,13 @@
   align-items: center;
   gap: 10px;
   padding: 5px 14px;
-  border-radius: 9999px;
+  border-radius: var(--cx-radius-pill);
   background: rgba(226, 35, 26, 0.12);
   border: 1px solid rgba(226, 35, 26, 0.3);
   color: var(--cx-red-400);
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   margin-bottom: 20px;
 }
 
@@ -82,7 +78,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--cx-red-500);
-  box-shadow: 0 0 10px var(--cx-red-500);
+  box-shadow: none;
 }
 
 .addon-pulse-dot::after {
@@ -125,11 +121,10 @@
   align-items: center;
   gap: 16px;
   padding: 12px 18px;
-  border-radius: 16px;
+  border-radius: var(--cx-radius-lg);
   background: rgba(255, 255, 255, 0.035);
   border: 1.5px dashed rgba(226, 35, 26, 0.45);
   margin-bottom: 28px;
-  backdrop-filter: blur(8px);
   position: relative;
 }
 
@@ -141,9 +136,7 @@
 
 .addon-voucher-label span:first-child {
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--cx-text-muted);
 }
 
@@ -161,12 +154,11 @@
   background: var(--cx-ink-950);
   border: 1px solid rgba(255, 255, 255, 0.12);
   padding: 8px 14px;
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 700;
   color: var(--cx-red-400);
-  letter-spacing: 0.12em;
   cursor: pointer;
   transition: all 0.25s var(--ease);
 }
@@ -179,9 +171,7 @@
 
 .addon-coupon-copy-btn {
   font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--cx-ink-300);
   display: inline-flex;
   align-items: center;
@@ -199,11 +189,11 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 11;
-  border-radius: 24px;
+  border-radius: var(--cx-radius-xl);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: var(--cx-ink-950);
-  box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.6);
+  box-shadow: none;
 }
 
 .addon-offer-img {
@@ -224,16 +214,13 @@
   right: 16px;
   padding: 10px 16px;
   background: rgba(14, 15, 18, 0.85);
-  backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
+  border-radius: var(--cx-radius-lg);
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--cx-ink-150);
 }
 
@@ -251,9 +238,8 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 24px;
-  background:
-    radial-gradient(circle at center, rgba(226, 35, 26, 0.12), transparent 60%),
+  border-radius: var(--cx-radius-xl);
+  background: radial-gradient(circle at center, rgba(226, 35, 26, 0.12), transparent 60%),
     linear-gradient(180deg, var(--cx-ink-900) 0%, var(--cx-ink-950) 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
   overflow: hidden;
@@ -307,7 +293,7 @@
 
 .addon-spec-pill {
   padding: 12px 14px;
-  border-radius: 14px;
+  border-radius: var(--cx-radius-lg);
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.08);
   transition: border-color 0.3s;
@@ -319,9 +305,7 @@
 
 .addon-spec-label {
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--cx-text-muted);
   margin-bottom: 4px;
 }
@@ -359,7 +343,7 @@
   position: relative;
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 18px;
+  border-radius: var(--cx-radius-lg);
   padding: 16px;
   text-align: center;
   transition: transform 0.35s var(--ease), border-color 0.35s;
@@ -373,7 +357,7 @@
 .addon-bundle-item-thumb {
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 12px;
+  border-radius: var(--cx-radius-md);
   overflow: hidden;
   background: var(--cx-ink-900);
   margin-bottom: 12px;
@@ -387,9 +371,7 @@
 
 .addon-bundle-item-cat {
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--cx-red-400);
   margin-bottom: 4px;
 }
@@ -414,14 +396,13 @@
 }
 
 .addon-bundle-total-card {
-  background:
-    radial-gradient(circle at center, rgba(226, 35, 26, 0.15), transparent 70%),
+  background: radial-gradient(circle at center, rgba(226, 35, 26, 0.15), transparent 70%),
     linear-gradient(145deg, var(--cx-ink-900) 0%, var(--cx-ink-950) 100%);
   border: 1px solid rgba(226, 35, 26, 0.45);
-  border-radius: 20px;
+  border-radius: var(--cx-radius-lg);
   padding: 24px 20px;
   text-align: center;
-  box-shadow: 0 16px 40px -12px rgba(226, 35, 26, 0.25);
+  box-shadow: none;
 }
 
 .addon-bundle-price-box {
@@ -448,11 +429,11 @@
    ========================================================================== */
 .addon-billboard-shell {
   position: relative;
-  border-radius: 32px;
+  border-radius: var(--cx-radius-xl);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.09);
   background: var(--cx-ink-950);
-  box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.6);
+  box-shadow: none;
 }
 
 .addon-billboard-bg-img {
@@ -470,8 +451,7 @@
 .addon-billboard-overlay {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(226, 35, 26, 0.12), transparent 60%),
+  background: radial-gradient(circle at 50% 50%, rgba(226, 35, 26, 0.12), transparent 60%),
     linear-gradient(to right, rgba(14, 15, 18, 0.95) 0%, rgba(14, 15, 18, 0.75) 50%, rgba(14, 15, 18, 0.95) 100%);
   z-index: 1;
 }
@@ -545,7 +525,7 @@
   .addon-card-content,
   .addon-billboard-inner {
     padding: 24px 18px;
-    border-radius: 24px;
+    border-radius: var(--cx-radius-xl);
   }
 
   .addon-voucher-box {

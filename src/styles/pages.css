@@ -1,0 +1,456 @@
+/* Page surfaces. One white sheet with ruled lines, instead of grey pages covered
+   in white boxes. The `html body` prefix lets this win over older page CSS. */
+
+html body:not(:has(.wholesale-mobile-header)) {
+  background: var(--cx-surface);
+}
+
+html body .in-shop,
+html body .in-shop .shop-main-section,
+html body .ps-page-wrapper {
+  background: var(--cx-surface) !important;
+}
+
+html body .sv-pcard-media,
+html body .pg-slide {
+  background: var(--cx-canvas);
+}
+
+/* ---- Shop ---- */
+@media (min-width: 901px) {
+  html body .in-shop {
+    padding-top: 0;
+  }
+
+  html body .in-shop .shop-hero-banner {
+    width: 100%;
+    max-width: 1440px;
+    min-height: 0;
+    padding: clamp(34px, 4.4vw, 68px) 28px clamp(26px, 3vw, 44px);
+    border: 0;
+    border-radius: 0;
+    background: none !important;
+  }
+
+  html body .in-shop .shop-hero-content {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 32px;
+    width: 100%;
+    max-width: none;
+  }
+
+  html body .in-shop .shop-hero-title {
+    font-size: clamp(2.6rem, 5vw, 4.8rem);
+    letter-spacing: -0.05em;
+    line-height: 0.96;
+    color: var(--cx-text);
+  }
+
+  html body .in-shop .shop-hero-subtitle {
+    flex: none;
+    font-size: 16px;
+    color: var(--cx-text-muted);
+  }
+
+  html body .in-shop .shop-main-section {
+    padding: 0 28px 88px !important;
+  }
+
+  html body .in-shop .shop-layout {
+    gap: 44px;
+    padding: 26px 0 0 !important;
+    border-top: 1px solid var(--cx-border-strong);
+  }
+
+  html body .in-shop .shop-sidebar-card {
+    padding: 0;
+    border: 0;
+  }
+
+  html body .in-shop .shop-results-bar {
+    min-height: 44px;
+    margin-bottom: 14px;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  html body .in-shop .vfb-card {
+    margin-bottom: 26px !important;
+    padding: 0 0 22px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--cx-border) !important;
+    border-radius: 0 !important;
+  }
+
+  html body .in-shop .shop-sort-wrap .sort-label {
+    color: var(--cx-text-muted);
+  }
+}
+
+html body .in-shop .shop-hero-banner {
+  --cx-text-muted: var(--cx-ink-500);
+  --cx-text-brand: var(--cx-red-500);
+}
+
+@media (min-width: 1200px) {
+  html body .in-shop .shop-hero-title {
+    white-space: nowrap;
+  }
+}
+
+html body .in-shop .shop-hero-bg,
+html body .in-shop .shop-hero-overlay,
+html body .in-shop .shop-hero-eyebrow {
+  display: none;
+}
+
+html body .in-shop .shop-filter-group-title svg,
+html body .in-shop .shop-filter-group-title i {
+  display: none;
+}
+
+html body .in-shop .shop-filter-group-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+html body .in-shop .shop-filter-group,
+html body .in-shop .shop-filter-header-bar {
+  border-color: var(--cx-border) !important;
+}
+
+/* ---- Product ---- */
+html body .pdp-title {
+  font-stretch: 108%;
+  letter-spacing: -0.04em;
+}
+
+html body .pdp-fit {
+  padding: 14px 0 0;
+  border-radius: 0;
+  background: none;
+}
+
+/* ---- Account ---- */
+html body .ac-profile-card {
+  padding: 0 0 26px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--cx-text) !important;
+  --cx-text-muted: var(--cx-ink-500);
+  --cx-text-brand: var(--cx-red-600);
+  --cx-focus: var(--cx-red-500);
+}
+
+html body .ac-profile-card::before {
+  display: none;
+}
+
+html body .ac-user-name {
+  display: block;
+  font-size: clamp(1.8rem, 3.8vw, 3.4rem) !important;
+  font-stretch: var(--cx-wide);
+  letter-spacing: -0.05em !important;
+  line-height: 1.02;
+  color: var(--cx-text) !important;
+}
+
+html body .ac-user-subtext {
+  font-size: 15px;
+  color: var(--cx-text-muted) !important;
+}
+
+html body .ac-avatar-ring {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body .ac-avatar-initials {
+  background: var(--cx-ink-950) !important;
+  color: var(--cx-white);
+}
+
+html body .ac-profile-card .ac-btn-outline {
+  border-color: var(--cx-border-strong) !important;
+  background: none !important;
+  color: var(--cx-text) !important;
+}
+
+html body .ac-profile-card .ac-btn-outline:hover {
+  border-color: var(--cx-text) !important;
+}
+
+html body .ac-stats-row {
+  gap: 0 !important;
+  border-top: 1px solid var(--cx-border-strong) !important;
+}
+
+html body .ac-stat-box,
+html body .ac-stat-box:hover {
+  padding: 16px 0 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+html body .ac-stat-number {
+  font-size: 1.6rem;
+  color: var(--cx-text) !important;
+}
+
+html body .ac-stat-tag {
+  font-size: 14px;
+  color: var(--cx-text-muted) !important;
+}
+
+html body .ac-stat-tag svg {
+  display: none;
+}
+
+html body .ac-tab-track {
+  gap: clamp(4px, 2vw, 26px);
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--cx-border-strong) !important;
+  border-radius: 0 !important;
+}
+
+html body .ac-tab-item,
+html body .ac-tab-item.active {
+  position: relative;
+  padding: 13px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--cx-text-muted) !important;
+  font-size: 15.5px;
+}
+
+html body .ac-tab-item.active {
+  color: var(--cx-text) !important;
+}
+
+html body .ac-tab-item::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  background: var(--cx-seam);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.45s var(--cx-ease-out);
+}
+
+html body .ac-tab-item.active::after {
+  clip-path: inset(0);
+}
+
+html body .ac-tab-item.active .ac-tab-badge {
+  background: var(--cx-ink-100) !important;
+  color: var(--cx-text) !important;
+}
+
+html body .ac-order-tile,
+html body .ac-address-box,
+html body .ac-vehicle-card,
+html body .ac-add-vehicle-card,
+html body .trk-card {
+  border-color: var(--cx-border-strong) !important;
+  border-radius: var(--cx-radius-lg) !important;
+  box-shadow: none !important;
+}
+
+/* ---- Garage ---- */
+html body .gr-w,
+html body .sv-auth-shell,
+html body div:has(> .trk-page-wrap),
+html body .trk-page-wrap {
+  background: var(--cx-surface) !important;
+}
+
+html body .gr-p {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+html body .gr-h {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cx-text);
+}
+
+html body .gr-v {
+  padding: 0 0 24px;
+  border: 0;
+  border-radius: var(--cx-radius-lg);
+}
+
+html body .gr-info-body,
+html body .gr-v .gr-cta-btn {
+  margin-inline: 24px;
+}
+
+html body .gr-v .gr-cta-btn {
+  width: auto;
+}
+
+html body .gr-visual-frame {
+  border: 0;
+  border-radius: 0;
+}
+
+/* The model name says all of this already. */
+html body .gr-visual-badge,
+html body .gr-visual-car-tag,
+html body .gr-spec-chip.fit-verified {
+  display: none;
+}
+
+html body .gr-model-title {
+  font-size: clamp(2.4rem, 4.4vw, 4rem);
+  font-stretch: var(--cx-wide);
+  letter-spacing: -0.05em;
+}
+
+html body .gr-parts-card {
+  padding: 18px 0 0;
+  border: 0;
+  border-top: 1px solid var(--cx-hairline-dark);
+  border-radius: 0;
+  background: none;
+}
+
+/* ---- Wishlist ---- */
+html body .wl-count-badge {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cx-text-muted);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+html body .wl-title {
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  letter-spacing: -0.05em;
+}
+
+/* ---- Back to top ---- */
+html body .sv-totop {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: var(--cx-ink-950);
+  color: var(--cx-white);
+}
+
+html body .sv-totop:hover {
+  background: var(--cx-brand);
+}
+
+/* ---- Offers dialog ---- */
+html body .cx-gift-modal {
+  border-radius: var(--cx-radius-xl);
+}
+
+/* ---- Dealer: work screens, so lines and numbers rather than tiles ---- */
+html body .ws-page-container h1 {
+  letter-spacing: -0.04em;
+}
+
+html body .ws-breadcrumb-kicker,
+html body .ws-metric-icon-wrap {
+  display: none;
+}
+
+html body .ws-metrics-grid,
+html body div:has(> .ws-metric-card) {
+  gap: 0;
+  border-top: 1px solid var(--cx-border-strong);
+  border-bottom: 1px solid var(--cx-border-strong);
+}
+
+html body .ws-metric-card {
+  padding: 18px 20px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+html body .ws-metric-card:first-child {
+  padding-left: 0;
+}
+
+html body .ws-page-container h1 svg {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  html body .ws-basket-table th,
+  html body .ws-basket-table td {
+    padding-inline: 7px !important;
+  }
+}
+
+/* ---- Login: the film and one line ---- */
+html body .sv-auth-kicker,
+html body .sv-auth-trust-pills {
+  display: none;
+}
+
+html body .sv-auth-visual {
+  border-radius: 0;
+}
+
+/* ---- Filter sheet and lists: rules, not nested boxes ---- */
+@media (max-width: 900px) {
+  html body .in-shop .shop-filter-group {
+    padding: 0 0 18px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--cx-border) !important;
+    border-radius: 0 !important;
+    background: none !important;
+  }
+
+  html body .in-shop .shop-tree-list > *,
+  html body .in-shop .shop-tree-children {
+    border-color: transparent !important;
+  }
+}
+
+/* ---- Offers: flat ---- */
+html body .cx-gift-modal,
+html body .cx-gift-card {
+  background: var(--cx-ink-950);
+}
+
+html body .cx-gift-card {
+  border: 0;
+  border-top: 1px solid var(--cx-hairline-dark);
+  border-radius: 0;
+  background: none;
+  color: var(--cx-white);
+}
+
+/* ---- Toast ---- */
+html body [data-sonner-toast][data-styled='true'] {
+  padding: 15px 18px;
+  border: 0;
+  border-radius: var(--cx-radius-md);
+  background: var(--cx-ink-950);
+  color: var(--cx-white);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+html body [data-sonner-toast][data-styled='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--cx-seam);
+}

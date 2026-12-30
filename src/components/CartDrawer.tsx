@@ -1,5 +1,6 @@
 ﻿'use client';
 
+import { DigitRoll } from '@/components/kit/DigitRoll';
 import React, { useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -243,7 +244,7 @@ export function CartDrawer() {
                         >
                           <Minus className="w-3.5 h-3.5" />
                         </button>
-                        <span className="cx-cart-stepper-value">{qty}</span>
+                        <span className="cx-cart-stepper-value"><DigitRoll value={qty} /></span>
                         <button
                           type="button"
                           className="cx-cart-stepper-btn"
@@ -358,7 +359,7 @@ export function CartDrawer() {
               </div>
               <div className="cx-cart-summary-row total">
                 <span>Total</span>
-                <span>{formatINR(estimatedTotal)}</span>
+                <span><DigitRoll value={formatINR(estimatedTotal)} /></span>
               </div>
             </div>
 
