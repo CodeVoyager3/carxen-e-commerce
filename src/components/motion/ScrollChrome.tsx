@@ -40,7 +40,7 @@ export function ScrollChrome() {
     };
     // A keyboard user tabbing into a hidden bar must be able to see it.
     const onFocus = (event: FocusEvent) => {
-      if ((event.target as Element | null)?.closest?.('.cx-mh, .cx-tabbar, .sv-hdr')) delete root.dataset.chrome;
+      if ((event.target as Element | null)?.closest?.('.cx-mh, .cx-tabbar')) delete root.dataset.chrome;
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });

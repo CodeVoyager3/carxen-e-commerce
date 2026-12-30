@@ -493,7 +493,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
           <span>Back to Catalogue</span>
         </Link>
         <div className="ws-pdp-top-meta">
-          <Link href="/wholesale/order-basket" className="ws-btn-secondary" style={{ height: '36px', padding: '0 14px', fontSize: '12.5px', borderRadius: 'var(--cx-radius-md)' }}>
+          <Link href="/wholesale/order-basket" className="ws-btn-secondary" style={{ height: '36px', padding: '0 14px', fontSize: '12.5px', borderRadius: '8px' }}>
             <WholesaleIcon name="basket" size={15} />
             <span>Basket ({wholesaleBasketSkuCount})</span>
           </Link>
@@ -880,7 +880,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
                         )}
                       </div>
                       <div className="ws-tier-min-qty">{tier.minQty}+ Units</div>
-                      <div className="ws-tier-price">{formatINR(tier.unitPrice)} <span style={{ fontSize: '12px', fontWeight: 500, color: 'var(--cx-text-muted)' }}>/ u</span></div>
+                      <div className="ws-tier-price">{formatINR(tier.unitPrice)} <span style={{ fontSize: '11px', fontWeight: 500, color: 'var(--cx-text-muted)' }}>/ u</span></div>
                       <div className="ws-tier-margin">
                         <span>{tier.marginPercent}% Margin</span>
                         {tier.discountPercent > 0 && (
@@ -1224,19 +1224,19 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
                   {fitmentData.kind === 'vehicle' ? (
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px', marginBottom: '16px' }}>
                       {fitmentData.brand && (
-                        <div className="ws-spec-item" style={{ background: 'var(--cx-surface)', padding: '12px', borderRadius: 'var(--cx-radius-md)', border: '1px solid var(--cx-border)' }}>
+                        <div className="ws-spec-item" style={{ background: 'var(--cx-surface)', padding: '12px', borderRadius: '10px', border: '1px solid var(--cx-border)' }}>
                           <span className="ws-spec-key">Vehicle Brand</span>
                           <span className="ws-spec-val" style={{ fontWeight: 700 }}>{fitmentData.brand}</span>
                         </div>
                       )}
                       {fitmentData.model && (
-                        <div className="ws-spec-item" style={{ background: 'var(--cx-surface)', padding: '12px', borderRadius: 'var(--cx-radius-md)', border: '1px solid var(--cx-border)' }}>
+                        <div className="ws-spec-item" style={{ background: 'var(--cx-surface)', padding: '12px', borderRadius: '10px', border: '1px solid var(--cx-border)' }}>
                           <span className="ws-spec-key">Vehicle Model</span>
                           <span className="ws-spec-val" style={{ fontWeight: 700 }}>{fitmentData.model}</span>
                         </div>
                       )}
                       {fitmentData.detail && (
-                        <div className="ws-spec-item" style={{ background: 'var(--cx-surface)', padding: '12px', borderRadius: 'var(--cx-radius-md)', border: '1px solid var(--cx-border)' }}>
+                        <div className="ws-spec-item" style={{ background: 'var(--cx-surface)', padding: '12px', borderRadius: '10px', border: '1px solid var(--cx-border)' }}>
                           <span className="ws-spec-key">Generation / Year</span>
                           <span className="ws-spec-val" style={{ fontWeight: 700 }}>{fitmentData.detail}</span>
                         </div>
@@ -1316,7 +1316,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
                   })}
                 </div>
               ) : (
-                <div style={{ background: 'var(--cx-ink-50)', border: '1px solid var(--cx-border)', borderRadius: 'var(--cx-radius-md)', padding: '24px', textAlign: 'center' }}>
+                <div style={{ background: 'var(--cx-ink-50)', border: '1px solid var(--cx-border)', borderRadius: '12px', padding: '24px', textAlign: 'center' }}>
                   <Wrench size={28} style={{ color: 'var(--cx-text-muted)', margin: '0 auto 10px', display: 'block' }} />
                   <p style={{ margin: '0 0 6px 0', fontSize: '14px', fontWeight: 600, color: 'var(--cx-text-2)' }}>
                     Standard Workshop Accessory Fitment
@@ -1438,7 +1438,7 @@ function WholesaleProductDetailContent({ product, initialColorIdx = 0 }: { produ
       <div className="ws-related-section" style={{ marginTop: '48px' }}>
         <div className="ws-related-header">
           <div>
-            <h2 style={{ fontSize: '20px', fontWeight: 700, margin: '0 0 4px 0' }}>
+            <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 4px 0' }}>
               Complementary Procurement Parts
             </h2>
             <p style={{ fontSize: '13px', color: 'var(--cx-text-muted)', margin: 0 }}>

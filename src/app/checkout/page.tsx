@@ -495,7 +495,7 @@ export default function CheckoutPage() {
     }
   };
 
-  // Auto-apply pending coupon copied from the 3D Gift Box or Profile Offers tab
+  // Auto-apply pending coupon copied from the home page gift or Profile Offers tab
   useEffect(() => {
     if (typeof window === 'undefined' || !coupons.length || appliedCoupon) return;
     try {
@@ -1152,7 +1152,7 @@ export default function CheckoutPage() {
                     {placedOrderData.items.map((it) => (
                       <div key={it.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12.5 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
-                          <span style={{ fontWeight: 700, color: 'var(--cx-text)', background: 'var(--cx-ink-100)', borderRadius: 'var(--cx-radius-sm)', padding: '2px 6px', fontSize: 11 }}>
+                          <span style={{ fontWeight: 700, color: 'var(--cx-text)', background: 'var(--cx-ink-100)', borderRadius: 6, padding: '2px 6px', fontSize: 11 }}>
                             {it.qty}×
                           </span>
                           <Link
@@ -1187,7 +1187,7 @@ export default function CheckoutPage() {
                     );
                   })()}
 
-                  <div style={{ paddingTop: 10, borderTop: '1px solid var(--cx-border)', display: 'flex', justifyContent: 'space-between', fontSize: 15, fontWeight: 700, color: 'var(--cx-text)' }}>
+                  <div style={{ paddingTop: 10, borderTop: '1px solid var(--cx-border)', display: 'flex', justifyContent: 'space-between', fontSize: 15, fontWeight: 800, color: 'var(--cx-text)' }}>
                     <span>Total Amount Paid</span>
                     <span style={{ color: 'var(--cx-text-brand)' }}>{formatINR(placedOrderData.finalTotal)}</span>
                   </div>
@@ -1221,7 +1221,7 @@ export default function CheckoutPage() {
                 padding: '12px 18px',
                 background: 'var(--cx-ink-50)',
                 border: '1px solid var(--cx-border)',
-                borderRadius: 'var(--cx-radius-md)',
+                borderRadius: 12,
                 marginBottom: 24,
                 fontSize: 13,
               }}
@@ -1265,7 +1265,7 @@ export default function CheckoutPage() {
                         background: 'var(--cx-brand)',
                         color: 'var(--cx-on-dark)',
                         padding: '10px 24px',
-                        borderRadius: 'var(--cx-radius-md)',
+                        borderRadius: 10,
                         fontSize: 13.5,
                         fontWeight: 700,
                         textDecoration: 'none',
@@ -1282,7 +1282,7 @@ export default function CheckoutPage() {
                           color: 'var(--cx-text)',
                           border: '1px solid var(--cx-border-strong)',
                           padding: '10px 20px',
-                          borderRadius: 'var(--cx-radius-md)',
+                          borderRadius: 10,
                           fontSize: 13.5,
                           fontWeight: 600,
                           textDecoration: 'none',
@@ -1314,7 +1314,7 @@ export default function CheckoutPage() {
                         style={{
                           background: 'var(--cx-surface)',
                           border: '1px solid var(--cx-border)',
-                          borderRadius: 'var(--cx-radius-lg)',
+                          borderRadius: 16,
                           padding: '24px',
                           display: 'flex',
                           flexDirection: 'column',
@@ -1448,7 +1448,7 @@ export default function CheckoutPage() {
                               marginTop: 12,
                               marginBottom: 16,
                               padding: '12px 16px',
-                              borderRadius: 'var(--cx-radius-md)',
+                              borderRadius: 12,
                               background: isEligibleForFreeStandard ? 'rgba(11, 131, 80, 0.08)' : 'rgba(226, 35, 26, 0.05)',
                               border: `1px solid ${isEligibleForFreeStandard ? 'rgba(11, 131, 80, 0.25)' : 'rgba(226, 35, 26, 0.18)'}`,
                             }}
@@ -1461,18 +1461,18 @@ export default function CheckoutPage() {
                                   : `Add ${formatINR(freeDeliveryThreshold - discountedProductSubtotal)} more to unlock FREE Standard Delivery!`}
                               </span>
                               {isEligibleForFreeStandard && (
-                                <span style={{ fontSize: 11, background: 'var(--cx-green-500)', color: 'var(--cx-on-dark)', padding: '2px 8px', borderRadius: 'var(--cx-radius-lg)' }}>
+                                <span style={{ fontSize: 11, background: 'var(--cx-green-500)', color: 'var(--cx-on-dark)', padding: '2px 8px', borderRadius: 20 }}>
                                   UNLOCKED
                                 </span>
                               )}
                             </div>
-                            <div style={{ width: '100%', height: 6, background: 'var(--cx-ink-100)', borderRadius: 'var(--cx-radius-pill)', marginTop: 8, overflow: 'hidden' }}>
+                            <div style={{ width: '100%', height: 6, background: 'var(--cx-ink-100)', borderRadius: 999, marginTop: 8, overflow: 'hidden' }}>
                               <div
                                 style={{
                                   width: `${Math.min(100, freeDeliveryThreshold > 0 ? (discountedProductSubtotal / freeDeliveryThreshold) * 100 : 100)}%`,
                                   height: '100%',
                                   background: isEligibleForFreeStandard ? 'var(--cx-green-500)' : 'var(--cx-brand)',
-                                  borderRadius: 'var(--cx-radius-pill)',
+                                  borderRadius: 999,
                                   transition: 'width 0.3s ease',
                                 }}
                               />
@@ -1486,7 +1486,7 @@ export default function CheckoutPage() {
                             style={{
                               marginBottom: 14,
                               padding: '10px 14px',
-                              borderRadius: 'var(--cx-radius-md)',
+                              borderRadius: 10,
                               background: 'rgba(245, 166, 35, 0.08)',
                               border: '1px solid rgba(245, 166, 35, 0.3)',
                               fontSize: 12.5,
@@ -1537,7 +1537,7 @@ export default function CheckoutPage() {
                               background: 'rgba(226, 35, 26, 0.08)',
                               border: '1px solid rgba(226, 35, 26, 0.25)',
                               color: 'var(--cx-text-brand)',
-                              borderRadius: 'var(--cx-radius-md)',
+                              borderRadius: 10,
                               fontSize: 12.5,
                               display: 'flex',
                               alignItems: 'center',
@@ -1567,7 +1567,7 @@ export default function CheckoutPage() {
                               style={{
                                 width: 38,
                                 height: 38,
-                                borderRadius: 'var(--cx-radius-md)',
+                                borderRadius: 10,
                                 background: 'rgba(226, 35, 26, 0.08)',
                                 color: 'var(--cx-text-brand)',
                                 display: 'flex',
@@ -1643,7 +1643,7 @@ export default function CheckoutPage() {
                                 <span className="inf-ck-radio-circle" />
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 3, flex: 1 }}>
                                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                                    <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--cx-text)', letterSpacing: '-0.2px' }}>
+                                    <span style={{ fontWeight: 800, fontSize: 15, color: 'var(--cx-text)', letterSpacing: '-0.2px' }}>
                                       Razorpay Secure Gateway
                                     </span>
                                     <span className="inf-ck-badge-recommend">
@@ -1747,7 +1747,7 @@ export default function CheckoutPage() {
                                 <span className="inf-ck-radio-circle" />
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 3, flex: 1 }}>
                                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                                    <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--cx-text)', letterSpacing: '-0.2px' }}>
+                                    <span style={{ fontWeight: 800, fontSize: 15, color: 'var(--cx-text)', letterSpacing: '-0.2px' }}>
                                       Cash on Delivery (Doorstep)
                                     </span>
                                     <span className="inf-ck-badge-available">
@@ -1854,7 +1854,7 @@ export default function CheckoutPage() {
                               background: 'rgba(226, 35, 26, 0.08)',
                               border: '1px solid rgba(226, 35, 26, 0.25)',
                               color: 'var(--cx-text-brand)',
-                              borderRadius: 'var(--cx-radius-md)',
+                              borderRadius: 10,
                               fontSize: 12.5,
                               display: 'flex',
                               alignItems: 'center',
@@ -1999,7 +1999,7 @@ export default function CheckoutPage() {
                             padding: '10px 14px',
                             backgroundColor: 'var(--cx-red-50)',
                             border: '1px solid var(--cx-red-200)',
-                            borderRadius: 'var(--cx-radius-md)',
+                            borderRadius: 8,
                             color: 'var(--cx-text-brand)',
                             fontSize: 12,
                             fontWeight: 500,
@@ -2040,7 +2040,7 @@ export default function CheckoutPage() {
                             padding: '10px 14px',
                             backgroundColor: 'var(--cx-amber-50)',
                             border: '1px solid var(--cx-amber-200)',
-                            borderRadius: 'var(--cx-radius-md)',
+                            borderRadius: 8,
                             color: 'var(--cx-text-warning)',
                             fontSize: 12,
                             fontWeight: 500,
@@ -2071,7 +2071,7 @@ export default function CheckoutPage() {
 {/* Quick-Click Coupons: Only 2 types allowed (Created for me, or For all customers. Max 3, sorted by discount offer) */}
                       {quickClickCoupons.length > 0 && (
                         <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 7 }}>
-                          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-muted)', display: 'flex', alignItems: 'center', gap: 5 }}>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: 5 }}>
                             <Sparkles size={12} style={{ color: 'var(--cx-amber-400)' }} />
                             <span>Quick Apply Coupons:</span>
                           </div>
@@ -2090,7 +2090,7 @@ export default function CheckoutPage() {
                                   justifyContent: 'space-between',
                                   gap: 10,
                                   padding: '8px 12px',
-                                  borderRadius: 'var(--cx-radius-md)',
+                                  borderRadius: 8,
                                   background: isApplied ? 'var(--cx-green-50)' : token.isPersonal ? 'var(--cx-amber-50)' : 'var(--cx-ink-50)',
                                   border: isApplied
                                     ? '1.5px solid var(--cx-green-500)'
@@ -2105,12 +2105,13 @@ export default function CheckoutPage() {
                                   <span
                                     style={{
                                       fontFamily: 'monospace',
-                                      fontWeight: 700,
+                                      fontWeight: 800,
                                       fontSize: 12,
                                       color: isApplied ? 'var(--cx-green-700)' : token.isPersonal ? 'var(--cx-text-warning)' : 'var(--cx-text)',
                                       background: isApplied ? 'var(--cx-green-100)' : token.isPersonal ? 'var(--cx-amber-100)' : 'var(--cx-ink-100)',
                                       padding: '2px 7px',
-                                      borderRadius: 'var(--cx-radius-sm)',
+                                      borderRadius: 4,
+                                      letterSpacing: '0.04em',
                                       flexShrink: 0,
                                     }}
                                   >
@@ -2127,7 +2128,8 @@ export default function CheckoutPage() {
                                           fontSize: 9.5,
                                           fontWeight: 700,
                                           padding: '1px 5px',
-                                          borderRadius: 'var(--cx-radius-sm)',
+                                          borderRadius: 3,
+                                          textTransform: 'uppercase',
                                           background: token.isPersonal ? 'var(--cx-amber-100)' : 'var(--cx-ink-50)',
                                           color: token.isPersonal ? 'var(--cx-text-warning)' : 'var(--cx-text-muted)',
                                         }}
@@ -2155,7 +2157,7 @@ export default function CheckoutPage() {
                                         color: 'var(--cx-text-success)',
                                         background: 'var(--cx-green-50)',
                                         padding: '3px 8px',
-                                        borderRadius: 'var(--cx-radius-sm)',
+                                        borderRadius: 5,
                                       }}
                                     >
                                       <CheckCircle2 size={12} /> Applied
@@ -2172,7 +2174,7 @@ export default function CheckoutPage() {
                                         padding: '4px 10px',
                                         fontSize: 11,
                                         fontWeight: 700,
-                                        borderRadius: 'var(--cx-radius-sm)',
+                                        borderRadius: 6,
                                         cursor: 'pointer',
                                         whiteSpace: 'nowrap',
                                       }}

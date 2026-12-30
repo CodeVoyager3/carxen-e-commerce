@@ -15,13 +15,14 @@
 
 .cx-cat-tile {
   display: block;
+  text-align: center;
 }
 
 .cx-cat-img {
   display: block;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: var(--cx-radius-lg);
+  border-radius: clamp(16px, 1.8vw, 26px);
   background: var(--cx-canvas-2);
 }
 
@@ -47,70 +48,57 @@
     transform: scale(1.06);
   }
 
+  .cx-cat-tile:hover .cx-cat-name {
+    color: var(--cx-text-brand);
+  }
 }
 
-.hm-index {
-  display: none;
-}
-
-@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 992px) {
+  /* A short last row sits in the middle instead of trailing off to the left. */
   .cx-cat-grid {
-    display: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
-  .hm-index {
-    display: block;
-    border-bottom: 1px solid var(--cx-border-strong);
+  .cx-cat-grid > li {
+    flex: 0 0 calc((100% - 4 * clamp(10px, 1.4vw, 20px)) / 5);
   }
 
-  .hm-index .flowing-menu__item {
-    flex: none;
-    height: clamp(68px, 5.6vw, 96px);
-  }
-
-  .hm-index .flowing-menu__item:first-child {
-    border-top: 1px solid var(--cx-border-strong);
-  }
-
-  .hm-index .flowing-menu__link {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 clamp(16px, 2.4vw, 36px);
-  }
-
-  .hm-index .flowing-menu__index {
-    display: none;
-  }
-
-  .hm-index .flowing-menu__label,
-  .hm-index .flowing-menu__part-text {
-    font-size: clamp(1.7rem, 3.1vw, 3.1rem);
-    font-stretch: var(--cx-wide);
-    font-weight: 600;
-    letter-spacing: -0.045em;
-  }
-
-  .hm-index .flowing-menu__label {
-    grid-column: 1;
-  }
-
-  .hm-index .flowing-menu__end {
-    grid-column: 3;
-  }
-
-  .hm-index .flowing-menu__meta {
-    font-size: 15.5px;
-    opacity: 1;
-    color: var(--cx-text-muted);
-  }
-
-  .hm-index .flowing-menu__image {
-    height: 76cqh;
-    border-radius: var(--cx-radius-md);
+  .cx-cat-img {
+    aspect-ratio: 4 / 3;
   }
 }
 
-/* ---- Car finder form ---- */
+/* ---- Car finder ---- */
+.cx-home-finder {
+  padding: clamp(12px, 2vw, 28px) 0 clamp(28px, 5vw, 72px);
+  background: var(--cx-surface);
+}
+
+.cx-finder-card {
+  display: grid;
+  gap: 22px;
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: clamp(22px, 2.4vw, 32px);
+  background: var(--cx-ink-950);
+  color: var(--cx-white);
+}
+
+.cx-finder-card h2 {
+  font-size: var(--cx-title-md);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.cx-finder-card p {
+  margin-top: 8px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--cx-text-muted);
+}
+
 .cx-finder {
   display: grid;
   gap: 14px;
@@ -121,53 +109,242 @@
   margin-top: 4px;
 }
 
-/* ---- Offers: one line in the page, never floating over it ---- */
-.cx-offer-row {
-  background: var(--cx-brand);
-  color: var(--cx-white);
+.sv-modal .cx-finder {
+  margin-top: 4px;
 }
 
-.cx-offer-row button {
-  display: flex;
-  align-items: center;
-  gap: 8px 28px;
-  width: 100%;
-  max-width: 1400px;
-  min-height: 72px;
-  margin: 0 auto;
-  padding: 14px clamp(16px, 2.4vw, 36px);
-  text-align: left;
-}
+@media (min-width: 992px) {
+  .cx-finder-card {
+    grid-template-columns: minmax(240px, 0.8fr) 2.2fr;
+    align-items: center;
+    gap: 48px;
+  }
 
-.cx-offer-row strong {
-  font-size: clamp(1.2rem, 1.7vw, 1.6rem);
-  font-stretch: var(--cx-wide);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-}
+  .cx-finder-card .cx-finder {
+    grid-template-columns: 1fr 1fr 0.7fr auto;
+    align-items: end;
+  }
 
-.cx-offer-row span {
-  flex: 1;
-  font-size: 16px;
-}
-
-.cx-offer-row svg {
-  flex: none;
-  transition: transform 0.35s var(--cx-ease-out);
-}
-
-@media (hover: hover) {
-  .cx-offer-row button:hover svg {
-    transform: translateX(6px);
+  .cx-finder-card .cx-finder .cx-btn {
+    width: auto;
+    margin: 0;
   }
 }
 
-@media (max-width: 640px) {
-  .cx-offer-row span {
+/* ---- Offers ---- */
+.cx-offer-row {
+  padding: 26px 0 clamp(36px, 5vw, 64px);
+  background: var(--cx-surface);
+}
+
+@media (max-width: 991px) {
+  /* ---- Hero: one line, one button ---- */
+  .sv-intro {
+    padding: 0;
+  }
+
+  .sv-cover-mask,
+  .sv-page.is-entered .sv-cover-mask {
+    height: clamp(260px, 72svh, 620px);
+    min-height: 0;
+    border-radius: 0;
+  }
+
+  .sv-cover-content {
+    left: 20px;
+    right: 20px;
+    bottom: 28px;
+  }
+
+  .sv-cover-h1 {
+    font-size: clamp(2.5rem, 11.5vw, 4rem);
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .sv-cover-sub {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .sv-cover-actions {
+    margin-top: 22px;
+  }
+
+  /* Both hero buttons share one shape: shop, or start from the car you drive. */
+  .sv-cover-actions .cx-btn,
+  .sv-cover-actions .sv-cover-find {
+    flex: none;
+    min-width: 210px;
+    height: 50px;
+    font-size: 15.5px;
+  }
+
+  /* Solid, so it never gets lost against the film behind it. */
+  .sv-cover-actions .sv-cover-find,
+  .sv-cover-actions .sv-cover-find:hover {
+    border-color: var(--cx-white);
+    background: var(--cx-white);
+    color: var(--cx-ink-950);
+  }
+
+  @media (max-width: 640px) {
+    .sv-cover-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+  }
+
+  @media (max-height: 480px) {
+    .sv-cover-actions {
+      flex-direction: row;
+    }
+
+    .sv-cover-actions .cx-btn,
+    .sv-cover-actions .sv-cover-find {
+      min-width: 0;
+    }
+
+    .sv-cover-h1 {
+      font-size: 2.1rem;
+    }
+
+    .sv-cover-content {
+      bottom: 72px;
+    }
+
+    .sv-cover-sub {
+      display: none;
+    }
+  }
+
+  /* The category grid above already does this section's job on small screens. */
+  .sv-adv-sec {
     display: none;
   }
 
-  .cx-offer-row button {
-    justify-content: space-between;
+  /* ---- Best sellers ---- */
+  .sv-catalog-sec {
+    padding: 36px 0 44px;
+  }
+
+  .sv-catalog-top {
+    margin-bottom: 18px;
+    gap: 14px;
+  }
+
+  .sv-catalog-sec .sv-display-h2,
+  .sv-glow-sec .sv-display-h2,
+  .sv-rev-sec .sv-display-h2,
+  .sv-support-sec .sv-display-h2 {
+    font-size: var(--cx-title-md);
+    line-height: 1.1;
+  }
+
+  /* ---- Why CarXen: three facts, one panel ---- */
+  .sv-glow-sec {
+    padding: 44px 0;
+  }
+
+  .sv-glow-header {
+    margin-bottom: 20px;
+    gap: 10px;
+  }
+
+  .sv-glow-grid {
+    gap: 0;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--cx-ink-950);
+    padding: 6px 20px;
+  }
+
+  .sv-glow-card {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    align-items: center;
+    gap: 16px;
+    min-height: 0;
+    padding: 20px 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .sv-glow-card + .sv-glow-card {
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 8px, transparent 8px 13px) top left / 100% 1px no-repeat;
+  }
+
+  .sv-glow-bg {
+    display: none;
+  }
+
+  .sv-glow-value {
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+  }
+
+  .sv-glow-big {
+    font-size: 2.5rem;
+  }
+
+  .sv-glow-unit {
+    font-size: 14px;
+    color: var(--cx-on-dark-muted);
+  }
+
+  .sv-glow-desc {
+    margin: 0;
+    padding: 0;
+    gap: 4px;
+    background: none;
+  }
+
+  .sv-glow-desc strong {
+    font-size: 16px;
+  }
+
+  .sv-glow-desc p {
+    font-size: 14px;
+  }
+
+  /* ---- Reviews, help ---- */
+  .sv-rev-sec,
+  .sv-support-sec {
+    padding: 44px 0;
+  }
+
+  .sv-rev-panel {
+    padding: 26px 22px;
+    gap: 20px;
+  }
+
+  .sv-rev-controls .sv-round-btn {
+    display: none;
+  }
+
+  .sv-rev-quote-icon {
+    display: none;
+  }
+
+  .sv-rev-text {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+
+  .sv-faq-trigger {
+    padding: 18px 0;
+    font-size: 16px;
+  }
+
+  .sv-support-card {
+    border-radius: 22px;
+  }
+
+  .sv-support-card .sv-input {
+    font-size: 16px;
   }
 }

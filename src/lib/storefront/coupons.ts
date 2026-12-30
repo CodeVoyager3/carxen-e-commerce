@@ -63,7 +63,7 @@ export type B2CProfilePromotionsResult = {
  * Partition active B2C coupons for a signed-in retail customer's Profile page & Header badge.
  * - unlockedLoyalty: Custom/Loyalty B2C coupons (3+ orders / Repeat buyers) the customer currently qualifies for
  * - lockedLoyalty: Custom/Loyalty B2C coupons the customer can unlock with more orders
- * - openOffers: Open-for-all public B2C promotions (also shown in the 3D Gift Box)
+ * - openOffers: Open-for-all public B2C promotions (also shown in the home page gift)
  */
 export function getB2CProfilePromotions(
   customCoupons: StorefrontCoupon[] | undefined,

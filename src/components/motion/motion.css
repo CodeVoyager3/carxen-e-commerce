@@ -20,7 +20,7 @@ html.lenis body {
   z-index: 10000;
   pointer-events: none;
   opacity: 0;
-  background: var(--cx-seam);
+  background: repeating-linear-gradient(90deg, var(--cx-brand) 0 18px, transparent 18px 24px);
   transform: scaleX(0);
   transform-origin: left;
   transition: opacity 240ms ease 120ms, transform 0s linear 360ms;

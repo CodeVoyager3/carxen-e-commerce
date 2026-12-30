@@ -515,7 +515,7 @@ export default function WholesaleQuotesPage() {
 
                 {/* Items preview */}
                 <div className="ws-pack-preview-box">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '6px', marginBottom: '6px', borderBottom: '1px solid var(--cx-border)', fontSize: '12px', fontWeight: 700, color: 'var(--cx-text-muted)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '6px', marginBottom: '6px', borderBottom: '1px solid var(--cx-border)', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', color: 'var(--cx-text-muted)' }}>
                     <span>SKU Item</span>
                     <span>Units</span>
                   </div>
@@ -525,11 +525,11 @@ export default function WholesaleQuotesPage() {
                         <span style={{ color: 'var(--cx-text)', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {item.name}
                         </span>
-                        <span style={{ fontSize: '12px', fontFamily: 'monospace', color: 'var(--cx-text-muted)' }}>
+                        <span style={{ fontSize: '11px', fontFamily: 'monospace', color: 'var(--cx-text-muted)' }}>
                           {item.sku}
                         </span>
                       </div>
-                      <span style={{ color: 'var(--cx-text)', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                      <span style={{ color: 'var(--cx-text)', fontWeight: 800, whiteSpace: 'nowrap' }}>
                         {item.quantity} pcs
                       </span>
                     </div>
@@ -540,10 +540,10 @@ export default function WholesaleQuotesPage() {
               <div className="ws-pack-footer">
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
-                    <span style={{ fontSize: '12px', color: 'var(--cx-text-muted)', fontWeight: 600 }}>
+                    <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>
                       Est. Wholesale
                     </span>
-                    <span style={{ fontSize: '12px', color: 'var(--cx-text-success)', fontWeight: 700 }}>
+                    <span style={{ fontSize: '11.5px', color: 'var(--cx-text-success)', fontWeight: 700 }}>
                       · {list.estimatedUnits} units
                     </span>
                   </div>
@@ -580,7 +580,7 @@ export default function WholesaleQuotesPage() {
                   style={{
                     width: '36px',
                     height: '36px',
-                    borderRadius: 'var(--cx-radius-md)',
+                    borderRadius: '8px',
                     background: 'var(--cx-blue-50)',
                     color: 'var(--cx-text-info)',
                     display: 'grid',
@@ -590,7 +590,7 @@ export default function WholesaleQuotesPage() {
                   <Edit3 size={18} />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '17px', fontWeight: 700, margin: 0, color: 'var(--cx-text)' }}>
+                  <h3 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: 'var(--cx-text)' }}>
                     {editingId ? 'Edit Procurement Assortment' : 'New list'}
                   </h3>
                   <p style={{ fontSize: '12px', color: 'var(--cx-text-muted)', margin: 0 }}>
@@ -652,7 +652,7 @@ export default function WholesaleQuotesPage() {
                   </div>
 
                   {modalItems.length === 0 ? (
-                    <div style={{ padding: '16px', background: 'var(--cx-ink-50)', border: '1px dashed var(--cx-border-strong)', borderRadius: 'var(--cx-radius-md)', textAlign: 'center', fontSize: '13px', color: 'var(--cx-text-muted)' }}>
+                    <div style={{ padding: '16px', background: 'var(--cx-ink-50)', border: '1px dashed var(--cx-border-strong)', borderRadius: '8px', textAlign: 'center', fontSize: '13px', color: 'var(--cx-text-muted)' }}>
                       No SKU items added yet. Use the selector below to add products.
                     </div>
                   ) : (
@@ -675,14 +675,14 @@ export default function WholesaleQuotesPage() {
                             <tr key={idx}>
                               <td>
                                 <div style={{ fontWeight: 700, color: 'var(--cx-text)' }}>{item.name}</div>
-                                <div style={{ fontSize: '12px', fontFamily: 'monospace', color: 'var(--cx-text-muted)' }}>{item.sku}</div>
+                                <div style={{ fontSize: '11px', fontFamily: 'monospace', color: 'var(--cx-text-muted)' }}>{item.sku}</div>
                               </td>
                               <td>
                                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
                                   <button
                                     type="button"
                                     onClick={() => handleUpdateModalItemQty(idx, item.quantity - 5)}
-                                    style={{ width: '24px', height: '24px', borderRadius: 'var(--cx-radius-sm)', border: '1px solid var(--cx-border-strong)', background: 'var(--cx-surface)', cursor: 'pointer', fontWeight: 700 }}
+                                    style={{ width: '24px', height: '24px', borderRadius: '4px', border: '1px solid var(--cx-border-strong)', background: 'var(--cx-surface)', cursor: 'pointer', fontWeight: 700 }}
                                   >
                                     -
                                   </button>
@@ -708,12 +708,12 @@ export default function WholesaleQuotesPage() {
                                         handleUpdateModalItemQty(idx, 1);
                                       }
                                     }}
-                                    style={{ width: '54px', height: '28px', textAlign: 'center', border: '1px solid var(--cx-border-strong)', borderRadius: 'var(--cx-radius-md)', fontWeight: 700 }}
+                                    style={{ width: '54px', height: '28px', textAlign: 'center', border: '1px solid var(--cx-border-strong)', borderRadius: '8px', fontWeight: 700 }}
                                   />
                                   <button
                                     type="button"
                                     onClick={() => handleUpdateModalItemQty(idx, item.quantity + 5)}
-                                    style={{ width: '24px', height: '24px', borderRadius: 'var(--cx-radius-sm)', border: '1px solid var(--cx-border-strong)', background: 'var(--cx-surface)', cursor: 'pointer', fontWeight: 700 }}
+                                    style={{ width: '24px', height: '24px', borderRadius: '4px', border: '1px solid var(--cx-border-strong)', background: 'var(--cx-surface)', cursor: 'pointer', fontWeight: 700 }}
                                   >
                                     +
                                   </button>
@@ -741,9 +741,9 @@ export default function WholesaleQuotesPage() {
                 </div>
 
                 {/* Add New Item Section */}
-                <div style={{ background: 'var(--cx-ink-50)', padding: '16px', borderRadius: 'var(--cx-radius-md)', border: '1px solid var(--cx-border)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                <div style={{ background: 'var(--cx-ink-50)', padding: '16px', borderRadius: '10px', border: '1px solid var(--cx-border)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-                    <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--cx-text)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <span style={{ fontSize: '13px', fontWeight: 800, color: 'var(--cx-text)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <PackagePlus size={16} className="text-emerald-600" />
                       <span>Add Products to Assortment</span>
                     </span>
@@ -752,7 +752,7 @@ export default function WholesaleQuotesPage() {
                       type="button"
                       className="ws-btn-secondary"
                       onClick={() => setShowCatalogBrowser(!showCatalogBrowser)}
-                      style={{ padding: '4px 10px', fontSize: '12px', minHeight: '30px', gap: '5px' }}
+                      style={{ padding: '4px 10px', fontSize: '11.5px', minHeight: '30px', gap: '5px' }}
                     >
                       <ShoppingBag size={13} />
                       <span>{showCatalogBrowser ? 'Hide Catalog List' : `Browse All Products (${products.length})`}</span>
@@ -871,7 +871,7 @@ export default function WholesaleQuotesPage() {
                                   type="button"
                                   className="ws-btn-secondary"
                                   onClick={() => handleAddItemToModal(p, moq)}
-                                  style={{ padding: '4px 10px', fontSize: '12px', minHeight: '28px', gap: '4px', whiteSpace: 'nowrap' }}
+                                  style={{ padding: '4px 10px', fontSize: '11.5px', minHeight: '28px', gap: '4px', whiteSpace: 'nowrap' }}
                                 >
                                   <Plus size={13} />
                                   <span>Add ({moq} MOQ)</span>
@@ -887,10 +887,10 @@ export default function WholesaleQuotesPage() {
 
               <div className="ws-modal-footer">
                 <div>
-                  <span style={{ fontSize: '12px', color: 'var(--cx-text-muted)', display: 'block', fontWeight: 600 }}>
+                  <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)', textTransform: 'uppercase', display: 'block', fontWeight: 600 }}>
                     Total ({modalLiveTotals.units} units)
                   </span>
-                  <span style={{ fontSize: '18px', fontWeight: 700, color: 'var(--cx-text)' }}>
+                  <span style={{ fontSize: '18px', fontWeight: 800, color: 'var(--cx-text)' }}>
                     {formatINR(modalLiveTotals.value)}
                   </span>
                 </div>
@@ -926,7 +926,7 @@ export default function WholesaleQuotesPage() {
           <div
             style={{
               background: 'var(--cx-surface)',
-              borderRadius: 'var(--cx-radius-lg)',
+              borderRadius: '20px',
               maxWidth: '660px',
               width: '100%',
               padding: '28px 32px',
@@ -942,7 +942,7 @@ export default function WholesaleQuotesPage() {
                   style={{
                     width: '44px',
                     height: '44px',
-                    borderRadius: 'var(--cx-radius-md)',
+                    borderRadius: '12px',
                     background: 'var(--cx-green-50)',
                     color: 'var(--cx-text-success)',
                     border: '1px solid var(--cx-green-200)',
@@ -954,7 +954,7 @@ export default function WholesaleQuotesPage() {
                   <BookOpen size={22} />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '18px', fontWeight: 700, margin: 0, color: 'var(--cx-text)' }}>
+                  <h3 style={{ fontSize: '18px', fontWeight: 800, margin: 0, color: 'var(--cx-text)' }}>
                     How to Use Procurement Assortments
                   </h3>
                   <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: 'var(--cx-text-muted)' }}>
@@ -980,7 +980,7 @@ export default function WholesaleQuotesPage() {
                   gap: '14px',
                   padding: '14px 16px',
                   background: 'var(--cx-ink-50)',
-                  borderRadius: 'var(--cx-radius-md)',
+                  borderRadius: '12px',
                   border: '1px solid var(--cx-border)',
                 }}
               >
@@ -994,7 +994,7 @@ export default function WholesaleQuotesPage() {
                     display: 'grid',
                     placeItems: 'center',
                     fontSize: '13px',
-                    fontWeight: 700,
+                    fontWeight: 800,
                     flexShrink: 0,
                   }}
                 >
@@ -1017,7 +1017,7 @@ export default function WholesaleQuotesPage() {
                   gap: '14px',
                   padding: '14px 16px',
                   background: 'var(--cx-ink-50)',
-                  borderRadius: 'var(--cx-radius-md)',
+                  borderRadius: '12px',
                   border: '1px solid var(--cx-border)',
                 }}
               >
@@ -1031,7 +1031,7 @@ export default function WholesaleQuotesPage() {
                     display: 'grid',
                     placeItems: 'center',
                     fontSize: '13px',
-                    fontWeight: 700,
+                    fontWeight: 800,
                     flexShrink: 0,
                   }}
                 >
@@ -1054,7 +1054,7 @@ export default function WholesaleQuotesPage() {
                   gap: '14px',
                   padding: '14px 16px',
                   background: 'var(--cx-ink-50)',
-                  borderRadius: 'var(--cx-radius-md)',
+                  borderRadius: '12px',
                   border: '1px solid var(--cx-border)',
                 }}
               >
@@ -1068,7 +1068,7 @@ export default function WholesaleQuotesPage() {
                     display: 'grid',
                     placeItems: 'center',
                     fontSize: '13px',
-                    fontWeight: 700,
+                    fontWeight: 800,
                     flexShrink: 0,
                   }}
                 >
@@ -1091,7 +1091,7 @@ export default function WholesaleQuotesPage() {
                   gap: '14px',
                   padding: '14px 16px',
                   background: 'var(--cx-ink-50)',
-                  borderRadius: 'var(--cx-radius-md)',
+                  borderRadius: '12px',
                   border: '1px solid var(--cx-border)',
                 }}
               >
@@ -1105,7 +1105,7 @@ export default function WholesaleQuotesPage() {
                     display: 'grid',
                     placeItems: 'center',
                     fontSize: '13px',
-                    fontWeight: 700,
+                    fontWeight: 800,
                     flexShrink: 0,
                   }}
                 >
@@ -1130,7 +1130,7 @@ export default function WholesaleQuotesPage() {
                 padding: '12px 16px',
                 background: 'var(--cx-green-50)',
                 border: '1px solid var(--cx-green-200)',
-                borderRadius: 'var(--cx-radius-md)',
+                borderRadius: '10px',
                 marginBottom: '20px',
                 fontSize: '12.5px',
                 color: 'var(--cx-text-success)',
@@ -1166,7 +1166,7 @@ export default function WholesaleQuotesPage() {
           <div
             style={{
               background: 'var(--cx-surface)',
-              borderRadius: 'var(--cx-radius-lg)',
+              borderRadius: '16px',
               maxWidth: '460px',
               width: '100%',
               padding: '24px',
@@ -1179,7 +1179,7 @@ export default function WholesaleQuotesPage() {
                 style={{
                   width: '42px',
                   height: '42px',
-                  borderRadius: 'var(--cx-radius-md)',
+                  borderRadius: '10px',
                   background: 'var(--cx-red-50)',
                   color: 'var(--cx-text-brand)',
                   border: '1px solid var(--cx-red-200)',
@@ -1191,7 +1191,7 @@ export default function WholesaleQuotesPage() {
                 <Trash2 size={20} />
               </div>
               <div>
-                <h3 style={{ fontSize: '17px', fontWeight: 700, margin: 0, color: 'var(--cx-text)' }}>
+                <h3 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: 'var(--cx-text)' }}>
                   Delete Assortment Template?
                 </h3>
                 <p style={{ margin: '6px 0 0 0', fontSize: '13px', color: 'var(--cx-text-muted)', lineHeight: 1.5 }}>
@@ -1204,7 +1204,7 @@ export default function WholesaleQuotesPage() {
               style={{
                 background: 'var(--cx-ink-50)',
                 padding: '10px 14px',
-                borderRadius: 'var(--cx-radius-md)',
+                borderRadius: '8px',
                 marginBottom: '20px',
                 fontSize: '12.5px',
                 color: 'var(--cx-text-2)',

@@ -1,11 +1,13 @@
 ﻿'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Check, Copy, X } from 'lucide-react';
+import gsap from 'gsap';
+import { ArrowUpRight, Check, ChevronRight, Copy, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { useDialog } from '@/hooks/use-dialog';
+import { GiftArt } from './GiftArt';
 import './hero-gift-offers.css';
 
 export interface HeroGiftOfferItem {
@@ -61,11 +63,11 @@ const DEFAULT_OFFERS: HeroGiftOfferItem[] = [
   },
 ];
 
-export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | null }) {
+/** Offers to show, their labels, and whether the gift is open. */
+export function useHeroOffers(config?: HeroGiftOffersConfig | null) {
   const { coupons } = useApp();
-  const [open, setOpen] = useState(false);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [countdownText, setCountdownText] = useState('');
+  // The gift that was pressed, so the opening can start from exactly there.
+  const [openedFrom, setOpenedFrom] = useState<HTMLElement | null>(null);
 
   const enabled = config ? config.enabled !== false : true;
 
@@ -120,11 +122,62 @@ export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | nul
     return [...publicPromoItems, ...studioItems].slice(0, 6);
   }, [coupons, config?.items]);
 
-  const title = config?.title?.trim() || 'Offers';
+  const title = config?.title?.trim() || 'CarXen Exclusive Drops';
   const subtitle =
-    config?.subtitle?.trim() || 'Copy a code and use it at checkout.';
-  const triggerLabel = config?.triggerLabel?.trim() || 'Offers';
+    config?.subtitle?.trim() || 'Tap any offer to copy your code or jump straight into eligible upgrades.';
+  const triggerLabel = config?.triggerLabel?.trim() || 'Exclusive Offers';
   const expiresAt = config?.expiresAt?.trim() || '';
+
+  const countText = offers.length === 1 ? '1 offer to use today' : `${offers.length} offers to use today`;
+  const close = useCallback(() => setOpenedFrom(null), []);
+
+  return {
+    visible: enabled && offers.length > 0,
+    offers,
+    title,
+    subtitle,
+    triggerLabel,
+    countText,
+    expiresAt,
+    openedFrom,
+    open: setOpenedFrom,
+    close,
+  };
+}
+
+type HeroOffers = ReturnType<typeof useHeroOffers>;
+
+/** The gift as a button. `hero` sits in the hero's corner, `row` in the page. */
+export function GiftButton({ gift, variant }: { gift: HeroOffers; variant: 'hero' | 'row' }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  if (!gift.visible) return null;
+  return (
+    <button
+      ref={ref}
+      type="button"
+      className={`gift-btn gift-btn--${variant} ${gift.openedFrom && gift.openedFrom === ref.current ? 'is-away' : ''}`}
+      onClick={() => gift.open(ref.current)}
+      aria-haspopup="dialog"
+    >
+      <GiftArt />
+      <span className="gift-btn-text">
+        <strong>{gift.triggerLabel}</strong>
+        <span>{gift.countText}</span>
+      </span>
+      <ChevronRight size={20} aria-hidden="true" />
+    </button>
+  );
+}
+
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+/** Mount only while open: the gift travels to the panel, opens, and deals the offers. */
+export function OffersDialog({ gift }: { gift: HeroOffers }) {
+  const { offers, title, subtitle, expiresAt, openedFrom, close } = gift;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [countdownText, setCountdownText] = useState('');
 
   // Optional live countdown
   useEffect(() => {
@@ -148,21 +201,65 @@ export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | nul
     return () => clearInterval(timer);
   }, [expiresAt]);
 
-  const handleClose = () => setOpen(false);
+  // The same gift moves from the button to the top of the panel, then opens.
+  useIsoLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const context = gsap.context(() => {
+      const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      timelineRef.current = timeline;
 
-  const dialogRef = useRef<HTMLDivElement>(null);
-  useDialog(dialogRef, open, handleClose);
+      const seat = root.querySelector('.gift')!.getBoundingClientRect();
+      const from = openedFrom?.querySelector('.gift')?.getBoundingClientRect();
+      const start =
+        from && from.width > 0
+          ? {
+              x: from.left + from.width / 2 - (seat.left + seat.width / 2),
+              y: from.top + from.height / 2 - (seat.top + seat.height / 2),
+              scale: from.width / seat.width,
+            }
+          : { y: 30, scale: 0.8 };
+
+      timeline
+        .from('.cx-gift-scrim', { opacity: 0, duration: 0.3, ease: 'none' }, 0)
+        .from('.cx-gift-modal', { opacity: 0, y: 36, duration: 0.55 }, 0.1)
+        .from('.gift', { ...start, duration: 0.62, ease: 'power3.inOut' }, 0)
+        .from('.gift-shadow', { opacity: 0, duration: 0.3 }, 0.5)
+        // The bow loosens, the lid tips off, the ticket rises.
+        .to('.gift-loop--l', { rotation: -16, scale: 0.9, svgOrigin: '59 41', duration: 0.3 }, 0.56)
+        .to('.gift-loop--r', { rotation: 16, scale: 0.9, svgOrigin: '61 41', duration: 0.3 }, 0.56)
+        .to('.gift-lid', { x: 15, y: -25, rotation: 17, svgOrigin: '60 51', duration: 0.7, ease: 'power4.out' }, 0.66)
+        .to('.gift-ticket', { y: -27, rotation: -7, svgOrigin: '60 80', duration: 0.7, ease: 'back.out(1.5)' }, 0.72)
+        .fromTo('.gift-rays path', { strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: -1, duration: 0.8, ease: 'power2.inOut' }, 0.68)
+        .from('.cx-gift-modal-head > *', { opacity: 0, y: 14, duration: 0.45, stagger: 0.05 }, 0.34)
+        .from('.cx-gift-card', { opacity: 0, y: -16, duration: 0.55, stagger: 0.07 }, 0.62);
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) timeline.progress(1);
+    }, root);
+    return () => context.revert();
+    // Plays once per opening.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleClose = useCallback(() => {
+    const root = rootRef.current;
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      close();
+      return;
+    }
+    timelineRef.current?.pause();
+    root.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out', fill: 'forwards' }).onfinish = close;
+  }, [close]);
+
+  useDialog(rootRef, true, handleClose);
 
   useEffect(() => {
-    if (!open) return;
-    const prevOverflow = document.body.style.overflow;
+    const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = previous;
     };
-  }, [open]);
-
-  if (!enabled || offers.length === 0) return null;
+  }, []);
 
   const handleCopyCode = async (offer: HeroGiftOfferItem) => {
     if (!offer.couponCode) return;
@@ -183,94 +280,69 @@ export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | nul
     window.setTimeout(() => setCopiedId((prev) => (prev === offer.id ? null : prev)), 2000);
   };
 
-  return (
-    <>
-      <section className="cx-offer-row" aria-label={triggerLabel}>
-        <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog">
-          <strong>{triggerLabel}</strong>
-          <span>{offers.map((offer) => offer.title).slice(0, 3).join(', ')}</span>
-          <ArrowRight size={22} aria-hidden="true" />
-        </button>
-      </section>
-
-      {open &&
-        typeof document !== 'undefined' &&
-        createPortal(
-          <div
-            className="cx-gift-overlay is-revealed"
-            onClick={handleClose}
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label={title}
-          >
-            <div
-              className="cx-gift-modal is-revealed"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="cx-gift-modal-head">
-                <div className="cx-gift-modal-title-wrap">
-                  <h2 className="cx-gift-modal-title">{title}</h2>
-                  <p className="cx-gift-modal-sub">{subtitle}</p>
-                </div>
-
-                <div className="cx-gift-modal-head-right">
-                  {countdownText && (
-                    <div className="cx-gift-countdown">
-                      <span className="cx-gift-countdown-label">Ends in</span>
-                      <span className="cx-gift-countdown-val">{countdownText}</span>
-                    </div>
-                  )}
-                  <button type="button" className="cx-gift-close-btn" onClick={handleClose} aria-label="Close offers">
-                    <X size={18} />
-                  </button>
-                </div>
-              </div>
-
-              <div className="cx-gift-bento">
-                {offers.map((offer, idx) => {
-                  const isCopied = copiedId === offer.id;
-                  return (
-                    <div
-                      key={offer.id}
-                      className="cx-gift-card"
-                      style={{ '--cx-i': idx } as React.CSSProperties}
-                    >
-                      <div className="cx-gift-card-top">
-                        {offer.badge && <span className="cx-gift-card-badge">{offer.badge}</span>}
-                        
-                      </div>
-
-                      <h3 className="cx-gift-card-title">{offer.title}</h3>
-                      {offer.description && <p className="cx-gift-card-desc">{offer.description}</p>}
-
-                      <div className="cx-gift-card-actions">
-                        {offer.couponCode ? (
-                          <button
-                            type="button"
-                            className={`cx-gift-code-btn ${isCopied ? 'is-copied' : ''}`}
-                            onClick={() => handleCopyCode(offer)}
-                          >
-                            {isCopied ? <Check size={13} /> : <Copy size={13} />}
-                            <span>{isCopied ? 'Copied!' : offer.couponCode}</span>
-                          </button>
-                        ) : null}
-
-                        {offer.ctaHref ? (
-                          <Link href={offer.ctaHref} className="cx-gift-shop-link" onClick={handleClose}>
-                            <span>{offer.ctaLabel || 'Shop Offer'}</span>
-                            <ArrowUpRight size={14} />
-                          </Link>
-                        ) : null}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+  return createPortal(
+    <div ref={rootRef} className="cx-gift-overlay" role="dialog" aria-modal="true" aria-label={title}>
+      <div className="cx-gift-scrim" onClick={handleClose} />
+      <div className="cx-gift-panel">
+        <GiftArt />
+        <div className="cx-gift-modal">
+          <button type="button" className="cx-gift-close-btn" onClick={handleClose} aria-label="Close offers">
+            <X size={18} aria-hidden="true" />
+          </button>
+          <div className="cx-gift-modal-scroll">
+            <div className="cx-gift-modal-head">
+              <h2 className="cx-gift-modal-title">{title}</h2>
+              <p className="cx-gift-modal-sub">{subtitle}</p>
+              {countdownText && (
+                <p className="cx-gift-countdown">
+                  Ends in <strong>{countdownText}</strong>
+                </p>
+              )}
             </div>
-          </div>,
-          document.body,
-        )}
-    </>
+
+            <div className="cx-gift-bento">
+              {offers.map((offer) => {
+                const isCopied = copiedId === offer.id;
+                return (
+                  <div
+                    key={offer.id}
+                    className={`cx-gift-card ${offer.highlighted ? 'is-highlighted' : ''}`}
+                  >
+                    <div className="cx-gift-card-top">
+                      {offer.badge && <span className="cx-gift-card-badge">{offer.badge}</span>}
+                      
+                    </div>
+
+                    <h3 className="cx-gift-card-title">{offer.title}</h3>
+                    {offer.description && <p className="cx-gift-card-desc">{offer.description}</p>}
+
+                    <div className="cx-gift-card-actions">
+                      {offer.couponCode ? (
+                        <button
+                          type="button"
+                          className={`cx-gift-code-btn ${isCopied ? 'is-copied' : ''}`}
+                          onClick={() => handleCopyCode(offer)}
+                        >
+                          {isCopied ? <Check size={13} /> : <Copy size={13} />}
+                          <span>{isCopied ? 'Copied!' : offer.couponCode}</span>
+                        </button>
+                      ) : null}
+
+                      {offer.ctaHref ? (
+                        <Link href={offer.ctaHref} className="cx-gift-shop-link" onClick={handleClose}>
+                          <span>{offer.ctaLabel || 'Shop Offer'}</span>
+                          <ArrowUpRight size={14} />
+                        </Link>
+                      ) : null}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>,
+    document.body,
   );
 }

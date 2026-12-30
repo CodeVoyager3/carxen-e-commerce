@@ -14,7 +14,7 @@ export default function NotFound() {
         padding: '2rem',
       }}
     >
-      <p className="mono" style={{ color: 'var(--cx-text-brand)', }}>
+      <p className="mono" style={{ color: 'var(--cx-text-brand)', letterSpacing: '0.2em' }}>
         404
       </p>
       <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', margin: 0 }}>

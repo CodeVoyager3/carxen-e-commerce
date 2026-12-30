@@ -1,14 +1,11 @@
 ﻿import type { Metadata, Viewport } from 'next';
-import { Archivo } from 'next/font/google';
+import { Figtree, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import '@/styles/tokens.css';
 import '@/styles/ui.css';
-import '@/components/kit/kit.css';
 import './globals.css';
 import '@/components/storefront/category-nav.css';
 import '@/components/storefront/header-editorial.css';
 import '@/components/storefront/mobile-editorial.css';
-import '@/components/site-chrome.css';
-import '@/styles/pages.css';
 import { MotionProvider } from '@/components/motion/MotionProvider';
 import { AppProvider } from '@/context/AppContext';
 import { SvgDefs } from '@/components/SvgDefs';
@@ -18,6 +15,8 @@ import { ScrollChrome } from '@/components/motion/ScrollChrome';
 import { MobileMenu } from '@/components/MobileMenu';
 import { CartDrawer } from '@/components/CartDrawer';
 import { QuickViewModal } from '@/components/QuickViewModal';
+import { CustomCursor } from '@/components/CustomCursor';
+import { ScrollProgress } from '@/components/ScrollProgress';
 import { BackToTop } from '@/components/BackToTop';
 import { Toast } from '@/components/Toast';
 import { Preloader } from '@/components/Preloader';
@@ -124,10 +123,24 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const archivo = Archivo({
+const figtree = Figtree({
   subsets: ['latin'],
-  axes: ['wdth'],
-  variable: '--font-archivo',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-figtree',
+  display: 'swap',
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-mono',
   display: 'swap',
 });
 
@@ -137,7 +150,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={archivo.variable}>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${figtree.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}>
       <head>
         {/* Skips the intro curtain before first paint when it already played this session. */}
         <script
@@ -162,6 +175,8 @@ export default function RootLayout({
             Skip to main content
           </a>
           <Preloader />
+          <CustomCursor />
+          <ScrollProgress />
           <SvgDefs />
           <Header />
           <MobileHeader />

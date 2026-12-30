@@ -23,7 +23,7 @@
 
 /* Signature CarXen Editorial Full-Pill Buy CTAs */
 .ps-btn-add-cart {
-  border-radius: var(--cx-radius-pill) !important;
+  border-radius: 100px !important;
   background: var(--cx-ink-950) !important;
   color: var(--cx-on-dark) !important;
   border: 1px solid var(--cx-ink-950) !important;
@@ -40,7 +40,7 @@
 }
 
 .ps-btn-buy-now {
-  border-radius: var(--cx-radius-pill) !important;
+  border-radius: 100px !important;
   background: var(--cx-surface) !important;
   color: var(--cx-text) !important;
   border: 1.5px solid rgba(14, 15, 18, 0.18) !important;
@@ -59,11 +59,17 @@
 /* Pincode & Fitment Cards */
 
 /* ── Segmented Info Hub Tabs & Panels ───────────────────── */
+.ps-info-hub-section {
+  background: var(--cx-surface) !important;
+  border: 1px solid rgba(14, 15, 18, 0.08) !important;
+  border-radius: 26px !important;
+  padding: clamp(22px, 3vw, 38px) !important;
+}
 
 .ps-bundle-card,
 .ps-bundle-summary-panel,
 .ps-modal-card {
-  border-radius: var(--cx-radius-lg) !important;
+  border-radius: 18px !important;
   border: 1px solid rgba(14, 15, 18, 0.08) !important;
   background: var(--cx-surface) !important;
 }
@@ -71,13 +77,13 @@
 .ps-bundle-section {
   background: var(--cx-surface) !important;
   border: 1px solid rgba(14, 15, 18, 0.08) !important;
-  border-radius: var(--cx-radius-xl) !important;
+  border-radius: 26px !important;
 }
 
 .ps-bundle-action-btn,
 .ps-install-video-btn,
 .ps-filter-chip {
-  border-radius: var(--cx-radius-pill) !important;
+  border-radius: 100px !important;
   font-family: inherit !important;
 }
 
@@ -97,7 +103,7 @@
 }
 
 .ps-review-input-field {
-  border-radius: var(--cx-radius-lg) !important;
+  border-radius: 14px !important;
   border: 1px solid rgba(14, 15, 18, 0.12) !important;
   background: var(--cx-ink-50) !important;
   font-family: inherit !important;
