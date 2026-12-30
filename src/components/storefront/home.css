@@ -71,34 +71,6 @@
 }
 
 /* ---- Car finder ---- */
-.cx-home-finder {
-  padding: clamp(12px, 2vw, 28px) 0 clamp(28px, 5vw, 72px);
-  background: var(--cx-surface);
-}
-
-.cx-finder-card {
-  display: grid;
-  gap: 22px;
-  padding: clamp(24px, 3vw, 44px);
-  border-radius: clamp(22px, 2.4vw, 32px);
-  background: var(--cx-ink-950);
-  color: var(--cx-white);
-}
-
-.cx-finder-card h2 {
-  font-size: var(--cx-title-md);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.cx-finder-card p {
-  margin-top: 8px;
-  font-size: 15.5px;
-  line-height: 1.45;
-  color: var(--cx-text-muted);
-}
-
 .cx-finder {
   display: grid;
   gap: 14px;
@@ -111,24 +83,6 @@
 
 .sv-modal .cx-finder {
   margin-top: 4px;
-}
-
-@media (min-width: 992px) {
-  .cx-finder-card {
-    grid-template-columns: minmax(240px, 0.8fr) 2.2fr;
-    align-items: center;
-    gap: 48px;
-  }
-
-  .cx-finder-card .cx-finder {
-    grid-template-columns: 1fr 1fr 0.7fr auto;
-    align-items: end;
-  }
-
-  .cx-finder-card .cx-finder .cx-btn {
-    width: auto;
-    margin: 0;
-  }
 }
 
 /* ---- Offers ---- */

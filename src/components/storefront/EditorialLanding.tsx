@@ -632,18 +632,6 @@ export function EditorialLanding() {
 
       <HomeCategories />
 
-      <section className="cx-home-finder" aria-labelledby="home-finder-title">
-        <div className="sv-wrap">
-          <div className="cx-finder-card cx-on-dark">
-            <div>
-              <h2 id="home-finder-title">What do you drive?</h2>
-              <p>Tell us once. We’ll show only the parts that fit.</p>
-            </div>
-            <CarFinderForm idPrefix="home" />
-          </div>
-        </div>
-      </section>
-
       {gift.visible && (
         <div className="cx-offer-row">
           <div className="sv-wrap">
