@@ -13,7 +13,6 @@ const TARGETS = [
   // Shared commerce blocks
   '.sv-pcard',
   '.cx-cat-tile',
-  '.cx-finder-card',
   '.sv-ft-top',
   '.sv-ft-mid > *',
   // Product
