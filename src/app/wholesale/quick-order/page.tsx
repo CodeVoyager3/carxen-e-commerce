@@ -344,11 +344,10 @@ export default function WholesaleQuickOrderPage() {
           </div>
           <h1>
             <WholesaleIcon name="quick-order" size={26} />
-            Quick Order Matrix
+            Quick order
           </h1>
           <p>
             High-speed SKU batch ordering with automatic MOQ enforcement and volume tier pricing.
-            <strong> Direct factory fulfillment via CarXen with Razorpay online and COD checkout.</strong>
           </p>
         </div>
 
@@ -695,7 +694,7 @@ export default function WholesaleQuickOrderPage() {
                         {p.unitsPerMasterCarton ? (
                           <span
                             className="ws-moq-badge"
-                            style={{ background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', fontSize: '10px' }}
+                            style={{ background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', fontSize: '12px' }}
                             title={`Master Carton: ${p.unitsPerMasterCarton} pcs/ctn${p.masterCartonWeightKg ? ` · ${p.masterCartonWeightKg} kg` : ''}`}
                           >
                             📦 {p.unitsPerMasterCarton}/ctn
@@ -704,7 +703,7 @@ export default function WholesaleQuickOrderPage() {
                         {p.unitsPerMasterCarton ? (
                           <span
                             className="ws-moq-badge"
-                            style={{ display: 'inline-block', marginTop: '4px', background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', fontSize: '10px' }}
+                            style={{ display: 'inline-block', marginTop: '4px', background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', fontSize: '12px' }}
                             title={`Master Carton: ${p.unitsPerMasterCarton} pcs/ctn${p.masterCartonWeightKg ? ` · ${p.masterCartonWeightKg} kg` : ''}`}
                           >
                             📦 {p.unitsPerMasterCarton}/ctn
@@ -724,7 +723,7 @@ export default function WholesaleQuickOrderPage() {
                       <td>
                         <div className="ws-price-tier2">
                           <span>{formatINR(t2)}</span>
-                          <span style={{ fontSize: '11px', color: 'var(--cx-text-success)', opacity: 0.85 }}>(-25%)</span>
+                          <span style={{ fontSize: '12px', color: 'var(--cx-text-success)', opacity: 0.85 }}>(-25%)</span>
                         </div>
                       </td>
 
@@ -804,7 +803,7 @@ export default function WholesaleQuickOrderPage() {
                         {p.unitsPerMasterCarton ? (
                           <span
                             className="ws-moq-badge"
-                            style={{ background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', fontSize: '10px' }}
+                            style={{ background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', fontSize: '12px' }}
                             title={`Master Carton: ${p.unitsPerMasterCarton} pcs/ctn${p.masterCartonWeightKg ? ` · ${p.masterCartonWeightKg} kg` : ''}`}
                           >
                             📦 {p.unitsPerMasterCarton}/ctn

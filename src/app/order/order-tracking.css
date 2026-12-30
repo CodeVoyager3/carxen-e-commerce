@@ -45,7 +45,7 @@
 .trk-title-group h1 {
   font-family: var(--disp, 'Cabinet Grotesk', -apple-system, sans-serif);
   font-size: clamp(24px, 3vw, 32px);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--cx-text);
   margin: 0 0 6px;
   letter-spacing: -0.02em;
@@ -62,13 +62,12 @@
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
-  border-radius: 99px;
+  border-radius: var(--cx-radius-pill);
   background: var(--cx-green-50);
   border: 1px solid var(--cx-green-200);
   color: var(--cx-text-success);
   font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 0.02em;
 }
 
 .trk-status-pulse {
@@ -76,22 +75,22 @@
   height: 8px;
   border-radius: 50%;
   background: var(--cx-green-500);
-  box-shadow: 0 0 0 0 rgba(11, 131, 80, 0.7);
+  box-shadow: none;
   animation: trkPulse 1.8s infinite;
 }
 
 @keyframes trkPulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(11, 131, 80, 0.7); }
+  0% { transform: scale(0.95); box-shadow: none; }
   70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(11, 131, 80, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(11, 131, 80, 0); }
+  100% { transform: scale(0.95); box-shadow: none; }
 }
 
 /* Timeline Card */
 .trk-card {
   background: var(--cx-surface);
   border: 1px solid rgba(14, 15, 18, 0.08);
-  border-radius: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 8px 24px rgba(14, 15, 18, 0.03);
+  border-radius: var(--cx-radius-lg);
+  box-shadow: none;
   padding: clamp(20px, 3vw, 32px);
   margin-bottom: 24px;
 }
@@ -167,7 +166,7 @@
 .trk-step-node {
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-surface);
   border: 2.5px solid var(--cx-border-strong);
   display: flex;
@@ -208,7 +207,7 @@
 }
 
 .trk-step-desc {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--cx-text-muted);
   max-width: 140px;
   line-height: 1.35;
@@ -238,8 +237,6 @@
   font-size: 14px;
   font-weight: 700;
   color: var(--cx-text);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   margin: 0 0 16px;
   display: flex;
   align-items: center;
@@ -256,7 +253,7 @@
 .trk-carrier-box {
   background: var(--cx-ink-50);
   border: 1px solid var(--cx-border);
-  border-radius: 16px;
+  border-radius: var(--cx-radius-lg);
   padding: 18px 20px;
   margin-bottom: 16px;
   display: flex;
@@ -274,7 +271,7 @@
 
 .trk-carrier-name {
   font-size: 14.5px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--cx-text);
 }
 
@@ -289,9 +286,9 @@
 .trk-copy-btn {
   background: var(--cx-surface);
   border: 1px solid var(--cx-border-strong);
-  border-radius: 6px;
+  border-radius: var(--cx-radius-sm);
   padding: 2px 7px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--cx-text);
   cursor: pointer;
@@ -355,7 +352,7 @@
 .trk-item-thumb {
   width: 48px;
   height: 48px;
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-ink-100);
   border: 1px solid var(--cx-border);
   display: grid;
@@ -414,7 +411,7 @@
 
 .trk-cost-row.total {
   font-size: 15.5px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--cx-text);
   padding-top: 10px;
   border-top: 1px solid var(--cx-border);
@@ -435,7 +432,7 @@
 .trk-btn-red {
   height: 42px;
   padding: 0 20px;
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-brand);
   color: var(--cx-on-dark);
   font-size: 13.5px;
@@ -447,18 +444,18 @@
   gap: 6px;
   text-decoration: none;
   transition: all 0.18s ease;
-  box-shadow: 0 4px 12px rgba(226, 35, 26, 0.2);
+  box-shadow: none;
 }
 
 .trk-btn-red:hover {
   background: var(--cx-red-600);
-  box-shadow: 0 6px 16px rgba(226, 35, 26, 0.3);
+  box-shadow: none;
 }
 
 .trk-btn-outline {
   height: 42px;
   padding: 0 18px;
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-surface);
   color: var(--cx-text);
   font-size: 13px;

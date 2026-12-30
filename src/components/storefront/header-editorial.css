@@ -15,11 +15,10 @@
   background: rgba(226, 35, 26, 0.18) !important;
   color: var(--cx-red-400) !important;
   border: 1px solid rgba(226, 35, 26, 0.34) !important;
-  border-radius: 100px !important;
+  border-radius: var(--cx-radius-pill) !important;
   font-family: inherit !important;
-  font-size: 10.5px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.06em !important;
   padding: 2px 9px !important;
 }
 
@@ -34,12 +33,12 @@
 
 .top-nav-shell .ann-cta-pill,
 .top-nav-shell .ann-coupon-btn {
-  border-radius: 100px !important;
+  border-radius: var(--cx-radius-pill) !important;
   background: rgba(255, 255, 255, 0.12) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   color: var(--cx-on-dark) !important;
   font-family: inherit !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   font-weight: 600 !important;
   letter-spacing: 0.01em !important;
   padding: 3px 11px !important;
@@ -55,7 +54,7 @@
 
 .top-nav-shell .ann-dismiss {
   color: var(--cx-on-dark-muted) !important;
-  border-radius: 100px !important;
+  border-radius: var(--cx-radius-pill) !important;
 }
 
 .top-nav-shell .ann-dismiss:hover {
@@ -65,9 +64,7 @@
 
 /* ── 2. Frosted White Editorial Store Navbar (#hdr) ─────── */
 #hdr.is-store-header {
-  background: rgba(255, 255, 255, 0.94) !important;
-  backdrop-filter: blur(18px) !important;
-  -webkit-backdrop-filter: blur(18px) !important;
+  background: var(--cx-surface) !important;
   border-bottom: 1px solid rgba(14, 15, 18, 0.07) !important;
   box-shadow: none !important;
   font-family: var(--cx-font) !important;
@@ -76,7 +73,7 @@
 #hdr.is-store-header .hd-search {
   background: var(--cx-ink-50) !important;
   border: 1px solid rgba(14, 15, 18, 0.09) !important;
-  border-radius: 100px !important;
+  border-radius: var(--cx-radius-pill) !important;
   height: 42px !important;
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
@@ -107,7 +104,7 @@
   #hdr.is-store-header .tool {
     width: 38px !important;
     height: 38px !important;
-    border-radius: 100px !important;
+    border-radius: var(--cx-radius-pill) !important;
     background: var(--cx-ink-50) !important;
     border: 1px solid rgba(14, 15, 18, 0.07) !important;
     color: var(--cx-text) !important;
@@ -130,7 +127,7 @@
   background: var(--cx-ink-950) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-  box-shadow: 0 10px 26px -18px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: none !important;
   font-family: var(--cx-font) !important;
 }
 
@@ -149,7 +146,7 @@
 .cx-catbar-trigger {
   height: 34px !important;
   padding: 0 15px !important;
-  border-radius: 100px !important;
+  border-radius: var(--cx-radius-pill) !important;
   border: 1px solid transparent !important;
   background: transparent !important;
   color: rgba(255, 255, 255, 0.74) !important;
@@ -201,11 +198,9 @@
 /* ── 4. Calm CarXen Editorial Obsidian Glass Mega-Menu (.cx-megamenu) ─ */
 .cx-megamenu {
   background: rgba(16, 17, 22, 0.97) !important;
-  backdrop-filter: blur(22px) !important;
-  -webkit-backdrop-filter: blur(22px) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-  box-shadow: 0 36px 80px -24px rgba(0, 0, 0, 0.65) !important;
+  box-shadow: var(--cx-shadow-lg) !important;
   color: var(--cx-on-dark) !important;
   font-family: var(--cx-font) !important;
 }
@@ -222,10 +217,8 @@
 
 .cx-megamenu-eyebrow {
   font-family: inherit !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.1em !important;
-  text-transform: uppercase !important;
   color: var(--cx-on-dark-muted) !important;
 }
 
@@ -245,7 +238,7 @@
 .cx-megamenu-viewall {
   height: 38px !important;
   padding: 0 18px !important;
-  border-radius: 100px !important;
+  border-radius: var(--cx-radius-pill) !important;
   background: var(--cx-surface) !important;
   border: 1px solid var(--cx-white) !important;
   color: var(--cx-text) !important;
@@ -266,10 +259,9 @@
 .cx-megamenu-card {
   background: rgba(255, 255, 255, 0.045) !important;
   border: 1px solid rgba(255, 255, 255, 0.09) !important;
-  border-radius: 20px !important;
+  border-radius: var(--cx-radius-lg) !important;
   color: var(--cx-on-dark) !important;
-  transition:
-    background-color 0.22s ease,
+  transition: background-color 0.22s ease,
     border-color 0.22s ease,
     transform 0.22s ease,
     box-shadow 0.22s ease !important;
@@ -280,7 +272,7 @@
   background: rgba(255, 255, 255, 0.08) !important;
   border-color: rgba(255, 255, 255, 0.18) !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.55) !important;
+  box-shadow: var(--cx-shadow-lg) !important;
 }
 
 .cx-more-card-head {
@@ -309,7 +301,7 @@
   color: rgba(255, 255, 255, 0.78) !important;
   font-family: inherit !important;
   font-weight: 500 !important;
-  border-radius: 10px !important;
+  border-radius: var(--cx-radius-md) !important;
   transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease !important;
 }
 
@@ -339,7 +331,7 @@
 }
 
 .cx-megamenu-series-pill {
-  border-radius: 100px !important;
+  border-radius: var(--cx-radius-pill) !important;
   background: rgba(255, 255, 255, 0.07) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   color: rgba(255, 255, 255, 0.88) !important;
@@ -368,5 +360,5 @@
   right: 0;
   z-index: 1;
   background: var(--cx-ink-950) !important;
-  box-shadow: -14px 0 14px -4px var(--cx-ink-950);
+  box-shadow: none;
 }

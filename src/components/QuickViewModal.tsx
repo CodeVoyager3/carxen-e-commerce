@@ -91,7 +91,7 @@ export function QuickViewModal() {
                       style={{
                         width: '24px',
                         height: '24px',
-                        borderRadius: '999px',
+                        borderRadius: 'var(--cx-radius-pill)',
                         background: c.hex,
                         border: idx === selectedColorIdx ? '2px solid var(--ink)' : '1px solid rgba(0, 0, 0,0.2)',
                         boxShadow: idx === selectedColorIdx ? '0 0 0 2px var(--cx-surface) inset' : 'none',

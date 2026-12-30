@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { categoryLabel, compareCategories } from '@/lib/storefront/categories';
 import './footer.css';
@@ -149,8 +149,6 @@ export function Footer() {
   return (
     <div className="sv-ft-outer" role="contentinfo">
       <div className="sv-ft">
-        <div className="sv-ft-glow" aria-hidden="true" />
-
         <div className="sv-ft-inner">
           {/* Top Editorial Statement + Pill CTAs */}
           <div className="sv-ft-top">
@@ -159,18 +157,15 @@ export function Footer() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/logo.webp" alt="CARXEN" />
               </Link>
-              <h2 className="sv-ft-headline">Engineered for every drive.</h2>
               <p className="sv-ft-desc">{brandDescription}</p>
             </div>
 
             <div className="sv-ft-actions">
-              <Link href="/shop" className="sv-ft-btn sv-ft-btn--white">
-                <span>Shop Collection</span>
-                <ArrowRight size={15} />
+              <Link href="/shop" className="cx-link">
+                Shop all parts <ArrowRight size={18} aria-hidden="true" />
               </Link>
-              <Link href="/wholesale" className="sv-ft-btn sv-ft-btn--glass">
-                <span>Dealer Portal</span>
-                <ArrowUpRight size={15} />
+              <Link href="/wholesale" className="cx-link">
+                Dealer portal <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -178,7 +173,7 @@ export function Footer() {
           {/* Middle Navigation Columns + Socials */}
           <div className="sv-ft-mid" style={{ ['--sv-ft-cols' as any]: columnCount }}>
             <div className="sv-ft-soc-col">
-              <h6 className="sv-ft-col-title">Follow CarXen</h6>
+              <p className="sv-ft-col-title">Follow CarXen</p>
               {socialLinks.length > 0 && (
                 <div className="sv-ft-soc-list">
                   {socialLinks.map((soc: any, i: number) => (
@@ -201,7 +196,7 @@ export function Footer() {
             {hasCustomColumns ? (
               footerConfig.columns.map((col: any) => (
                 <div key={col.id} className="sv-ft-col">
-                  <h6 className="sv-ft-col-title">{col.title}</h6>
+                  <p className="sv-ft-col-title">{col.title}</p>
                   {Array.isArray(col.links) &&
                     col.links.map((link: any) => {
                       const isExternal =
@@ -237,7 +232,7 @@ export function Footer() {
             ) : (
               <>
                 <div className="sv-ft-col">
-                  <h6 className="sv-ft-col-title">Shop</h6>
+                  <p className="sv-ft-col-title">Shop</p>
                   <Link href="/shop">All products</Link>
                   {categoryLinks.map(([key, label]) => (
                     <Link key={key} href={`/shop?cat=${encodeURIComponent(key)}`}>
@@ -246,14 +241,14 @@ export function Footer() {
                   ))}
                 </div>
                 <div className="sv-ft-col">
-                  <h6 className="sv-ft-col-title">Support</h6>
+                  <p className="sv-ft-col-title">Support</p>
                   <Link href="/garage">My Garage</Link>
                   <Link href="/#support">FAQs &amp; Help</Link>
                   <Link href="/#benefits">Warranty &amp; Craft</Link>
                   <Link href="/wholesale">Authorized Dealer Portal</Link>
                 </div>
                 <div className="sv-ft-col">
-                  <h6 className="sv-ft-col-title">Company</h6>
+                  <p className="sv-ft-col-title">Company</p>
                   <Link href="/#categories">Categories</Link>
                   <Link href="/#reviews">Driver Voices</Link>
                   <Link href="/privacy">Privacy Policy</Link>
@@ -261,11 +256,6 @@ export function Footer() {
                 </div>
               </>
             )}
-          </div>
-
-          {/* Signature Oversized Editorial Wordmark */}
-          <div className="sv-ft-wordmark" aria-hidden="true">
-            CARXEN
           </div>
 
           {/* Minimal Legal Bottom Strip */}

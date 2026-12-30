@@ -70,19 +70,6 @@ export function Toast() {
   }, [toastMessage]);
 
   return (
-    <Toaster
-      position="bottom-right"
-      richColors
-      closeButton
-      duration={2800}
-      toastOptions={{
-        style: {
-          fontFamily: 'var(--sans)',
-          borderRadius: '12px',
-          fontSize: '13px',
-          fontWeight: 500,
-        },
-      }}
-    />
+    <Toaster position="bottom-right" offset={24} mobileOffset={{ bottom: 84, left: 16, right: 16 }} />
   );
 }

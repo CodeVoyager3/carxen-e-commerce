@@ -1,5 +1,6 @@
 ﻿'use client';
 
+import { DigitRoll } from '@/components/kit/DigitRoll';
 import React, { useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -17,8 +18,6 @@ import {
   Minus,
   Truck,
   Sparkles,
-  ArrowRight,
-  ShieldCheck,
   CheckCircle2,
   Package,
 } from 'lucide-react';
@@ -139,7 +138,7 @@ export function CartDrawer() {
           <div className="cx-cart-header-title-row">
             <ShoppingBag className="w-5 h-5 text-[#e2231a]" strokeWidth={2.2} />
             <h2 className="cx-cart-header-title">
-              Your Cart
+              Your cart
             </h2>
             <span className="cx-cart-badge">
               {cartCount} {cartCount === 1 ? 'item' : 'items'}
@@ -176,9 +175,6 @@ export function CartDrawer() {
                   </>
                 )}
               </div>
-              {hasFreeShipping && (
-                <span className="cx-cart-shipping-unlocked-tag">UNLOCKED</span>
-              )}
             </div>
             <div className="cx-cart-progress-track">
               <div
@@ -233,9 +229,7 @@ export function CartDrawer() {
                         </div>
 
                         <div className="cx-cart-card-meta">
-                          <span>{product.c || 'Precision Fit'}</span>
-                          <span>·</span>
-                          <span>{formatINR(product.p)} each</span>
+                          {qty > 1 && <span>{formatINR(product.p)} each</span>}
                         </div>
                       </div>
 
@@ -250,7 +244,7 @@ export function CartDrawer() {
                         >
                           <Minus className="w-3.5 h-3.5" />
                         </button>
-                        <span className="cx-cart-stepper-value">{qty}</span>
+                        <span className="cx-cart-stepper-value"><DigitRoll value={qty} /></span>
                         <button
                           type="button"
                           className="cx-cart-stepper-btn"
@@ -281,7 +275,7 @@ export function CartDrawer() {
                 <div className="cx-cart-upsells">
                   <div className="cx-cart-upsells-header">
                     <Sparkles className="w-3.5 h-3.5 text-[#e2231a]" />
-                    <span>Frequently Added Accessories</span>
+                    <span>Add to your order</span>
                   </div>
                   <div className="cx-cart-upsells-list">
                     {upsellProducts.map((addon) => (
@@ -326,15 +320,14 @@ export function CartDrawer() {
               </div>
               <h3 className="cx-cart-empty-title">Your cart is empty</h3>
               <p className="cx-cart-empty-desc">
-                Explore handcrafted seat covers, custom floor mats, and cabin accessories engineered for your car.
+                Find seat covers, mats and more made for your car.
               </p>
               <Link
                 href="/shop"
                 onClick={closeCart}
-                className="cx-cart-empty-btn"
+                className="cx-btn cx-btn--primary"
               >
-                <span>Browse Products</span>
-                <ArrowRight className="w-4 h-4" />
+                Shop all parts
               </Link>
             </div>
           )}
@@ -359,38 +352,27 @@ export function CartDrawer() {
                 </div>
               )}
               <div className="cx-cart-summary-row">
-                <span>Estimated Shipping</span>
+                <span>Delivery</span>
                 <span className={hasFreeShipping ? 'font-bold text-emerald-600' : 'text-[#0e0e0f]'}>
-                  {hasFreeShipping ? 'FREE' : formatINR(standardFee)}
+                  {hasFreeShipping ? 'Free' : formatINR(standardFee)}
                 </span>
               </div>
               <div className="cx-cart-summary-row total">
                 <span>Total</span>
-                <span>{formatINR(estimatedTotal)}</span>
+                <span><DigitRoll value={formatINR(estimatedTotal)} /></span>
               </div>
             </div>
 
             <button
               type="button"
-              className="cx-cart-checkout-btn"
+              className="cx-btn cx-btn--primary cx-cart-go"
               id="co"
               onClick={handleCheckout}
             >
-              <span>PROCEED TO CHECKOUT</span>
-              <ArrowRight className="w-4 h-4" />
+              Checkout
             </button>
 
-            <div className="cx-cart-trust-row">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>256-Bit SSL Encrypted · 100% Secure Checkout</span>
-            </div>
-
-            <div className="cx-cart-payment-methods">
-              <span className="cx-cart-payment-pill">UPI</span>
-              <span className="cx-cart-payment-pill">Cards</span>
-              <span className="cx-cart-payment-pill">NetBanking</span>
-              <span className="cx-cart-payment-pill">COD</span>
-            </div>
+            <p className="cx-cart-note">UPI, cards, net banking or cash on delivery</p>
           </div>
         )}
       </aside>

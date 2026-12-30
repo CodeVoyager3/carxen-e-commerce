@@ -78,7 +78,7 @@ export function PasswordInput({
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
-            borderRadius: '6px',
+            borderRadius: 'var(--cx-radius-sm)',
           }}
         >
           {visible ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -86,7 +86,7 @@ export function PasswordInput({
       </div>
 
       {capsLock && (
-        <div style={{ marginTop: '4px', fontSize: '11px', color: 'var(--cx-text-warning)', fontWeight: 600 }}>
+        <div style={{ marginTop: '4px', fontSize: '12px', color: 'var(--cx-text-warning)', fontWeight: 600 }}>
           Caps Lock is on
         </div>
       )}
@@ -100,14 +100,14 @@ export function PasswordInput({
                 style={{
                   height: '3px',
                   flex: 1,
-                  borderRadius: '999px',
+                  borderRadius: 'var(--cx-radius-pill)',
                   backgroundColor: strength.score >= lvl ? strength.color : 'var(--cx-ink-100)',
                   transition: 'background-color 0.2s ease',
                 }}
               />
             ))}
           </div>
-          <span style={{ fontSize: '11px', fontWeight: 600, color: strength.color }}>
+          <span style={{ fontSize: '12px', fontWeight: 600, color: strength.color }}>
             {strength.label}
           </span>
         </div>
@@ -117,7 +117,7 @@ export function PasswordInput({
         <p
           id={errorId}
           role="alert"
-          style={{ margin: '4px 0 0', fontSize: '11.5px', color: 'var(--cx-text-brand)', fontWeight: 500 }}
+          style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--cx-text-brand)', fontWeight: 500 }}
         >
           {error}
         </p>

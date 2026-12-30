@@ -174,7 +174,7 @@ export function StateAutocomplete({
             overflowY: 'auto',
             background: 'var(--cx-surface)',
             border: '1px solid var(--cx-border)',
-            borderRadius: '10px',
+            borderRadius: 'var(--cx-radius-md)',
             boxShadow: '0 10px 25px rgba(14, 15, 18, 0.12)',
             zIndex: 999,
             margin: 0,
@@ -198,7 +198,7 @@ export function StateAutocomplete({
                 onMouseEnter={() => setHighlightIdx(idx)}
                 style={{
                   padding: '8px 10px',
-                  borderRadius: '7px',
+                  borderRadius: 'var(--cx-radius-md)',
                   fontSize: '12.5px',
                   fontWeight: 500,
                   cursor: 'pointer',
@@ -217,7 +217,7 @@ export function StateAutocomplete({
         <p
           id={errorId}
           role="alert"
-          style={{ margin: '4px 0 0', fontSize: '11.5px', color: 'var(--cx-text-brand)', fontWeight: 500 }}
+          style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--cx-text-brand)', fontWeight: 500 }}
         >
           {error}
         </p>

@@ -10,8 +10,6 @@
   height: 100vh !important;
   z-index: 999999 !important;
   background: rgba(245, 245, 247, 0.96) !important;
-  backdrop-filter: blur(26px) !important;
-  -webkit-backdrop-filter: blur(26px) !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
@@ -43,10 +41,8 @@
   align-items: center !important;
   justify-content: space-between !important;
   padding: 14px clamp(16px, 2.8vw, 32px) !important;
-  background: rgba(255, 255, 255, 0.9) !important;
+  background: var(--cx-surface) !important;
   border-bottom: 1px solid rgba(14, 15, 18, 0.08) !important;
-  backdrop-filter: blur(18px) !important;
-  -webkit-backdrop-filter: blur(18px) !important;
   gap: 16px !important;
 }
 
@@ -72,18 +68,16 @@
 }
 
 .cx-lightbox-eyebrow-tag {
-  font-size: 11px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
   color: var(--cx-text-muted) !important;
 }
 
 .cx-lightbox-color-chip {
-  font-size: 11px !important;
+  font-size: 12px !important;
   font-weight: 600 !important;
   padding: 2px 10px !important;
-  border-radius: 100px !important;
+  border-radius: var(--cx-radius-pill) !important;
   background: var(--cx-ink-50) !important;
   border: 1px solid rgba(14, 15, 18, 0.09) !important;
   color: var(--cx-text) !important;
@@ -106,7 +100,7 @@
   align-items: center !important;
   gap: 6px !important;
   padding: 5px 13px !important;
-  border-radius: 100px !important;
+  border-radius: var(--cx-radius-pill) !important;
   background: var(--cx-ink-50) !important;
   border: 1px solid rgba(14, 15, 18, 0.09) !important;
   font-size: 12px !important;
@@ -134,7 +128,7 @@
   gap: 6px !important;
   height: 36px !important;
   padding: 0 12px !important;
-  border-radius: 100px !important;
+  border-radius: var(--cx-radius-pill) !important;
   background: var(--cx-ink-50) !important;
   border: 1px solid rgba(14, 15, 18, 0.09) !important;
   color: var(--cx-text) !important;
@@ -203,7 +197,7 @@
   z-index: 30 !important;
   width: 46px !important;
   height: 46px !important;
-  border-radius: 100px !important;
+  border-radius: var(--cx-radius-pill) !important;
   background: var(--cx-surface) !important;
   border: 1px solid rgba(14, 15, 18, 0.1) !important;
   color: var(--cx-text) !important;
@@ -212,7 +206,7 @@
   justify-content: center !important;
   cursor: pointer !important;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
-  box-shadow: 0 12px 28px -14px rgba(14, 15, 18, 0.22) !important;
+  box-shadow: var(--cx-shadow-lg) !important;
   outline: none !important;
 }
 
@@ -250,8 +244,8 @@
   max-height: 70vh !important;
   max-width: 82vw !important;
   object-fit: contain !important;
-  border-radius: 22px !important;
-  box-shadow: 0 28px 64px -26px rgba(14, 15, 18, 0.24) !important;
+  border-radius: var(--cx-radius-xl) !important;
+  box-shadow: var(--cx-shadow-lg) !important;
   pointer-events: none !important;
   user-select: none !important;
   -webkit-user-drag: none !important;
@@ -265,9 +259,8 @@
   z-index: 25 !important;
   background: rgba(14, 15, 18, 0.88) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  backdrop-filter: blur(12px) !important;
   padding: 6px 14px !important;
-  border-radius: 100px !important;
+  border-radius: var(--cx-radius-pill) !important;
   font-size: 12px !important;
   font-weight: 600 !important;
   color: var(--cx-on-dark) !important;
@@ -286,10 +279,8 @@
   align-items: center !important;
   gap: 10px !important;
   padding: 12px 20px 16px !important;
-  background: rgba(255, 255, 255, 0.9) !important;
+  background: var(--cx-surface) !important;
   border-top: 1px solid rgba(14, 15, 18, 0.08) !important;
-  backdrop-filter: blur(18px) !important;
-  -webkit-backdrop-filter: blur(18px) !important;
 }
 
 .cx-lightbox-thumbs-scroll {
@@ -306,7 +297,7 @@
   flex-shrink: 0 !important;
   width: 68px !important;
   height: 68px !important;
-  border-radius: 14px !important;
+  border-radius: var(--cx-radius-lg) !important;
   overflow: hidden !important;
   border: 1.5px solid rgba(14, 15, 18, 0.12) !important;
   background: var(--cx-ink-50) !important;
@@ -340,7 +331,7 @@
   left: 0 !important;
   right: 0 !important;
   background: rgba(14, 15, 18, 0.78) !important;
-  font-size: 10px !important;
+  font-size: 12px !important;
   font-weight: 600 !important;
   color: var(--cx-on-dark) !important;
   text-align: center !important;

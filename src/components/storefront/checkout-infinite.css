@@ -28,8 +28,8 @@
   max-width: 1120px;
   margin: 0 auto 48px;
   background: var(--cx-surface);
-  border-radius: 24px;
-  box-shadow: 0 10px 36px -10px rgba(14, 15, 18, 0.06), 0 1px 3px rgba(0, 0, 0, 0.03);
+  border-radius: var(--cx-radius-xl);
+  box-shadow: none;
   border: 1px solid rgba(14, 15, 18, 0.08);
   padding: clamp(20px, 3.2vw, 36px);
   box-sizing: border-box;
@@ -90,11 +90,11 @@
 .inf-ck-step-badge {
   width: 20px;
   height: 20px;
-  border-radius: 50%;
+  border-radius: var(--cx-radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   border: 1px solid var(--cx-border-strong);
   color: var(--cx-text-muted);
@@ -177,7 +177,7 @@
 .inf-ck-ship-summary {
   background: var(--cx-ink-50);
   border: 1px solid var(--cx-border);
-  border-radius: 14px;
+  border-radius: var(--cx-radius-lg);
   padding: 14px 18px;
   display: flex;
   align-items: center;
@@ -228,7 +228,7 @@
 
 .inf-ck-pay-card {
   border: 1px solid var(--cx-border);
-  border-radius: 14px;
+  border-radius: var(--cx-radius-lg);
   background: var(--cx-surface);
   transition: all 0.2s ease;
   overflow: hidden;
@@ -236,7 +236,7 @@
 
 .inf-ck-pay-card.active {
   border-color: var(--cx-brand);
-  box-shadow: 0 0 0 1px var(--cx-brand), 0 4px 14px rgba(226, 35, 26, 0.08);
+  box-shadow: 0 0 0 1px var(--cx-brand);
 }
 
 .inf-ck-pay-card-header {
@@ -296,23 +296,11 @@
   gap: 14px;
 }
 
-.inf-ck-form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-@media (max-width: 540px) {
-  .inf-ck-form-row {
-    grid-template-columns: 1fr;
-  }
-}
-
 .inf-ck-input {
   width: 100%;
   height: 40px;
   border: 1px solid var(--cx-border);
-  border-radius: 9px;
+  border-radius: var(--cx-radius-md);
   padding: 0 12px;
   font-size: 13px;
   color: var(--cx-text);
@@ -347,7 +335,7 @@
   width: 16px;
   height: 16px;
   accent-color: var(--cx-brand);
-  border-radius: 4px;
+  border-radius: var(--cx-radius-sm);
   cursor: pointer;
 }
 
@@ -358,7 +346,7 @@
   background: var(--cx-brand);
   color: var(--cx-on-dark);
   border: none;
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -367,12 +355,12 @@
   justify-content: center;
   gap: 8px;
   transition: all 0.18s ease;
-  box-shadow: 0 4px 14px rgba(226, 35, 26, 0.25);
+  box-shadow: none;
 }
 
 .inf-ck-pay-btn:hover {
   background: var(--cx-red-600);
-  box-shadow: 0 6px 18px rgba(226, 35, 26, 0.35);
+  box-shadow: none;
 }
 
 .inf-ck-pay-btn:active {
@@ -397,9 +385,9 @@
 .inf-ck-card {
   background: var(--cx-surface);
   border: 1px solid var(--cx-border);
-  border-radius: 16px;
+  border-radius: var(--cx-radius-lg);
   padding: 18px 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  box-shadow: none;
 }
 
 .inf-ck-card-hdr {
@@ -444,7 +432,7 @@
   position: relative;
   width: 48px;
   height: 48px;
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-ink-100);
   border: 1px solid var(--cx-border);
   display: flex;
@@ -460,7 +448,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 9px;
+  border-radius: var(--cx-radius-md);
   overflow: hidden;
   text-decoration: none;
   cursor: pointer;
@@ -478,18 +466,18 @@
   right: -5px;
   width: 16px;
   height: 16px;
-  border-radius: 50%;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-surface);
   border: 1px solid var(--cx-border-strong);
   color: var(--cx-text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
   line-height: 1;
   padding: 0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  box-shadow: none;
 }
 
 .inf-ck-item-remove-btn:hover {
@@ -539,7 +527,7 @@
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--cx-border);
-  border-radius: 6px;
+  border-radius: var(--cx-radius-sm);
   background: var(--cx-surface);
   height: 24px;
   flex-shrink: 0;
@@ -566,7 +554,7 @@
 }
 
 .inf-ck-item-stepper span {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--cx-text);
   padding: 0 5px;
@@ -593,7 +581,7 @@
   background: var(--cx-ink-950);
   color: var(--cx-on-dark);
   border: none;
-  border-radius: 9px;
+  border-radius: var(--cx-radius-md);
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
@@ -610,12 +598,12 @@
   align-items: center;
   justify-content: space-between;
   margin-top: 8px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--cx-text-success);
   background: var(--cx-green-50);
   border: 1px solid var(--cx-green-200);
   padding: 5px 10px;
-  border-radius: 7px;
+  border-radius: var(--cx-radius-md);
   font-weight: 600;
 }
 
@@ -623,9 +611,9 @@
   background: var(--cx-amber-400);
   color: var(--cx-on-dark);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--cx-radius-sm);
   padding: 4px 10px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -665,13 +653,13 @@
   padding-top: 12px;
   border-top: 1px solid var(--cx-border);
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--cx-text);
 }
 
 .inf-ck-summary-row.total span:last-child {
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--cx-text);
 }
 
@@ -698,7 +686,7 @@
 .inf-ck-confirm-icon-wrap {
   width: 64px;
   height: 64px;
-  border-radius: 50%;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-green-50);
   border: 2px solid var(--cx-green-200);
   color: var(--cx-text-success);
@@ -716,7 +704,7 @@
 
 .inf-ck-confirm-title {
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--cx-text);
   margin: 0 0 6px;
 }
@@ -747,7 +735,7 @@
 .inf-ck-confirm-card {
   background: var(--cx-ink-50);
   border: 1px solid var(--cx-border);
-  border-radius: 16px;
+  border-radius: var(--cx-radius-lg);
   padding: 20px;
 }
 
@@ -756,8 +744,6 @@
   font-weight: 700;
   color: var(--cx-text);
   margin: 0 0 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -775,7 +761,7 @@
 .inf-ck-btn-primary {
   height: 44px;
   padding: 0 24px;
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-brand);
   color: var(--cx-on-dark);
   font-size: 13.5px;
@@ -787,18 +773,18 @@
   gap: 8px;
   text-decoration: none;
   transition: all 0.18s ease;
-  box-shadow: 0 4px 14px rgba(226, 35, 26, 0.25);
+  box-shadow: none;
 }
 
 .inf-ck-btn-primary:hover {
   background: var(--cx-red-600);
-  box-shadow: 0 6px 18px rgba(226, 35, 26, 0.35);
+  box-shadow: none;
 }
 
 .inf-ck-btn-secondary {
   height: 44px;
   padding: 0 20px;
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-surface);
   color: var(--cx-text);
   font-size: 13.5px;
@@ -819,17 +805,17 @@
 
 @media (max-width: 640px) {
   .inf-ck-main { padding: 10px 10px 24px; }
-  .inf-ck-shell { margin-bottom: 0; padding: 14px 12px 22px; border-radius: 18px; }
+  .inf-ck-shell { margin-bottom: 0; padding: 14px 12px 22px; border-radius: var(--cx-radius-lg); }
   .inf-ck-top-bar { align-items: flex-start; flex-direction: column; gap: 14px; padding-bottom: 16px; margin-bottom: 18px; }
   .inf-ck-logo img { height: 24px; }
   .inf-ck-stepper { width: 100%; justify-content: space-between; gap: 4px; }
-  .inf-ck-step { min-width: 0; gap: 5px; font-size: 10px; }
+  .inf-ck-step { min-width: 0; gap: 5px; font-size: 12px; }
   .inf-ck-step > span:last-child { max-width: 70px; line-height: 1.2; }
   .inf-ck-step-chevron { width: 12px; flex: none; }
   .inf-ck-step-badge { width: 22px; height: 22px; flex: none; }
   .inf-ck-grid { gap: 20px; }
   .inf-ck-left-col { gap: 16px; }
-  .inf-ck-card, .inf-ck-confirm-card { padding: 14px; border-radius: 14px; }
+  .inf-ck-card, .inf-ck-confirm-card { padding: 14px; border-radius: var(--cx-radius-lg); }
   .inf-ck-pay-card-header { padding: 14px; gap: 8px; }
   .inf-ck-radio-label { gap: 8px; font-size: 13px; }
   .inf-ck-card-body { padding: 0 14px 16px; padding-top: 14px; }
@@ -868,7 +854,7 @@
 
 .inf-ck-pay-card {
   border: 1.5px solid var(--cx-border);
-  border-radius: 16px;
+  border-radius: var(--cx-radius-lg);
   background: var(--cx-surface);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
@@ -877,19 +863,19 @@
 
 .inf-ck-pay-card:hover {
   border-color: var(--cx-ink-200);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
 }
 
 .inf-ck-pay-card.active {
   border-color: var(--cx-brand);
   background: var(--cx-surface);
-  box-shadow: 0 0 0 2px var(--cx-brand), 0 8px 24px -4px rgba(226, 35, 26, 0.16);
+  box-shadow: 0 0 0 2px var(--cx-brand);
 }
 
 .inf-ck-pay-card.cod-active {
   border-color: var(--cx-green-500);
   background: var(--cx-surface);
-  box-shadow: 0 0 0 2px var(--cx-green-600), 0 8px 24px -4px rgba(11, 131, 80, 0.16);
+  box-shadow: 0 0 0 2px var(--cx-green-600);
 }
 
 .inf-ck-pay-card-header {
@@ -947,28 +933,26 @@
 }
 
 .inf-ck-badge-recommend {
-  font-size: 10.5px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 700;
   color: var(--cx-on-dark);
   background: linear-gradient(135deg, var(--cx-red-500) 0%, var(--cx-red-600) 100%);
   padding: 3px 8px;
-  border-radius: 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  border-radius: var(--cx-radius-sm);
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  box-shadow: 0 2px 6px rgba(226, 35, 26, 0.25);
+  box-shadow: none;
 }
 
 .inf-ck-badge-available {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--cx-green-700);
   background: var(--cx-green-100);
   border: 1px solid var(--cx-green-200);
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: var(--cx-radius-sm);
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -993,10 +977,10 @@
 }
 
 .inf-ck-mini-brand-tag {
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 700;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--cx-radius-sm);
   border: 1px solid var(--cx-border);
   background: var(--cx-ink-50);
   color: var(--cx-text-2);
@@ -1013,7 +997,7 @@
   background: var(--cx-blue-50);
   border-color: var(--cx-blue-200);
   font-style: italic;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .inf-ck-mini-brand-tag.mc {
@@ -1035,7 +1019,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-green-50);
   border: 1px solid var(--cx-green-100);
 }
@@ -1043,7 +1027,7 @@
 .inf-ck-pay-detail-container {
   background: var(--cx-ink-50);
   border: 1px solid var(--cx-border);
-  border-radius: 14px;
+  border-radius: var(--cx-radius-lg);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -1064,7 +1048,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--cx-text-2);
 }
@@ -1073,7 +1057,7 @@
 .inf-ck-cod-container {
   background: var(--cx-green-50);
   border: 1px solid var(--cx-green-200);
-  border-radius: 14px;
+  border-radius: var(--cx-radius-lg);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -1096,7 +1080,7 @@
 .inf-ck-cod-step {
   background: var(--cx-surface);
   border: 1px solid var(--cx-green-100);
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   padding: 10px 12px;
   display: flex;
   align-items: flex-start;
@@ -1106,11 +1090,11 @@
 .inf-ck-cod-step-num {
   width: 22px;
   height: 22px;
-  border-radius: 50%;
+  border-radius: var(--cx-radius-md);
   background: var(--cx-green-600);
   color: var(--cx-on-dark);
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1126,7 +1110,7 @@
 }
 
 .inf-ck-cod-step-desc {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--cx-text-2);
   line-height: 1.35;
   margin-top: 2px;
@@ -1135,9 +1119,9 @@
 .inf-ck-cod-tip {
   background: var(--cx-surface);
   border: 1px solid var(--cx-green-200);
-  border-radius: 8px;
+  border-radius: var(--cx-radius-md);
   padding: 10px 12px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--cx-green-700);
   display: flex;
   align-items: flex-start;
@@ -1154,7 +1138,7 @@
   padding: 14px 18px;
   background: var(--cx-ink-50);
   border: 1px solid var(--cx-border);
-  border-radius: 14px;
+  border-radius: var(--cx-radius-lg);
 }
 
 @media (max-width: 768px) {
@@ -1178,10 +1162,10 @@
   justify-content: space-between;
   background: var(--cx-surface);
   border: 1px solid var(--cx-border);
-  border-radius: 12px;
+  border-radius: var(--cx-radius-md);
   padding: 14px 20px;
   gap: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  box-shadow: none;
 }
 
 .inf-ck-method-item {
@@ -1213,13 +1197,13 @@
 }
 
 .inf-ck-tag {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--cx-text-2);
   background: var(--cx-ink-50);
   border: 1px solid var(--cx-border);
   padding: 2.5px 8px;
-  border-radius: 6px;
+  border-radius: var(--cx-radius-sm);
   white-space: nowrap;
   letter-spacing: -0.1px;
   text-align: center;
@@ -1254,7 +1238,7 @@
   padding: 11px 15px;
   background: var(--cx-surface);
   border: 1px solid var(--cx-border);
-  border-radius: 10px;
+  border-radius: var(--cx-radius-md);
   font-size: 12px;
   color: var(--cx-text-2);
   line-height: 1.45;

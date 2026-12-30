@@ -50,9 +50,8 @@ export function Avatar({ className, src, alt, fallback, children, style, ...prop
             height: '100%',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: '11px',
+            fontSize: '12px',
             fontWeight: 700,
-            textTransform: 'uppercase',
             color: 'var(--cx-text-muted)',
             borderRadius: '50%',
           }}

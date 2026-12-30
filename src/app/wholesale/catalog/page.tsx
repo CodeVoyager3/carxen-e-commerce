@@ -483,11 +483,10 @@ export default function WholesaleCatalogPage() {
           </div>
           <h1>
             <WholesaleIcon name="catalogue" size={26} />
-            Wholesale Procurement Catalogue
+            Catalogue
           </h1>
           <p>
             Full factory catalogue with multi-vehicle fitment filtering, commercial wholesale pricing, and instant MOQ validation.
-            <strong> Direct CarXen factory fulfillment with Razorpay and COD checkout.</strong>
           </p>
         </div>
 
@@ -616,7 +615,7 @@ export default function WholesaleCatalogPage() {
                 aria-label="Filter by Department"
                 style={{
                   height: '38px',
-                  borderRadius: '8px',
+                  borderRadius: 'var(--cx-radius-md)',
                   border: '1px solid var(--cx-border)',
                   padding: '0 10px',
                   fontSize: '13px',
@@ -645,7 +644,7 @@ export default function WholesaleCatalogPage() {
                   aria-label="Filter by Subcategory"
                   style={{
                     height: '38px',
-                    borderRadius: '8px',
+                    borderRadius: 'var(--cx-radius-md)',
                     border: '1px solid var(--cx-border)',
                     padding: '0 10px',
                     fontSize: '13px',
@@ -677,7 +676,7 @@ export default function WholesaleCatalogPage() {
               aria-label="Filter by Category"
               style={{
                 height: '38px',
-                borderRadius: '8px',
+                borderRadius: 'var(--cx-radius-md)',
                 border: '1px solid var(--cx-border)',
                 padding: '0 10px',
                 fontSize: '13px',
@@ -706,7 +705,7 @@ export default function WholesaleCatalogPage() {
             aria-label="Filter by Vehicle Brand"
             style={{
               height: '38px',
-              borderRadius: '8px',
+              borderRadius: 'var(--cx-radius-md)',
               border: '1px solid var(--cx-border)',
               padding: '0 10px',
               fontSize: '13px',
@@ -731,7 +730,7 @@ export default function WholesaleCatalogPage() {
               aria-label="Filter by Vehicle Model"
               style={{
                 height: '38px',
-                borderRadius: '8px',
+                borderRadius: 'var(--cx-radius-md)',
                 border: '1px solid var(--cx-border)',
                 padding: '0 10px',
                 fontSize: '13px',
@@ -760,7 +759,7 @@ export default function WholesaleCatalogPage() {
               gap: '6px',
               height: '38px',
               padding: '0 12px',
-              borderRadius: '8px',
+              borderRadius: 'var(--cx-radius-md)',
               border: showVehicleFilters || hasVehicleFilter ? '1px solid var(--cx-red-500)' : '1px solid var(--cx-border)',
               background: showVehicleFilters || hasVehicleFilter ? 'var(--cx-red-50)' : 'var(--cx-surface)',
               color: showVehicleFilters || hasVehicleFilter ? 'var(--cx-text-brand)' : 'var(--cx-text)',
@@ -779,7 +778,7 @@ export default function WholesaleCatalogPage() {
                 style={{
                   width: '7px',
                   height: '7px',
-                  borderRadius: '999px',
+                  borderRadius: 'var(--cx-radius-pill)',
                   background: 'var(--cx-red-500)',
                 }}
               />
@@ -796,7 +795,7 @@ export default function WholesaleCatalogPage() {
                 gap: '5px',
                 height: '38px',
                 padding: '0 12px',
-                borderRadius: '8px',
+                borderRadius: 'var(--cx-radius-md)',
                 border: '1px solid rgba(226, 35, 26, 0.3)',
                 background: 'rgba(226, 35, 26, 0.06)',
                 color: 'var(--cx-text-brand)',
@@ -978,7 +977,7 @@ export default function WholesaleCatalogPage() {
                       {p.unitsPerMasterCarton ? (
                         <span
                           className="ws-moq-badge"
-                          style={{ display: 'inline-block', marginTop: '4px', background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', fontSize: '10px' }}
+                          style={{ display: 'inline-block', marginTop: '4px', background: 'var(--cx-ink-50)', color: 'var(--cx-text-2)', fontSize: '12px' }}
                           title={`Master Carton: ${p.unitsPerMasterCarton} pcs/ctn${p.masterCartonWeightKg ? ` · ${p.masterCartonWeightKg} kg` : ''}`}
                         >
                           📦 {p.unitsPerMasterCarton}/ctn

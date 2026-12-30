@@ -62,10 +62,13 @@ export function VehicleMakeAutocomplete({
       fetch(`/api/storefront/vehicles/catalog?${params.toString()}`)
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
-          if (!active || !data || !Array.isArray(data.makes)) return;
+          if (!active) return;
+          if (!Array.isArray(data?.makes)) throw new Error('No makes returned');
           setSuggestions(data.makes);
         })
         .catch(() => {
+          // Service down or empty: keep search working from the built-in list.
+          if (!active) return;
           const ql = q.toLowerCase();
           setSuggestions(
             ql ? LOCAL_MAKES.filter((m) => m.toLowerCase().includes(ql)) : LOCAL_MAKES
@@ -169,7 +172,7 @@ export function VehicleMakeAutocomplete({
             overflowY: 'auto',
             background: 'var(--cx-surface)',
             border: '1px solid var(--cx-border)',
-            borderRadius: '10px',
+            borderRadius: 'var(--cx-radius-md)',
             boxShadow: '0 10px 25px rgba(14, 15, 18, 0.12)',
             zIndex: 999,
             margin: 0,
@@ -196,7 +199,7 @@ export function VehicleMakeAutocomplete({
                   justifyContent: 'space-between',
                   gap: '8px',
                   padding: '8px 10px',
-                  borderRadius: '7px',
+                  borderRadius: 'var(--cx-radius-md)',
                   cursor: 'pointer',
                   fontSize: '13px',
                   background: active ? 'var(--cx-ink-50)' : 'transparent',
@@ -406,7 +409,7 @@ export function VehicleModelAutocomplete({
             overflowY: 'auto',
             background: 'var(--cx-surface)',
             border: '1px solid var(--cx-border)',
-            borderRadius: '10px',
+            borderRadius: 'var(--cx-radius-md)',
             boxShadow: '0 10px 25px rgba(14, 15, 18, 0.12)',
             zIndex: 999,
             margin: 0,
@@ -418,7 +421,7 @@ export function VehicleModelAutocomplete({
             <li
               style={{
                 padding: '5px 10px',
-                fontSize: '11px',
+                fontSize: '12px',
                 color: 'var(--cx-text-muted)',
                 borderBottom: '1px solid var(--cx-ink-50)',
                 marginBottom: '2px',
@@ -447,7 +450,7 @@ export function VehicleModelAutocomplete({
                   justifyContent: 'space-between',
                   gap: '8px',
                   padding: '8px 10px',
-                  borderRadius: '7px',
+                  borderRadius: 'var(--cx-radius-md)',
                   cursor: 'pointer',
                   fontSize: '13px',
                   background: active ? 'var(--cx-ink-50)' : 'transparent',
@@ -459,7 +462,7 @@ export function VehicleModelAutocomplete({
                 </span>
                 <span
                   style={{
-                    fontSize: '11px',
+                    fontSize: '12px',
                     color: 'var(--cx-text-muted)',
                     whiteSpace: 'nowrap',
                     flexShrink: 0,

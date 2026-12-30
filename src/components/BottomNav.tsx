@@ -16,7 +16,7 @@ const b2cItems = [
 
 export function BottomNav() {
   const pathname = usePathname();
-  const { fav, cartCount, car, user, coupons, orders, wholesaleBasketSkuCount, isWholesaleApproved } = useApp();
+  const { fav, user, coupons, orders, wholesaleBasketSkuCount, isWholesaleApproved } = useApp();
 
   const b2cProfileOfferCount = useMemo(() => {
     if (!user) return 0;
@@ -27,7 +27,15 @@ export function BottomNav() {
   }, [user, orders, coupons]);
 
   // Retail checkout and auth pages have dedicated fixed actions
-  if (pathname === '/checkout' || pathname.startsWith('/login') || pathname.startsWith('/auth')) return null;
+  // and a product page puts its buy bar here instead.
+  if (
+    pathname === '/checkout' ||
+    pathname.startsWith('/login') ||
+    pathname.startsWith('/auth') ||
+    pathname.startsWith('/product/')
+  ) {
+    return null;
+  }
 
   const isWholesaleMode = pathname.startsWith('/wholesale') || pathname.startsWith('/b2b');
 
@@ -61,7 +69,7 @@ export function BottomNav() {
       },
       {
         href: '/wholesale/quick-order',
-        label: 'Quick Order',
+        label: 'Quick order',
         active: pathname.startsWith('/wholesale/quick-order') || pathname.startsWith('/b2b/quick-order'),
         count: 0,
         icon: <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />,
@@ -101,20 +109,19 @@ export function BottomNav() {
     ];
 
     return (
-      <nav className="cx-bottom-nav cx-bottom-nav-b2b" aria-label="Wholesale mobile procurement navigation">
+      <nav className="cx-tabbar" aria-label="Wholesale mobile procurement navigation">
         {b2bItems.map((item) => (
           <Link
             key={item.label}
             href={item.href}
-            className={`cx-bottom-nav-item ${item.active ? 'active' : ''}`}
             aria-current={item.active ? 'page' : undefined}
           >
-            <span className="cx-bottom-nav-icon">
+            <span className="cx-tabbar-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 {item.icon}
               </svg>
               {item.count > 0 && (
-                <span className="cx-bottom-nav-badge">{item.count > 99 ? '99+' : item.count}</span>
+                <span className="cx-tabbar-count">{item.count > 99 ? '99+' : item.count}</span>
               )}
             </span>
             <span>{item.label}</span>
@@ -125,7 +132,7 @@ export function BottomNav() {
   }
 
   return (
-    <nav className="cx-bottom-nav" aria-label="Primary mobile navigation">
+    <nav className="cx-tabbar" aria-label="Primary mobile navigation">
       {b2cItems.map((item) => {
         const href =
           item.href === '/account'
@@ -139,18 +146,16 @@ export function BottomNav() {
         const count =
           item.label === 'Wishlist'
             ? fav.length
-            : item.label === 'Shop'
-              ? cartCount
               : item.label === 'Account'
                 ? b2cProfileOfferCount
                 : 0;
-        const label = item.label === 'Garage' && car ? car.m : item.label;
+        const label = item.label;
 
         return (
-          <Link key={item.label} href={href} className={`cx-bottom-nav-item ${active ? 'active' : ''}`} aria-current={active ? 'page' : undefined}>
-            <span className="cx-bottom-nav-icon">
+          <Link key={item.label} href={href} aria-current={active ? 'page' : undefined}>
+            <span className="cx-tabbar-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">{item.icon}</svg>
-              {count > 0 && <span className="cx-bottom-nav-badge">{count > 99 ? '99+' : count}</span>}
+              {count > 0 && <span className="cx-tabbar-count">{count > 99 ? '99+' : count}</span>}
             </span>
             <span>{label}</span>
           </Link>

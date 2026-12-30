@@ -406,7 +406,7 @@ export default function B2BWholesalePage() {
                   style={{
                     background: 'var(--cx-surface)',
                     border: '1px dashed var(--cx-amber-400)',
-                    borderRadius: 14,
+                    borderRadius: 'var(--cx-radius-lg)',
                     padding: '18px',
                     display: 'flex',
                     flexDirection: 'column',
@@ -417,7 +417,7 @@ export default function B2BWholesalePage() {
                 >
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontFamily: 'monospace', fontWeight: 800, fontSize: 14, color: 'var(--cx-text-warning)', background: 'var(--cx-amber-100)', padding: '3px 8px', borderRadius: 6 }}>
+                      <span style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: 14, color: 'var(--cx-text-warning)', background: 'var(--cx-amber-100)', padding: '3px 8px', borderRadius: 'var(--cx-radius-sm)' }}>
                         {c.code}
                       </span>
                       <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--cx-text-success)' }}>
@@ -440,7 +440,7 @@ export default function B2BWholesalePage() {
                         fontSize: 11.5,
                         fontWeight: 600,
                         padding: '6px 12px',
-                        borderRadius: 8,
+                        borderRadius: 'var(--cx-radius-md)',
                         border: '1px solid var(--cx-border-strong)',
                         background: 'var(--cx-surface)',
                         cursor: 'pointer',
@@ -467,7 +467,7 @@ export default function B2BWholesalePage() {
                         fontSize: 11.5,
                         fontWeight: 700,
                         padding: '6px 14px',
-                        borderRadius: 8,
+                        borderRadius: 'var(--cx-radius-md)',
                         background: 'var(--cx-amber-400)',
                         color: 'var(--cx-on-dark)',
                         textDecoration: 'none',
@@ -548,7 +548,7 @@ export default function B2BWholesalePage() {
             </p>
 
             {isB2bInquiry && (
-              <div style={{ background: 'var(--cx-blue-50)', border: '1.5px solid var(--cx-blue-400)', borderRadius: 12, padding: '16px 20px', margin: '20px auto 0', maxWidth: 640, textAlign: 'left' }}>
+              <div style={{ background: 'var(--cx-blue-50)', border: '1.5px solid var(--cx-blue-400)', borderRadius: 'var(--cx-radius-md)', padding: '16px 20px', margin: '20px auto 0', maxWidth: 640, textAlign: 'left' }}>
                 <strong style={{ display: 'block', fontSize: 14, color: 'var(--cx-text-info)', marginBottom: 6 }}>Message from CarXen Commercial Review Desk:</strong>
                 <p style={{ margin: 0, fontSize: 13.5, color: 'var(--cx-blue-700)', lineHeight: 1.5 }}>
                   &ldquo;{b2bProfile?.inquiryMessage || b2bProfile?.rejectionReason || 'Please provide additional trade documentation or address clarification.'}&rdquo;
@@ -557,7 +557,7 @@ export default function B2BWholesalePage() {
             )}
 
             {isB2bRejected && (
-              <div style={{ background: 'var(--cx-red-50)', border: '1.5px solid var(--cx-red-100)', borderRadius: 12, padding: '16px 20px', margin: '20px auto 0', maxWidth: 640, textAlign: 'left' }}>
+              <div style={{ background: 'var(--cx-red-50)', border: '1.5px solid var(--cx-red-100)', borderRadius: 'var(--cx-radius-md)', padding: '16px 20px', margin: '20px auto 0', maxWidth: 640, textAlign: 'left' }}>
                 <strong style={{ display: 'block', fontSize: 14, color: 'var(--cx-text-brand)', marginBottom: 6 }}>Reason Provided by Commercial Desk:</strong>
                 <p style={{ margin: 0, fontSize: 13.5, color: 'var(--cx-text-brand)', lineHeight: 1.5 }}>
                   &ldquo;{b2bProfile?.rejectionReason || 'Application did not meet wholesale eligibility requirements.'}&rdquo;
@@ -736,7 +736,7 @@ export default function B2BWholesalePage() {
                 <h3>Submitted Application Record</h3>
                 <p>Verify the information submitted for wholesale partnership approval and invoicing.</p>
               </div>
-              <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-success)', background: 'var(--cx-green-50)', padding: '4px 10px', borderRadius: 999, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+              <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-success)', background: 'var(--cx-green-50)', padding: '4px 10px', borderRadius: 'var(--cx-radius-pill)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                 <CheckCircle2 size={13} />
                 <span>Details on Record</span>
               </span>
@@ -761,7 +761,7 @@ export default function B2BWholesalePage() {
                   <FileText size={12} />
                   <span>Tax Registration (GSTIN)</span>
                 </div>
-                <div className="b2b-spec-val" style={{ fontFamily: 'var(--font-mono, monospace)', letterSpacing: '0.04em' }}>
+                <div className="b2b-spec-val" style={{ fontFamily: 'var(--font-mono, monospace)', }}>
                   {b2bProfile?.gstin || formData.gstin || 'Not Provided / Sole Proprietor'}
                 </div>
                 {b2bProfile?.pan || formData.pan ? (
@@ -891,8 +891,8 @@ export default function B2BWholesalePage() {
             The review team reviewed your application for <strong>{b2bProfile?.businessName || formData.businessName || 'your business'}</strong> and requested clarification:
           </p>
 
-          <div style={{ background: 'var(--cx-blue-50)', border: '1px solid var(--cx-blue-200)', borderRadius: 14, padding: '16px 20px', maxWidth: 640, margin: '0 auto 24px', textAlign: 'left' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 700, color: 'var(--cx-text-info)', textTransform: 'uppercase', marginBottom: 6 }}>
+          <div style={{ background: 'var(--cx-blue-50)', border: '1px solid var(--cx-blue-200)', borderRadius: 'var(--cx-radius-lg)', padding: '16px 20px', maxWidth: 640, margin: '0 auto 24px', textAlign: 'left' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 700, color: 'var(--cx-text-info)', marginBottom: 6 }}>
               <AlertCircle size={15} />
               <span>Review Desk Note:</span>
             </div>
@@ -904,7 +904,7 @@ export default function B2BWholesalePage() {
 
         {/* Prefilled Form */}
         <div className="b2b-form-card" style={{ maxWidth: 800, margin: '0 auto' }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, color: 'var(--cx-text)', marginBottom: 4 }}>Respond to Inquiry & Update Information</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 700, color: 'var(--cx-text)', marginBottom: 4 }}>Respond to Inquiry & Update Information</h2>
           <p style={{ fontSize: 13, color: 'var(--cx-text-muted)', marginBottom: 24 }}>Update requested fields and submit your response directly back to the CarXen review team.</p>
 
           {errorMessage && (
@@ -961,7 +961,7 @@ export default function B2BWholesalePage() {
             The review team could not approve the application at this time:
           </p>
           {b2bProfile.rejectionReason && (
-            <div style={{ background: 'var(--cx-red-50)', border: '1px solid var(--cx-red-200)', color: 'var(--cx-text-brand)', borderRadius: 12, padding: '14px 18px', fontSize: 13, maxWidth: 600, margin: '0 auto 20px', textAlign: 'left' }}>
+            <div style={{ background: 'var(--cx-red-50)', border: '1px solid var(--cx-red-200)', color: 'var(--cx-text-brand)', borderRadius: 'var(--cx-radius-md)', padding: '14px 18px', fontSize: 13, maxWidth: 600, margin: '0 auto 20px', textAlign: 'left' }}>
               <strong>Decline Note:</strong> {b2bProfile.rejectionReason}
             </div>
           )}
@@ -972,7 +972,7 @@ export default function B2BWholesalePage() {
 
         {/* Re-application form */}
         <div className="b2b-form-card" style={{ maxWidth: 800, margin: '0 auto' }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, color: 'var(--cx-text)', marginBottom: 4 }}>Revise & Resubmit Application</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 700, color: 'var(--cx-text)', marginBottom: 4 }}>Revise & Resubmit Application</h2>
           <p style={{ fontSize: 13, color: 'var(--cx-text-muted)', marginBottom: 24 }}>Ensure your GSTIN, Legal Name, and Workshop Address are accurate.</p>
 
           {errorMessage && (
@@ -1170,7 +1170,7 @@ export default function B2BWholesalePage() {
                 color: 'var(--cx-on-dark)',
                 fontSize: 12,
                 fontWeight: 600,
-                borderRadius: 8,
+                borderRadius: 'var(--cx-radius-md)',
                 border: 'none',
                 cursor: 'pointer',
               }}
@@ -1193,7 +1193,7 @@ export default function B2BWholesalePage() {
                 <span>{user.email || 'Verified Account'} · Account ID: {user.id ? user.id.slice(0, 12) + '...' : 'Active'}</span>
               </div>
             </div>
-            <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-success)', background: 'var(--cx-green-50)', padding: '3px 8px', borderRadius: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-success)', background: 'var(--cx-green-50)', padding: '3px 8px', borderRadius: 'var(--cx-radius-sm)' }}>
               ✓ Verified User
             </span>
           </div>
@@ -1299,7 +1299,7 @@ export default function B2BWholesalePage() {
                     value={formData.gstin}
                     onChange={(e) => setFormData({ ...formData, gstin: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15) })}
                     placeholder="e.g. 27AAAAA0000A1Z5"
-                    style={{ textTransform: 'uppercase', fontFamily: 'monospace' }}
+                    style={{ fontFamily: 'monospace' }}
                   />
                 </div>
 
@@ -1314,7 +1314,7 @@ export default function B2BWholesalePage() {
                     value={formData.pan}
                     onChange={(e) => setFormData({ ...formData, pan: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10) })}
                     placeholder="e.g. ABCDE1234F"
-                    style={{ textTransform: 'uppercase', fontFamily: 'monospace' }}
+                    style={{ fontFamily: 'monospace' }}
                   />
                 </div>
 

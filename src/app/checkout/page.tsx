@@ -164,6 +164,8 @@ export default function CheckoutPage() {
     });
   }, [addresses]);
 
+  const addressTouchedRef = useRef(false);
+  const [summaryOpen, setSummaryOpen] = useState(false);
   const [selectedAddressId, setSelectedAddressId] = useState<string>(
     uniqueAddresses.find((a) => a.isPrimary)?.id || uniqueAddresses[0]?.id || 'new'
   );
@@ -273,10 +275,16 @@ export default function CheckoutPage() {
   }, []);
 
   useEffect(() => {
+    // Addresses arrive after first render. Preselect the saved one so returning
+    // customers are not met by an empty form.
+    if (selectedAddressId === 'new' && !addressTouchedRef.current && uniqueAddresses.length > 0) {
+      setSelectedAddressId((uniqueAddresses.find((a) => a.isPrimary) || uniqueAddresses[0]).id);
+      return;
+    }
     if (selectedAddressId !== 'new' && !addresses.some((a) => a.id === selectedAddressId)) {
       setSelectedAddressId(addresses.find((a) => a.isPrimary)?.id || addresses[0]?.id || 'new');
     }
-  }, [addresses, selectedAddressId]);
+  }, [addresses, uniqueAddresses, selectedAddressId]);
 
   // If address book is empty, prefill from latest placed order snapshot
   useEffect(() => {
@@ -1144,7 +1152,7 @@ export default function CheckoutPage() {
                     {placedOrderData.items.map((it) => (
                       <div key={it.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12.5 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
-                          <span style={{ fontWeight: 700, color: 'var(--cx-text)', background: 'var(--cx-ink-100)', borderRadius: 6, padding: '2px 6px', fontSize: 11 }}>
+                          <span style={{ fontWeight: 700, color: 'var(--cx-text)', background: 'var(--cx-ink-100)', borderRadius: 'var(--cx-radius-sm)', padding: '2px 6px', fontSize: 11 }}>
                             {it.qty}×
                           </span>
                           <Link
@@ -1179,7 +1187,7 @@ export default function CheckoutPage() {
                     );
                   })()}
 
-                  <div style={{ paddingTop: 10, borderTop: '1px solid var(--cx-border)', display: 'flex', justifyContent: 'space-between', fontSize: 15, fontWeight: 800, color: 'var(--cx-text)' }}>
+                  <div style={{ paddingTop: 10, borderTop: '1px solid var(--cx-border)', display: 'flex', justifyContent: 'space-between', fontSize: 15, fontWeight: 700, color: 'var(--cx-text)' }}>
                     <span>Total Amount Paid</span>
                     <span style={{ color: 'var(--cx-text-brand)' }}>{formatINR(placedOrderData.finalTotal)}</span>
                   </div>
@@ -1213,7 +1221,7 @@ export default function CheckoutPage() {
                 padding: '12px 18px',
                 background: 'var(--cx-ink-50)',
                 border: '1px solid var(--cx-border)',
-                borderRadius: 12,
+                borderRadius: 'var(--cx-radius-md)',
                 marginBottom: 24,
                 fontSize: 13,
               }}
@@ -1257,7 +1265,7 @@ export default function CheckoutPage() {
                         background: 'var(--cx-brand)',
                         color: 'var(--cx-on-dark)',
                         padding: '10px 24px',
-                        borderRadius: 10,
+                        borderRadius: 'var(--cx-radius-md)',
                         fontSize: 13.5,
                         fontWeight: 700,
                         textDecoration: 'none',
@@ -1274,7 +1282,7 @@ export default function CheckoutPage() {
                           color: 'var(--cx-text)',
                           border: '1px solid var(--cx-border-strong)',
                           padding: '10px 20px',
-                          borderRadius: 10,
+                          borderRadius: 'var(--cx-radius-md)',
                           fontSize: 13.5,
                           fontWeight: 600,
                           textDecoration: 'none',
@@ -1287,6 +1295,17 @@ export default function CheckoutPage() {
                 </div>
               ) : (
                 <div className="inf-ck-grid">
+                  <button
+                    type="button"
+                    className="ck-summary-toggle"
+                    aria-expanded={summaryOpen}
+                    aria-controls="ck-summary"
+                    onClick={() => setSummaryOpen((open) => !open)}
+                  >
+                    <ShoppingBag size={18} aria-hidden="true" />
+                    <span>{summaryOpen ? 'Hide' : 'Show'} order and promo code</span>
+                    <strong>{formatINR(finalTotal)}</strong>
+                  </button>
                   {/* Left Column: Step 1 Shipping OR Step 2 Payment */}
                   <div className="inf-ck-left-col">
                     {activeStep === 'shipping' ? (
@@ -1295,7 +1314,7 @@ export default function CheckoutPage() {
                         style={{
                           background: 'var(--cx-surface)',
                           border: '1px solid var(--cx-border)',
-                          borderRadius: 16,
+                          borderRadius: 'var(--cx-radius-lg)',
                           padding: '24px',
                           display: 'flex',
                           flexDirection: 'column',
@@ -1305,77 +1324,58 @@ export default function CheckoutPage() {
                         <div className="inf-ck-sec-header" style={{ margin: 0 }}>
                           <div className="inf-ck-sec-title">
                             <MapPin style={{ width: 18, height: 18, color: 'var(--cx-text-brand)' }} />
-                            <span>1. Shipping &amp; Delivery Address</span>
+                            <span>Delivery address</span>
                           </div>
                         </div>
 
                         {/* Existing Saved Addresses (deduplicated) */}
                         {uniqueAddresses.length > 0 && (
-                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
+                          <div className="ck-choices" role="radiogroup" aria-label="Delivery address">
                             {uniqueAddresses.map((addr) => (
-                              <div
+                              <button
                                 key={addr.id}
-                                onClick={() => setSelectedAddressId(addr.id)}
-                                style={{
-                                  border: `1.5px solid ${selectedAddressId === addr.id ? 'var(--cx-brand)' : 'var(--cx-border)'}`,
-                                  borderRadius: 12,
-                                  padding: '12px 14px',
-                                  background: selectedAddressId === addr.id ? 'var(--cx-ink-50)' : 'var(--cx-surface)',
-                                  cursor: 'pointer',
+                                type="button"
+                                role="radio"
+                                aria-checked={selectedAddressId === addr.id}
+                                className="ck-choice"
+                                onClick={() => {
+                                  addressTouchedRef.current = true;
+                                  setSelectedAddressId(addr.id);
                                 }}
                               >
-                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-                                  <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-brand)', textTransform: 'uppercase' }}>
-                                    {addr.label || 'Address'}
-                                  </span>
-                                  {selectedAddressId === addr.id && (
-                                    <span style={{ fontSize: 11, color: 'var(--cx-text-success)', fontWeight: 700 }}>✓ Selected</span>
-                                  )}
-                                </div>
-                                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--cx-text)' }}>{addr.name}</div>
-                                <div style={{ fontSize: 12, color: 'var(--cx-text-muted)', marginTop: 2, lineHeight: 1.35 }}>
-                                  {addr.addressLine1}, {addr.city} {addr.postalCode}
-                                </div>
-                              </div>
+                                <strong>{addr.name}</strong>
+                                <span>{addr.addressLine1}, {addr.city} {addr.postalCode}</span>
+                              </button>
                             ))}
-
-                            {/* Option to Add New Address */}
-                            <div
-                              onClick={() => setSelectedAddressId('new')}
-                              style={{
-                                border: `1.5px dashed ${selectedAddressId === 'new' ? 'var(--cx-brand)' : 'var(--cx-border-strong)'}`,
-                                borderRadius: 12,
-                                padding: '12px 14px',
-                                background: selectedAddressId === 'new' ? 'var(--cx-ink-50)' : 'var(--cx-surface)',
-                                cursor: 'pointer',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                gap: 8,
-                                fontSize: 13,
-                                fontWeight: 600,
-                                color: selectedAddressId === 'new' ? 'var(--cx-text-brand)' : 'var(--cx-text-muted)',
+                            <button
+                              type="button"
+                              role="radio"
+                              aria-checked={selectedAddressId === 'new'}
+                              className="ck-choice"
+                              onClick={() => {
+                                addressTouchedRef.current = true;
+                                setSelectedAddressId('new');
                               }}
                             >
-                              <Plus style={{ width: 16, height: 16 }} />
-                              Add New Address
-                            </div>
+                              <strong>Use a different address</strong>
+                            </button>
                           </div>
                         )}
 
                         {/* New Address Input Form */}
                         {(selectedAddressId === 'new' || addresses.length === 0) && (
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 4 }}>
-                            <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--cx-text)' }}>
-                              Enter Recipient &amp; Delivery Details
-                            </div>
-                            <div className="inf-ck-form-row">
+                          <div className="ck-form">
+                            <div className="cx-field">
+                              <label htmlFor="ck-addr-name">Full name</label>
                               <input
-                                className="inf-ck-input"
-                                placeholder="Full Name / Recipient"
+                                id="ck-addr-name"
+                                autoComplete="name"
                                 value={newAddress.name}
                                 onChange={(e) => setNewAddress((c) => ({ ...c, name: e.target.value }))}
                               />
+                            </div>
+                            <div className="cx-field">
+                              <label htmlFor="ck-addr-phone">Mobile number</label>
                               <IndianPhoneInput
                                 id="ck-addr-phone"
                                 placeholder="98765 43210"
@@ -1384,11 +1384,11 @@ export default function CheckoutPage() {
                                 showCounter={false}
                               />
                             </div>
-                            <div className="inf-ck-form-row">
+                            <div className="cx-field">
+                              <label htmlFor="ck-addr-pin">Pincode</label>
                               <PincodeAutocomplete
                                 id="ck-addr-pin"
-                                className="inf-ck-input"
-                                placeholder="Postal Code / Pincode"
+                                placeholder="6 digits"
                                 value={newAddress.postalCode}
                                 onChange={(postalCode) => setNewAddress((c) => ({ ...c, postalCode }))}
                                 onResolveLocation={(city, state) =>
@@ -1399,46 +1399,56 @@ export default function CheckoutPage() {
                                   }))
                                 }
                               />
+                            </div>
+                            <div className="cx-field">
+                              <label htmlFor="ck-addr-city">City</label>
                               <CityAutocomplete
                                 id="ck-addr-city"
                                 stateFilter={newAddress.state}
-                                className="inf-ck-input"
-                                placeholder="City"
+                                placeholder=""
                                 value={newAddress.city}
                                 onChange={(city) => setNewAddress((c) => ({ ...c, city }))}
                                 onSelectCity={(city, state) => setNewAddress((c) => ({ ...c, city, state }))}
                               />
+                            </div>
+                            <div className="cx-field">
+                              <label htmlFor="ck-addr-state">State</label>
                               <StateAutocomplete
                                 id="ck-addr-state"
-                                className="inf-ck-input"
-                                placeholder="State"
+                                placeholder=""
                                 value={newAddress.state}
                                 onChange={(state) => setNewAddress((c) => ({ ...c, state }))}
                               />
                             </div>
-                            <input
-                              className="inf-ck-input"
-                              placeholder="Flat, House no., Building, Company, Apartment"
-                              value={newAddress.addressLine1}
-                              onChange={(e) => setNewAddress((c) => ({ ...c, addressLine1: e.target.value }))}
-                            />
-                            <input
-                              className="inf-ck-input"
-                              placeholder="Area, Street, Sector, Village, Landmark (Optional)"
-                              value={newAddress.addressLine2}
-                              onChange={(e) => setNewAddress((c) => ({ ...c, addressLine2: e.target.value }))}
-                            />
+                            <div className="cx-field ck-wide">
+                              <label htmlFor="ck-addr-line1">House or flat number, building</label>
+                              <input
+                                id="ck-addr-line1"
+                                autoComplete="address-line1"
+                                value={newAddress.addressLine1}
+                                onChange={(e) => setNewAddress((c) => ({ ...c, addressLine1: e.target.value }))}
+                              />
+                            </div>
+                            <div className="cx-field ck-wide">
+                              <label htmlFor="ck-addr-line2">Street, area, landmark <span>(optional)</span></label>
+                              <input
+                                id="ck-addr-line2"
+                                autoComplete="address-line2"
+                                value={newAddress.addressLine2}
+                                onChange={(e) => setNewAddress((c) => ({ ...c, addressLine2: e.target.value }))}
+                              />
+                            </div>
                           </div>
                         )}
 
                         {/* Dynamic Free Delivery Progress Bar */}
-                        {enableFreeDeliveryHint && freeDeliveryThreshold > 0 && (
+                        {enableFreeDeliveryHint && freeDeliveryThreshold > 0 && !isEligibleForFreeStandard && (
                           <div
                             style={{
                               marginTop: 12,
                               marginBottom: 16,
                               padding: '12px 16px',
-                              borderRadius: 12,
+                              borderRadius: 'var(--cx-radius-md)',
                               background: isEligibleForFreeStandard ? 'rgba(11, 131, 80, 0.08)' : 'rgba(226, 35, 26, 0.05)',
                               border: `1px solid ${isEligibleForFreeStandard ? 'rgba(11, 131, 80, 0.25)' : 'rgba(226, 35, 26, 0.18)'}`,
                             }}
@@ -1451,18 +1461,18 @@ export default function CheckoutPage() {
                                   : `Add ${formatINR(freeDeliveryThreshold - discountedProductSubtotal)} more to unlock FREE Standard Delivery!`}
                               </span>
                               {isEligibleForFreeStandard && (
-                                <span style={{ fontSize: 11, background: 'var(--cx-green-500)', color: 'var(--cx-on-dark)', padding: '2px 8px', borderRadius: 20 }}>
+                                <span style={{ fontSize: 11, background: 'var(--cx-green-500)', color: 'var(--cx-on-dark)', padding: '2px 8px', borderRadius: 'var(--cx-radius-lg)' }}>
                                   UNLOCKED
                                 </span>
                               )}
                             </div>
-                            <div style={{ width: '100%', height: 6, background: 'var(--cx-ink-100)', borderRadius: 999, marginTop: 8, overflow: 'hidden' }}>
+                            <div style={{ width: '100%', height: 6, background: 'var(--cx-ink-100)', borderRadius: 'var(--cx-radius-pill)', marginTop: 8, overflow: 'hidden' }}>
                               <div
                                 style={{
                                   width: `${Math.min(100, freeDeliveryThreshold > 0 ? (discountedProductSubtotal / freeDeliveryThreshold) * 100 : 100)}%`,
                                   height: '100%',
                                   background: isEligibleForFreeStandard ? 'var(--cx-green-500)' : 'var(--cx-brand)',
-                                  borderRadius: 999,
+                                  borderRadius: 'var(--cx-radius-pill)',
                                   transition: 'width 0.3s ease',
                                 }}
                               />
@@ -1476,7 +1486,7 @@ export default function CheckoutPage() {
                             style={{
                               marginBottom: 14,
                               padding: '10px 14px',
-                              borderRadius: 10,
+                              borderRadius: 'var(--cx-radius-md)',
                               background: 'rgba(245, 166, 35, 0.08)',
                               border: '1px solid rgba(245, 166, 35, 0.3)',
                               fontSize: 12.5,
@@ -1491,53 +1501,33 @@ export default function CheckoutPage() {
                           </div>
                         )}
 
-                        {/* Shipping Speed Selection */}
-                        <div style={{ marginTop: 8 }}>
-                          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--cx-text)', marginBottom: 10 }}>
-                            Choose Delivery Speed
-                          </div>
-                          <div style={{ display: 'grid', gridTemplateColumns: expressAirEnabled ? '1fr 1fr' : '1fr', gap: 12 }}>
-                            <div
+                        <fieldset className="ck-speed">
+                          <legend>Delivery</legend>
+                          <div className="ck-choices" role="radiogroup" aria-label="Delivery speed">
+                            <button
+                              type="button"
+                              role="radio"
+                              aria-checked={shippingSpeed === 'std' || !expressAirEnabled}
+                              className="ck-choice"
                               onClick={() => setShippingSpeed('std')}
-                              style={{
-                                border: `1.5px solid ${shippingSpeed === 'std' || !expressAirEnabled ? 'var(--cx-brand)' : 'var(--cx-border)'}`,
-                                borderRadius: 12,
-                                padding: '14px',
-                                cursor: 'pointer',
-                                background: shippingSpeed === 'std' || !expressAirEnabled ? 'rgba(226, 35, 26, 0.04)' : 'var(--cx-surface)',
-                              }}
                             >
-                              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13.5, color: 'var(--cx-text)' }}>
-                                <Truck style={{ width: 16, height: 16, color: 'var(--cx-text-success)' }} /> Standard (3-4 Days)
-                              </div>
-                              <div style={{ fontSize: 12, color: 'var(--cx-text-muted)', marginTop: 4 }}>
-                                {isEligibleForFreeStandard ? (
-                                  <span style={{ color: 'var(--cx-text-success)', fontWeight: 700 }}>FREE Shipping</span>
-                                ) : (
-                                  formatINR(standardFee)
-                                )}
-                              </div>
-                            </div>
-
+                              <strong>Standard <em>{isEligibleForFreeStandard ? 'Free' : formatINR(standardFee)}</em></strong>
+                              <span>3–4 days</span>
+                            </button>
                             {expressAirEnabled && (
-                              <div
+                              <button
+                                type="button"
+                                role="radio"
+                                aria-checked={shippingSpeed === 'exp'}
+                                className="ck-choice"
                                 onClick={() => setShippingSpeed('exp')}
-                                style={{
-                                  border: `1.5px solid ${shippingSpeed === 'exp' ? 'var(--cx-brand)' : 'var(--cx-border)'}`,
-                                  borderRadius: 12,
-                                  padding: '14px',
-                                  cursor: 'pointer',
-                                  background: shippingSpeed === 'exp' ? 'rgba(226, 35, 26, 0.04)' : 'var(--cx-surface)',
-                                }}
                               >
-                                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13.5, color: 'var(--cx-text)' }}>
-                                  <Zap style={{ width: 16, height: 16, color: 'var(--cx-text-brand)' }} /> Express Air (48h)
-                                </div>
-                                <div style={{ fontSize: 12, color: 'var(--cx-text-muted)', marginTop: 4 }}>{formatINR(expressAirFee)} &bull; Priority Dispatch</div>
-                              </div>
+                                <strong>Express <em>{formatINR(expressAirFee)}</em></strong>
+                                <span>Within 48 hours</span>
+                              </button>
                             )}
                           </div>
-                        </div>
+                        </fieldset>
 
                         {submitError && (
                           <div
@@ -1547,7 +1537,7 @@ export default function CheckoutPage() {
                               background: 'rgba(226, 35, 26, 0.08)',
                               border: '1px solid rgba(226, 35, 26, 0.25)',
                               color: 'var(--cx-text-brand)',
-                              borderRadius: 10,
+                              borderRadius: 'var(--cx-radius-md)',
                               fontSize: 12.5,
                               display: 'flex',
                               alignItems: 'center',
@@ -1561,11 +1551,10 @@ export default function CheckoutPage() {
 
                         <button
                           type="button"
-                          className="inf-ck-pay-btn"
-                          style={{ height: 46, marginTop: 4 }}
+                          className="cx-btn cx-btn--primary"
                           onClick={handleProceedToPayment}
                         >
-                          Proceed to Payment &rarr;
+                          Continue to payment
                         </button>
                       </div>
                     ) : (
@@ -1578,7 +1567,7 @@ export default function CheckoutPage() {
                               style={{
                                 width: 38,
                                 height: 38,
-                                borderRadius: 10,
+                                borderRadius: 'var(--cx-radius-md)',
                                 background: 'rgba(226, 35, 26, 0.08)',
                                 color: 'var(--cx-text-brand)',
                                 display: 'flex',
@@ -1612,7 +1601,7 @@ export default function CheckoutPage() {
                         <div className="inf-ck-sec-header" style={{ margin: 0 }}>
                           <div className="inf-ck-sec-title">
                             <CreditCard style={{ width: 18, height: 18, color: 'var(--cx-text-brand)' }} />
-                            <span>2. Select Payment Method</span>
+                            <span>How would you like to pay?</span>
                           </div>
                         </div>
 
@@ -1654,7 +1643,7 @@ export default function CheckoutPage() {
                                 <span className="inf-ck-radio-circle" />
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 3, flex: 1 }}>
                                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                                    <span style={{ fontWeight: 800, fontSize: 15, color: 'var(--cx-text)', letterSpacing: '-0.2px' }}>
+                                    <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--cx-text)', letterSpacing: '-0.2px' }}>
                                       Razorpay Secure Gateway
                                     </span>
                                     <span className="inf-ck-badge-recommend">
@@ -1758,7 +1747,7 @@ export default function CheckoutPage() {
                                 <span className="inf-ck-radio-circle" />
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 3, flex: 1 }}>
                                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                                    <span style={{ fontWeight: 800, fontSize: 15, color: 'var(--cx-text)', letterSpacing: '-0.2px' }}>
+                                    <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--cx-text)', letterSpacing: '-0.2px' }}>
                                       Cash on Delivery (Doorstep)
                                     </span>
                                     <span className="inf-ck-badge-available">
@@ -1865,7 +1854,7 @@ export default function CheckoutPage() {
                               background: 'rgba(226, 35, 26, 0.08)',
                               border: '1px solid rgba(226, 35, 26, 0.25)',
                               color: 'var(--cx-text-brand)',
-                              borderRadius: 10,
+                              borderRadius: 'var(--cx-radius-md)',
                               fontSize: 12.5,
                               display: 'flex',
                               alignItems: 'center',
@@ -1904,7 +1893,7 @@ export default function CheckoutPage() {
                   </div>
 
                   {/* Right Column (Cart, Promo, Summary) */}
-                  <div className="inf-ck-right-col">
+                  <div className={`inf-ck-right-col ${summaryOpen ? 'is-open' : ''}`} id="ck-summary">
                     {/* Card 1: Your Cart */}
                     <div className="inf-ck-card">
                       <div className="inf-ck-card-hdr">
@@ -2010,7 +1999,7 @@ export default function CheckoutPage() {
                             padding: '10px 14px',
                             backgroundColor: 'var(--cx-red-50)',
                             border: '1px solid var(--cx-red-200)',
-                            borderRadius: 8,
+                            borderRadius: 'var(--cx-radius-md)',
                             color: 'var(--cx-text-brand)',
                             fontSize: 12,
                             fontWeight: 500,
@@ -2051,7 +2040,7 @@ export default function CheckoutPage() {
                             padding: '10px 14px',
                             backgroundColor: 'var(--cx-amber-50)',
                             border: '1px solid var(--cx-amber-200)',
-                            borderRadius: 8,
+                            borderRadius: 'var(--cx-radius-md)',
                             color: 'var(--cx-text-warning)',
                             fontSize: 12,
                             fontWeight: 500,
@@ -2082,7 +2071,7 @@ export default function CheckoutPage() {
 {/* Quick-Click Coupons: Only 2 types allowed (Created for me, or For all customers. Max 3, sorted by discount offer) */}
                       {quickClickCoupons.length > 0 && (
                         <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 7 }}>
-                          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: 5 }}>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-muted)', display: 'flex', alignItems: 'center', gap: 5 }}>
                             <Sparkles size={12} style={{ color: 'var(--cx-amber-400)' }} />
                             <span>Quick Apply Coupons:</span>
                           </div>
@@ -2101,7 +2090,7 @@ export default function CheckoutPage() {
                                   justifyContent: 'space-between',
                                   gap: 10,
                                   padding: '8px 12px',
-                                  borderRadius: 8,
+                                  borderRadius: 'var(--cx-radius-md)',
                                   background: isApplied ? 'var(--cx-green-50)' : token.isPersonal ? 'var(--cx-amber-50)' : 'var(--cx-ink-50)',
                                   border: isApplied
                                     ? '1.5px solid var(--cx-green-500)'
@@ -2116,13 +2105,12 @@ export default function CheckoutPage() {
                                   <span
                                     style={{
                                       fontFamily: 'monospace',
-                                      fontWeight: 800,
+                                      fontWeight: 700,
                                       fontSize: 12,
                                       color: isApplied ? 'var(--cx-green-700)' : token.isPersonal ? 'var(--cx-text-warning)' : 'var(--cx-text)',
                                       background: isApplied ? 'var(--cx-green-100)' : token.isPersonal ? 'var(--cx-amber-100)' : 'var(--cx-ink-100)',
                                       padding: '2px 7px',
-                                      borderRadius: 4,
-                                      letterSpacing: '0.04em',
+                                      borderRadius: 'var(--cx-radius-sm)',
                                       flexShrink: 0,
                                     }}
                                   >
@@ -2139,8 +2127,7 @@ export default function CheckoutPage() {
                                           fontSize: 9.5,
                                           fontWeight: 700,
                                           padding: '1px 5px',
-                                          borderRadius: 3,
-                                          textTransform: 'uppercase',
+                                          borderRadius: 'var(--cx-radius-sm)',
                                           background: token.isPersonal ? 'var(--cx-amber-100)' : 'var(--cx-ink-50)',
                                           color: token.isPersonal ? 'var(--cx-text-warning)' : 'var(--cx-text-muted)',
                                         }}
@@ -2168,7 +2155,7 @@ export default function CheckoutPage() {
                                         color: 'var(--cx-text-success)',
                                         background: 'var(--cx-green-50)',
                                         padding: '3px 8px',
-                                        borderRadius: 5,
+                                        borderRadius: 'var(--cx-radius-sm)',
                                       }}
                                     >
                                       <CheckCircle2 size={12} /> Applied
@@ -2185,7 +2172,7 @@ export default function CheckoutPage() {
                                         padding: '4px 10px',
                                         fontSize: 11,
                                         fontWeight: 700,
-                                        borderRadius: 6,
+                                        borderRadius: 'var(--cx-radius-sm)',
                                         cursor: 'pointer',
                                         whiteSpace: 'nowrap',
                                       }}

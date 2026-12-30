@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useDialog } from '@/hooks/use-dialog';
 import { createPortal } from 'react-dom';
 import {
   X,
@@ -53,6 +54,8 @@ export function ProductImageLightbox({
   const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const imageFrameRef = useRef<HTMLDivElement>(null);
+
+  useDialog(containerRef, isOpen && mounted, onClose, { initialFocus: '.cx-lightbox-close-btn' });
 
   const [zoomLevel, setZoomLevel] = useState<number>(1);
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -147,13 +150,7 @@ export function ProductImageLightbox({
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (zoomLevel > 1) {
-          resetZoom();
-        } else {
-          onClose();
-        }
-      } else if (e.key === 'ArrowLeft') {
+      if (e.key === 'ArrowLeft') {
         handlePrev();
       } else if (e.key === 'ArrowRight') {
         handleNext();
@@ -168,7 +165,7 @@ export function ProductImageLightbox({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, zoomLevel, resetZoom, onClose, handlePrev, handleNext, handleZoomIn, handleZoomOut]);
+  }, [isOpen, resetZoom, handlePrev, handleNext, handleZoomIn, handleZoomOut]);
 
   // Mouse wheel zoom
   useEffect(() => {
@@ -189,20 +186,23 @@ export function ProductImageLightbox({
     return () => frame.removeEventListener('wheel', handleWheel);
   }, [isOpen]);
 
-  // Double click to toggle between 1x and 2.5x
-  const handleDoubleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+  // Zoom to a point, or back out: double click, double tap
+  const toggleZoomAt = (clientX: number, clientY: number) => {
     if (zoomLevel > 1) {
       resetZoom();
-    } else {
-      setZoomLevel(2.5);
-      if (imageFrameRef.current) {
-        const rect = imageFrameRef.current.getBoundingClientRect();
-        const offsetX = (rect.width / 2 - (e.clientX - rect.left)) * 0.8;
-        const offsetY = (rect.height / 2 - (e.clientY - rect.top)) * 0.8;
-        setPan({ x: offsetX, y: offsetY });
-      }
+      return;
+    }
+    setZoomLevel(2.5);
+    const rect = imageFrameRef.current?.getBoundingClientRect();
+    if (rect) {
+      setPan({
+        x: (rect.width / 2 - (clientX - rect.left)) * 0.8,
+        y: (rect.height / 2 - (clientY - rect.top)) * 0.8,
+      });
     }
   };
+
+  const handleDoubleClick = (e: React.MouseEvent<HTMLDivElement>) => toggleZoomAt(e.clientX, e.clientY);
 
   // Drag pan when zoomed
   const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -226,45 +226,72 @@ export function ProductImageLightbox({
     setIsDragging(false);
   };
 
-  // Touch gestures (swipe next/prev when 1x, pan when zoomed)
+  // Touch: swipe between photos at 1x, drag when zoomed, pinch, double tap
+  const pinchRef = useRef<{ distance: number; zoom: number } | null>(null);
+  const lastTapRef = useRef<{ time: number; x: number; y: number }>({ time: 0, x: 0, y: 0 });
+
+  const fingerDistance = (touches: React.TouchList) =>
+    Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
+
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.touches.length === 1) {
-      const touch = e.touches[0];
-      touchStartRef.current = { x: touch.clientX, y: touch.clientY };
-      if (zoomLevel > 1) {
-        setIsDragging(true);
-        dragStartRef.current = { x: touch.clientX, y: touch.clientY };
-        panStartRef.current = { ...pan };
-      }
+    if (e.touches.length === 2) {
+      pinchRef.current = { distance: fingerDistance(e.touches), zoom: zoomLevel };
+      setIsDragging(true);
+      return;
+    }
+    const touch = e.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+    if (zoomLevel > 1) {
+      setIsDragging(true);
+      dragStartRef.current = { x: touch.clientX, y: touch.clientY };
+      panStartRef.current = { ...pan };
     }
   };
 
   const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (zoomLevel > 1 && isDragging && e.touches.length === 1) {
+    if (e.touches.length === 2 && pinchRef.current) {
+      const { distance, zoom } = pinchRef.current;
+      setZoomLevel(Math.min(4, Math.max(1, (zoom * fingerDistance(e.touches)) / distance)));
+      return;
+    }
+    if (zoomLevel > 1 && isDragging && !pinchRef.current && e.touches.length === 1) {
       const touch = e.touches[0];
-      const dx = touch.clientX - dragStartRef.current.x;
-      const dy = touch.clientY - dragStartRef.current.y;
       setPan({
-        x: panStartRef.current.x + dx,
-        y: panStartRef.current.y + dy,
+        x: panStartRef.current.x + touch.clientX - dragStartRef.current.x,
+        y: panStartRef.current.y + touch.clientY - dragStartRef.current.y,
       });
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (zoomLevel <= 1 && e.changedTouches.length === 1) {
-      const touch = e.changedTouches[0];
-      const deltaX = touch.clientX - touchStartRef.current.x;
-      const deltaY = touch.clientY - touchStartRef.current.y;
-      if (Math.abs(deltaX) > 50 && Math.abs(deltaY) < 60) {
-        if (deltaX < 0) {
-          handleNext();
-        } else {
-          handlePrev();
-        }
-      }
-    }
+    if (e.touches.length > 0) return; // a finger is still down
     setIsDragging(false);
+
+    if (pinchRef.current) {
+      pinchRef.current = null;
+      if (zoomLevel < 1.1) resetZoom();
+      return;
+    }
+
+    const touch = e.changedTouches[0];
+    const deltaX = touch.clientX - touchStartRef.current.x;
+    const deltaY = touch.clientY - touchStartRef.current.y;
+
+    if (Math.abs(deltaX) < 10 && Math.abs(deltaY) < 10) {
+      // Only taps on the photo count, not on the arrows beside it.
+      if (!imageFrameRef.current?.contains(e.target as Node)) return;
+      const last = lastTapRef.current;
+      const isDouble =
+        e.timeStamp - last.time < 320 && Math.hypot(touch.clientX - last.x, touch.clientY - last.y) < 40;
+      lastTapRef.current = { time: isDouble ? 0 : e.timeStamp, x: touch.clientX, y: touch.clientY };
+      if (isDouble) {
+        e.preventDefault(); // no synthetic dblclick undoing this
+        toggleZoomAt(touch.clientX, touch.clientY);
+      }
+    } else if (zoomLevel <= 1 && Math.abs(deltaX) > 50 && Math.abs(deltaY) < 60) {
+      if (deltaX < 0) handleNext();
+      else handlePrev();
+    }
   };
 
   const renderBadgeIcon = (iconName?: string) => {
@@ -288,6 +315,9 @@ export function ProductImageLightbox({
     <div
       ref={containerRef}
       className="cx-lightbox-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Photos of ${productName}`}
       style={{
         position: 'fixed',
         top: 0,
@@ -295,7 +325,7 @@ export function ProductImageLightbox({
         right: 0,
         bottom: 0,
         width: '100vw',
-        height: '100vh',
+        height: '100dvh',
         zIndex: 999999,
         backgroundColor: 'rgba(14, 15, 18, 0.96)',
         backdropFilter: 'blur(20px)',
@@ -514,11 +544,8 @@ export function ProductImageLightbox({
         {/* User Tip & Perspective counter */}
         <div className="cx-lightbox-tip-bar">
           <div>
-            <span>
-              Angle {activeIndex + 1} of {images.length}
-            </span>
-            <span> • </span>
-            <span style={{ color: 'var(--cx-on-dark)' }}>{currentImage?.title}</span>
+            Photo {activeIndex + 1} of {images.length}
+            <span className="cx-lightbox-touch-hint">Pinch or double-tap to zoom</span>
           </div>
 
           <div className="desktop-hint">
