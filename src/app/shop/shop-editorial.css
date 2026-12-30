@@ -326,20 +326,6 @@
 /* ── Responsive ─────────────────────────────────────────── */
 
 @media (max-width: 960px) {
-  .in-shop .shop-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .in-shop .shop-hero-banner {
-    margin: 10px 12px 0;
-    min-height: 120px;
-    padding: 18px 18px;
-    border-radius: 20px;
-  }
-
-  .in-shop .shop-hero-title {
-    font-size: 1.55rem;
-  }
 
   .in-shop .shop-sidebar-card {
     border-radius: 24px 24px 0 0;

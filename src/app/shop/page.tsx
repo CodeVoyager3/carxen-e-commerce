@@ -36,6 +36,7 @@ import {
   FolderTree,
 } from 'lucide-react';
 import './shop-editorial.css';
+import './shop-layout.css';
 
 type PriceBand = { id: string; label: string; min: number; max: number; last: boolean };
 

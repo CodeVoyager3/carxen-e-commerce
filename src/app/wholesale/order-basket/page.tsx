@@ -881,7 +881,7 @@ export default function WholesaleOrderBasketPage() {
           </div>
           <h1>
             <WholesaleIcon name="basket" size={26} />
-            Wholesale Order Basket &amp; Checkout
+            Order basket
           </h1>
           <p>
             Verify wholesale SKU allocations, minimum order quantities, delivery destination, and checkout seamlessly via Razorpay or Cash on Delivery.

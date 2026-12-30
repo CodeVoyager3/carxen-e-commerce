@@ -483,11 +483,10 @@ export default function WholesaleCatalogPage() {
           </div>
           <h1>
             <WholesaleIcon name="catalogue" size={26} />
-            Wholesale Procurement Catalogue
+            Catalogue
           </h1>
           <p>
             Full factory catalogue with multi-vehicle fitment filtering, commercial wholesale pricing, and instant MOQ validation.
-            <strong> Direct CarXen factory fulfillment with Razorpay and COD checkout.</strong>
           </p>
         </div>
 

@@ -26,54 +26,35 @@ import { rankSimilarProducts } from '@/lib/storefront/similar-products';
 import { CatalogState } from '@/components/CatalogState';
 import { ProductArt } from '@/components/ProductArt';
 import { ProductCard } from '@/components/ProductCard';
+import { ProductGallery } from '@/components/product/ProductGallery';
+import { DialogOverlay } from '@/components/ui/DialogOverlay';
 import { ModularDescription } from '@/components/storefront/ModularDescription';
 import { InstallationVideoEmbed } from '@/components/storefront/InstallationVideoEmbed';
 import { Footer } from '@/components/Footer';
 
 // shadcn UI components
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
-import { Input } from '@/components/ui/input';
 import { Avatar } from '@/components/ui/avatar';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 
 // Lucide icons
 import {
-  Star,
-  Heart,
-  Calendar,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  Plus,
-  X,
-  Pencil,
-  Lock,
-  ShieldCheck,
-  Wrench,
-  Clock,
-  Sparkles,
-  Layers,
+  ArrowRight,
   Car,
-  Shield,
-  FileText,
-  PackageCheck,
-  PlayCircle,
+  Check,
   CheckCircle2,
-  ExternalLink,
-  Award,
-  Info,
-  Truck,
-  RotateCcw,
-  Zap,
-  ShoppingBag,
-  ChevronLeft,
   ChevronRight,
-  Gauge,
-  Compass,
-  Maximize2,
+  Heart,
+  Info,
+  Lock,
+  Minus,
+  Pencil,
+  Plus,
+  ShieldCheck,
+  Star,
+  Truck,
+  X,
+  Zap,
 } from 'lucide-react';
 
 import { ProductImageLightbox } from '@/components/ProductImageLightbox';
@@ -81,6 +62,7 @@ import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
 import { getProductPath, parseProductIdParam } from '@/lib/product-url';
 import '@/components/storefront/product-subtle-layout.css';
 import '@/components/storefront/product-editorial.css';
+import './pdp.css';
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -162,19 +144,6 @@ function getInstallationDetails(product: Product) {
     steps: Array.isArray(installation?.steps) ? installation.steps.filter(Boolean) : [],
     videoUrl: installation?.videoUrl,
   };
-}
-
-function getPackageContents(product: Product) {
-  // Shown only when the item's specification states what is in the box.
-  const row = (Array.isArray(product.sp) ? product.sp : []).find(([label]) =>
-    /^(package|box) contents$/i.test(String(label).trim()),
-  );
-  if (!row) return [];
-  return String(row[1])
-    .split(/[,;]/)
-    .map((part) => part.trim())
-    .filter(Boolean)
-    .map((name) => ({ name, qty: '' }));
 }
 
 function getEnrichedSpecifications(product: Product) {
@@ -371,16 +340,6 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
 
   const [activeThumbIndex, setActiveThumbIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-  const [isHoverZooming, setIsHoverZooming] = useState(false);
-  const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
-
-  const handleShowcaseMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-    setZoomOrigin({ x, y });
-  };
-
   const [isFavPopping, setIsFavPopping] = useState(false);
 
   const [quantity, setQuantity] = useState(1);
@@ -388,48 +347,13 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
   const [pincode, setPincode] = useState('');
   const [pincodeMsg, setPincodeMsg] = useState<string | null>(null);
   const deliveryMsg = pincodeMsg ?? defaultDeliverySummary;
-  const [activeInfoTab, setActiveInfoTab] = useState<'specs' | 'install' | 'desc' | 'fitment'>('specs');
-
-  // Sticky buy bar should only appear when the main in-page CTA buttons have scrolled out of view
-  const mainCtaRef = useRef<HTMLDivElement>(null);
-  const [showStickyBar, setShowStickyBar] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!mainCtaRef.current) return;
-      const rect = mainCtaRef.current.getBoundingClientRect();
-      // Show sticky bar only when the bottom of main CTA row has scrolled past the top of viewport
-      setShowStickyBar(rect.bottom < 0);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleScrollToInfoTab = (tabKey: 'specs' | 'install' | 'desc' | 'fitment') => {
-    setActiveInfoTab(tabKey);
-    const el = document.getElementById('product-details-hub');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   const installationDetails = useMemo(() => {
     return getInstallationDetails(product);
   }, [product, activeCar]);
 
-  const packageContents = useMemo(() => {
-    return getPackageContents(product);
-  }, [product]);
-
   const enrichedSpecs = useMemo(() => {
     return getEnrichedSpecifications(product);
   }, [product]);
-
-  const featureHighlights = useMemo(() => {
-    return getFeatureHighlights(product, activeCar);
-  }, [product, activeCar]);
 
   // A review exactly as the storefront API returns it — written by a verified
   // buyer and published after moderation.
@@ -533,7 +457,21 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
   const builtFor = productFitment.kind === 'vehicle' ? productFitment.label : null;
   const fitsMyCar = activeCar ? fitsVehicle(product, activeCar) : false;
   const myCarLabel = activeCar ? `${activeCar.b} ${activeCar.m}`.replace(/\s+/g, ' ').trim() : '';
-  const fitTargetLabel = builtFor ?? (myCarLabel || 'your vehicle');
+  const [fitState, fitMessage]: ['yes' | 'no' | 'info', string] = !custom
+    ? ['info', 'Universal fit for most cars']
+    : fitsMyCar && activeCar
+      ? ['yes', `Fits your ${activeCar.m}`]
+      : builtFor && myCarLabel
+        ? ['no', `Made for ${builtFor}, not your ${myCarLabel}`]
+        : builtFor
+          ? ['info', `Made for ${builtFor}`]
+          : ['info', 'Custom fit. Check your car model before ordering.'];
+
+  // Tint the base photo only when the chosen colour has no photos of its own.
+  const tintFilter =
+    !activeColor?.images?.length && activeColor?.filter && activeColor.filter !== 'none'
+      ? activeColor.filter
+      : undefined;
 
   const activeColorVariant = product.colors?.[selectedColorIdx];
   const effectiveVariantId = activeColorVariant?.variantId ?? product.id;
@@ -569,6 +507,12 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
       setQuantity(maxCustomQty);
     }
   }, [maxCustomQty, quantity]);
+
+  const handleAddToCart = () => {
+    if (isOutOfStock) return;
+    addToCart(effectiveVariantId, quantity);
+    openCart();
+  };
 
   const handleBuyNow = () => {
     if (isOutOfStock) {
@@ -813,748 +757,215 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
     <>
     <div role="main" className="ps-page-wrapper">
       <div className="ps-inner-wrap">
-        {/* Back navigation to products */}
-        <div style={{ marginBottom: '24px' }}>
-          <Link
-            href={product.c ? `/shop?cat=${encodeURIComponent(product.c)}` : '/shop'}
-            className="cx-back-btn"
-            aria-label="Back to products"
-          >
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <span>Back to products</span>
-          </Link>
-        </div>
+        <nav className="pdp-crumbs" aria-label="Breadcrumb">
+          <Link href="/shop">Shop</Link>
+          {product.c && (
+            <>
+              <ChevronRight size={14} aria-hidden="true" />
+              <Link href={`/shop?cat=${encodeURIComponent(product.c)}`}>{categoryLabel}</Link>
+            </>
+          )}
+        </nav>
 
-        {/* ------------------------------------------------------------------
-            TOP HERO SECTION: 2-COLUMN GRID (LEFT GALLERY, RIGHT DETAILS)
-            ------------------------------------------------------------------ */}
-        <section className="ps-hero-grid">
-          {/* LEFT: THUMBNAILS & HERO SHOWCASE */}
-          <div className="ps-gallery-layout">
-            {/* Showcase & Slider Column */}
-            <div className="ps-showcase-column" style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '14px', minWidth: 0 }}>
-              {/* Main Showcase Hero Display with Hover Prev/Next Arrows & Fullscreen Zoom */}
-              <div
-                className="ps-showcase-box zoomable group"
-                onClick={() => setIsLightboxOpen(true)}
-                onMouseEnter={() => setIsHoverZooming(true)}
-                onMouseLeave={() => setIsHoverZooming(false)}
-                onMouseMove={handleShowcaseMouseMove}
-                title="Click to view full screen & 4x zoom"
+        <section className="pdp" aria-label={product.n}>
+          <div className="pdp-media">
+            <ProductGallery
+              images={galleryPerspectives}
+              name={product.n}
+              index={activeThumbIndex}
+              onIndexChange={setActiveThumbIndex}
+              onZoom={() => setIsLightboxOpen(true)}
+              filter={tintFilter}
+              fallback={<ProductArt product={product} />}
+            >
+              <button
+                type="button"
+                className={`pdp-save ${isFavPopping ? 'pop' : ''}`}
+                onClick={() => {
+                  if (!isFav(product.id)) {
+                    setIsFavPopping(true);
+                    setTimeout(() => setIsFavPopping(false), 700);
+                  }
+                  toggleFav(product.id);
+                }}
+                aria-pressed={isFav(product.id)}
+                aria-label="Save to wishlist"
               >
-                {/* High-Contrast Fitment & Series Overlay Badge */}
-                <div className="ps-badge-overlay">
-                  <span className={`ps-overlay-pill ${custom ? 'ps-custom-fit' : ''}`}>
-                    {custom ? (
-                      <>
-                        <span className="ps-fit-check">✓</span> Custom Fit · {fitTargetLabel}
-                      </>
-                    ) : (
-                      'Universal Fit'
-                    )}
-                  </span>
-                  {product.s && (
-                    <span className="ps-overlay-pill ps-series-tag">
-                      {/\bseries$/i.test(product.s.trim()) ? product.s.trim() : `${product.s.trim()} Series`}
-                    </span>
-                  )}
-                </div>
-
-                {/* Perspective Badge in Top-Right */}
-                <div className="ps-perspective-pill">
-                  <Car size={13} />
-                  <span>{galleryPerspectives[activeThumbIndex]?.title || ''}</span>
-                </div>
-
-                {/* In-Image Left/Right Navigation Chevrons */}
-                <button
-                  type="button"
-                  className="ps-showcase-arrow ps-arrow-left"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveThumbIndex((i) => (i === 0 ? galleryPerspectives.length - 1 : i - 1));
-                  }}
-                  aria-label="Previous perspective"
-                >
-                  <ChevronLeft size={20} />
-                </button>
-                <button
-                  type="button"
-                  className="ps-showcase-arrow ps-arrow-right"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveThumbIndex((i) => (i === galleryPerspectives.length - 1 ? 0 : i + 1));
-                  }}
-                  aria-label="Next perspective"
-                >
-                  <ChevronRight size={20} />
-                </button>
-
-                {/* Quick Full Screen & Zoom Trigger Button */}
-                <button
-                  type="button"
-                  className="ps-fullscreen-btn"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsLightboxOpen(true);
-                  }}
-                  title="Open Full Screen & Interactive Zoom"
-                  aria-label="Open Full Screen and Zoom"
-                >
-                  <Maximize2 size={13} />
-                  <span>Full Screen / Zoom</span>
-                </button>
-
-                {/* Showcase Image with interactive cursor-following zoom */}
-                {galleryPerspectives[activeThumbIndex]?.url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={galleryPerspectives[activeThumbIndex]?.url}
-                    alt={`${product.n} - ${galleryPerspectives[activeThumbIndex]?.title || ''}`}
-                    style={{
-                      transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
-                      transform: isHoverZooming ? 'scale(1.55)' : 'scale(1)',
-                      transition: isHoverZooming ? 'transform 0.08s ease-out' : 'transform 0.3s ease',
-                      filter:
-                        (!activeColor?.images || activeColor.images.length === 0) &&
-                        activeColor?.filter &&
-                        activeColor.filter !== 'none'
-                          ? activeColor.filter
-                          : undefined,
-                    }}
-                  />
-                ) : (
-                  <div style={{ width: '80%', height: '80%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <ProductArt product={product} />
-                  </div>
-                )}
-              </div>
-
-              {/* UNIQUE AUTOMOTIVE PERSPECTIVE SLIDER & THUMBNAILS CARD */}
-              {galleryPerspectives.length > 0 && (
-                <div className="ps-gallery-slider-card">
-                <div className="ps-slider-header">
-                  <div className="ps-slider-label">
-                    <Car size={14} style={{ color: 'var(--cx-text-brand)' }} />
-                    <span>Vehicle Perspectives</span>
-                  </div>
-                  <div className="ps-slider-controls">
-                    <button
-                      type="button"
-                      className="ps-slider-nav-btn"
-                      onClick={() => setActiveThumbIndex((i) => (i === 0 ? galleryPerspectives.length - 1 : i - 1))}
-                      aria-label="Previous angle"
-                    >
-                      <ChevronLeft size={15} />
-                    </button>
-                    <span className="ps-slider-counter">
-                      {activeThumbIndex + 1} / {galleryPerspectives.length}
-                    </span>
-                    <button
-                      type="button"
-                      className="ps-slider-nav-btn"
-                      onClick={() => setActiveThumbIndex((i) => (i === galleryPerspectives.length - 1 ? 0 : i + 1))}
-                      aria-label="Next angle"
-                    >
-                      <ChevronRight size={15} />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Symmetrical Thumbnails Strip with Unique Car Perspective Badges */}
-                <div className="ps-thumbnails-grid">
-                  {galleryPerspectives.map((item, idx) => {
-                    const isActive = activeThumbIndex === idx;
-                    return (
-                      <button
-                        key={idx}
-                        type="button"
-                        className={`ps-perspective-thumb ${isActive ? 'active' : ''}`}
-                        onClick={() => setActiveThumbIndex(idx)}
-                        aria-label={`View ${item.title}`}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={item.url} alt={item.title} />
-                        <div className="ps-thumb-car-badge">
-                          {item.icon === 'gauge' ? (
-                            <Gauge size={10} />
-                          ) : item.icon === 'sparkles' ? (
-                            <Sparkles size={10} />
-                          ) : item.icon === 'shield' ? (
-                            <Shield size={10} />
-                          ) : item.icon === 'compass' ? (
-                            <Compass size={10} />
-                          ) : (
-                            <Car size={10} />
-                          )}
-                          <span>{item.badge}</span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-              )}
-
-            </div>
+                <Heart size={21} aria-hidden="true" />
+              </button>
+            </ProductGallery>
           </div>
 
-          {/* RIGHT: DUAL-CARD LUXURY ARCHITECTURE */}
-          <div className="ps-details-col">
-            {/* CARD 1: PRIMARY CONFIGURATION & COMMERCE CARD */}
-            <div className="ps-buybox-card">
-              {/* Eyebrow & Live Verified Rating */}
-              <div className="ps-buybox-top">
-                <div className="ps-category-eyebrow">
-                  <span>{(categoryLabel || 'Automotive Essential').toUpperCase()}</span>
-                  <span>•</span>
-                  <span>{product.s ? product.s.toUpperCase() : 'CARXEN'}</span>
-                </div>
-                <div className="ps-rating-score-row">
-                  {reviews.length > 0 ? (
-                    <>
-                      <span className="ps-stars-gold">
-                        {'★'.repeat(Math.round(Number(averageRating))) + '☆'.repeat(5 - Math.round(Number(averageRating)))}
-                      </span>
-                      <span className="ps-rating-num">{averageRating}</span>
-                      <a
-                        href="#reviews-section"
-                        className="ps-rating-count-link"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          document.getElementById('reviews-section')?.scrollIntoView({ behavior: 'smooth' });
-                        }}
-                      >
-                        ({reviews.length})
-                      </a>
-                    </>
-                  ) : (
-                    <span className="ps-rating-num" style={{ color: 'var(--cx-text-2)' }}>
-                      {reviewsLoading ? 'Loading reviews…' : 'No reviews yet'}
-                    </span>
-                  )}
-                </div>
-              </div>
+          <div className="pdp-info">
+            <h1 className="pdp-title">{product.n}</h1>
 
-              {/* Product Title */}
-              <h1 className="ps-product-title">{product.n}</h1>
+            {reviews.length > 0 && (
+              <a href="#reviews-section" className="pdp-rating">
+                <Star size={16} aria-hidden="true" />
+                <strong>{averageRating}</strong>
+                <span>{reviews.length} {reviews.length === 1 ? 'review' : 'reviews'}</span>
+              </a>
+            )}
 
-              {/* Price & Fitment Row */}
-              <div className="ps-price-fitment-bar">
-                <div className="ps-price-display">
-                  <span className="ps-current-price">{formatINR(effectivePrice)}</span>
-                  {effectiveOriginalPrice && effectiveOriginalPrice > effectivePrice && (
-                    <>
-                      <span className="ps-original-price">{formatINR(effectiveOriginalPrice)}</span>
-                      <span className="ps-discount-pill">−{effectiveDiscountPercent}%</span>
-                    </>
-                  )}
-                </div>
-                <div className="ps-fitment-assurance">
-                  <span className="ps-fitment-assurance-dot" />
-                  <span>
-                    {!custom
-                      ? 'Universal Precision Fit'
-                      : fitsMyCar && activeCar
-                      ? `Guaranteed Fit: ${activeCar.m}`
-                      : builtFor
-                      ? myCarLabel
-                        ? `Made for ${builtFor}, not your ${myCarLabel}`
-                        : `Made for ${builtFor}`
-                      : 'Custom fit. Confirm your vehicle before ordering'}
-                  </span>
-                </div>
-              </div>
-              <div className="ps-tax-shipping-sub">
-                Inclusive of all taxes
-                {freeDeliveryThreshold > 0 ? ` · Free standard shipping over ${formatINR(freeDeliveryThreshold)}` : ''}
-                {expressAirEnabled ? ' · Express available' : ''}
-              </div>
-              {product.isCustomProduct && maxCustomQty !== null && (isOutOfStock || maxCustomQty <= 5) && (
-                <div
-                  style={{
-                    marginTop: '8px',
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    color: isOutOfStock ? 'var(--cx-text-brand)' : 'var(--cx-text-warning)',
-                  }}
-                >
-                  {isOutOfStock
-                    ? 'Currently Out of Stock'
-                    : `Limited availability: only ${maxCustomQty} unit(s) left in stock`}
-                </div>
+            <div className="pdp-price">
+              <span className="pdp-now">{formatINR(effectivePrice)}</span>
+              {effectiveOriginalPrice && effectiveOriginalPrice > effectivePrice && (
+                <>
+                  <s>{formatINR(effectiveOriginalPrice)}</s>
+                  <span className="pdp-off">{effectiveDiscountPercent}% off</span>
+                </>
               )}
+              <small>Inclusive of all taxes</small>
+            </div>
 
-              {/* Colour Swatches */}
-              {colorOptions.length > 0 && activeColor && (
-              <div className="ps-swatches-section">
-                <p className="ps-swatch-label">
-                  Finish: <span>{activeColor.name}</span>
-                </p>
-                <div className="ps-swatches-row" role="radiogroup" aria-label="Choose product colour">
-                  {colorOptions.map((opt, idx) => {
-                    const isSelected = selectedColorIdx === idx;
-                    return (
+            <p className={`pdp-fit is-${fitState}`}>
+              {fitState === 'no' ? <Info size={18} aria-hidden="true" /> : <Car size={18} aria-hidden="true" />}
+              <span>{fitMessage}</span>
+            </p>
+
+            {product.isCustomProduct && maxCustomQty !== null && (isOutOfStock || maxCustomQty <= 5) && (
+              <p className="pdp-stock">
+                {isOutOfStock ? 'Out of stock' : `Only ${maxCustomQty} left`}
+              </p>
+            )}
+
+            {colorOptions.length > 0 && activeColor && (
+              <div className="pdp-colours">
+                <p>Colour: <strong>{activeColor.name}</strong></p>
+                {colorOptions.length > 1 && (
+                  <div role="radiogroup" aria-label="Colour">
+                    {colorOptions.map((option, idx) => (
                       <button
                         key={idx}
                         type="button"
                         role="radio"
-                        aria-checked={isSelected}
-                        title={opt.name}
+                        aria-checked={selectedColorIdx === idx}
+                        aria-label={option.name}
+                        title={option.name}
                         onClick={() => setSelectedColorIdx(idx)}
-                        className={`ps-swatch-circle ${isSelected ? 'ps-swatch-selected' : ''}`}
-                        style={{
-                          backgroundColor: opt.hex,
-                          border: opt.hex.toLowerCase() === '#f0f0f2' || opt.hex.toLowerCase() === '#ffffff' ? '1px solid #d4d4d8' : 'none',
-                        }}
-                        aria-label={opt.name}
                       >
-                        {isSelected && (
-                          <Check
-                            className="w-3.5 h-3.5"
-                            color={opt.hex.toLowerCase() === '#f0f0f2' || opt.hex.toLowerCase() === '#ffffff' ? '#0e0e0f' : '#ffffff'}
-                            strokeWidth={3}
-                          />
-                        )}
+                        <i style={{ backgroundColor: option.hex }} />
                       </button>
-                    );
-                  })}
-                </div>
-              </div>
-              )}
-
-              {/* Action Buttons: 2-Tier Architecture */}
-              <div className="ps-cta-container" ref={mainCtaRef}>
-                <div className="ps-cta-tier-primary">
-                  {/* Stepper */}
-                  <div className="ps-stepper">
-                    <button
-                      type="button"
-                      className="ps-stepper-btn"
-                      disabled={isOutOfStock || quantity <= 1}
-                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      aria-label="Decrease quantity"
-                    >
-                      −
-                    </button>
-                    <span className="ps-stepper-val">{quantity}</span>
-                    <button
-                      type="button"
-                      className="ps-stepper-btn"
-                      disabled={isOutOfStock || (maxCustomQty !== null && quantity >= maxCustomQty)}
-                      onClick={() =>
-                        setQuantity((q) => (maxCustomQty !== null && maxCustomQty > 0 ? Math.min(maxCustomQty, q + 1) : q + 1))
-                      }
-                      aria-label="Increase quantity"
-                    >
-                      +
-                    </button>
-                  </div>
-
-                  {/* Add to Cart */}
-                  <button
-                    type="button"
-                    disabled={isOutOfStock}
-                    className="ps-btn-add-cart"
-                    style={isOutOfStock ? { opacity: 0.55, cursor: 'not-allowed' } : undefined}
-                    onClick={() => {
-                      if (isOutOfStock) return;
-                      addToCart(effectiveVariantId, quantity);
-                      openCart();
-                    }}
-                  >
-                    <ShoppingBag size={18} className="ps-btn-cart-icon" />
-                    <span className="ps-btn-cart-text">
-                      {isOutOfStock
-                        ? 'Out of Stock'
-                        : quantity > 1
-                        ? `Add ${quantity} to Cart · ${formatINR(totalPrice)}`
-                        : 'Add to Cart'}
-                    </span>
-                  </button>
-
-                  {/* Wishlist */}
-                  <button
-                    type="button"
-                    className={`ps-wishlist-btn ${isFav(product.id) ? 'ps-fav-active' : ''} ${isFavPopping ? 'pop' : ''}`}
-                    onClick={() => {
-                      if (!isFav(product.id)) {
-                        setIsFavPopping(true);
-                        setTimeout(() => setIsFavPopping(false), 700);
-                      }
-                      toggleFav(product.id);
-                    }}
-                    aria-label={isFav(product.id) ? 'Remove from wishlist' : 'Add to wishlist'}
-                  >
-                    <Heart
-                      className="w-5 h-5"
-                      fill={isFav(product.id) ? 'var(--cx-text-brand)' : 'none'}
-                      stroke={isFav(product.id) ? 'var(--cx-text-brand)' : 'currentColor'}
-                    />
-                  </button>
-                </div>
-
-                {/* Instant Buy Now Button */}
-                <button
-                  type="button"
-                  disabled={isOutOfStock}
-                  className="ps-btn-buy-now"
-                  style={isOutOfStock ? { opacity: 0.5, cursor: 'not-allowed' } : undefined}
-                  onClick={handleBuyNow}
-                >
-                  <Zap size={18} />
-                  <span>{isOutOfStock ? 'Currently Out of Stock' : 'Buy it now · Instant Checkout'}</span>
-                </button>
-              </div>
-
-              {/* Integrated Buy Box Delivery Strip */}
-              <div className="ps-buybox-delivery">
-                <div className="ps-delivery-label-wrap">
-                  <Truck size={16} />
-                  <span>{deliveryMsg}</span>
-                </div>
-                <div className="ps-pincode-inline-form">
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={6}
-                    placeholder="Enter Pincode"
-                    value={pincode}
-                    onChange={(e) => setPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        handleCheckPincode();
-                      }
-                    }}
-                    className="ps-pincode-input"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleCheckPincode}
-                    className="ps-pincode-check-btn"
-                  >
-                    Check
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* CARD 2: SPECIFICATIONS & HIGHLIGHTS CARD */}
-            <div className="ps-specs-card">
-              {/* Symmetrical 3-Column Micro-Spec Grid */}
-              <div className="ps-specs-micro-grid">
-                <div className="ps-micro-spec-item">
-                  <div className="ps-micro-spec-icon-label">
-                    <Car size={13} style={{ color: 'var(--cx-text-info)' }} />
-                    <span>Fitment</span>
-                  </div>
-                  <span className="ps-micro-spec-val">
-                    {custom ? fitTargetLabel : 'Universal Fit'}
-                  </span>
-                </div>
-                <div className="ps-micro-spec-item">
-                  <div className="ps-micro-spec-icon-label">
-                    <Wrench size={13} style={{ color: 'var(--cx-text-brand)' }} />
-                    <span>Installation</span>
-                  </div>
-                  <span className="ps-micro-spec-val">
-                    {[installationDetails.difficulty, installationDetails.time].filter(Boolean).join(' · ') || 'Standard Fitment'}
-                  </span>
-                </div>
-                <div className="ps-micro-spec-item">
-                  <div className="ps-micro-spec-icon-label">
-                    <Sparkles size={13} style={{ color: 'var(--cx-text-warning)' }} />
-                    <span>Material</span>
-                  </div>
-                  <span className="ps-micro-spec-val">
-                    {(Array.isArray(product.sp) ? product.sp : []).find(([k]) => /material/i.test(String(k)))?.[1] || 'OEM Grade Build'}
-                  </span>
-                </div>
-              </div>
-
-              {/* Editorial Description */}
-              {product.d ? (
-                <p className="ps-specs-desc">
-                  {product.d.replace(/Full of Corona Virus/gi, '').replace(/\s+/g, ' ').trim()}
-                </p>
-              ) : null}
-
-              {/* Assurance Badges Strip */}
-              <div className="ps-card-assurance-strip">
-                {warrantyLabel && (
-                  <div className="ps-card-assurance-item">
-                    <ShieldCheck size={14} style={{ color: 'var(--cx-text-success)' }} />
-                    <span>{warrantyLabel} Warranty</span>
-                  </div>
-                )}
-                <div className="ps-card-assurance-item">
-                  <Truck size={14} style={{ color: 'var(--cx-text-brand)' }} />
-                  <span>{standardDaysLabel}</span>
-                </div>
-                <div className="ps-card-assurance-item">
-                  <CheckCircle2 size={14} style={{ color: 'var(--cx-text-info)' }} />
-                  <span>{custom ? 'Custom Vehicle Fit' : 'Universal Fit'}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ------------------------------------------------------------------
-            DEDICATED PRODUCT INFORMATION, SPECS & INSTALLATION METHOD HUB
-            ------------------------------------------------------------------ */}
-        <section className="ps-info-hub-section" id="product-details-hub">
-          {/* Section Header */}
-          <div className="ps-info-hub-header">
-            <div className="ps-info-hub-tag">
-              <Award size={13} />
-              <span>CARXEN ENGINEERING SPECIFICATION</span>
-            </div>
-            <h2 className="ps-info-hub-title">Product Details & Technical Hub</h2>
-            <p className="ps-info-hub-subtitle">
-              Comprehensive engineering specifications, step-by-step DIY installation instructions, and vehicle fitment verification for your {product.n}.
-            </p>
-          </div>
-
-          {/* Interactive Nav Tabs */}
-          <div className="ps-info-tabs-bar" role="tablist" aria-label="Product details navigation">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeInfoTab === 'specs'}
-              className={`ps-info-tab-btn ${activeInfoTab === 'specs' ? 'active' : ''}`}
-              onClick={() => setActiveInfoTab('specs')}
-            >
-              <FileText size={15} />
-              <span>Specifications</span>
-              <span className="ps-tab-badge">{enrichedSpecs.length}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeInfoTab === 'install'}
-              className={`ps-info-tab-btn ${activeInfoTab === 'install' ? 'active' : ''}`}
-              onClick={() => setActiveInfoTab('install')}
-            >
-              <Wrench size={15} />
-              <span>How to Install</span>
-              <span className="ps-tab-badge">{installationDetails.steps.length} Steps</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeInfoTab === 'desc'}
-              className={`ps-info-tab-btn ${activeInfoTab === 'desc' ? 'active' : ''}`}
-              onClick={() => setActiveInfoTab('desc')}
-            >
-              <Sparkles size={15} />
-              <span>Description & Highlights</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeInfoTab === 'fitment'}
-              className={`ps-info-tab-btn ${activeInfoTab === 'fitment' ? 'active' : ''}`}
-              onClick={() => setActiveInfoTab('fitment')}
-            >
-              <Car size={15} />
-              <span>Vehicle Fitment</span>
-              <span className="ps-tab-badge">Verified</span>
-            </button>
-
-          </div>
-
-          {/* TAB 1: SPECIFICATIONS */}
-          {activeInfoTab === 'specs' && (
-            <div className="ps-info-panel" role="tabpanel">
-              <div className="ps-specs-table-grid">
-                {enrichedSpecs.map(([specKey, specVal], idx) => (
-                  <div key={idx} className="ps-spec-card">
-                    <span className="ps-spec-label">{specKey}</span>
-                    <span className="ps-spec-val">{specVal}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* TAB 2: INSTALLATION METHOD */}
-          {activeInfoTab === 'install' && (
-            <div className="ps-info-panel" role="tabpanel">
-              {installationDetails.steps.length === 0 ? (
-                <p className="ps-spec-val" style={{ color: 'var(--cx-text-2)' }}>
-                  No installation guide has been published for this item yet.
-                </p>
-              ) : (
-                <>
-                  {(installationDetails.difficulty || installationDetails.time || installationDetails.videoUrl) && (
-                    <div className="ps-install-banner">
-                      <div className="ps-install-banner-meta">
-                        {installationDetails.difficulty && (
-                          <div className={`ps-install-chip ${
-                            installationDetails.difficulty.toLowerCase().includes('easy')
-                              ? 'difficulty-easy'
-                              : installationDetails.difficulty.toLowerCase().includes('pro')
-                              ? 'difficulty-pro'
-                              : 'difficulty-moderate'
-                          }`}>
-                            <Wrench size={13} />
-                            <span>Difficulty: {installationDetails.difficulty}</span>
-                          </div>
-                        )}
-                        {installationDetails.time && (
-                          <div className="ps-install-chip">
-                            <Clock size={13} style={{ color: 'var(--cx-text-2)' }} />
-                            <span>Estimated Time: {installationDetails.time}</span>
-                          </div>
-                        )}
-                      </div>
-
-                      {installationDetails.videoUrl && (
-                        <InstallationVideoEmbed
-                          url={installationDetails.videoUrl}
-                          buttonLabel="Watch Video Tutorial"
-                        />
-                      )}
-                    </div>
-                  )}
-
-                  <div className="ps-install-steps-list">
-                    {installationDetails.steps.map((stepText, idx) => {
-                      const cleanText = stepText.replace(/^Step\s*\d+:\s*/i, '');
-                      return (
-                        <div key={idx} className="ps-install-step-card">
-                          <div className="ps-install-step-num">
-                            {String(idx + 1).padStart(2, '0')}
-                          </div>
-                          <div className="ps-install-step-body">
-                            <h4 className="ps-install-step-title">Step {idx + 1}</h4>
-                            <p className="ps-install-step-desc">{cleanText}</p>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </>
-              )}
-            </div>
-          )}
-
-          {/* TAB 3: DESCRIPTION & HIGHLIGHTS */}
-          {activeInfoTab === 'desc' && (
-            <div className="ps-info-panel" role="tabpanel">
-              <div style={{ maxWidth: '920px', marginBottom: '28px' }}>
-                <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--ink)', marginBottom: '12px' }}>
-                  Detailed Description
-                </h3>
-                <ModularDescription
-                  blocks={product.descriptionBlocks}
-                  fallbackDescription={product.d}
-                />
-
-                {/* Technical Product Search Tags */}
-                {Array.isArray(product.tags) && product.tags.length > 0 && (
-                  <div className="ps-desc-tags" style={{ marginTop: '12px' }}>
-                    <span className="ps-desc-tags-label">Search Tags:</span>
-                    {product.tags.map((tag) => (
-                      <Link
-                        key={tag}
-                        href={`/shop?q=${encodeURIComponent(tag)}`}
-                        className="ps-desc-tag-pill"
-                        title={`Search products tagged #${tag}`}
-                      >
-                        #{tag}
-                      </Link>
                     ))}
                   </div>
                 )}
               </div>
+            )}
 
-              <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--ink)', marginBottom: '12px' }}>
-                Engineering Highlights
-              </h3>
-              <div className="ps-features-grid">
-                {featureHighlights.map((feat, idx) => (
-                  <div key={idx} className="ps-feature-box">
-                    <div className="ps-feature-icon-wrap">
-                      {feat.icon === 'laser' && <Car size={18} />}
-                      {feat.icon === 'shield' && <Shield size={18} />}
-                      {feat.icon === 'sparkles' && <Sparkles size={18} />}
-                      {feat.icon === 'wrench' && <Wrench size={18} />}
-                    </div>
-                    <h4 className="ps-feature-box-title">{feat.title}</h4>
-                    <p className="ps-feature-box-desc">{feat.desc}</p>
-                  </div>
-                ))}
+            <div className="pdp-buy">
+              <div className="pdp-qty" role="group" aria-label="Quantity">
+                <button
+                  type="button"
+                  disabled={isOutOfStock || quantity <= 1}
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  aria-label="Decrease quantity"
+                >
+                  <Minus size={18} aria-hidden="true" />
+                </button>
+                <span aria-live="polite">{quantity}</span>
+                <button
+                  type="button"
+                  disabled={isOutOfStock || (maxCustomQty !== null && quantity >= maxCustomQty)}
+                  onClick={() =>
+                    setQuantity((q) => (maxCustomQty !== null && maxCustomQty > 0 ? Math.min(maxCustomQty, q + 1) : q + 1))
+                  }
+                  aria-label="Increase quantity"
+                >
+                  <Plus size={18} aria-hidden="true" />
+                </button>
               </div>
+              <button
+                type="button"
+                className="cx-btn cx-btn--primary pdp-add"
+                disabled={isOutOfStock}
+                onClick={handleAddToCart}
+              >
+                {isOutOfStock ? 'Out of stock' : 'Add to cart'}
+              </button>
+              {!isOutOfStock && (
+                <button type="button" className="cx-btn cx-btn--secondary pdp-now-btn" onClick={handleBuyNow}>
+                  Buy now
+                </button>
+              )}
             </div>
-          )}
 
-          {/* TAB 4: VEHICLE FITMENT */}
-          {activeInfoTab === 'fitment' && (
-            <div className="ps-info-panel" role="tabpanel">
-              <div className="ps-fitment-hub-card">
-                <div className="ps-fitment-matched-row">
-                  <div className="ps-fitment-matched-left">
-                    <div className="ps-fitment-check-circle">
-                      <Check size={18} />
-                    </div>
-                    <div>
-                      <div className="ps-fitment-car-title">
-                        {custom
-                          ? fitsMyCar
-                            ? 'Exact Fit Recorded'
-                            : 'Made-To-Measure Fit'
-                          : 'Universal Multi-Vehicle Fit'}
-                      </div>
-                      <div className="ps-fitment-car-sub">
-                        {custom
-                          ? fitsMyCar && activeCar
-                            ? `Configured for ${activeCar.y} ${activeCar.b} ${activeCar.m} (${activeCar.f})`
-                            : myCarLabel
-                              ? `Cut for ${builtFor ?? 'a specific vehicle'}, not your ${myCarLabel}`
-                              : `Cut for ${builtFor ?? 'a specific vehicle'}`
-                          : 'Fits most passenger cars, sedans and SUVs'}
-                      </div>
-                    </div>
-                  </div>
-
-                  <Link href="/account?tab=garage" className="ps-fitment-change-link">
-                    Change Vehicle in Garage &rarr;
-                  </Link>
-                </div>
-
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
-                  <div style={{ padding: '16px', background: 'var(--cx-surface)', border: '1px solid var(--line)', borderRadius: '14px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                      <Car size={16} style={{ color: 'var(--cx-text-brand)' }} />
-                      <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink)' }}>Recorded Fitment</span>
-                    </div>
-                    <p style={{ fontSize: '12.5px', color: 'var(--cx-text-2)', lineHeight: '1.5' }}>
-                      {custom
-                        ? `This item is made for ${builtFor ?? 'a specific vehicle'} as recorded in the product listing.`
-                        : 'Universal fit, not cut for a specific vehicle.'}
-                    </p>
-                  </div>
-
-                  <div style={{ padding: '16px', background: 'var(--cx-surface)', border: '1px solid var(--line)', borderRadius: '14px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                      <ShieldCheck size={16} style={{ color: 'var(--cx-text-success)' }} />
-                      <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink)' }}>Fitment Type</span>
-                    </div>
-                    <p style={{ fontSize: '12.5px', color: 'var(--cx-text-2)', lineHeight: '1.5' }}>
-                      {custom ? 'Vehicle-specific custom fit' : 'Universal stretch fit'}
-                    </p>
-                  </div>
-                </div>
-              </div>
+            <div className="pdp-delivery">
+              <p>
+                <Truck size={18} aria-hidden="true" />
+                <span role="status">{deliveryMsg}</span>
+              </p>
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  handleCheckPincode();
+                }}
+              >
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="postal-code"
+                  maxLength={6}
+                  placeholder="Your pincode"
+                  aria-label="Your pincode"
+                  value={pincode}
+                  onChange={(e) => setPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                />
+                <button type="submit">Check</button>
+              </form>
             </div>
-          )}
 
+            {(warrantyLabel || freeDeliveryThreshold > 0) && (
+              <ul className="pdp-assure">
+                {warrantyLabel && (
+                  <li><ShieldCheck size={18} aria-hidden="true" />{warrantyLabel} warranty</li>
+                )}
+                {freeDeliveryThreshold > 0 && (
+                  <li><Truck size={18} aria-hidden="true" />Free delivery over {formatINR(freeDeliveryThreshold)}</li>
+                )}
+              </ul>
+            )}
 
+            {/* Collapsible rows, not tabs: people scroll past tabs without seeing them. */}
+            <div className="pdp-more">
+              <details open>
+                <summary>Description</summary>
+                <div>
+                  <ModularDescription blocks={product.descriptionBlocks} fallbackDescription={product.d} />
+                </div>
+              </details>
+              <details>
+                <summary>Specifications</summary>
+                <dl className="pdp-specs">
+                  {enrichedSpecs.map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+              {installationDetails.steps.length > 0 && (
+                <details>
+                  <summary>How to install</summary>
+                  <div>
+                    {(installationDetails.difficulty || installationDetails.time) && (
+                      <p className="pdp-install-meta">
+                        {[installationDetails.difficulty, installationDetails.time].filter(Boolean).join(' · ')}
+                      </p>
+                    )}
+                    <ol className="pdp-steps">
+                      {installationDetails.steps.map((step, idx) => (
+                        <li key={idx}>{step.replace(/^Step\s*\d+:\s*/i, '')}</li>
+                      ))}
+                    </ol>
+                    {installationDetails.videoUrl && (
+                      <InstallationVideoEmbed url={installationDetails.videoUrl} buttonLabel="Watch the video" />
+                    )}
+                  </div>
+                </details>
+              )}
+            </div>
+          </div>
         </section>
 
         {/* ------------------------------------------------------------------
@@ -1701,7 +1112,6 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
             </div>
           </section>
         )}
-        <Separator style={{ margin: '40px 0' }} />
 
         {/* ------------------------------------------------------------------
             REVIEWS SECTION
@@ -1722,11 +1132,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                       ({reviews.length} {reviews.length === 1 ? 'review' : 'reviews'})
                     </span>
                   </>
-                ) : (
-                  <span className="ps-overall-count">
-                    {reviewsLoading ? 'Loading reviews…' : 'No reviews yet'}
-                  </span>
-                )}
+                ) : null}
               </div>
             </div>
 
@@ -1905,7 +1311,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 <p style={{ margin: 0, fontSize: '14px', fontWeight: 600 }}>
                   {reviewsLoading
                     ? 'Loading reviews…'
-                    : 'No reviews yet. Verified buyers can write the first review.'}
+                    : 'No reviews yet. Bought this? Be the first to share how it fits.'}
                 </p>
               ) : (
                 <>
@@ -2049,7 +1455,12 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
 
         {/* Verified Purchase Requirement Modal */}
         {showNotOrderedModal && (
-          <div className="ps-modal-overlay" onClick={() => setShowNotOrderedModal(false)}>
+          <DialogOverlay
+            className="ps-modal-overlay"
+            label="Verified purchase required"
+            onClose={() => setShowNotOrderedModal(false)}
+            closeOnBackdrop
+          >
             <div className="ps-modal-card" onClick={(e) => e.stopPropagation()}>
               <div className="ps-modal-header">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -2113,21 +1524,18 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
                 </Button>
               </div>
             </div>
-          </div>
+          </DialogOverlay>
         )}
 
 
-        <Separator style={{ margin: '40px 0' }} />
 
         {/* ------------------------------------------------------------------
             SIMILAR PRODUCTS: FULL PRODUCT CARDS
             ------------------------------------------------------------------ */}
         <section className="ps-similar-section">
-          <div className="ps-similar-header">
-            <h2 className="ps-similar-title">Similar Items</h2>
-            <Link href="/shop" style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--cx-text-brand)', textDecoration: 'none' }}>
-              Browse all parts →
-            </Link>
+          <div className="cx-row-head">
+            <h2>You may also like</h2>
+            <Link href="/shop">See all <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           <div className="ps-similar-grid">
             {similarProducts.map((p) => {
@@ -2149,44 +1557,20 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
         </section>
       </div>
 
-      {/* Sticky Mobile Buy Bar - only visible when scrolled past main CTA to avoid duplicate buttons */}
-      <div className={`ps-mobile-sticky-bar ${showStickyBar ? 'ps-sticky-visible' : ''}`}>
-        <div>
-          <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)', display: 'block' }}>
-            {quantity > 1 ? `Total (${quantity} units)` : 'Total price'}
-          </span>
-          <b style={{ fontSize: '15px', color: 'var(--ink)' }}>
-            {formatINR(totalPrice)}
-          </b>
-        </div>
-        <div style={{ display: 'flex', gap: '8px' }}>
-          <button
-            type="button"
-            disabled={isOutOfStock}
-            onClick={() => {
-              if (isOutOfStock) return;
-              addToCart(effectiveVariantId, quantity);
-              openCart();
-            }}
-            className="ps-btn-add-cart"
-            style={{ height: '36px', padding: '0 14px', fontSize: '12px', ...(isOutOfStock ? { opacity: 0.55, cursor: 'not-allowed' } : {}) }}
-          >
-            {isOutOfStock
-              ? 'Out of Stock'
-              : quantity > 1
-              ? `Add ${quantity} · ${formatINR(totalPrice)}`
-              : 'Add to Cart'}
-          </button>
-          <button
-            type="button"
-            disabled={isOutOfStock}
-            onClick={handleBuyNow}
-            className="ps-btn-buy-now"
-            style={{ height: '36px', padding: '0 14px', fontSize: '12px', ...(isOutOfStock ? { opacity: 0.5, cursor: 'not-allowed' } : {}) }}
-          >
-            {isOutOfStock ? 'Unavailable' : 'Buy it now'}
-          </button>
-        </div>
+      {/* Phones: the one buying action, always in the same place. */}
+      <div className="pdp-bar">
+        <p>
+          <strong>{formatINR(totalPrice)}</strong>
+          <span>{quantity > 1 ? `${quantity} items` : activeColor?.name || 'Incl. taxes'}</span>
+        </p>
+        <button
+          type="button"
+          className="cx-btn cx-btn--primary"
+          disabled={isOutOfStock}
+          onClick={handleAddToCart}
+        >
+          {isOutOfStock ? 'Out of stock' : 'Add to cart'}
+        </button>
       </div>
 
       {/* Fullscreen & Interactive Zoom Lightbox Modal */}
@@ -2199,13 +1583,7 @@ function ProductDetailContent({ product, initialColorIdx = 0 }: { product: Produ
         productName={product.n}
         categoryLabel={product.c ? `${product.c.toUpperCase()} COLLECTION` : 'CARXEN SIGNATURE'}
         colorName={activeColor?.name}
-        colorFilter={
-          (!activeColor?.images || activeColor.images.length === 0) &&
-          activeColor?.filter &&
-          activeColor.filter !== 'none'
-            ? activeColor.filter
-            : undefined
-        }
+        colorFilter={tintFilter}
       />
 
     </div>

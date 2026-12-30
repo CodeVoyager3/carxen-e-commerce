@@ -1,0 +1,425 @@
+/* Shared building blocks for the storefront. One filled red button per screen:
+   the thing we most want the visitor to do next. Everything else is quieter. */
+
+.cx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--cx-radius-pill);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--cx-dur-fast) ease, border-color var(--cx-dur-fast) ease, transform var(--cx-dur-fast) ease;
+}
+
+.cx-btn:active {
+  transform: scale(0.985);
+}
+
+.cx-btn--primary {
+  background: var(--cx-brand);
+  color: var(--cx-white);
+}
+
+.cx-btn--primary:hover {
+  background: var(--cx-brand-hover);
+}
+
+.cx-btn--secondary {
+  background: transparent;
+  border-color: var(--cx-border-strong);
+  color: var(--cx-text);
+}
+
+.cx-btn--secondary:hover {
+  border-color: var(--cx-text);
+}
+
+.cx-btn:disabled {
+  background: var(--cx-ink-150);
+  border-color: transparent;
+  color: var(--cx-text-muted);
+  cursor: not-allowed;
+}
+
+/* Section heading with one quiet link */
+.cx-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.cx-row-head h2 {
+  font-size: var(--cx-title-md);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.cx-row-head a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  min-height: 44px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--cx-text-brand);
+}
+
+/* Labelled field */
+.cx-field {
+  min-width: 0;
+}
+
+.cx-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.cx-field input,
+.cx-field select {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--cx-border-strong);
+  border-radius: var(--cx-radius-md);
+  background: var(--cx-surface);
+  color: var(--cx-text);
+  /* 16px or iOS zooms the page on focus */
+  font-size: 16px;
+}
+
+.cx-field input:focus,
+.cx-field select:focus {
+  outline: none;
+  border-color: var(--cx-brand);
+  box-shadow: 0 0 0 3px rgba(226, 35, 26, 0.16);
+}
+
+/* ---- Choices that behave like radio buttons (address, delivery speed) ---- */
+.ck-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+}
+
+.ck-choice {
+  position: relative;
+  min-height: 60px;
+  padding: 14px 16px 14px 48px;
+  border: 1px solid var(--cx-border-strong);
+  border-radius: var(--cx-radius-md);
+  background: var(--cx-surface);
+  text-align: left;
+}
+
+.ck-choice::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  border: 1.5px solid var(--cx-ink-400);
+  border-radius: 50%;
+}
+
+.ck-choice[aria-checked='true'] {
+  border-color: var(--cx-brand);
+  box-shadow: inset 0 0 0 1px var(--cx-brand);
+}
+
+.ck-choice[aria-checked='true']::before {
+  border: 6px solid var(--cx-brand);
+}
+
+.ck-choice strong {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ck-choice em {
+  font-style: normal;
+}
+
+.ck-choice span {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--cx-text-muted);
+}
+
+.ck-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px 14px;
+}
+
+.ck-form .ck-wide {
+  grid-column: 1 / -1;
+}
+
+.ck-form label span {
+  font-weight: 400;
+  color: var(--cx-text-muted);
+}
+
+.ck-speed {
+  border: 0;
+}
+
+.ck-speed legend {
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ---- Order summary on phones: total always visible, details on request ---- */
+.ck-summary-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .ck-summary-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 54px;
+    padding: 0 16px;
+    border-radius: var(--cx-radius-md);
+    background: var(--cx-ink-100);
+    font-size: 15px;
+    text-align: left;
+  }
+
+  .ck-summary-toggle span {
+    flex: 1;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ck-summary-toggle strong {
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .inf-ck-main .inf-ck-grid {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch !important;
+    min-height: 0 !important;
+  }
+
+  .inf-ck-grid > * {
+    flex: none !important;
+  }
+
+  .inf-ck-grid > .inf-ck-left-col,
+  .inf-ck-grid > .inf-ck-right-col {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .inf-ck-grid > .inf-ck-right-col:not(.is-open) {
+    display: none !important;
+  }
+
+  .inf-ck-grid > .inf-ck-left-col {
+    order: 2;
+  }
+
+  /* ---- Account ---- */
+  .ac-portal-wrap > div:first-of-type:has(> .cx-back-btn),
+  .ac-profile-card .ac-stats-row {
+    display: none !important;
+  }
+
+  .ac-profile-card {
+    padding: 18px !important;
+  }
+
+  .ac-profile-card .ac-user-subtext > span:nth-child(2) {
+    display: none;
+  }
+}
+
+.cx-dialog-overlay {
+  z-index: 1000;
+}
+
+.cx-pagination-quick {
+  display: none !important;
+}
+
+/* Icon sizes used in markup (this project has no Tailwind to define them). */
+.w-3 { width: 12px; } .h-3 { height: 12px; }
+.w-3\.5 { width: 14px; } .h-3\.5 { height: 14px; }
+.w-4 { width: 16px; } .h-4 { height: 16px; }
+.w-5 { width: 20px; } .h-5 { height: 20px; } .h-6 { height: 24px; }
+.w-9 { width: 36px; } .h-9 { height: 36px; }
+
+/* ---- Cart drawer ---- */
+.cx-cart-drawer .cx-cart-header {
+  background: var(--cx-surface) !important;
+  color: var(--cx-text) !important;
+  border-bottom: 1px solid var(--cx-border) !important;
+}
+
+.cx-cart-drawer .cx-cart-header-title {
+  color: var(--cx-text) !important;
+  font-size: 20px !important;
+  letter-spacing: -0.02em !important;
+}
+
+.cx-cart-drawer .cx-cart-badge {
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--cx-text-muted) !important;
+  font-size: 14px !important;
+}
+
+.cx-cart-drawer .cx-cart-close-btn {
+  width: 44px !important;
+  height: 44px !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--cx-text) !important;
+}
+
+.cx-cart-drawer .cx-cart-go {
+  width: 100%;
+}
+
+.cx-cart-drawer .cx-cart-note {
+  margin-top: 10px;
+  font-size: 13.5px;
+  text-align: center;
+  color: var(--cx-text-muted);
+}
+
+.cx-cart-drawer .cx-cart-empty-state .cx-btn {
+  margin-top: 18px;
+}
+
+/* ---- Every "next step" button is the same red pill ---- */
+button.inf-ck-pay-btn,
+button.sv-auth-submit {
+  min-height: 50px !important;
+  border-radius: var(--cx-radius-pill) !important;
+  background: var(--cx-brand) !important;
+  color: var(--cx-white) !important;
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+button.inf-ck-pay-btn:hover:not(:disabled),
+button.sv-auth-submit:hover:not(:disabled) {
+  background: var(--cx-brand-hover) !important;
+}
+
+@media (max-width: 900px) {
+  .sv-totop {
+    display: none !important;
+  }
+
+  .ac-btn-red,
+  .ac-btn-outline {
+    white-space: nowrap;
+    flex: none;
+  }
+
+  .ws-modal-footer {
+    flex-wrap: wrap;
+    gap: 12px !important;
+  }
+
+  /* Photo zoom: swipe, pinch and double-tap replace the toolbar; keep Close. */
+  .cx-lightbox-header {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px;
+    padding: 8px 8px 8px 16px !important;
+  }
+
+  .cx-lightbox-title-area {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cx-lightbox-title {
+    display: block !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 15px !important;
+  }
+
+  .cx-lightbox-header .cx-lightbox-eyebrow,
+  .cx-lightbox-header .cx-lightbox-angle-pill,
+  .cx-lightbox-tool-btn:not(.cx-lightbox-close-btn),
+  .cx-lightbox-close-btn span {
+    display: none !important;
+  }
+
+  .cx-lightbox-close-btn {
+    display: grid !important;
+    place-items: center;
+    width: 48px !important;
+    height: 48px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+  }
+}
+
+.cx-lightbox-touch-hint {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .cx-lightbox-tip-bar {
+    justify-content: center !important;
+    text-align: center;
+  }
+
+  .cx-lightbox-tip-bar .desktop-hint,
+  .cx-lightbox-thumb-card .thumb-badge {
+    display: none !important;
+  }
+
+  .cx-lightbox-touch-hint {
+    display: inline;
+    margin-left: 10px;
+  }
+}
+
+/* lucide-react adds this class itself, so it will not be found in our markup. */
+svg.lucide {
+  flex-shrink: 0;
+  max-width: none;
+}

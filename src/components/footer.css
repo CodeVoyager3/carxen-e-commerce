@@ -313,3 +313,31 @@
     gap: 10px;
   }
 }
+
+/* Phones: links and legal only. The buttons and wordmark repeat what the header,
+   tab bar and hero already say. */
+@media (max-width: 760px) {
+  .sv-ft-actions,
+  .sv-ft-wordmark,
+  .sv-ft-legal,
+  .sv-ft-headline {
+    display: none;
+  }
+
+  .sv-ft-mid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 28px 20px !important;
+  }
+
+  .sv-ft-soc-col {
+    order: 5;
+    grid-column: 1 / -1;
+  }
+
+  .sv-ft-col a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0;
+  }
+}

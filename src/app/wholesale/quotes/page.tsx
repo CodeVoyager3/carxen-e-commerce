@@ -395,11 +395,10 @@ export default function WholesaleQuotesPage() {
           </div>
           <h1>
             <WholesaleIcon name="lists" size={26} strokeWidth={2} />
-            <span>Saved Procurement Assortments & Proforma Templates</span>
+            <span>Saved lists</span>
           </h1>
           <p>
             Customizable reorder assortments and dealership stocking packs.{' '}
-            <strong>Edit line items, adjust quantities, and load directly into your wholesale PO basket.</strong>
           </p>
         </div>
         <div className="ws-header-actions">
@@ -412,7 +411,7 @@ export default function WholesaleQuotesPage() {
               title="Save all products currently in your Wholesale Basket as a new template"
             >
               <BookmarkPlus size={15} />
-              <span>Save Basket as Assortment ({wholesaleBasketSkuCount} SKUs)</span>
+              <span>Save basket as list</span>
             </button>
           )}
 
@@ -423,7 +422,7 @@ export default function WholesaleQuotesPage() {
             style={{ gap: '6px' }}
           >
             <Plus size={15} />
-            <span>Create Custom Assortment</span>
+            <span>New list</span>
           </button>
 
           <button
@@ -449,11 +448,11 @@ export default function WholesaleQuotesPage() {
           <div className="ws-empty-icon-wrap">
             <Layers size={28} />
           </div>
-          <h3>No Saved Assortments Yet</h3>
+          <h3>No saved lists yet</h3>
           <p>
-            You have not created any custom assortment templates yet. Save products from your active Wholesale Basket or create a custom SKU pack to reorder faster.
+            Save your basket as a list to reorder it in one tap.
           </p>
-          <div style={{ display: 'flex', gap: '10px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px' }}>
             {wholesaleBasketSkuCount > 0 && (
               <button
                 type="button"
@@ -461,7 +460,7 @@ export default function WholesaleQuotesPage() {
                 onClick={handleSaveBasketAsAssortment}
               >
                 <BookmarkPlus size={15} />
-                <span>Save Active Basket ({wholesaleBasketSkuCount} SKUs)</span>
+                <span>Save basket as list</span>
               </button>
             )}
             <button
@@ -470,7 +469,7 @@ export default function WholesaleQuotesPage() {
               onClick={handleOpenCreateModal}
             >
               <Plus size={15} />
-              <span>Create Custom Assortment</span>
+              <span>New list</span>
             </button>
           </div>
         </div>
@@ -567,7 +566,7 @@ export default function WholesaleQuotesPage() {
         </div>
       )}
 
-      {/* Edit / Create Assortment Modal */}
+      {/* Edit / New list Modal */}
       {showEditModal && (
         <DialogOverlay
           className="ws-modal-overlay"
@@ -592,7 +591,7 @@ export default function WholesaleQuotesPage() {
                 </div>
                 <div>
                   <h3 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: 'var(--cx-text)' }}>
-                    {editingId ? 'Edit Procurement Assortment' : 'Create Custom Assortment'}
+                    {editingId ? 'Edit Procurement Assortment' : 'New list'}
                   </h3>
                   <p style={{ fontSize: '12px', color: 'var(--cx-text-muted)', margin: 0 }}>
                     Customize items, tags, and production batches for one-click PO generation
@@ -889,7 +888,7 @@ export default function WholesaleQuotesPage() {
               <div className="ws-modal-footer">
                 <div>
                   <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)', textTransform: 'uppercase', display: 'block', fontWeight: 600 }}>
-                    Assortment Total ({modalLiveTotals.units} units)
+                    Total ({modalLiveTotals.units} units)
                   </span>
                   <span style={{ fontSize: '18px', fontWeight: 800, color: 'var(--cx-text)' }}>
                     {formatINR(modalLiveTotals.value)}
@@ -907,7 +906,7 @@ export default function WholesaleQuotesPage() {
                     type="submit"
                     className="ws-btn-primary"
                   >
-                    <span>Save Assortment Template</span>
+                    <span>Save list</span>
                   </button>
                 </div>
               </div>

@@ -256,7 +256,7 @@ export default function WholesaleOrdersPage() {
           </div>
           <h1>
             <WholesaleIcon name="orders" size={26} strokeWidth={2} />
-            <span>Wholesale Orders & Factory Milestone Pipeline</span>
+            <span>Orders</span>
           </h1>
           <p>
             Track factory operations, dispatch fulfillment status, and repeat order procurement.

@@ -2486,7 +2486,7 @@
 
 
 /* ── Small screens ─────────────────────────────────────────── */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   /* The toolbar stacks in a column here, where a 240px flex-basis meant 240px of
      empty height above and below the search field. */
   .ws-filter-row-primary {

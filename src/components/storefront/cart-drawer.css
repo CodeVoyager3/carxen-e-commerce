@@ -137,18 +137,6 @@
   color: var(--ink);
 }
 
-.cx-cart-shipping-unlocked-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 7px;
-  background: var(--cx-green-100);
-  color: var(--cx-text-success);
-  font-size: 11px;
-  font-weight: 700;
-  border-radius: 999px;
-  letter-spacing: 0.02em;
-}
-
 .cx-cart-progress-track {
   height: 6px;
   background: var(--cx-ink-150);
@@ -505,26 +493,6 @@
   margin-bottom: 24px;
 }
 
-.cx-cart-empty-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 24px;
-  background: var(--cx-ink-950);
-  color: var(--cx-on-dark);
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.cx-cart-empty-btn:hover {
-  background: var(--cx-red-500);
-  box-shadow: 0 4px 14px rgba(226, 35, 26, 0.25);
-}
-
 /* --------------------------------------------------------------------------
    DRAWER FOOTER & CHECKOUT
    -------------------------------------------------------------------------- */
@@ -558,69 +526,4 @@
   padding-top: 8px;
   margin-top: 4px;
   border-top: 1px solid var(--cx-border);
-}
-
-.cx-cart-checkout-btn {
-  width: 100%;
-  height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: linear-gradient(135deg, var(--cx-red-500) 0%, var(--cx-red-600) 100%);
-  color: var(--cx-on-dark);
-  border: none;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(226, 35, 26, 0.28);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.cx-cart-checkout-btn:hover {
-  background: linear-gradient(135deg, var(--cx-red-500) 0%, var(--cx-red-500) 100%);
-  box-shadow: 0 6px 20px rgba(226, 35, 26, 0.38);
-  transform: translateY(-1px);
-}
-
-.cx-cart-checkout-btn:active {
-  transform: translateY(0);
-}
-
-.cx-cart-checkout-btn svg {
-  transition: transform 0.2s ease;
-}
-
-.cx-cart-checkout-btn:hover svg {
-  transform: translateX(3px);
-}
-
-.cx-cart-trust-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 12px;
-  font-size: 11.5px;
-  color: var(--cx-text-muted);
-}
-
-.cx-cart-payment-methods {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 6px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--cx-text-muted);
-}
-
-.cx-cart-payment-pill {
-  padding: 1px 6px;
-  background: var(--cx-ink-50);
-  border-radius: 4px;
-  border: 1px solid var(--cx-border);
 }

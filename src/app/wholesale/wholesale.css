@@ -529,7 +529,7 @@ body:has(.wholesale-sidebar) {
 
 .ws-subcat-count {
   font-size: 10.5px;
-  opacity: 0.85;
+  opacity: 1;
 }
 
 /* Active Filters Summary */
@@ -6083,7 +6083,7 @@ textarea.ws-form-control {
 @media (max-width: 900px) {
 
   /* 1. Page Container Bottom Clearance for Bottom Nav */
-  body:has(.cx-bottom-nav) .ws-page-container {
+  body:has(.cx-tabbar) .ws-page-container {
     padding-bottom: calc(24px + env(safe-area-inset-bottom)) !important;
   }
 
@@ -8106,4 +8106,191 @@ textarea.ws-form-control {
     margin-left: 175px !important;
     max-width: calc(100% - 175px) !important;
   }
+}
+
+/* ==========================================================================
+   Phones: products first. Dashboards, repeated labels and floating bars that the
+   tab bar already covers are left to larger screens.
+   ========================================================================== */
+@media (max-width: 900px) {
+  .ws-page-container .ws-breadcrumb-kicker:not(:has(a)),
+  .ws-page-container .ws-header-titles p,
+  .ws-page-container .ws-header-titles h1 svg,
+  .ws-page-container .ws-metrics-grid,
+  .ws-dock-bar {
+    display: none !important;
+  }
+
+  .ws-page-container .ws-header-bar {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin: 4px 0 16px !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .ws-page-container .ws-header-titles h1 {
+    margin: 0 !important;
+    font-size: 1.65rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .ws-page-container .ws-header-actions {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    width: auto !important;
+    gap: 8px !important;
+  }
+
+  .ws-page-container .ws-header-actions > * {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    max-width: 100% !important;
+    min-height: 42px !important;
+    padding: 0 16px !important;
+    white-space: nowrap;
+  }
+
+  /* The basket is one tap away in the tab bar. */
+  .ws-page-container .ws-header-actions > a[href='/wholesale/order-basket'] {
+    display: none !important;
+  }
+
+  /* Catalogue cards become rows: photo, name, price, order. */
+  .ws-page-container .ws-product-card {
+    display: grid !important;
+    grid-template-columns: 104px minmax(0, 1fr) !important;
+    gap: 0 14px !important;
+    padding: 14px !important;
+    border-radius: 18px !important;
+  }
+
+  .ws-page-container .ws-product-card .ws-card-media {
+    width: 104px !important;
+    height: 104px !important;
+    aspect-ratio: 1 !important;
+    border-radius: 12px !important;
+  }
+
+  .ws-page-container .ws-product-card .ws-card-badges {
+    display: none !important;
+  }
+
+  .ws-page-container .ws-product-card .ws-card-info,
+  .ws-page-container .ws-product-card .ws-card-info-bottom {
+    display: contents !important;
+  }
+
+  .ws-page-container .ws-product-card .ws-card-info-top {
+    grid-column: 2;
+    display: flex !important;
+    flex-direction: column;
+    gap: 4px !important;
+    min-width: 0;
+  }
+
+  .ws-page-container .ws-product-card .ws-card-meta-row,
+  .ws-page-container .ws-product-card .ws-card-chips,
+  .ws-page-container .ws-product-card .ws-card-swatch-label {
+    display: none !important;
+  }
+
+  .ws-page-container .ws-product-card .ws-card-title {
+    min-height: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+  }
+
+  .ws-page-container .ws-product-card .ws-card-swatches-wrap {
+    min-height: 0 !important;
+    margin: 4px 0 0 !important;
+    justify-content: flex-start !important;
+  }
+
+  .ws-page-container .ws-product-card .ws-card-price-stack,
+  .ws-page-container .ws-product-card .ws-card-actions {
+    grid-column: 1 / -1;
+    margin-top: 12px !important;
+  }
+
+  .ws-page-container .ws-product-card .ws-card-price-stack {
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .ws-page-container .ws-product-card .ws-card-add-btn,
+  .ws-page-container .ws-product-card .ws-card-stepper {
+    height: 44px !important;
+  }
+
+  /* Product page: photo, then price and order, then paperwork. */
+  .ws-page-container .ws-pdp-hero-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  .ws-page-container .ws-pdp-gallery-col,
+  .ws-page-container .ws-pdp-details-col {
+    display: contents !important;
+  }
+
+  .ws-page-container .ws-pdp-buybox-card {
+    order: 1;
+  }
+
+  .ws-page-container .ws-pdp-fitment-assurance-card {
+    order: 2;
+  }
+
+  .ws-page-container .ws-pdp-specs-summary-card {
+    order: 3;
+  }
+
+  .ws-page-container .ws-pdp-badges-overlay,
+  .ws-page-container .ws-pdp-perspective-tag,
+  .ws-page-container .ws-pdp-perks-grid,
+  .ws-page-container .ws-pdp-fullscreen-btn span {
+    display: none !important;
+  }
+
+  .ws-page-container .ws-pdp-buybox-top,
+  .ws-page-container .ws-pdp-sku-meta {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+
+  .ws-page-container .ws-pdp-tier-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .ws-page-container .ws-pdp-tier-helper {
+    display: none !important;
+  }
+}
+
+.cx-dialog-overlay.ws-modal-overlay {
+  z-index: 1000 !important;
+}
+
+@media (max-width: 900px) {
+  .ws-page-container .ws-empty-state-card {
+    padding: 36px 20px !important;
+  }
+}
+
+/* The selected tier already has a heavy outline; the pill covered its label. */
+.ws-page-container .ws-tier-active-pill {
+  display: none !important;
+}
+
+.wholesale-mobile-header .wholesale-mobile-burger,
+.wholesale-mobile-header .wholesale-mobile-burger svg {
+  color: var(--cx-text) !important;
+  stroke: currentColor !important;
 }

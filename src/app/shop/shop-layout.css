@@ -1,0 +1,355 @@
+/* Shop page structure. Loaded after shop-editorial.css and kept as the only place
+   that decides what order things appear in on small screens. */
+
+.in-shop .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 32px 20px !important;
+}
+
+@media (min-width: 1500px) {
+  .in-shop .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .in-shop .grid {
+    gap: 28px 16px !important;
+  }
+}
+
+@media (min-width: 901px) {
+  .in-shop .shop-results-bar {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .in-shop .shop-sort-wrap {
+    width: auto;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .in-shop .shop-sort-wrap .sort-label {
+    margin-right: 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .in-shop .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px 12px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  /* The banner becomes a plain page title. */
+  .in-shop .shop-hero-banner {
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 20px 16px 14px;
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    display: block;
+    box-shadow: none;
+    --cx-text-brand: var(--cx-red-600);
+  }
+
+  .in-shop .shop-hero-bg,
+  .in-shop .shop-hero-overlay,
+  .in-shop .shop-hero-eyebrow,
+  .in-shop .shop-hero-subtitle {
+    display: none;
+  }
+
+  .in-shop .shop-hero-content {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .in-shop .shop-hero-title {
+    margin: 0;
+    font-size: clamp(1.65rem, 7.4vw, 2.2rem);
+    line-height: 1.1;
+    color: var(--cx-text);
+    text-shadow: none;
+  }
+
+  .in-shop .shop-main-section {
+    padding: 0 16px 48px !important;
+    margin: 0 !important;
+  }
+
+  .in-shop .shop-layout {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100%;
+    max-width: none;
+  }
+
+  /* Order: your car, categories, then a slim count / sort / filter row that
+     stays reachable while browsing. */
+  .in-shop .shop-products-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .in-shop .shop-products-column > * {
+    order: 4;
+  }
+
+  .in-shop .shop-products-column > .vfb-card {
+    order: 1;
+  }
+
+  .in-shop .shop-products-column > .shop-mobile-cat-strip {
+    order: 2;
+  }
+
+  .in-shop .shop-products-column > .shop-subcat-strip {
+    order: 2;
+    display: flex !important;
+  }
+
+  .in-shop .shop-products-column > .shop-results-bar {
+    order: 3;
+  }
+
+  .in-shop .vfb-card {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 1px solid var(--cx-border);
+    border-radius: var(--cx-radius-lg);
+    box-shadow: none;
+  }
+
+  .in-shop .vfb-mobile-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: var(--cx-radius-lg);
+    background: none;
+  }
+
+  .in-shop .vfb-mobile-trigger-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .in-shop .vfb-mobile-trigger-label {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .in-shop .vfb-mobile-trigger-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    color: var(--cx-text-brand);
+  }
+
+  .in-shop .vfb-mobile-garage-pill,
+  .in-shop .vfb-desktop-title {
+    display: none !important;
+  }
+
+  .in-shop .vfb-body {
+    display: none;
+    padding: 0 16px 16px;
+    border: 0;
+  }
+
+  .in-shop .vfb-card.vfb-expanded .vfb-body {
+    display: block;
+    padding-top: 4px;
+  }
+
+  .in-shop .vfb-fields-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .in-shop .vfb-fields-grid > :nth-child(-n + 2) {
+    grid-column: 1 / -1;
+  }
+
+  .in-shop .vfb-card input,
+  .in-shop .vfb-card select {
+    height: 48px !important;
+    font-size: 16px !important;
+  }
+
+  .in-shop .vfb-header-row button {
+    min-height: 36px;
+    font-size: 13px !important;
+  }
+
+  .in-shop .shop-mobile-cat-strip,
+  .in-shop .shop-subcat-strip {
+    display: flex;
+    gap: 8px;
+    /* Bleed to the screen edge so a cut-off chip reads as "scroll me" */
+    margin: 0 -16px;
+    padding: 14px 16px 4px;
+    overflow-x: auto;
+    border: 0;
+    background: none;
+  }
+
+  .in-shop .shop-mobile-cat-chip,
+  .in-shop .shop-subcat-chip {
+    flex: none;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--cx-border-strong);
+    border-radius: var(--cx-radius-pill);
+    background: var(--cx-surface);
+    color: var(--cx-text);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .in-shop .shop-mobile-cat-chip.active,
+  .in-shop .shop-subcat-chip.active {
+    background: var(--cx-ink-950);
+    border-color: var(--cx-ink-950);
+    color: var(--cx-white);
+  }
+
+  .in-shop .shop-subcat-chip img,
+  .in-shop .shop-subcat-chip span + span {
+    display: none;
+  }
+
+  .in-shop .shop-results-bar {
+    position: sticky;
+    top: var(--cx-mh-height);
+    z-index: 20;
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: space-between;
+    gap: 8px;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 -16px 12px;
+    padding: 6px 16px;
+    border: 0;
+    border-radius: 0;
+    background: var(--cx-canvas);
+    box-shadow: none;
+    transition: top 0.34s var(--cx-ease-out);
+  }
+
+  html[data-chrome='hidden'] .in-shop .shop-results-bar {
+    top: 0;
+  }
+
+  .in-shop .shop-results-left {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .in-shop .shop-results-left nav {
+    display: none;
+  }
+
+  .in-shop .shop-results-count {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--cx-font);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cx-text-muted);
+    white-space: nowrap;
+  }
+
+  .in-shop .shop-sort-wrap {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    width: auto !important;
+    margin: 0 !important;
+    min-width: 0;
+  }
+
+  .in-shop .sort-select-container {
+    order: -1;
+    position: relative;
+    display: block;
+    flex: 0 1 auto;
+    width: auto !important;
+    max-width: 150px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .in-shop .shop-sort-select {
+    width: auto !important;
+    max-width: 100%;
+    height: 44px !important;
+    padding: 0 26px 0 8px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+
+  .in-shop .sort-chevron {
+    right: 6px !important;
+  }
+
+  .in-shop .sort-label {
+    display: none;
+  }
+
+  .in-shop .mobile-filter-btn-bar {
+    display: flex;
+    width: auto !important;
+  }
+
+  /* The sheet has its own Reset, and the count is on the button. */
+  .in-shop .shop-results-left > button {
+    display: none !important;
+  }
+
+  .in-shop .shop-mobile-filter-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: auto !important;
+    height: 40px !important;
+    padding: 0 16px !important;
+    border: 1px solid var(--cx-border-strong) !important;
+    border-radius: var(--cx-radius-pill) !important;
+    background: var(--cx-surface) !important;
+    color: var(--cx-text) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+}

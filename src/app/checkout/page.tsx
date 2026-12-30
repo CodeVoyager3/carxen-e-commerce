@@ -164,6 +164,8 @@ export default function CheckoutPage() {
     });
   }, [addresses]);
 
+  const addressTouchedRef = useRef(false);
+  const [summaryOpen, setSummaryOpen] = useState(false);
   const [selectedAddressId, setSelectedAddressId] = useState<string>(
     uniqueAddresses.find((a) => a.isPrimary)?.id || uniqueAddresses[0]?.id || 'new'
   );
@@ -273,10 +275,16 @@ export default function CheckoutPage() {
   }, []);
 
   useEffect(() => {
+    // Addresses arrive after first render. Preselect the saved one so returning
+    // customers are not met by an empty form.
+    if (selectedAddressId === 'new' && !addressTouchedRef.current && uniqueAddresses.length > 0) {
+      setSelectedAddressId((uniqueAddresses.find((a) => a.isPrimary) || uniqueAddresses[0]).id);
+      return;
+    }
     if (selectedAddressId !== 'new' && !addresses.some((a) => a.id === selectedAddressId)) {
       setSelectedAddressId(addresses.find((a) => a.isPrimary)?.id || addresses[0]?.id || 'new');
     }
-  }, [addresses, selectedAddressId]);
+  }, [addresses, uniqueAddresses, selectedAddressId]);
 
   // If address book is empty, prefill from latest placed order snapshot
   useEffect(() => {
@@ -1287,6 +1295,17 @@ export default function CheckoutPage() {
                 </div>
               ) : (
                 <div className="inf-ck-grid">
+                  <button
+                    type="button"
+                    className="ck-summary-toggle"
+                    aria-expanded={summaryOpen}
+                    aria-controls="ck-summary"
+                    onClick={() => setSummaryOpen((open) => !open)}
+                  >
+                    <ShoppingBag size={18} aria-hidden="true" />
+                    <span>{summaryOpen ? 'Hide' : 'Show'} order and promo code</span>
+                    <strong>{formatINR(finalTotal)}</strong>
+                  </button>
                   {/* Left Column: Step 1 Shipping OR Step 2 Payment */}
                   <div className="inf-ck-left-col">
                     {activeStep === 'shipping' ? (
@@ -1305,77 +1324,58 @@ export default function CheckoutPage() {
                         <div className="inf-ck-sec-header" style={{ margin: 0 }}>
                           <div className="inf-ck-sec-title">
                             <MapPin style={{ width: 18, height: 18, color: 'var(--cx-text-brand)' }} />
-                            <span>1. Shipping &amp; Delivery Address</span>
+                            <span>Delivery address</span>
                           </div>
                         </div>
 
                         {/* Existing Saved Addresses (deduplicated) */}
                         {uniqueAddresses.length > 0 && (
-                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
+                          <div className="ck-choices" role="radiogroup" aria-label="Delivery address">
                             {uniqueAddresses.map((addr) => (
-                              <div
+                              <button
                                 key={addr.id}
-                                onClick={() => setSelectedAddressId(addr.id)}
-                                style={{
-                                  border: `1.5px solid ${selectedAddressId === addr.id ? 'var(--cx-brand)' : 'var(--cx-border)'}`,
-                                  borderRadius: 12,
-                                  padding: '12px 14px',
-                                  background: selectedAddressId === addr.id ? 'var(--cx-ink-50)' : 'var(--cx-surface)',
-                                  cursor: 'pointer',
+                                type="button"
+                                role="radio"
+                                aria-checked={selectedAddressId === addr.id}
+                                className="ck-choice"
+                                onClick={() => {
+                                  addressTouchedRef.current = true;
+                                  setSelectedAddressId(addr.id);
                                 }}
                               >
-                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-                                  <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-brand)', textTransform: 'uppercase' }}>
-                                    {addr.label || 'Address'}
-                                  </span>
-                                  {selectedAddressId === addr.id && (
-                                    <span style={{ fontSize: 11, color: 'var(--cx-text-success)', fontWeight: 700 }}>✓ Selected</span>
-                                  )}
-                                </div>
-                                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--cx-text)' }}>{addr.name}</div>
-                                <div style={{ fontSize: 12, color: 'var(--cx-text-muted)', marginTop: 2, lineHeight: 1.35 }}>
-                                  {addr.addressLine1}, {addr.city} {addr.postalCode}
-                                </div>
-                              </div>
+                                <strong>{addr.name}</strong>
+                                <span>{addr.addressLine1}, {addr.city} {addr.postalCode}</span>
+                              </button>
                             ))}
-
-                            {/* Option to Add New Address */}
-                            <div
-                              onClick={() => setSelectedAddressId('new')}
-                              style={{
-                                border: `1.5px dashed ${selectedAddressId === 'new' ? 'var(--cx-brand)' : 'var(--cx-border-strong)'}`,
-                                borderRadius: 12,
-                                padding: '12px 14px',
-                                background: selectedAddressId === 'new' ? 'var(--cx-ink-50)' : 'var(--cx-surface)',
-                                cursor: 'pointer',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                gap: 8,
-                                fontSize: 13,
-                                fontWeight: 600,
-                                color: selectedAddressId === 'new' ? 'var(--cx-text-brand)' : 'var(--cx-text-muted)',
+                            <button
+                              type="button"
+                              role="radio"
+                              aria-checked={selectedAddressId === 'new'}
+                              className="ck-choice"
+                              onClick={() => {
+                                addressTouchedRef.current = true;
+                                setSelectedAddressId('new');
                               }}
                             >
-                              <Plus style={{ width: 16, height: 16 }} />
-                              Add New Address
-                            </div>
+                              <strong>Use a different address</strong>
+                            </button>
                           </div>
                         )}
 
                         {/* New Address Input Form */}
                         {(selectedAddressId === 'new' || addresses.length === 0) && (
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 4 }}>
-                            <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--cx-text)' }}>
-                              Enter Recipient &amp; Delivery Details
-                            </div>
-                            <div className="inf-ck-form-row">
+                          <div className="ck-form">
+                            <div className="cx-field">
+                              <label htmlFor="ck-addr-name">Full name</label>
                               <input
-                                className="inf-ck-input"
-                                placeholder="Full Name / Recipient"
+                                id="ck-addr-name"
+                                autoComplete="name"
                                 value={newAddress.name}
                                 onChange={(e) => setNewAddress((c) => ({ ...c, name: e.target.value }))}
                               />
+                            </div>
+                            <div className="cx-field">
+                              <label htmlFor="ck-addr-phone">Mobile number</label>
                               <IndianPhoneInput
                                 id="ck-addr-phone"
                                 placeholder="98765 43210"
@@ -1384,11 +1384,11 @@ export default function CheckoutPage() {
                                 showCounter={false}
                               />
                             </div>
-                            <div className="inf-ck-form-row">
+                            <div className="cx-field">
+                              <label htmlFor="ck-addr-pin">Pincode</label>
                               <PincodeAutocomplete
                                 id="ck-addr-pin"
-                                className="inf-ck-input"
-                                placeholder="Postal Code / Pincode"
+                                placeholder="6 digits"
                                 value={newAddress.postalCode}
                                 onChange={(postalCode) => setNewAddress((c) => ({ ...c, postalCode }))}
                                 onResolveLocation={(city, state) =>
@@ -1399,40 +1399,50 @@ export default function CheckoutPage() {
                                   }))
                                 }
                               />
+                            </div>
+                            <div className="cx-field">
+                              <label htmlFor="ck-addr-city">City</label>
                               <CityAutocomplete
                                 id="ck-addr-city"
                                 stateFilter={newAddress.state}
-                                className="inf-ck-input"
-                                placeholder="City"
+                                placeholder=""
                                 value={newAddress.city}
                                 onChange={(city) => setNewAddress((c) => ({ ...c, city }))}
                                 onSelectCity={(city, state) => setNewAddress((c) => ({ ...c, city, state }))}
                               />
+                            </div>
+                            <div className="cx-field">
+                              <label htmlFor="ck-addr-state">State</label>
                               <StateAutocomplete
                                 id="ck-addr-state"
-                                className="inf-ck-input"
-                                placeholder="State"
+                                placeholder=""
                                 value={newAddress.state}
                                 onChange={(state) => setNewAddress((c) => ({ ...c, state }))}
                               />
                             </div>
-                            <input
-                              className="inf-ck-input"
-                              placeholder="Flat, House no., Building, Company, Apartment"
-                              value={newAddress.addressLine1}
-                              onChange={(e) => setNewAddress((c) => ({ ...c, addressLine1: e.target.value }))}
-                            />
-                            <input
-                              className="inf-ck-input"
-                              placeholder="Area, Street, Sector, Village, Landmark (Optional)"
-                              value={newAddress.addressLine2}
-                              onChange={(e) => setNewAddress((c) => ({ ...c, addressLine2: e.target.value }))}
-                            />
+                            <div className="cx-field ck-wide">
+                              <label htmlFor="ck-addr-line1">House or flat number, building</label>
+                              <input
+                                id="ck-addr-line1"
+                                autoComplete="address-line1"
+                                value={newAddress.addressLine1}
+                                onChange={(e) => setNewAddress((c) => ({ ...c, addressLine1: e.target.value }))}
+                              />
+                            </div>
+                            <div className="cx-field ck-wide">
+                              <label htmlFor="ck-addr-line2">Street, area, landmark <span>(optional)</span></label>
+                              <input
+                                id="ck-addr-line2"
+                                autoComplete="address-line2"
+                                value={newAddress.addressLine2}
+                                onChange={(e) => setNewAddress((c) => ({ ...c, addressLine2: e.target.value }))}
+                              />
+                            </div>
                           </div>
                         )}
 
                         {/* Dynamic Free Delivery Progress Bar */}
-                        {enableFreeDeliveryHint && freeDeliveryThreshold > 0 && (
+                        {enableFreeDeliveryHint && freeDeliveryThreshold > 0 && !isEligibleForFreeStandard && (
                           <div
                             style={{
                               marginTop: 12,
@@ -1491,53 +1501,33 @@ export default function CheckoutPage() {
                           </div>
                         )}
 
-                        {/* Shipping Speed Selection */}
-                        <div style={{ marginTop: 8 }}>
-                          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--cx-text)', marginBottom: 10 }}>
-                            Choose Delivery Speed
-                          </div>
-                          <div style={{ display: 'grid', gridTemplateColumns: expressAirEnabled ? '1fr 1fr' : '1fr', gap: 12 }}>
-                            <div
+                        <fieldset className="ck-speed">
+                          <legend>Delivery</legend>
+                          <div className="ck-choices" role="radiogroup" aria-label="Delivery speed">
+                            <button
+                              type="button"
+                              role="radio"
+                              aria-checked={shippingSpeed === 'std' || !expressAirEnabled}
+                              className="ck-choice"
                               onClick={() => setShippingSpeed('std')}
-                              style={{
-                                border: `1.5px solid ${shippingSpeed === 'std' || !expressAirEnabled ? 'var(--cx-brand)' : 'var(--cx-border)'}`,
-                                borderRadius: 12,
-                                padding: '14px',
-                                cursor: 'pointer',
-                                background: shippingSpeed === 'std' || !expressAirEnabled ? 'rgba(226, 35, 26, 0.04)' : 'var(--cx-surface)',
-                              }}
                             >
-                              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13.5, color: 'var(--cx-text)' }}>
-                                <Truck style={{ width: 16, height: 16, color: 'var(--cx-text-success)' }} /> Standard (3-4 Days)
-                              </div>
-                              <div style={{ fontSize: 12, color: 'var(--cx-text-muted)', marginTop: 4 }}>
-                                {isEligibleForFreeStandard ? (
-                                  <span style={{ color: 'var(--cx-text-success)', fontWeight: 700 }}>FREE Shipping</span>
-                                ) : (
-                                  formatINR(standardFee)
-                                )}
-                              </div>
-                            </div>
-
+                              <strong>Standard <em>{isEligibleForFreeStandard ? 'Free' : formatINR(standardFee)}</em></strong>
+                              <span>3–4 days</span>
+                            </button>
                             {expressAirEnabled && (
-                              <div
+                              <button
+                                type="button"
+                                role="radio"
+                                aria-checked={shippingSpeed === 'exp'}
+                                className="ck-choice"
                                 onClick={() => setShippingSpeed('exp')}
-                                style={{
-                                  border: `1.5px solid ${shippingSpeed === 'exp' ? 'var(--cx-brand)' : 'var(--cx-border)'}`,
-                                  borderRadius: 12,
-                                  padding: '14px',
-                                  cursor: 'pointer',
-                                  background: shippingSpeed === 'exp' ? 'rgba(226, 35, 26, 0.04)' : 'var(--cx-surface)',
-                                }}
                               >
-                                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13.5, color: 'var(--cx-text)' }}>
-                                  <Zap style={{ width: 16, height: 16, color: 'var(--cx-text-brand)' }} /> Express Air (48h)
-                                </div>
-                                <div style={{ fontSize: 12, color: 'var(--cx-text-muted)', marginTop: 4 }}>{formatINR(expressAirFee)} &bull; Priority Dispatch</div>
-                              </div>
+                                <strong>Express <em>{formatINR(expressAirFee)}</em></strong>
+                                <span>Within 48 hours</span>
+                              </button>
                             )}
                           </div>
-                        </div>
+                        </fieldset>
 
                         {submitError && (
                           <div
@@ -1561,11 +1551,10 @@ export default function CheckoutPage() {
 
                         <button
                           type="button"
-                          className="inf-ck-pay-btn"
-                          style={{ height: 46, marginTop: 4 }}
+                          className="cx-btn cx-btn--primary"
                           onClick={handleProceedToPayment}
                         >
-                          Proceed to Payment &rarr;
+                          Continue to payment
                         </button>
                       </div>
                     ) : (
@@ -1612,7 +1601,7 @@ export default function CheckoutPage() {
                         <div className="inf-ck-sec-header" style={{ margin: 0 }}>
                           <div className="inf-ck-sec-title">
                             <CreditCard style={{ width: 18, height: 18, color: 'var(--cx-text-brand)' }} />
-                            <span>2. Select Payment Method</span>
+                            <span>How would you like to pay?</span>
                           </div>
                         </div>
 
@@ -1904,7 +1893,7 @@ export default function CheckoutPage() {
                   </div>
 
                   {/* Right Column (Cart, Promo, Summary) */}
-                  <div className="inf-ck-right-col">
+                  <div className={`inf-ck-right-col ${summaryOpen ? 'is-open' : ''}`} id="ck-summary">
                     {/* Card 1: Your Cart */}
                     <div className="inf-ck-card">
                       <div className="inf-ck-card-hdr">

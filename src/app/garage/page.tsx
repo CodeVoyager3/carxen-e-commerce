@@ -118,11 +118,6 @@ export default function GaragePage() {
               Pick your car once to see exact-fit parts.
             </p>
           </div>
-          <button className="xb" onClick={() => router.back()} aria-label="Close">
-            <svg viewBox="0 0 24 24">
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </button>
         </div>
 
         <div className="gr-steps" role="img" aria-label={`${stepCount} of 3 details selected`}>
@@ -210,24 +205,19 @@ export default function GaragePage() {
           />
         </div>
 
-        <p className="gr-h">Year</p>
-        <div className="gr-chips">
-          {model ? (
-            years.map((y) => (
-              <button
-                key={y}
-                type="button"
-                aria-pressed={year === y}
-                className={`pill ${year === y ? 'on' : ''}`}
-                onClick={() => setYear(y)}
-              >
-                {y}
-              </button>
-            ))
-          ) : (
-            <p className="gr-hint">Pick a model first.</p>
-          )}
-        </div>
+        <label className="gr-h" htmlFor="garage-year" style={{ display: 'block' }}>Year</label>
+        <select
+          id="garage-year"
+          className="gr-year"
+          value={year}
+          disabled={!model}
+          onChange={(event) => setYear(event.target.value)}
+        >
+          <option value="">{model ? 'Choose a year' : 'Choose a model first'}</option>
+          {years.map((option) => (
+            <option key={option} value={option}>{option}</option>
+          ))}
+        </select>
 
         <p className="gr-h">Fuel</p>
         <div className="gr-chips">
@@ -261,7 +251,7 @@ export default function GaragePage() {
               disabled={!isComplete}
               onClick={handleSave}
             >
-              <span>Show my accessories</span>
+              <span>Show parts that fit</span>
               <svg viewBox="0 0 24 24">
                 <path d="M4 12h16M13 5l7 7-7 7" />
               </svg>
@@ -341,7 +331,7 @@ export default function GaragePage() {
             disabled={!isComplete}
             onClick={handleSave}
           >
-            <span>Show my accessories</span>
+            <span>Show parts that fit</span>
             <svg viewBox="0 0 24 24">
               <path d="M4 12h16M13 5l7 7-7 7" />
             </svg>

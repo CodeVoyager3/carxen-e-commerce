@@ -1009,10 +1009,11 @@ function AccountContent() {
                 <div className="ac-profile-header">
                   <div className="ac-user-cluster">
                     {/* Avatar Ring with subtle CARXEN Red Accent */}
-                    <div
+                    <button
+                      type="button"
                       className="ac-avatar-ring"
                       onClick={() => fileInputRef.current?.click()}
-                      title="Upload profile photo"
+                      aria-label="Change profile photo"
                     >
                       {avatarUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -1023,7 +1024,7 @@ function AccountContent() {
                       <div className="ac-avatar-upload-btn" title="Upload new photo">
                         <Camera size={13} />
                       </div>
-                    </div>
+                    </button>
 
                     <div>
                       <div className="ac-user-heading">
@@ -1039,21 +1040,7 @@ function AccountContent() {
                           <Phone size={13} style={{ color: 'var(--cx-text-muted)' }} />
                           {phone ? (
                             <>
-                              {phone}{' '}
-                              <button
-                                type="button"
-                                onClick={openEditProfile}
-                                style={{
-                                  color: 'var(--cx-text-brand)',
-                                  fontSize: '12px',
-                                  fontWeight: 600,
-                                  cursor: 'pointer',
-                                  marginLeft: '2px',
-                                  textDecoration: 'underline',
-                                }}
-                              >
-                                Edit
-                              </button>
+                              {phone}
                             </>
                           ) : (
                             <button
@@ -1073,28 +1060,8 @@ function AccountContent() {
                         </span>
                       </div>
 
-                      {/* Photo upload action triggers */}
-                      <div style={{ marginTop: '8px', display: 'flex', gap: '8px', alignItems: 'center' }}>
-                        <button
-                          type="button"
-                          onClick={() => fileInputRef.current?.click()}
-                          style={{
-                            fontSize: '12px',
-                            color: 'var(--cx-text)',
-                            cursor: 'pointer',
-                            fontWeight: 500,
-                            padding: '3px 9px',
-                            borderRadius: '5px',
-                            background: 'var(--cx-ink-50)',
-                            border: '1px solid var(--cx-border)',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '4px',
-                          }}
-                        >
-                          <Camera size={12} color="var(--cx-text-brand)" />
-                          Upload Photo
-                        </button>
+                      {/* The avatar itself changes the photo; this only undoes it. */}
+                      <div style={{ marginTop: '8px' }}>
                         {avatarUrl && (
                           <button
                             type="button"
@@ -1297,7 +1264,6 @@ function AccountContent() {
                       >
                         <Check size={14} />
                         <span>Delivered ({b2cOrders.filter((o) => o.status === 'DELIVERED').length})</span>
-                        <span className="ac-delivered-badge-pill">Verified</span>
                       </button>
                     </div>
 
@@ -1319,35 +1285,6 @@ function AccountContent() {
                       />
                     </div>
                   </div>
-
-                  {/* Highlighted Delivered Spotlight Banner */}
-                  {b2cOrders.some((o) => o.status === 'DELIVERED') && (
-                    <div className="ac-delivered-spotlight-bar">
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <div className="ac-delivered-icon-badge">
-                          <Check size={16} color="var(--cx-on-dark)" strokeWidth={3} />
-                        </div>
-                        <div>
-                          <div style={{ fontWeight: 700, fontSize: '13.5px', color: 'var(--cx-green-700)' }}>
-                            Delivered Purchases & Reviews Center ({b2cOrders.filter((o) => o.status === 'DELIVERED').length})
-                          </div>
-                          <div style={{ fontSize: '12px', color: 'var(--cx-text-success)' }}>
-                            These items have arrived safely. You can review your products, manage ratings, see full specifications, and download tax invoices.
-                          </div>
-                        </div>
-                      </div>
-                      {orderFilter !== 'DELIVERED' && (
-                        <button
-                          type="button"
-                          onClick={() => setOrderFilter('DELIVERED')}
-                          className="ac-btn-outline"
-                          style={{ height: '30px', fontSize: '12px', padding: '0 10px', background: 'var(--cx-surface)', borderColor: 'var(--cx-green-200)', color: 'var(--cx-text-success)' }}
-                        >
-                          View Delivered Orders Only
-                        </button>
-                      )}
-                    </div>
-                  )}
 
                   {filteredOrders.length === 0 ? (
                     <div
@@ -1538,14 +1475,6 @@ function AccountContent() {
 
                                   {/* Item Actions Row: See Product + Write/Edit/Delete Review */}
                                   <div className="ac-item-actions-row">
-                                    <Link
-                                      href={getProductPath(it.productId, it.name)}
-                                      className="ac-btn-outline"
-                                      style={{ height: '28px', fontSize: '11.5px', padding: '0 10px', textDecoration: 'none' }}
-                                    >
-                                      <ExternalLink size={12} />
-                                      <span>See Product</span>
-                                    </Link>
 
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                                       {existingRev ? (
@@ -1711,29 +1640,20 @@ function AccountContent() {
                             <button
                               type="button"
                               className="ac-btn-outline"
-                              onClick={() => handleDownloadInvoice(order)}
-                              style={{ height: '32px', fontSize: '12.5px', padding: '0 12px' }}
-                            >
-                              <Download size={13} />
-                              Download Invoice
-                            </button>
-                            <button
-                              type="button"
-                              className="ac-btn-outline"
                               onClick={() => setInvoiceModalOrder(order)}
                               style={{ height: '32px', fontSize: '12.5px', padding: '0 12px' }}
                             >
                               <FileText size={13} />
-                              View Invoice
+                              Invoice
                             </button>
                             <button
                               type="button"
-                              className="ac-btn-red"
+                              className="ac-btn-outline"
                               onClick={() => handleReorder(order)}
                               style={{ height: '32px', fontSize: '12.5px', padding: '0 14px' }}
                             >
                               <RotateCcw size={13} />
-                              Re-order
+                              Buy again
                             </button>
                           </div>
                         </div>

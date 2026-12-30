@@ -1,421 +1,268 @@
-/* =========================================================================
-   CarXen — CarXen Editorial Editorial Product Card
-   Shared across Landing ("Most loved upgrades.") & Retail /shop
-   ========================================================================= */
-
+/* Product card: photo, name, price, colours. The whole card is one link. */
 .sv-pcard {
-  --pc-ink: var(--cx-text);
-  --pc-line: var(--cx-hairline);
-  --pc-surface: var(--cx-ink-50);
-
-  font-family: var(--cx-font);
+  position: relative;
   display: flex;
   flex-direction: column;
-  width: 100%;
   min-width: 0;
   height: 100%;
-  background: var(--cx-surface);
-  border: 1px solid var(--pc-line);
-  border-radius: 22px;
-  padding: 8px;
-  overflow: hidden;
-  transition:
-    transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
-    box-shadow 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
-    border-color 0.25s ease;
 }
 
-.sv-pcard:hover {
-  transform: translateY(-4px);
-  border-color: rgba(14, 15, 18, 0.14);
-  box-shadow: 0 22px 44px -24px rgba(14, 15, 18, 0.22);
-}
-
-/* ── Media Frame (strict locked 4:3 across all image aspect ratios) ── */
 .sv-pcard-media {
   position: relative;
-  display: block;
-  flex-shrink: 0;
-  aspect-ratio: 4 / 3;
-  width: 100%;
-  border-radius: 16px;
+  aspect-ratio: 1;
   overflow: hidden;
-  background: var(--pc-surface);
-  cursor: pointer;
+  border-radius: 18px;
+  background: var(--cx-surface);
 }
 
 .sv-pcard-media > img,
-.sv-pcard-media > svg,
-.sv-pcard-media > div {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  display: block;
-  transition: transform 0.55s cubic-bezier(0.25, 0.1, 0.25, 1);
+.sv-pcard-media > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--cx-ease-out);
 }
 
-.sv-pcard-media img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  display: block;
+.sv-pcard.is-out .sv-pcard-media > img {
+  opacity: 0.55;
 }
 
-.sv-pcard:hover .sv-pcard-media img {
-  transform: scale(1.045);
-}
-
-/* Single floating pill badge */
 .sv-pcard-badge {
   position: absolute;
   left: 10px;
   top: 10px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 26px;
-  padding: 0 10px;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(14, 15, 18, 0.08);
-  color: var(--pc-ink);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1;
-  pointer-events: none;
+  padding: 5px 10px;
+  border-radius: var(--cx-radius-pill);
+  background: var(--cx-surface);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
-.sv-pcard-badge--best {
-  background: rgba(14, 15, 18, 0.84);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: var(--cx-on-dark);
-}
-
-.sv-pcard-badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--cx-brand);
-}
-
-.sv-pcard-badge--new .sv-pcard-badge-dot {
-  background: var(--cx-green-500);
-}
-
-/* Circular glass wishlist button */
+/* 44px target around a small icon, above the card link */
 .sv-pcard-hrt {
   position: absolute;
-  right: 10px;
-  top: 10px;
-  z-index: 3;
-  width: 34px;
-  height: 34px;
-  border-radius: 100px;
-  border: 1px solid rgba(14, 15, 18, 0.08);
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  color: var(--pc-ink);
-  padding: 0;
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  right: 2px;
+  top: 2px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
 }
 
-.sv-pcard-hrt:hover {
-  transform: scale(1.06);
-  background: var(--cx-surface);
+.sv-pcard-hrt::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
 }
 
 .sv-pcard-hrt svg {
-  width: 16px;
-  height: 16px;
+  position: relative;
+  width: 17px;
+  height: 17px;
   fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
+  stroke: var(--cx-text);
+  stroke-width: 2;
   stroke-linejoin: round;
-  transition: fill 0.2s ease, stroke 0.2s ease;
-}
-
-.sv-pcard-hrt.on {
-  background: var(--cx-surface);
-  color: var(--cx-text-brand);
 }
 
 .sv-pcard-hrt.on svg {
-  fill: var(--cx-text-brand);
-  stroke: var(--cx-text-brand);
+  fill: var(--cx-brand);
+  stroke: var(--cx-brand);
 }
 
-.sv-pcard-hrt.pop {
-  animation: svHrtPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+.sv-pcard-hrt.pop svg {
+  animation: sv-hrt-pop 0.45s var(--cx-ease-out);
 }
 
-@keyframes svHrtPop {
-  0% { transform: scale(1); }
-  45% { transform: scale(1.24); }
-  100% { transform: scale(1); }
+@keyframes sv-hrt-pop {
+  45% { transform: scale(1.35); }
 }
 
-/* ── Body ───────────────────────────────────────────────── */
-.sv-pcard-body {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  flex: 1;
-  min-width: 0;
-  padding: 14px 10px 8px;
-  gap: 14px;
-}
-
-.sv-pcard-top {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  gap: 6px;
-}
-
-.sv-pcard-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 16px;
-}
-
-.sv-pcard-cat {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--cx-text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.sv-pcard-rating {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--pc-ink);
-  flex-shrink: 0;
-}
-
-.sv-pcard-rating .star {
-  color: var(--cx-amber-400);
-  font-size: 12px;
-  line-height: 1;
-}
-
-.sv-pcard-rating .count {
-  color: var(--cx-text-muted);
-  font-weight: 500;
+.sv-pcard-btn {
+  display: none;
 }
 
 .sv-pcard-title {
-  margin: 0;
-  font-family: inherit;
+  margin: 12px 0 0;
   font-size: 15px;
-  font-weight: 600;
-  line-height: 1.32;
-  letter-spacing: -0.02em;
-  color: var(--pc-ink);
-  cursor: pointer;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.sv-pcard-title a {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: calc(15px * 1.32 * 2);
-  transition: color 0.18s ease;
 }
 
-.sv-pcard-title:hover {
-  color: var(--cx-text-brand);
+.sv-pcard-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 18px;
 }
 
-.sv-pcard-spec-line {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--cx-text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.sv-pcard-title a:focus-visible {
+  outline: none;
 }
 
-.sv-pcard-spec-dot {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: rgba(14, 15, 18, 0.28);
-  flex-shrink: 0;
+.sv-pcard:has(.sv-pcard-title a:focus-visible) {
+  outline: 2px solid var(--cx-focus);
+  outline-offset: 5px;
+  border-radius: 18px;
 }
 
 .sv-pcard-fit {
-  color: var(--pc-ink);
+  margin-top: 4px;
+  font-size: 13px;
   font-weight: 600;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  flex-shrink: 1;
-}
-
-.sv-pcard-color-label {
-  flex-shrink: 0;
-  max-width: 45%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ── Bottom Price + Swatches + Pill CTA ─────────────────── */
-.sv-pcard-bottom {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  color: var(--cx-text-success);
 }
 
 .sv-pcard-price-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 8px;
+  margin-top: 6px;
 }
 
 .sv-pcard-prices {
   display: flex;
-  align-items: baseline;
-  gap: 7px;
   flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 7px;
+  font-variant-numeric: tabular-nums;
 }
 
 .sv-pcard-now {
   font-size: 17px;
   font-weight: 700;
-  letter-spacing: -0.025em;
-  font-variant-numeric: tabular-nums;
-  color: var(--pc-ink);
+  letter-spacing: -0.02em;
 }
 
 .sv-pcard-old {
-  font-size: 12.5px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
+  font-size: 13px;
   color: var(--cx-text-muted);
-  text-decoration: line-through;
+}
+
+.sv-pcard-save {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cx-text-brand);
+}
+
+.sv-pcard-rating {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sv-pcard-rating .star {
+  color: var(--cx-amber-400);
+}
+
+.sv-pcard-rating .count {
+  margin-left: 3px;
+  font-weight: 400;
+  color: var(--cx-text-muted);
 }
 
 .sv-pcard-swatches {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: max-content;
+  margin: 2px 0 0 -6px;
 }
 
 .sv-pcard-swatch {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 36px;
+}
+
+.sv-pcard-swatch i {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  border: 1.5px solid rgba(14, 15, 18, 0.16);
-  padding: 0;
-  cursor: pointer;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  box-shadow: inset 0 0 0 1px rgba(14, 15, 18, 0.18);
 }
 
-.sv-pcard-swatch:hover {
-  transform: scale(1.14);
+.sv-pcard-swatch.active i {
+  outline: 1.5px solid var(--cx-text);
+  outline-offset: 2px;
 }
 
-.sv-pcard-swatch.active {
-  border-color: var(--cx-white);
-  box-shadow: 0 0 0 1.8px var(--pc-ink);
-  transform: scale(1.1);
-}
-
-.sv-pcard-btn {
-  width: 100%;
-  height: 42px;
-  border-radius: 100px;
-  border: none;
-  background: var(--pc-ink);
-  color: var(--cx-on-dark);
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  cursor: pointer;
-  transition: background-color 0.22s ease, transform 0.16s ease;
-}
-
-.sv-pcard-btn:hover:not(:disabled) {
-  background: var(--cx-brand);
-}
-
-.sv-pcard-btn:active:not(:disabled) {
-  transform: scale(0.98);
-}
-
-.sv-pcard-btn.ok {
-  background: var(--cx-green-500);
-  color: var(--cx-on-dark);
-}
-
-.sv-pcard-btn:disabled {
-  background: var(--cx-ink-150);
-  color: var(--cx-text-muted);
-  cursor: not-allowed;
-}
-
-.sv-pcard-btn svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-}
-
-@media (max-width: 640px) {
-  .sv-pcard {
-    border-radius: 18px;
-    padding: 6px;
+@media (hover: hover) and (pointer: fine) {
+  .sv-pcard:hover .sv-pcard-media > img {
+    transform: scale(1.04);
   }
 
-  .sv-pcard-media {
-    border-radius: 13px;
-  }
-
-  .sv-pcard-body {
-    padding: 10px 6px 6px;
-    gap: 10px;
-  }
-
-  .sv-pcard-title {
-    font-size: 13.5px;
-    min-height: calc(13.5px * 1.32 * 2);
-  }
-
-  .sv-pcard-now {
-    font-size: 15px;
+  .sv-pcard:hover .sv-pcard-title a {
+    color: var(--cx-text-brand);
   }
 
   .sv-pcard-btn {
-    height: 38px;
-    font-size: 12.5px;
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2;
+    display: block;
+    height: 44px;
+    border-radius: var(--cx-radius-pill);
+    background: var(--cx-ink-950);
+    color: var(--cx-white);
+    font-size: 14.5px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.22s ease, transform 0.32s var(--cx-ease-out), background-color 0.16s ease;
+  }
+
+  .sv-pcard:hover .sv-pcard-btn,
+  .sv-pcard:focus-within .sv-pcard-btn {
+    opacity: 1;
+    transform: none;
+  }
+
+  .sv-pcard-btn:hover {
+    background: var(--cx-brand);
+  }
+
+  .sv-pcard-btn.ok {
+    background: var(--cx-green-600);
+  }
+}
+
+@media (max-width: 640px) {
+  .sv-pcard-media,
+  .sv-pcard-title a::after {
+    border-radius: 14px;
+  }
+
+  .sv-pcard-title {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .sv-pcard-now {
+    font-size: 16px;
+  }
+
+  .sv-pcard-badge {
+    left: 8px;
+    top: 8px;
   }
 }

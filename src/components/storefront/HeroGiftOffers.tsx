@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { ArrowUpRight, Check, Copy, Gift, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronRight, Copy, Gift, Sparkles, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { useDialog } from '@/hooks/use-dialog';
 import './hero-gift-offers.css';
@@ -84,7 +84,12 @@ export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | nul
   const [sceneReady, setSceneReady] = useState(false);
   useEffect(() => {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (connection?.saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (
+      connection?.saveData ||
+      !window.matchMedia('(min-width: 992px) and (prefers-reduced-motion: no-preference)').matches
+    ) {
+      return;
+    }
     let idle = 0;
     const load = () => setSceneReady(true);
     const timer = window.setTimeout(() => {
@@ -239,7 +244,19 @@ export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | nul
 
   return (
     <>
-      {/* Floating persistent 3D gift trigger across the landing page */}
+      {/* Phones and tablets: a plain row in the page, never floating over it */}
+      <div className="cx-offer-row">
+        <button type="button" onClick={handleOpen} aria-haspopup="dialog">
+          <Gift size={22} aria-hidden="true" />
+          <span>
+            <strong>{triggerLabel}</strong>
+            <span>{offers.length === 1 ? '1 offer to use today' : `${offers.length} offers to use today`}</span>
+          </span>
+          <ChevronRight size={20} aria-hidden="true" />
+        </button>
+      </div>
+
+      {/* Desktop: floating 3D gift */}
       <button
         type="button"
         className={`cx-gift-trigger ${open ? 'is-hidden' : ''} ${backToTopVisible ? 'is-lifted' : ''}`}

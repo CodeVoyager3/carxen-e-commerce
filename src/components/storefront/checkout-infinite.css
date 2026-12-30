@@ -296,18 +296,6 @@
   gap: 14px;
 }
 
-.inf-ck-form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-@media (max-width: 540px) {
-  .inf-ck-form-row {
-    grid-template-columns: 1fr;
-  }
-}
-
 .inf-ck-input {
   width: 100%;
   height: 40px;

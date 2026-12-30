@@ -2,7 +2,6 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ArrowRight, CarFront, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
@@ -12,18 +11,15 @@ import { AddonSections } from '@/components/storefront/AddonSections';
 import { InstagramReelsSection } from '@/components/storefront/InstagramReelsSection';
 import { HeroGiftOffers } from '@/components/storefront/HeroGiftOffers';
 import { Footer } from '@/components/Footer';
+import { CarFinderForm } from '@/components/storefront/CarFinderForm';
+import { HomeCategories } from '@/components/storefront/HomeCategories';
 import { LandingHeader } from '@/components/storefront/LandingHeader';
 import { useLandingMotion } from '@/components/storefront/useLandingMotion';
 import { useDialog } from '@/hooks/use-dialog';
-import {
-  VehicleMakeAutocomplete,
-  VehicleModelAutocomplete,
-  type VehicleCatalogModelOption,
-} from '@/components/ui/VehicleAutocomplete';
-import { getYearsForRange } from '@/data/indian-vehicles-master';
 import { normalizeCategoryKey } from '@/lib/storefront/categories';
 import { normalizeHostedImageUrl } from '@/lib/image-url';
 import './editorial-landing.css';
+import './home.css';
 
 const HERO_BG_VIDEO_MOBILE = '/hero-mobile.mp4';
 const HERO_BG_VIDEO_DESKTOP = '/hero-desktop.mp4';
@@ -179,12 +175,10 @@ function DisplayHeading({ text }: { text: string }) {
 }
 
 export function EditorialLanding() {
-  const router = useRouter();
   const {
     user,
     products,
     car,
-    setVehicle,
     isFav,
     toggleFav,
     addToCart,
@@ -192,7 +186,6 @@ export function EditorialLanding() {
     storefrontConfig,
   } = useApp();
 
-  const activeCar = user ? car : null;
 
   const heroConfig = storefrontConfig?.hero as any;
   const highlightsConfig = (storefrontConfig as any)?.highlights;
@@ -252,12 +245,7 @@ export function EditorialLanding() {
 
   // Find Your Car Modal state
   const [carModalOpen, setCarModalOpen] = useState(false);
-  const carModalRef = useRef<HTMLFormElement | null>(null);
-  const [vBrand, setVBrand] = useState(activeCar?.b || '');
-  const [vModel, setVModel] = useState(activeCar?.m || '');
-  const [vYear, setVYear] = useState(activeCar?.y || '');
-  const [vModelMeta, setVModelMeta] = useState<VehicleCatalogModelOption | null>(null);
-  const years = getYearsForRange(vModelMeta?.yearFrom, vModelMeta?.yearTo);
+  const carModalRef = useRef<HTMLDivElement | null>(null);
 
   useDialog(carModalRef, carModalOpen, () => setCarModalOpen(false));
   useEffect(() => {
@@ -495,7 +483,7 @@ export function EditorialLanding() {
     const valid = src.filter((f: any) => f && String(f.question || '').trim());
     return valid.length > 0 ? valid : DEFAULT_FAQS;
   }, [supportConfig]);
-  const [openFaqId, setOpenFaqId] = useState<string | null>(supportFaqs[0]?.id || 'faq-fitment');
+  const [openFaqId, setOpenFaqId] = useState<string | null>(null);
 
   // Support Form
   const [supportName, setSupportName] = useState('');
@@ -540,23 +528,6 @@ export function EditorialLanding() {
     } finally {
       setSupportSending(false);
     }
-  };
-
-  const handleVehicleModalSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const b = vBrand.trim();
-    const m = vModel.trim();
-    const y = vYear.trim();
-    if (b || m) {
-      setVehicle({ b, m, y, f: car?.f || 'Petrol' });
-    }
-    const qs = new URLSearchParams();
-    if (b) qs.set('brand', b);
-    if (m) qs.set('model', m);
-    if (y) qs.set('year', y);
-    setCarModalOpen(false);
-    const query = qs.toString();
-    router.push(`/shop${query ? `?${query}` : ''}`);
   };
 
   const heroTitle = (heroConfig?.slogan || 'Engineered for every drive.').trim();
@@ -638,13 +609,13 @@ export function EditorialLanding() {
                 <h1 className="sv-cover-h1">{heroTitle}</h1>
                 <p className="sv-cover-sub">{heroSubtitle}</p>
                 <div className="sv-cover-actions">
-                  <Link href="/shop" className="sv-pill-btn sv-pill-btn--white">
+                  <Link href="/shop" className="cx-btn cx-btn--primary">
                     <span>{heroPrimaryCta}</span>
                     <ArrowRight size={16} />
                   </Link>
                   <button
                     type="button"
-                    className="sv-pill-btn sv-pill-btn--glass"
+                    className="sv-pill-btn sv-pill-btn--glass sv-cover-find"
                     onClick={() => setCarModalOpen(true)}
                   >
                     <CarFront size={16} />
@@ -657,8 +628,97 @@ export function EditorialLanding() {
         </div>
       </section>
 
+      <HomeCategories />
+
+      <section className="cx-home-finder" aria-labelledby="home-finder-title">
+        <div className="sv-wrap">
+          <div className="cx-finder-card cx-on-dark">
+            <div>
+              <h2 id="home-finder-title">What do you drive?</h2>
+              <p>Tell us once. We’ll show only the parts that fit.</p>
+            </div>
+            <CarFinderForm idPrefix="home" />
+          </div>
+        </div>
+      </section>
+
+      <HeroGiftOffers config={storefrontConfig?.heroOffers} />
+
       {/* PROMOTIONAL ADD-ONS (From Veda Studio if enabled) */}
       <AddonSections addons={addonsConfig} />
+
+      {/* 05 · AIRY FEATURED PRODUCTS CAROUSEL */}
+      {featuredProducts.length > 0 && (
+        <section className="sv-catalog-sec" id="featured-catalog" aria-label="Featured catalog">
+          <div className="sv-wrap">
+            <div className="sv-catalog-top">
+              <DisplayHeading text={catalogTab === 'best' ? 'Most loved upgrades.' : 'Fresh off the line.'} />
+
+              <div className="sv-cat-controls">
+                <div className="sv-seg-tabs" role="group" aria-label="Choose a collection">
+                  <button
+                    type="button"
+                    aria-pressed={catalogTab === 'best'}
+                    className={`sv-seg-tab ${catalogTab === 'best' ? 'active' : ''}`}
+                    onClick={() => setCatalogTab('best')}
+                  >
+                    Best Sellers
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={catalogTab === 'new'}
+                    className={`sv-seg-tab ${catalogTab === 'new' ? 'active' : ''}`}
+                    onClick={() => setCatalogTab('new')}
+                  >
+                    New Arrivals
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  className="sv-round-btn"
+                  onClick={() => emblaApi?.scrollPrev()}
+                  aria-label="Previous"
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  className="sv-round-btn"
+                  onClick={() => emblaApi?.scrollNext()}
+                  aria-label="Next"
+                >
+                  <ChevronRight size={18} />
+                </button>
+
+                <Link
+                  href="/shop"
+                  className="sv-pill-btn sv-pill-btn--dark sv-pill-btn--sm"
+                >
+                  <span>View all</span>
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
+
+            <div className="sv-embla-vp" ref={emblaRef}>
+              <div className="sv-embla-tr">
+                {featuredProducts.map((p) => (
+                  <div key={p.id} className="sv-embla-sl">
+                    <ProductCard
+                      product={p}
+                      isFav={isFav(p.id)}
+                      onToggleFav={toggleFav}
+                      onAddToCart={addToCart}
+                      onOpenCart={openCart}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 03 · CarXen Editorial TALL RADIAL-GLOW STAT CARDS */}
       {showHighlights && (
@@ -781,79 +841,6 @@ export function EditorialLanding() {
           </div>
         </div>
       </section>
-      )}
-
-      {/* 05 · AIRY FEATURED PRODUCTS CAROUSEL */}
-      {featuredProducts.length > 0 && (
-        <section className="sv-catalog-sec" id="featured-catalog" aria-label="Featured catalog">
-          <div className="sv-wrap">
-            <div className="sv-catalog-top">
-              <DisplayHeading text={catalogTab === 'best' ? 'Most loved upgrades.' : 'Fresh off the line.'} />
-
-              <div className="sv-cat-controls">
-                <div className="sv-seg-tabs" role="group" aria-label="Choose a collection">
-                  <button
-                    type="button"
-                    aria-pressed={catalogTab === 'best'}
-                    className={`sv-seg-tab ${catalogTab === 'best' ? 'active' : ''}`}
-                    onClick={() => setCatalogTab('best')}
-                  >
-                    Best Sellers
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={catalogTab === 'new'}
-                    className={`sv-seg-tab ${catalogTab === 'new' ? 'active' : ''}`}
-                    onClick={() => setCatalogTab('new')}
-                  >
-                    New Arrivals
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  className="sv-round-btn"
-                  onClick={() => emblaApi?.scrollPrev()}
-                  aria-label="Previous"
-                >
-                  <ChevronLeft size={18} />
-                </button>
-                <button
-                  type="button"
-                  className="sv-round-btn"
-                  onClick={() => emblaApi?.scrollNext()}
-                  aria-label="Next"
-                >
-                  <ChevronRight size={18} />
-                </button>
-
-                <Link
-                  href="/shop"
-                  className="sv-pill-btn sv-pill-btn--dark sv-pill-btn--sm"
-                >
-                  <span>View all</span>
-                  <ArrowRight size={15} />
-                </Link>
-              </div>
-            </div>
-
-            <div className="sv-embla-vp" ref={emblaRef}>
-              <div className="sv-embla-tr">
-                {featuredProducts.map((p) => (
-                  <div key={p.id} className="sv-embla-sl">
-                    <ProductCard
-                      product={p}
-                      isFav={isFav(p.id)}
-                      onToggleFav={toggleFav}
-                      onAddToCart={addToCart}
-                      onOpenCart={openCart}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
       )}
 
       {/* 06 · WATCH IN ACTION — INSTAGRAM REELS (Zero-Storage Behold.so Feed) */}
@@ -1049,19 +1036,18 @@ export function EditorialLanding() {
       {/* CLEAN FIND YOUR CAR MODAL (Keeps Hero 100% pure & uncluttered!) */}
       {carModalOpen && (
         <div className="sv-modal-backdrop" onClick={() => setCarModalOpen(false)}>
-          <form
+          <div
             ref={carModalRef}
             className="sv-modal"
             role="dialog"
             aria-modal="true"
             aria-labelledby="find-car-title"
             onClick={(e) => e.stopPropagation()}
-            onSubmit={handleVehicleModalSubmit}
           >
             <div className="sv-modal-head">
               <div>
-                <h3 id="find-car-title">Find exact-fit parts</h3>
-                <p>Select your company, model &amp; year once.</p>
+                <h3 id="find-car-title">What do you drive?</h3>
+                <p>We’ll show only the parts that fit.</p>
               </div>
               <button
                 type="button"
@@ -1072,66 +1058,10 @@ export function EditorialLanding() {
                 <X size={18} />
               </button>
             </div>
-
-            <VehicleMakeAutocomplete
-              value={vBrand}
-              placeholder="Company / Brand (e.g. Tata, Hyundai, Maruti)"
-              className="sv-input"
-              onChange={(val) => {
-                setVBrand(val);
-                if (val !== vBrand) setVModelMeta(null);
-              }}
-              onSelectMake={(val) => {
-                setVBrand(val);
-                setVModel('');
-                setVYear('');
-                setVModelMeta(null);
-              }}
-            />
-
-            <VehicleModelAutocomplete
-              make={vBrand}
-              value={vModel}
-              placeholder={vBrand ? `Search ${vBrand} model...` : 'Select brand first...'}
-              className="sv-input"
-              onChange={(val) => setVModel(val)}
-              onSelectModel={(opt) => {
-                setVModel(opt.model);
-                setVModelMeta(opt);
-                const validYears = getYearsForRange(opt.yearFrom, opt.yearTo);
-                if (validYears.length > 0 && !validYears.includes(vYear)) {
-                  setVYear(validYears[0]);
-                }
-              }}
-            />
-
-            <select
-              className="sv-input"
-              value={vYear}
-              onChange={(e) => setVYear(e.target.value)}
-              aria-label="Vehicle Year"
-            >
-              <option value="">All Years</option>
-              {years.map((yr) => (
-                <option key={yr} value={yr}>
-                  {yr}
-                </option>
-              ))}
-            </select>
-
-            <button
-              type="submit"
-              className="sv-pill-btn sv-pill-btn--dark"
-              style={{ width: '100%', height: '48px' }}
-            >
-              <span>Show compatible parts</span>
-              <ArrowRight size={16} />
-            </button>
-          </form>
+            <CarFinderForm idPrefix="modal" onDone={() => setCarModalOpen(false)} />
+          </div>
         </div>
       )}
-      {/* Persistent 3D Gift Offers Vault across the entire landing page */}
-      <HeroGiftOffers config={storefrontConfig?.heroOffers} />
     </>
   );
 }

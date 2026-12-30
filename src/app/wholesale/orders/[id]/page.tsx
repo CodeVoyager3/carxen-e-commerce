@@ -338,7 +338,7 @@ export default function WholesaleOrderDetailPage() {
             background: var(--cx-surface) !important;
             color: var(--cx-text) !important;
           }
-          nav, header, .wholesale-sidebar, .ws-header-actions, .cx-bottom-nav, .ws-action-bar-no-print {
+          nav, header, .wholesale-sidebar, .ws-header-actions, .cx-tabbar, .ws-action-bar-no-print {
             display: none !important;
           }
           .ws-page-container {

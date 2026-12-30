@@ -302,7 +302,7 @@ export default function WholesaleAccountPage() {
           </div>
           <h1>
             <WholesaleIcon name="account" size={26} strokeWidth={2} />
-            <span>Commercial Business Profile & Tax Registry</span>
+            <span>Business profile</span>
           </h1>
           <p>
             Enterprise profile, verified GSTIN identity, multi-warehouse dispatch locations, active wholesale pricing, and assigned CarXen account manager.

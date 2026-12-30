@@ -3,66 +3,6 @@
    Tokens: #FFFFFF · #F5F5F7 · #0E0F12 · #E2231A · Figtree · Pill Controls
    ========================================================================= */
 
-/* ── 1. Floating CarXen Editorial Obsidian Pill Bottom Dock ──────── */
-@media (max-width: 900px) {
-  .cx-bottom-nav {
-    left: 12px !important;
-    right: 12px !important;
-    bottom: max(10px, env(safe-area-inset-bottom)) !important;
-    width: auto !important;
-    height: 62px !important;
-    padding: 5px 6px !important;
-    border-radius: 100px !important;
-    background: rgba(14, 15, 18, 0.92) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.48) !important;
-    font-family: var(--cx-font) !important;
-    gap: 2px !important;
-  }
-
-  .cx-bottom-nav-item {
-    border-radius: 100px !important;
-    height: 50px !important;
-    color: rgba(255, 255, 255, 0.62) !important;
-    background: transparent !important;
-    font-family: inherit !important;
-    font-size: 10.5px !important;
-    font-weight: 600 !important;
-    letter-spacing: -0.01em !important;
-    transition: background-color 0.22s ease, color 0.22s ease !important;
-  }
-
-  .cx-bottom-nav-item svg {
-    stroke: currentColor !important;
-    width: 19px !important;
-    height: 19px !important;
-  }
-
-  .cx-bottom-nav-item.active {
-    background: var(--cx-surface) !important;
-    color: var(--cx-text) !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22) !important;
-  }
-
-  .cx-bottom-nav-item.active svg {
-    stroke: var(--cx-text) !important;
-  }
-
-  .cx-bottom-nav-badge {
-    background: var(--cx-red-500) !important;
-    color: var(--cx-on-dark) !important;
-    border: 1.5px solid var(--cx-ink-950) !important;
-    font-family: inherit !important;
-    font-weight: 700 !important;
-  }
-
-  .cx-bottom-nav-item.active .cx-bottom-nav-badge {
-    border-color: var(--cx-white) !important;
-  }
-}
-
 /* ── 2. Garage Page (/garage) in Clean CarXen Editorial Style ────── */
 .gr-w {
   background: var(--cx-ink-50) !important;

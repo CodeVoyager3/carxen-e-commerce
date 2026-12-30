@@ -1,6 +1,7 @@
 ﻿import type { Metadata, Viewport } from 'next';
 import { Figtree, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import '@/styles/tokens.css';
+import '@/styles/ui.css';
 import './globals.css';
 import '@/components/storefront/category-nav.css';
 import '@/components/storefront/header-editorial.css';
@@ -9,6 +10,8 @@ import { MotionProvider } from '@/components/motion/MotionProvider';
 import { AppProvider } from '@/context/AppContext';
 import { SvgDefs } from '@/components/SvgDefs';
 import { Header } from '@/components/Header';
+import { MobileHeader } from '@/components/MobileHeader';
+import { ScrollChrome } from '@/components/motion/ScrollChrome';
 import { MobileMenu } from '@/components/MobileMenu';
 import { CartDrawer } from '@/components/CartDrawer';
 import { QuickViewModal } from '@/components/QuickViewModal';
@@ -176,6 +179,8 @@ export default function RootLayout({
           <ScrollProgress />
           <SvgDefs />
           <Header />
+          <MobileHeader />
+          <ScrollChrome />
           <MobileMenu />
           <MotionProvider>{children}</MotionProvider>
           <CartDrawer />

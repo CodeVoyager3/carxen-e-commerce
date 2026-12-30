@@ -62,10 +62,13 @@ export function VehicleMakeAutocomplete({
       fetch(`/api/storefront/vehicles/catalog?${params.toString()}`)
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
-          if (!active || !data || !Array.isArray(data.makes)) return;
+          if (!active) return;
+          if (!Array.isArray(data?.makes)) throw new Error('No makes returned');
           setSuggestions(data.makes);
         })
         .catch(() => {
+          // Service down or empty: keep search working from the built-in list.
+          if (!active) return;
           const ql = q.toLowerCase();
           setSuggestions(
             ql ? LOCAL_MAKES.filter((m) => m.toLowerCase().includes(ql)) : LOCAL_MAKES

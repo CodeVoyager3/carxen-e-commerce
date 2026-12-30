@@ -69,6 +69,11 @@
   shadows and timings are defined. Use the `--cx-*` variables; do not add raw hex
   values. Register new dark panels in that file so muted and accent text keep AA
   contrast on them.
+- **One main action per screen**: `cx-btn--primary` (red) is reserved for the next
+  step we want a customer to take. Everything else is secondary or a plain link.
+- **Phones first**: `MobileHeader` and `BottomNav` are the only fixed bars, and both
+  hide while scrolling down. A product page swaps the tab bar for its buy bar. Check
+  every change at 360px wide, including open menus, dialogs and the scrolled state.
 - **Motion**: `src/components/motion` holds Lenis smooth scrolling, route
   transitions and scroll reveals. Add `data-reveal` to any block to reveal it.
   Landing scenes (GSAP) live in `useLandingMotion.ts`. Everything is disabled when

@@ -236,25 +236,6 @@ select {
   transform: none;
 }
 
-.mask {
-  display: block;
-  overflow: hidden;
-  padding-bottom: .04em;
-}
-
-.mask>span {
-  display: block;
-  transform: translateY(112%);
-  transition: transform 1.1s var(--mech);
-  transition-delay: var(--d, 0s);
-}
-
-.in .mask>span,
-.mask.in>span,
-body.ready .hero .mask>span {
-  transform: none;
-}
-
 /* preloader */
 .pre {
   position: fixed;
@@ -1994,22 +1975,6 @@ nav.main a.active {
 /* Wishlist Heart Button (Top Right) */
 
 /* Animated Heart Pop & Sparkle Burst */
-.ps-wishlist-btn.pop {
-  animation: heartButtonPulse 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.ps-wishlist-btn.pop svg {
-  animation: heartBurst 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
-.ps-wishlist-btn.pop::after {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  pointer-events: none;
-  animation: heartRing 0.65s ease-out forwards;
-}
 
 .tool.fav.bump svg {
   animation: heartPulse 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -2716,32 +2681,9 @@ footer {
     opacity: 1;
     transform: none;
   }
-
-  .mask>span {
-    transform: none;
-  }
 }
 
 /* ===== v2: routes, login, garage, shop page ===== */
-.sn {
-  display: inline-flex;
-  align-items: center;
-  height: 42px;
-  padding: 0 20px;
-  margin-left: 6px;
-  border-radius: 99px;
-  background: var(--cx-brand);
-  color: var(--cx-on-dark);
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 8px 20px rgba(226, 35, 26, .28);
-  transition: .3s var(--ease);
-}
-
-.sn:hover {
-  background: var(--cx-brand-hover);
-  transform: translateY(-2px);
-}
 
 .in-shop header .hd-search {
   visibility: visible;
@@ -2827,50 +2769,6 @@ footer {
   margin: 22px 0 10px;
 }
 
-.gr-t {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 6px;
-  border: 1.5px solid var(--line);
-  border-radius: 18px;
-  background: var(--bg);
-  font-weight: 600;
-  font-size: 13px;
-  text-align: center;
-  transition: .3s var(--ease);
-}
-
-.gr-t:hover {
-  transform: translateY(-3px);
-  border-color: var(--ink);
-}
-
-.gr-t.on {
-  border-color: var(--cx-brand);
-  background: var(--cx-surface);
-  box-shadow: 0 12px 26px rgba(226, 35, 26, .18);
-}
-
-.gr-t b {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--cx-on-dark);
-  display: grid;
-  place-items: center;
-  font-family: var(--disp);
-  font-weight: 400;
-  font-size: 18px;
-  transition: .3s;
-}
-
-.gr-t.on b {
-  background: var(--cx-brand);
-}
-
 .gr-chips {
   display: flex;
   flex-wrap: wrap;
@@ -2883,11 +2781,6 @@ footer {
 
 .gr-chips .pill.on {
   background: var(--cx-brand);
-}
-
-.gr-hint {
-  color: var(--cx-text-muted);
-  font-size: 13px;
 }
 
 .gr-v {
@@ -3117,10 +3010,9 @@ footer {
   justify-content: center;
   gap: 10px;
   font-weight: 700;
-  font-size: 13.5px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  border-radius: 12px;
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+  border-radius: var(--cx-radius-pill);
   background: var(--cx-brand);
   color: var(--cx-on-dark);
   box-shadow: 0 8px 20px rgba(226, 35, 26, 0.35);
@@ -3273,12 +3165,6 @@ footer {
   }
 }
 
-@media (max-width: 560px) {
-  .sn {
-    padding: 0 14px;
-  }
-}
-
 /* product page */
 .pp {
   padding-bottom: clamp(48px, 7vw, 96px);
@@ -3299,102 +3185,6 @@ footer {
 /* wishlist, checkout, account */
 
 /* checkout redesign & payment */
-
-.ck-ad {
-  position: relative;
-  text-align: left;
-  border: 1.5px solid var(--line);
-  border-radius: 18px;
-  padding: 16px 16px 16px 46px;
-  background: var(--bg);
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  transition: .3s var(--ease);
-}
-
-.ck-ad:hover {
-  border-color: var(--ink);
-}
-
-.ck-ad i {
-  position: absolute;
-  left: 16px;
-  top: 18px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 2px solid var(--cx-ink-300);
-  transition: .3s;
-}
-
-.ck-ad.on {
-  border-color: var(--cx-brand);
-  background: var(--cx-surface);
-  box-shadow: 0 10px 24px rgba(226, 35, 26, .14);
-}
-
-.ck-ad.on i {
-  border-color: var(--cx-brand);
-  background: radial-gradient(var(--cx-brand) 45%, var(--cx-surface) 50%);
-}
-
-.ck-ad b {
-  font-size: 14px;
-}
-
-.ck-ad small {
-  font-size: 12px;
-  color: var(--cx-text-2);
-  line-height: 1.45;
-}
-
-.ck-ad.nw {
-  border-style: dashed;
-  justify-content: center;
-}
-
-.ck-op {
-  position: relative;
-  text-align: left;
-  border: 1.5px solid var(--line);
-  border-radius: 18px;
-  padding: 16px;
-  background: var(--bg);
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  transition: .3s var(--ease);
-}
-
-.ck-op:hover {
-  border-color: var(--ink);
-  transform: translateY(-2px);
-}
-
-.ck-op.on {
-  border-color: var(--cx-brand);
-  background: var(--cx-surface);
-  box-shadow: 0 10px 24px rgba(226, 35, 26, .14);
-}
-
-.ck-op b {
-  font-size: 14px;
-}
-
-.ck-op small {
-  font-size: 12px;
-  color: var(--cx-text-2);
-}
-
-.ck-op em {
-  font-style: normal;
-  font-weight: 700;
-  font-size: 14px;
-  position: absolute;
-  right: 16px;
-  top: 16px;
-}
 
 .qs {
   display: inline-flex;
@@ -4229,7 +4019,6 @@ footer {
 /* ========================================================
    CARXEN responsive app shell
    ======================================================== */
-.mobile-search-access,
 .mobile-filter-close {
   display: none;
 }
@@ -4243,10 +4032,6 @@ footer {
 }
 
 .mobile-filter-drawer-actions {
-  display: none;
-}
-
-.cx-bottom-nav {
   display: none;
 }
 
@@ -4348,78 +4133,6 @@ footer {
     padding-bottom: calc(76px + env(safe-area-inset-bottom));
   }
 
-  .cx-bottom-nav {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 500;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 2px;
-    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--line);
-    background: rgba(255, 255, 255, .96);
-    box-shadow: 0 -10px 28px rgba(14, 15, 18, .08);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
-  }
-
-  .cx-bottom-nav-item {
-    min-width: 0;
-    min-height: 54px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    border-radius: 12px;
-    color: var(--cx-text-2);
-    font-size: 10px;
-    font-weight: 600;
-    line-height: 1;
-  }
-
-  .cx-bottom-nav-item.active {
-    color: var(--cx-text-brand);
-    background: rgba(226, 35, 26, .07);
-  }
-
-  .cx-bottom-nav-icon {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-  }
-
-  .cx-bottom-nav-icon svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.7;
-  }
-
-  .cx-bottom-nav-badge {
-    position: absolute;
-    top: -5px;
-    right: -7px;
-    min-width: 16px;
-    height: 16px;
-    display: grid;
-    place-items: center;
-    padding: 0 4px;
-    border: 2px solid var(--cx-white);
-    border-radius: 999px;
-    background: var(--cx-brand);
-    color: var(--cx-on-dark);
-    font-size: 8px;
-    font-weight: 800;
-  }
-
   .top-nav-shell {
     position: sticky;
     top: 0;
@@ -4489,10 +4202,6 @@ footer {
     border-radius: 50%;
   }
 
-  .mobile-search-access {
-    display: flex;
-  }
-
   .hd-center-search {
     position: static;
     left: auto;
@@ -4518,32 +4227,8 @@ footer {
     height: 40px;
   }
 
-  .sn {
-    display: none;
-  }
-
-  .shop-layout {
-    grid-template-columns: minmax(0, 1fr);
-    padding-inline: 16px;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
   .shop-sidebar-card:not(.open) {
     display: none;
-  }
-
-  .shop-sort-wrap {
-    justify-content: space-between;
-    margin-left: 0;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  .shop-sort-select {
-    min-height: 42px;
   }
 }
 
@@ -4649,7 +4334,6 @@ footer {
     border-radius: 50% !important;
   }
 
-  .mobile-search-access,
   .tool.burger {
     width: 34px !important;
     height: 34px !important;
@@ -4663,7 +4347,6 @@ footer {
     transition: all 0.2s ease !important;
   }
 
-  .mobile-search-access:hover,
   .tool.burger:hover {
     background: rgba(0, 0, 0, 0.05) !important;
     border-color: rgba(0, 0, 0, 0.25) !important;
@@ -4671,25 +4354,20 @@ footer {
   }
 
   /* Keep search & hamburger always crisp white on the dark landing header */
-  header.is-landing-header .mobile-search-access,
   header.is-landing-header .tool.burger,
-  header.is-landing-header.sc .mobile-search-access,
   header.is-landing-header.sc .tool.burger {
     color: var(--cx-on-dark) !important;
     border-color: rgba(255, 255, 255, 0.32) !important;
     background: rgba(255, 255, 255, 0.08) !important;
   }
 
-  header.is-landing-header .mobile-search-access:hover,
   header.is-landing-header .tool.burger:hover,
-  header.is-landing-header.sc .mobile-search-access:hover,
   header.is-landing-header.sc .tool.burger:hover {
     color: var(--cx-on-dark) !important;
     border-color: rgba(255, 255, 255, 0.55) !important;
     background: rgba(255, 255, 255, 0.16) !important;
   }
 
-  .mobile-search-access svg,
   .tool.burger svg {
     width: 17px !important;
     height: 17px !important;
@@ -4701,26 +4379,16 @@ footer {
   }
 
   /* When on dark hero landing header */
-  body:has(.hero-video-section) header:not(.sc) .mobile-search-access,
   body:has(.hero-video-section) header:not(.sc) .tool.burger {
     background: rgba(255, 255, 255, 0.08) !important;
     border-color: rgba(255, 255, 255, 0.2) !important;
     color: var(--cx-on-dark) !important;
   }
 
-  body:has(.hero-video-section) header:not(.sc) .mobile-search-access:hover,
   body:has(.hero-video-section) header:not(.sc) .tool.burger:hover {
     background: rgba(255, 255, 255, 0.16) !important;
     border-color: rgba(255, 255, 255, 0.4) !important;
     color: var(--cx-on-dark) !important;
-  }
-
-  .wholesale-workspace-switch-btn {
-    height: 34px !important;
-    padding: 0 10px !important;
-    font-size: 10.5px !important;
-    gap: 5px !important;
-    border-radius: 9999px !important;
   }
 
   .hd-tools .vehicle-tool {
@@ -4738,104 +4406,6 @@ footer {
 
   .in-shop .hd-center-search {
     padding-bottom: 4px;
-  }
-
-  .shop-hero-banner {
-    display: none !important;
-  }
-
-  .shop-main-section {
-    padding: 8px 0 34px;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: clip;
-  }
-
-  .shop-layout {
-    grid-template-columns: minmax(0, 1fr) !important;
-    padding-inline: 10px;
-    gap: 8px;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  .shop-results-bar {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 7px !important;
-    padding: 8px 10px !important;
-    border-radius: 12px !important;
-    margin-bottom: 8px !important;
-  }
-
-  .shop-results-left {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    width: 100% !important;
-  }
-
-  .shop-breadcrumb-current {
-    font-size: 13.5px !important;
-    font-weight: 700 !important;
-  }
-
-  .shop-sort-wrap {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 6px !important;
-    width: 100% !important;
-    margin-left: 0 !important;
-    align-items: stretch !important;
-  }
-
-  .mobile-filter-btn-bar {
-    display: flex !important;
-    width: 100% !important;
-  }
-
-  .shop-mobile-filter-btn {
-    width: 100% !important;
-    height: 34px !important;
-    border-radius: 9px !important;
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.01em !important;
-    box-sizing: border-box !important;
-  }
-
-  .sort-select-container {
-    width: 100% !important;
-    position: relative !important;
-    display: flex !important;
-  }
-
-  .sort-label {
-    display: none !important;
-  }
-
-  .shop-sort-select {
-    width: 100% !important;
-    height: 34px !important;
-    min-height: 34px !important;
-    border-radius: 9px !important;
-    font-size: 11.5px !important;
-    font-weight: 600 !important;
-    padding: 0 26px 0 10px !important;
-    border: 1px solid var(--line) !important;
-    background: var(--cx-surface) !important;
-    color: var(--ink) !important;
-    box-sizing: border-box !important;
-    text-overflow: ellipsis !important;
-    white-space: nowrap !important;
-  }
-
-  .sort-chevron {
-    right: 10px !important;
-    width: 13px !important;
-    height: 13px !important;
   }
 
   .grid {
@@ -4872,10 +4442,6 @@ footer {
     max-width: 100%;
   }
 
-  .wl-subtitle {
-    font-size: 12px;
-  }
-
   .wl-actions-group {
     width: 100%;
   }
@@ -4884,33 +4450,6 @@ footer {
     flex: 1;
     justify-content: center;
     min-height: 44px;
-  }
-
-  .wl-info-card {
-    align-items: flex-start;
-    padding: 14px;
-    margin-bottom: 18px;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  .wl-fitment-col {
-    align-items: flex-start;
-    gap: 10px;
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .wl-fitment-title {
-    align-items: flex-start;
-    font-size: 12px;
-    line-height: 1.35;
-  }
-
-  .wl-fitment-desc {
-    font-size: 11px;
-    line-height: 1.45;
   }
 
   .wl-grid {
@@ -4953,32 +4492,6 @@ footer {
     height: 24px;
   }
 
-  .wholesale-workspace-switch-btn {
-    height: 32px !important;
-    padding: 0 8px !important;
-    font-size: 9.5px !important;
-  }
-
-  .grid,
-  .wl-grid {
-    grid-template-columns: 1fr !important;
-  }
-
-  .cx-bottom-nav-item {
-    font-size: 9px;
-  }
-
-  .shop-hero-title {
-    font-size: 20px;
-  }
-
-  .shop-hero-content {
-    padding: 18px 10px;
-  }
-
-  .shop-layout {
-    padding-inline: 8px;
-  }
 }
 
 /* ==========================================================================
@@ -5009,91 +4522,8 @@ footer {
 /* Wholesale Header Right Tools */
 
 /* Retail Header Workspace Switcher — Constant Premium Neutral Grey (No color change on approval/pending) */
-.wholesale-workspace-switch-btn,
-.wholesale-workspace-switch-btn.approved,
-.wholesale-workspace-switch-btn.pending {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 12px;
-  border-radius: 9999px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-  color: var(--cx-text-2) !important;
-  background: var(--cx-ink-50) !important;
-  border: 1px solid var(--cx-border-strong) !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  transition: all 0.2s ease;
-}
-
-.wholesale-workspace-switch-btn:hover,
-.wholesale-workspace-switch-btn.approved:hover,
-.wholesale-workspace-switch-btn.pending:hover {
-  color: var(--cx-text) !important;
-  background: var(--cx-ink-100) !important;
-  border-color: var(--cx-ink-300) !important;
-  transform: translateY(-1px);
-}
 
 /* Dark Header on Landing Page / Hero Video Section — Constant Glassmorphic Grey */
-body:has(.hero-video-section) header .wholesale-workspace-switch-btn,
-body:has(.hero-video-section) header .wholesale-workspace-switch-btn.approved,
-body:has(.hero-video-section) header .wholesale-workspace-switch-btn.pending,
-header.sc .wholesale-workspace-switch-btn {
-  color: var(--cx-ink-100) !important;
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-body:has(.hero-video-section) header .wholesale-workspace-switch-btn:hover,
-body:has(.hero-video-section) header .wholesale-workspace-switch-btn.approved:hover,
-body:has(.hero-video-section) header .wholesale-workspace-switch-btn.pending:hover,
-header.sc .wholesale-workspace-switch-btn:hover {
-  color: var(--cx-on-dark) !important;
-  background: rgba(255, 255, 255, 0.16) !important;
-  border-color: rgba(255, 255, 255, 0.35) !important;
-  box-shadow: 0 0 16px rgba(255, 255, 255, 0.12);
-  transform: translateY(-1px);
-}
-
-.wholesale-switch-icon {
-  flex-shrink: 0;
-  opacity: 0.85;
-}
-
-.wholesale-switch-arrow {
-  font-size: 11px;
-  opacity: 0.75;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.wholesale-workspace-switch-btn:hover .wholesale-switch-arrow {
-  opacity: 1;
-  transform: translate(2px, -2px);
-}
-
-.ws-text-short {
-  display: none;
-}
-
-@media (max-width: 540px) {
-  .ws-text-full {
-    display: none;
-  }
-
-  .ws-text-short {
-    display: inline;
-  }
-}
 
 /* Header Wholesale Badge & Links (Legacy / Fallback) */
 
@@ -5452,40 +4882,6 @@ header.sc .wholesale-workspace-switch-btn:hover {
 
   .vfb-desktop-title {
     display: none !important;
-  }
-
-  .shop-mobile-cat-strip {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    overflow-x: auto;
-    padding: 2px 0 8px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .shop-mobile-cat-strip::-webkit-scrollbar {
-    display: none;
-  }
-
-  .shop-mobile-cat-chip {
-    flex-shrink: 0;
-    padding: 5px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--cx-border);
-    background: var(--cx-surface);
-    color: var(--cx-text);
-    font-size: 11.5px;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .shop-mobile-cat-chip.active {
-    background: var(--cx-ink-950);
-    border-color: var(--cx-ink-950);
-    color: var(--cx-on-dark);
   }
 }
 

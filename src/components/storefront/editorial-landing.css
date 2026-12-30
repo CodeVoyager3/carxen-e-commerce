@@ -9,7 +9,7 @@
   --sv-obsidian: var(--cx-ink-950);
   --sv-ink: var(--cx-ink-950);
   --sv-line: var(--cx-hairline);
-  --sv-glass-light: rgba(14, 15, 18, 0.44);
+  --sv-glass-light: rgba(14, 15, 18, 0.66);
   --sv-glass-dark: rgba(14, 15, 18, 0.88);
   --sv-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
@@ -223,16 +223,6 @@
   transform: scale(0.97);
 }
 
-.sv-pill-btn--white {
-  background: var(--cx-surface);
-  color: var(--sv-obsidian);
-}
-
-.sv-pill-btn--white:hover {
-  background: var(--cx-brand);
-  color: var(--cx-on-dark);
-}
-
 .sv-pill-btn--glass {
   background: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(14px);
@@ -256,7 +246,7 @@
 /* ── 01 + 02 · Pinned Hero → 3-Row Pill Mosaic (GSAP Scrub) ─ */
 .sv-intro {
   position: relative;
-  height: 260vh;
+  height: 200vh;
   z-index: 1;
   background: var(--sv-white);
 }

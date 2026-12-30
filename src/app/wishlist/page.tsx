@@ -39,10 +39,6 @@ export default function WishlistPage() {
     return products.filter((p) => fav.includes(p.id));
   }, [products, fav]);
 
-  const totalValuation = useMemo(() => {
-    return favProducts.reduce((sum, p) => sum + (p.p || 0), 0);
-  }, [favProducts]);
-
   const recommendedProducts = useMemo(() => {
     return products.filter((p) => !fav.includes(p.id)).slice(0, 4);
   }, [products, fav]);
@@ -65,39 +61,19 @@ export default function WishlistPage() {
     <div role="main" className="in-shop" style={{ minHeight: '100vh', background: 'var(--bg)' }}>
       <section className="pp on" id="v-pg" style={{ paddingTop: '28px' }}>
         <div className="wl-page-wrap" id="pgIn">
-          
-          {/* Top Back Navigation Button */}
-          <div className="wl-top-nav">
-            <Link href="/shop" className="cx-back-btn" aria-label="Back to shop">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <span>Back to shop</span>
-            </Link>
-          </div>
-
           {/* Subtle Heading Text & Header Bar */}
           <div className="wl-header-bar">
             <div>
-              <div className="wl-eyebrow">
-                <Heart size={13} />
-                <span>Personal Garage · Saved Collection</span>
-              </div>
               <div className="wl-title-row">
                 <h1 className="wl-title">
-                  Saved Favourites
+                  Wishlist
                 </h1>
-                <span className="wl-count-badge">
-                  {favProducts.length} {favProducts.length === 1 ? 'item' : 'items'}
-                </span>
-              </div>
-              <p className="wl-subtitle">
-                {activeCar ? (
-                  <>Precision components curated for your <strong>{activeCar.y} {activeCar.b} {activeCar.m}</strong>. Ready for your build whenever you are.</>
-                ) : (
-                  <>Your saved precision automotive components, ready whenever you are.</>
+                {favProducts.length > 0 && (
+                  <span className="wl-count-badge">
+                    {favProducts.length} {favProducts.length === 1 ? 'item' : 'items'}
+                  </span>
                 )}
-              </p>
+              </div>
             </div>
 
             {/* Quick Actions (when items exist) */}
@@ -123,8 +99,6 @@ export default function WishlistPage() {
             )}
           </div>
 
-          <div className="wl-separator" />
-
           {catalogStatus !== 'ready' ? (
             <CatalogState
               status={catalogStatus}
@@ -133,47 +107,6 @@ export default function WishlistPage() {
             />
           ) : favProducts.length > 0 ? (
             <>
-              {/* Garage Vehicle Compatibility & Valuation Card */}
-              <div className="wl-info-card">
-                <div className="wl-fitment-col">
-                  <div className="wl-car-icon-box">
-                    <CarFront size={18} />
-                  </div>
-                  <div>
-                    <div className="wl-fitment-title">
-                      <span className="wl-green-dot" />
-                      <span>
-                        {activeCar
-                          ? `Fitment verified for ${activeCar.y} ${activeCar.b} ${activeCar.m}`
-                          : 'Saved Garage Wishlist'}
-                      </span>
-                    </div>
-                    <div className="wl-fitment-desc">
-                      {activeCar ? (
-                        <>
-                          All saved products match your active vehicle specification ·{' '}
-                          <Link href="/account?tab=garage">
-                            Change vehicle
-                          </Link>
-                        </>
-                      ) : (
-                        <>
-                          Add your vehicle in Garage to check exact fitment ·{' '}
-                          <Link href="/account?tab=garage">
-                            Select vehicle
-                          </Link>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="wl-valuation-col">
-                  <span className="wl-val-eyebrow">Total Valuation</span>
-                  <span className="wl-val-price">{formatINR(totalValuation)}</span>
-                </div>
-              </div>
-
               {/* Grid of Product Cards */}
               <div className="wl-grid">
                 {favProducts.map((p) => {
