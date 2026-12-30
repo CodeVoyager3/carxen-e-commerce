@@ -1,13 +1,7 @@
 /* Shared building blocks for the storefront. One filled red button per screen:
    the thing we most want the visitor to do next. Everything else is quieter. */
 
-h1,
-h2 {
-  font-stretch: var(--cx-wide);
-}
-
 .cx-btn {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -24,26 +18,6 @@ h2 {
   white-space: nowrap;
   cursor: pointer;
   transition: background-color var(--cx-dur-fast) ease, border-color var(--cx-dur-fast) ease, transform var(--cx-dur-fast) ease;
-}
-
-/* Hovering reveals the stitch line, like the edge of a leather patch. */
-.cx-btn::after {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border: 1px dashed currentColor;
-  border-radius: inherit;
-  opacity: 0;
-  transform: scale(0.96, 0.8);
-  transition: opacity 0.2s ease, transform 0.4s var(--cx-ease-out);
-  pointer-events: none;
-}
-
-@media (hover: hover) {
-  .cx-btn:not(:disabled):hover::after {
-    opacity: 0.7;
-    transform: none;
-  }
 }
 
 .cx-btn:active {

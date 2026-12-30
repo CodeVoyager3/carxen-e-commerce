@@ -20,7 +20,7 @@
 /* ── Left Sculpted Obsidian Video Panel ─────────────────── */
 .sv-auth-visual {
   position: relative;
-  border-radius: var(--cx-radius-xl);
+  border-radius: 28px;
   overflow: hidden;
   background: var(--cx-ink-950);
   color: var(--cx-on-dark);
@@ -45,7 +45,8 @@
 .sv-auth-shade {
   position: absolute;
   inset: 0;
-  background: radial-gradient(520px 360px at 86% 12%, rgba(226, 35, 26, 0.24) 0%, rgba(14, 15, 18, 0) 72%),
+  background:
+    radial-gradient(520px 360px at 86% 12%, rgba(226, 35, 26, 0.24) 0%, rgba(14, 15, 18, 0) 72%),
     linear-gradient(195deg, rgba(14, 15, 18, 0.25) 20%, rgba(14, 15, 18, 0.86) 100%);
   pointer-events: none;
 }
@@ -74,11 +75,14 @@
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
-  border-radius: var(--cx-radius-pill);
+  border-radius: 100px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 12px;
+  backdrop-filter: blur(12px);
+  font-size: 11.5px;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: rgba(255, 255, 255, 0.88);
   margin-bottom: 18px;
 }
@@ -86,7 +90,7 @@
 .sv-auth-kicker i {
   width: 6px;
   height: 6px;
-  border-radius: var(--cx-radius-md);
+  border-radius: 50%;
   background: var(--cx-red-500);
 }
 
@@ -120,9 +124,10 @@
 
 .sv-auth-trust-pill {
   padding: 6px 13px;
-  border-radius: var(--cx-radius-pill);
+  border-radius: 100px;
   background: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
   font-size: 12px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.88);
@@ -133,7 +138,7 @@
   position: relative;
   background: var(--cx-surface);
   border: 1px solid rgba(14, 15, 18, 0.07);
-  border-radius: var(--cx-radius-xl);
+  border-radius: 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -147,7 +152,7 @@
   right: 22px;
   width: 38px;
   height: 38px;
-  border-radius: var(--cx-radius-pill);
+  border-radius: 100px;
   border: 1px solid rgba(14, 15, 18, 0.09);
   background: var(--cx-ink-50);
   color: var(--cx-text);
@@ -211,7 +216,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 4px;
   padding: 4px;
-  border-radius: var(--cx-radius-pill);
+  border-radius: 100px;
   background: var(--cx-ink-50);
   border: 1px solid rgba(14, 15, 18, 0.06);
   margin-bottom: 20px;
@@ -219,7 +224,7 @@
 
 .sv-auth-tab {
   height: 40px;
-  border-radius: var(--cx-radius-pill);
+  border-radius: 100px;
   border: none;
   background: transparent;
   color: var(--cx-text-muted);
@@ -234,7 +239,7 @@
 .sv-auth-tab.active {
   background: var(--cx-ink-950);
   color: var(--cx-on-dark);
-  box-shadow: none;
+  box-shadow: 0 4px 12px rgba(14, 15, 18, 0.16);
 }
 
 /* Clean Sculpted Inputs */
@@ -248,7 +253,7 @@
   width: 100%;
   height: 48px;
   padding: 0 16px;
-  border-radius: var(--cx-radius-lg) !important;
+  border-radius: 14px !important;
   border: 1px solid rgba(14, 15, 18, 0.1) !important;
   background: var(--cx-ink-50) !important;
   color: var(--cx-text) !important;
@@ -274,7 +279,7 @@
   width: 100%;
   height: 48px;
   margin-top: 16px;
-  border-radius: var(--cx-radius-pill);
+  border-radius: 100px;
   border: none;
   background: var(--cx-ink-950);
   color: var(--cx-on-dark);
@@ -308,8 +313,10 @@
   align-items: center;
   gap: 12px;
   margin: 18px 0;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--cx-text-muted);
 }
 
@@ -324,7 +331,7 @@
 .sv-auth-google {
   width: 100%;
   height: 48px;
-  border-radius: var(--cx-radius-pill);
+  border-radius: 100px;
   border: 1px solid rgba(14, 15, 18, 0.14);
   background: var(--cx-surface);
   color: var(--cx-text);
@@ -389,7 +396,7 @@
 
   .sv-auth-panel {
     min-height: calc(100vh - 24px);
-    border-radius: var(--cx-radius-xl);
+    border-radius: 24px;
   }
 
   .sv-auth-mobile-logo {

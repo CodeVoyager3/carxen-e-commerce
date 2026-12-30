@@ -157,12 +157,12 @@ export function PincodeAutocomplete({
       />
 
       {loading && (
-        <div style={{ marginTop: '3px', fontSize: '12px', color: 'var(--cx-text-muted)' }}>
+        <div style={{ marginTop: '3px', fontSize: '11px', color: 'var(--cx-text-muted)' }}>
           Looking up PIN location...
         </div>
       )}
       {!loading && resolvedLabel && !error && (
-        <div style={{ marginTop: '3px', fontSize: '12px', color: 'var(--cx-text-success)', fontWeight: 600 }}>
+        <div style={{ marginTop: '3px', fontSize: '11px', color: 'var(--cx-text-success)', fontWeight: 600 }}>
           ✓ {resolvedLabel}
         </div>
       )}
@@ -181,7 +181,7 @@ export function PincodeAutocomplete({
             overflowY: 'auto',
             background: 'var(--cx-surface)',
             border: '1px solid var(--cx-border)',
-            borderRadius: 'var(--cx-radius-md)',
+            borderRadius: '10px',
             boxShadow: '0 10px 25px rgba(14, 15, 18, 0.12)',
             zIndex: 999,
             margin: 0,
@@ -209,7 +209,7 @@ export function PincodeAutocomplete({
                   justifyContent: 'space-between',
                   gap: '8px',
                   padding: '8px 10px',
-                  borderRadius: 'var(--cx-radius-md)',
+                  borderRadius: '7px',
                   fontSize: '12px',
                   cursor: 'pointer',
                   backgroundColor: active ? 'var(--cx-ink-50)' : 'transparent',
@@ -220,7 +220,7 @@ export function PincodeAutocomplete({
                   <MapPin size={12} style={{ color: 'var(--cx-text-brand)', flexShrink: 0 }} />
                   {po.name}
                 </span>
-                <span style={{ fontSize: '12px', color: 'var(--cx-text-muted)' }}>
+                <span style={{ fontSize: '11px', color: 'var(--cx-text-muted)' }}>
                   {po.district}, {po.state}
                 </span>
               </li>
@@ -230,7 +230,7 @@ export function PincodeAutocomplete({
       )}
 
       {error && (
-        <p id={errorId} role="alert" style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--cx-text-brand)', fontWeight: 500 }}>
+        <p id={errorId} role="alert" style={{ margin: '4px 0 0', fontSize: '11.5px', color: 'var(--cx-text-brand)', fontWeight: 500 }}>
           {error}
         </p>
       )}

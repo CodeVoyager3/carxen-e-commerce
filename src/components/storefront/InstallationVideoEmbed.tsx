@@ -90,7 +90,7 @@ export function InstallationVideoEmbed({
             width: '100%',
             maxWidth: parsed.isVertical ? '320px' : '640px',
             aspectRatio: parsed.isVertical ? '9 / 16' : '16 / 9',
-            borderRadius: 'var(--cx-radius-md)',
+            borderRadius: '12px',
             overflow: 'hidden',
             border: '1px solid rgba(0, 0, 0, 0.1)',
             background: 'var(--cx-ink-950)',
@@ -113,7 +113,7 @@ export function InstallationVideoEmbed({
             width: '100%',
             maxWidth: '380px',
             height: '520px',
-            borderRadius: 'var(--cx-radius-md)',
+            borderRadius: '12px',
             overflow: 'hidden',
             border: '1px solid rgba(0, 0, 0, 0.1)',
             background: 'var(--cx-surface)',
@@ -138,7 +138,7 @@ export function InstallationVideoEmbed({
           style={{
             width: '100%',
             maxWidth: '640px',
-            borderRadius: 'var(--cx-radius-md)',
+            borderRadius: '12px',
             border: '1px solid rgba(0, 0, 0, 0.1)',
             background: 'var(--cx-ink-950)',
           }}

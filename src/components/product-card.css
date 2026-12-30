@@ -11,7 +11,7 @@
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: var(--cx-radius-xl);
+  border-radius: 18px;
   background: var(--cx-surface);
 }
 
@@ -41,11 +41,47 @@
   line-height: 1.2;
 }
 
-.sv-pcard .sv-pcard-hrt {
+/* 44px target around a small icon, above the card link */
+.sv-pcard-hrt {
   position: absolute;
   right: 2px;
   top: 2px;
   z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.sv-pcard-hrt::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.sv-pcard-hrt svg {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--cx-text);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.sv-pcard-hrt.on svg {
+  fill: var(--cx-brand);
+  stroke: var(--cx-brand);
+}
+
+.sv-pcard-hrt.pop svg {
+  animation: sv-hrt-pop 0.45s var(--cx-ease-out);
+}
+
+@keyframes sv-hrt-pop {
+  45% { transform: scale(1.35); }
 }
 
 .sv-pcard-btn {
@@ -72,7 +108,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  border-radius: var(--cx-radius-lg);
+  border-radius: 18px;
 }
 
 .sv-pcard-title a:focus-visible {
@@ -82,7 +118,7 @@
 .sv-pcard:has(.sv-pcard-title a:focus-visible) {
   outline: 2px solid var(--cx-focus);
   outline-offset: 5px;
-  border-radius: var(--cx-radius-lg);
+  border-radius: 18px;
 }
 
 .sv-pcard-fit {
@@ -213,7 +249,7 @@
 @media (max-width: 640px) {
   .sv-pcard-media,
   .sv-pcard-title a::after {
-    border-radius: var(--cx-radius-lg);
+    border-radius: 14px;
   }
 
   .sv-pcard-title {

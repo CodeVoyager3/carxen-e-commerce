@@ -1,6 +1,5 @@
 ﻿'use client';
 
-import { DigitRoll } from '@/components/kit/DigitRoll';
 import React, { useEffect, useMemo, useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
@@ -722,7 +721,7 @@ function HeaderContent() {
                     </svg>
                     <span className="lbl">Favourites</span>
                     <span className={`badge-n ${fav.length > 0 ? 'on' : ''} ${favBump ? 'bump' : ''}`} id="favN">
-                      <DigitRoll value={fav.length} />
+                      {fav.length}
                     </span>
                   </Link>
                   <button className="tool" id="cartBtn" onClick={openCart} aria-label="Open cart">
@@ -732,7 +731,7 @@ function HeaderContent() {
                     </svg>
                     <span className="lbl">Cart</span>
                     <span className={`badge-n ${cartCount > 0 ? 'on' : ''} ${cartBump ? 'bump' : ''}`} id="cartN">
-                      <DigitRoll value={cartCount} />
+                      {cartCount}
                     </span>
                   </button>
                   <Link

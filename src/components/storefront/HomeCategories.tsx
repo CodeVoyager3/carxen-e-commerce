@@ -3,7 +3,6 @@
 import React, { useMemo } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { FlowingMenu } from '@/components/kit/FlowingMenu';
 import { useApp } from '@/context/AppContext';
 import type { Product } from '@/data/products';
 import type { StorefrontCategory } from '@/lib/storefront/types';
@@ -50,51 +49,18 @@ export function HomeCategories() {
     return (stocked.length > 0 ? stocked : list)
       .sort((a, b) => b.category.totalProductCount - a.category.totalProductCount)
       .slice(0, MAX_TILES)
-      .map(({ category, href }) => ({ id: category.id, name: category.name, count: category.totalProductCount || category.productCount, href, image: tileImage(category, products) }));
+      .map(({ category, href }) => ({ id: category.id, name: category.name, href, image: tileImage(category, products) }));
   }, [categories, products]);
-
-  const menu = useMemo(
-    () =>
-      tiles.map((tile) => ({
-        text: tile.name,
-        link: tile.href,
-        image: tile.image,
-        meta: tile.count > 0 ? `${tile.count} ${tile.count === 1 ? 'part' : 'parts'}` : undefined,
-      })),
-    [tiles],
-  );
 
   if (tiles.length < 2) return null;
 
   return (
     <section className="cx-home-cats" id="shop-by-category" aria-labelledby="home-cats-title">
       <div className="sv-wrap">
-        <div className="cx-row-head hm-cats-head">
+        <div className="cx-row-head">
           <h2 id="home-cats-title">Shop by category</h2>
-          <Link href="/shop" className="cx-link">All parts <ArrowRight size={17} aria-hidden="true" /></Link>
+          <Link href="/shop">All parts <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
-      </div>
-
-      {/* Mouse: an index that opens each range as you pass over it. */}
-      <div className="hm-index">
-        <FlowingMenu
-          ariaLabel="Shop by category"
-          align="left"
-          showArrow
-          intro={false}
-          speed={90}
-          imageShape="rounded"
-          bgColor="transparent"
-          textColor="var(--cx-text)"
-          borderColor="var(--cx-border-strong)"
-          marqueeBgColor="var(--cx-brand)"
-          marqueeTextColor="var(--cx-white)"
-          items={menu}
-        />
-      </div>
-
-      {/* Touch: photos you can tap. */}
-      <div className="sv-wrap">
         <ul className="cx-cat-grid">
           {tiles.map((tile) => (
             <li key={tile.id}>

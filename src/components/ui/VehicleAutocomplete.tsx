@@ -172,7 +172,7 @@ export function VehicleMakeAutocomplete({
             overflowY: 'auto',
             background: 'var(--cx-surface)',
             border: '1px solid var(--cx-border)',
-            borderRadius: 'var(--cx-radius-md)',
+            borderRadius: '10px',
             boxShadow: '0 10px 25px rgba(14, 15, 18, 0.12)',
             zIndex: 999,
             margin: 0,
@@ -199,7 +199,7 @@ export function VehicleMakeAutocomplete({
                   justifyContent: 'space-between',
                   gap: '8px',
                   padding: '8px 10px',
-                  borderRadius: 'var(--cx-radius-md)',
+                  borderRadius: '7px',
                   cursor: 'pointer',
                   fontSize: '13px',
                   background: active ? 'var(--cx-ink-50)' : 'transparent',
@@ -409,7 +409,7 @@ export function VehicleModelAutocomplete({
             overflowY: 'auto',
             background: 'var(--cx-surface)',
             border: '1px solid var(--cx-border)',
-            borderRadius: 'var(--cx-radius-md)',
+            borderRadius: '10px',
             boxShadow: '0 10px 25px rgba(14, 15, 18, 0.12)',
             zIndex: 999,
             margin: 0,
@@ -421,7 +421,7 @@ export function VehicleModelAutocomplete({
             <li
               style={{
                 padding: '5px 10px',
-                fontSize: '12px',
+                fontSize: '11px',
                 color: 'var(--cx-text-muted)',
                 borderBottom: '1px solid var(--cx-ink-50)',
                 marginBottom: '2px',
@@ -450,7 +450,7 @@ export function VehicleModelAutocomplete({
                   justifyContent: 'space-between',
                   gap: '8px',
                   padding: '8px 10px',
-                  borderRadius: 'var(--cx-radius-md)',
+                  borderRadius: '7px',
                   cursor: 'pointer',
                   fontSize: '13px',
                   background: active ? 'var(--cx-ink-50)' : 'transparent',
@@ -462,7 +462,7 @@ export function VehicleModelAutocomplete({
                 </span>
                 <span
                   style={{
-                    fontSize: '12px',
+                    fontSize: '11px',
                     color: 'var(--cx-text-muted)',
                     whiteSpace: 'nowrap',
                     flexShrink: 0,

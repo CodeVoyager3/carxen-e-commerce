@@ -2,11 +2,18 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Check, Copy, X } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronRight, Copy, Gift, Sparkles, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { useDialog } from '@/hooks/use-dialog';
 import './hero-gift-offers.css';
+
+// WebGL gift scene is client-only and code-split so it never blocks hero LCP
+const GiftScene3D = dynamic(() => import('./GiftScene3D'), {
+  ssr: false,
+  loading: () => <span className="cx-gift-canvas-fallback" aria-hidden="true" />,
+});
 
 export interface HeroGiftOfferItem {
   id: string;
@@ -61,12 +68,41 @@ const DEFAULT_OFFERS: HeroGiftOfferItem[] = [
   },
 ];
 
+type Phase = 'idle' | 'unwrapping' | 'revealed';
+
 export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | null }) {
   const { coupons } = useApp();
-  const [open, setOpen] = useState(false);
+  const [phase, setPhase] = useState<Phase>('idle');
+  const [flash, setFlash] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [backToTopVisible, setBackToTopVisible] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [countdownText, setCountdownText] = useState('');
 
+  // three.js is the heaviest thing on this page. Fetch it once the browser is
+  // idle, and not at all for reduced-motion or data-saver visitors.
+  const [sceneReady, setSceneReady] = useState(false);
+  useEffect(() => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (
+      connection?.saveData ||
+      !window.matchMedia('(min-width: 992px) and (prefers-reduced-motion: no-preference)').matches
+    ) {
+      return;
+    }
+    let idle = 0;
+    const load = () => setSceneReady(true);
+    const timer = window.setTimeout(() => {
+      if ('requestIdleCallback' in window) idle = window.requestIdleCallback(load, { timeout: 2000 });
+      else load();
+    }, 2500);
+    return () => {
+      window.clearTimeout(timer);
+      if (idle) window.cancelIdleCallback(idle);
+    };
+  }, []);
+
+  const open = phase !== 'idle';
   const enabled = config ? config.enabled !== false : true;
 
   // Merge live open-for-all public Veda Promotions + Storefront Studio drops (deduplicated by coupon code)
@@ -120,11 +156,19 @@ export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | nul
     return [...publicPromoItems, ...studioItems].slice(0, 6);
   }, [coupons, config?.items]);
 
-  const title = config?.title?.trim() || 'Offers';
+  const title = config?.title?.trim() || 'CarXen Exclusive Drops';
   const subtitle =
-    config?.subtitle?.trim() || 'Copy a code and use it at checkout.';
-  const triggerLabel = config?.triggerLabel?.trim() || 'Offers';
+    config?.subtitle?.trim() || 'Tap any offer to copy your code or jump straight into eligible upgrades.';
+  const triggerLabel = config?.triggerLabel?.trim() || 'Exclusive Offers';
   const expiresAt = config?.expiresAt?.trim() || '';
+
+  // Mirror BackToTop's 600px threshold so the floating gift smoothly lifts above the ↑ arrow
+  useEffect(() => {
+    const onScroll = () => setBackToTopVisible(window.scrollY > 600);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Optional live countdown
   useEffect(() => {
@@ -148,7 +192,10 @@ export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | nul
     return () => clearInterval(timer);
   }, [expiresAt]);
 
-  const handleClose = () => setOpen(false);
+  const handleClose = () => {
+    setPhase('idle');
+    setFlash(false);
+  };
 
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialog(dialogRef, open, handleClose);
@@ -163,6 +210,18 @@ export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | nul
   }, [open]);
 
   if (!enabled || offers.length === 0) return null;
+
+  const handleOpen = () => {
+    const reduced =
+      typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setHovered(false);
+    setPhase(reduced ? 'revealed' : 'unwrapping');
+  };
+
+  const handleBurst = () => {
+    setFlash(true);
+    window.setTimeout(() => setFlash(false), 650);
+  };
 
   const handleCopyCode = async (offer: HeroGiftOfferItem) => {
     if (!offer.couponCode) return;
@@ -185,31 +244,72 @@ export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | nul
 
   return (
     <>
-      <section className="cx-offer-row" aria-label={triggerLabel}>
-        <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog">
-          <strong>{triggerLabel}</strong>
-          <span>{offers.map((offer) => offer.title).slice(0, 3).join(', ')}</span>
-          <ArrowRight size={22} aria-hidden="true" />
+      {/* Phones and tablets: a plain row in the page, never floating over it */}
+      <div className="cx-offer-row">
+        <button type="button" onClick={handleOpen} aria-haspopup="dialog">
+          <Gift size={22} aria-hidden="true" />
+          <span>
+            <strong>{triggerLabel}</strong>
+            <span>{offers.length === 1 ? '1 offer to use today' : `${offers.length} offers to use today`}</span>
+          </span>
+          <ChevronRight size={20} aria-hidden="true" />
         </button>
-      </section>
+      </div>
+
+      {/* Desktop: floating 3D gift */}
+      <button
+        type="button"
+        className={`cx-gift-trigger ${open ? 'is-hidden' : ''} ${backToTopVisible ? 'is-lifted' : ''}`}
+        onClick={handleOpen}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
+        aria-label={`${triggerLabel} (${offers.length})`}
+      >
+        <span className="cx-gift-trigger-halo" aria-hidden="true" />
+        <span className="cx-gift-trigger-tip">{triggerLabel}</span>
+        <span className="cx-gift-trigger-count">{offers.length}</span>
+        <span className="cx-gift-trigger-canvas">
+          {sceneReady ? (
+            <GiftScene3D mode="idle" hovered={hovered} paused={open} />
+          ) : (
+            <Gift className="cx-gift-static" strokeWidth={1.6} aria-hidden="true" />
+          )}
+        </span>
+      </button>
 
       {open &&
         typeof document !== 'undefined' &&
         createPortal(
           <div
-            className="cx-gift-overlay is-revealed"
+            className={`cx-gift-overlay ${phase === 'revealed' ? 'is-revealed' : ''}`}
             onClick={handleClose}
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label={title}
           >
+            <div className="cx-gift-overlay-vignette" aria-hidden="true" />
+
+            {/* Fullscreen WebGL unwrap stage */}
+            <div className="cx-gift-stage3d" aria-hidden="true">
+              <GiftScene3D mode="open" onBurst={handleBurst} onOpened={() => setPhase('revealed')} />
+            </div>
+
+            <div className={`cx-gift-flash ${flash ? 'is-on' : ''}`} aria-hidden="true" />
+
+            {/* CarXen Editorial Offers Vault */}
             <div
-              className="cx-gift-modal is-revealed"
+              className={`cx-gift-modal ${phase === 'revealed' ? 'is-revealed' : ''}`}
               onClick={(e) => e.stopPropagation()}
             >
               <div className="cx-gift-modal-head">
                 <div className="cx-gift-modal-title-wrap">
+                  <div className="cx-gift-modal-eyebrow">
+                    <Sparkles size={13} />
+                    <span>{triggerLabel}</span>
+                  </div>
                   <h2 className="cx-gift-modal-title">{title}</h2>
                   <p className="cx-gift-modal-sub">{subtitle}</p>
                 </div>
@@ -217,11 +317,11 @@ export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | nul
                 <div className="cx-gift-modal-head-right">
                   {countdownText && (
                     <div className="cx-gift-countdown">
-                      <span className="cx-gift-countdown-label">Ends in</span>
+                      <span className="cx-gift-countdown-label">ENDS IN</span>
                       <span className="cx-gift-countdown-val">{countdownText}</span>
                     </div>
                   )}
-                  <button type="button" className="cx-gift-close-btn" onClick={handleClose} aria-label="Close offers">
+                  <button type="button" className="cx-gift-close-btn" onClick={handleClose} aria-label="Close offers vault">
                     <X size={18} />
                   </button>
                 </div>
@@ -233,12 +333,12 @@ export function HeroGiftOffers({ config }: { config?: HeroGiftOffersConfig | nul
                   return (
                     <div
                       key={offer.id}
-                      className="cx-gift-card"
+                      className={`cx-gift-card ${offer.highlighted ? 'is-highlighted' : ''}`}
                       style={{ '--cx-i': idx } as React.CSSProperties}
                     >
                       <div className="cx-gift-card-top">
                         {offer.badge && <span className="cx-gift-card-badge">{offer.badge}</span>}
-                        
+                        {offer.highlighted && <span className="cx-gift-card-featured-tag">Top Drop</span>}
                       </div>
 
                       <h3 className="cx-gift-card-title">{offer.title}</h3>

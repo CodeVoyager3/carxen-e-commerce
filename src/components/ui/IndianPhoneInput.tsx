@@ -59,7 +59,7 @@ export function IndianPhoneInput({
           display: 'flex',
           alignItems: 'stretch',
           width: '100%',
-          borderRadius: 'var(--cx-radius-md)',
+          borderRadius: '8px',
           border: `1px solid ${error || startsInvalid ? 'var(--cx-red-500)' : isValid ? 'var(--cx-green-500)' : 'var(--cx-border-strong)'}`,
           backgroundColor: disabled ? 'var(--cx-ink-50)' : 'var(--cx-surface)',
           overflow: 'hidden',
@@ -106,6 +106,7 @@ export function IndianPhoneInput({
             background: 'transparent',
             padding: '9px 12px',
             fontSize: '13.5px',
+            letterSpacing: '0.03em',
           }}
           onChange={(e) => {
             const next = extractTenDigitIndianPhone(e.target.value);
@@ -119,7 +120,7 @@ export function IndianPhoneInput({
               display: 'inline-flex',
               alignItems: 'center',
               paddingRight: '10px',
-              fontSize: '12px',
+              fontSize: '11px',
               fontWeight: 700,
               color: isValid ? 'var(--cx-text-success)' : startsInvalid ? 'var(--cx-text-brand)' : 'var(--cx-text-muted)',
               flexShrink: 0,
@@ -131,15 +132,15 @@ export function IndianPhoneInput({
       </div>
 
       {startsInvalid ? (
-        <p role="alert" style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--cx-text-brand)', fontWeight: 500 }}>
+        <p role="alert" style={{ margin: '4px 0 0', fontSize: '11.5px', color: 'var(--cx-text-brand)', fontWeight: 500 }}>
           Indian mobile numbers must start with 6, 7, 8, or 9
         </p>
       ) : isValid ? (
-        <p style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--cx-text-success)', fontWeight: 600 }}>
+        <p style={{ margin: '4px 0 0', fontSize: '11.5px', color: 'var(--cx-text-success)', fontWeight: 600 }}>
           ✓ Valid 10-digit mobile number
         </p>
       ) : error ? (
-        <p id={errorId} role="alert" style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--cx-text-brand)', fontWeight: 500 }}>
+        <p id={errorId} role="alert" style={{ margin: '4px 0 0', fontSize: '11.5px', color: 'var(--cx-text-brand)', fontWeight: 500 }}>
           {error}
         </p>
       ) : null}

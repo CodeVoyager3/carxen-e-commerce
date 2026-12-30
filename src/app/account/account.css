@@ -11,10 +11,10 @@
 .ac-profile-card {
   background: var(--cx-surface);
   border: 1px solid var(--cx-border);
-  border-radius: var(--cx-radius-lg);
+  border-radius: 16px;
   padding: 24px 28px;
   margin-bottom: 24px;
-  box-shadow: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .ac-profile-header {
@@ -41,13 +41,13 @@
   cursor: pointer;
   background: var(--cx-ink-900);
   border: 2px solid var(--cx-red-500);
-  box-shadow: 0 0 0 3px rgba(226, 35, 26, 0.12);
+  box-shadow: 0 0 0 3px rgba(226, 35, 26, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .ac-avatar-ring:hover {
   transform: scale(1.03);
-  box-shadow: 0 0 0 4px rgba(226, 35, 26, 0.2);
+  box-shadow: 0 0 0 4px rgba(226, 35, 26, 0.2), 0 4px 12px rgba(226, 35, 26, 0.15);
 }
 
 .ac-avatar-photo {
@@ -68,6 +68,7 @@
   font-size: 24px;
   font-weight: 700;
   color: var(--cx-on-dark);
+  letter-spacing: 0.02em;
   background: var(--cx-ink-900);
 }
 
@@ -83,9 +84,9 @@
   color: var(--cx-on-dark);
   display: grid;
   place-items: center;
-  font-size: 12px;
+  font-size: 11px;
   cursor: pointer;
-  box-shadow: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   transition: transform 0.15s, background 0.15s;
 }
 
@@ -138,7 +139,7 @@
 .ac-stat-box {
   background: var(--cx-ink-50);
   border: 1px solid var(--cx-ink-50);
-  border-radius: var(--cx-radius-md);
+  border-radius: 10px;
   padding: 10px 14px;
   transition: all 0.15s;
 }
@@ -156,9 +157,11 @@
 }
 
 .ac-stat-tag {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--cx-text-muted);
   font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   margin-top: 2px;
   display: flex;
   align-items: center;
@@ -172,7 +175,7 @@
   gap: 4px;
   background: var(--cx-ink-50);
   padding: 4px;
-  border-radius: var(--cx-radius-md);
+  border-radius: 12px;
   margin-bottom: 24px;
   overflow-x: auto;
   max-width: 100%;
@@ -180,7 +183,7 @@
 
 .ac-tab-item {
   padding: 8px 16px;
-  border-radius: var(--cx-radius-md);
+  border-radius: 8px;
   font-size: 13.5px;
   font-weight: 500;
   color: var(--cx-text-2);
@@ -222,15 +225,15 @@
   color: var(--cx-text);
   background: var(--cx-surface);
   border-color: var(--cx-border);
-  box-shadow: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   font-weight: 600;
 }
 
 .ac-tab-badge {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   padding: 1px 6px;
-  border-radius: var(--cx-radius-pill);
+  border-radius: 999px;
   background: var(--cx-ink-150);
   color: var(--cx-text-2);
 }
@@ -246,7 +249,7 @@
   color: var(--cx-on-dark) !important;
   border: 1px solid var(--cx-ink-900) !important;
   padding: 8px 16px;
-  border-radius: var(--cx-radius-md);
+  border-radius: 8px;
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
@@ -268,7 +271,7 @@
   color: var(--cx-on-dark) !important;
   border: 1px solid var(--cx-red-600) !important;
   padding: 8px 16px;
-  border-radius: var(--cx-radius-md);
+  border-radius: 8px;
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
@@ -277,12 +280,12 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  box-shadow: none;
+  box-shadow: 0 2px 8px rgba(226, 35, 26, 0.2);
 }
 
 .ac-btn-red:hover {
   background: var(--cx-red-500) !important;
-  box-shadow: none;
+  box-shadow: 0 4px 12px rgba(226, 35, 26, 0.3);
 }
 
 .ac-btn-outline {
@@ -290,7 +293,7 @@
   color: var(--cx-text) !important;
   border: 1px solid var(--cx-border-strong) !important;
   padding: 8px 16px;
-  border-radius: var(--cx-radius-md);
+  border-radius: 8px;
   font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
@@ -311,7 +314,7 @@
   color: var(--cx-text-brand) !important;
   border: 1px solid var(--cx-red-200) !important;
   padding: 6px 12px;
-  border-radius: var(--cx-radius-md);
+  border-radius: 8px;
   font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
@@ -330,7 +333,7 @@
   color: var(--cx-text-brand) !important;
   border: 1px solid var(--cx-red-200) !important;
   padding: 6px 12px;
-  border-radius: var(--cx-radius-md);
+  border-radius: 8px;
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -349,10 +352,10 @@
 .ac-order-tile {
   background: var(--cx-surface);
   border: 1px solid var(--cx-border);
-  border-radius: var(--cx-radius-md);
+  border-radius: 12px;
   padding: 20px;
   margin-bottom: 16px;
-  box-shadow: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
   transition: border-color 0.15s;
 }
 
@@ -387,8 +390,8 @@
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border-radius: var(--cx-radius-pill);
-  font-size: 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
   font-weight: 600;
 }
 
@@ -425,9 +428,9 @@
 }
 
 @keyframes acPulse {
-  0% { transform: scale(0.95); box-shadow: none; }
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(226, 35, 26, 0.7); }
   70% { transform: scale(1.15); box-shadow: 0 0 0 5px rgba(226, 35, 26, 0); }
-  100% { transform: scale(0.95); box-shadow: none; }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(226, 35, 26, 0); }
 }
 
 /* Subtle Progress Line */
@@ -446,7 +449,7 @@
 
 .ac-node-bar {
   height: 4px;
-  border-radius: var(--cx-radius-sm);
+  border-radius: 2px;
   background: var(--cx-ink-150);
   transition: background 0.2s;
 }
@@ -456,7 +459,7 @@
 }
 
 .ac-node-lbl {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--cx-text-muted);
   font-weight: 500;
 }
@@ -470,7 +473,7 @@
 .ac-courier-mini {
   background: var(--cx-ink-50);
   border: 1px solid var(--cx-ink-50);
-  border-radius: var(--cx-radius-md);
+  border-radius: 8px;
   padding: 10px 14px;
   font-size: 12.5px;
   display: flex;
@@ -491,18 +494,18 @@
 .ac-address-box {
   background: var(--cx-surface);
   border: 1px solid var(--cx-border);
-  border-radius: var(--cx-radius-md);
+  border-radius: 12px;
   padding: 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .ac-address-box:hover {
   border-color: var(--cx-border-strong);
-  box-shadow: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
 }
 
 .ac-address-box.is-default {
@@ -517,6 +520,7 @@
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
   z-index: 1000;
   display: grid;
   place-items: center;
@@ -526,11 +530,11 @@
 
 .ac-dialog-card {
   background: var(--cx-surface);
-  border-radius: var(--cx-radius-lg);
+  border-radius: 16px;
   max-width: 500px;
   width: 100%;
   padding: 24px;
-  box-shadow: var(--cx-shadow-lg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
   position: relative;
   max-height: 90vh;
   overflow-y: auto;
@@ -574,7 +578,7 @@
   box-sizing: border-box;
   height: 40px;
   padding: 0 12px;
-  border-radius: var(--cx-radius-md);
+  border-radius: 8px;
   border: 1px solid var(--cx-border-strong);
   background: var(--cx-surface);
   font-size: 13.5px;
@@ -619,7 +623,7 @@
     gap: 4px !important;
     padding: 4px !important;
     margin-bottom: 20px !important;
-    border-radius: var(--cx-radius-md) !important;
+    border-radius: 12px !important;
   }
 
   .ac-tab-item {
@@ -632,7 +636,7 @@
     gap: 3px !important;
     min-width: 0 !important;
     text-align: center !important;
-    border-radius: var(--cx-radius-md) !important;
+    border-radius: 8px !important;
     box-sizing: border-box !important;
   }
 
@@ -649,7 +653,7 @@
   }
 
   .ac-tab-label {
-    font-size: 12px !important;
+    font-size: 11px !important;
     font-weight: 600 !important;
     line-height: 1.15 !important;
     white-space: nowrap !important;
@@ -662,12 +666,12 @@
     position: absolute !important;
     top: -5px !important;
     right: -8px !important;
-    font-size: 12px !important;
+    font-size: 9px !important;
     font-weight: 700 !important;
     padding: 0 4px !important;
     height: 13px !important;
     line-height: 13px !important;
-    border-radius: var(--cx-radius-pill) !important;
+    border-radius: 999px !important;
     min-width: 13px !important;
     box-sizing: border-box !important;
   }
@@ -701,12 +705,12 @@
   background: var(--cx-green-500) !important;
   color: var(--cx-on-dark) !important;
   border-color: var(--cx-green-500) !important;
-  box-shadow: none;
+  box-shadow: 0 2px 8px rgba(11, 131, 80, 0.25);
 }
 
 .ac-order-tile.is-delivered {
   border: 1.5px solid var(--cx-green-200);
-  box-shadow: none;
+  box-shadow: 0 2px 10px rgba(11, 131, 80, 0.06);
   position: relative;
   background: var(--cx-surface);
 }
@@ -716,10 +720,10 @@
   align-items: center;
   gap: 5px;
   padding: 3px 10px;
-  border-radius: var(--cx-radius-sm);
+  border-radius: 6px;
   background: var(--cx-green-100);
   color: var(--cx-text-success);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -739,13 +743,13 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--cx-text-success);
   background: var(--cx-green-50);
   border: 1px solid var(--cx-green-200);
   padding: 2px 8px;
-  border-radius: var(--cx-radius-sm);
+  border-radius: 6px;
 }
 
 .ac-star-picker-btn {
@@ -772,7 +776,7 @@
 .ac-vehicle-card {
   background: var(--cx-surface);
   border: 1px solid var(--cx-border);
-  border-radius: var(--cx-radius-md);
+  border-radius: 12px;
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
@@ -785,13 +789,13 @@
 
 .ac-vehicle-card:hover {
   border-color: var(--cx-ink-300);
-  box-shadow: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 .ac-vehicle-card.is-active {
   border: 2px solid var(--cx-red-500);
   background: var(--cx-white);
-  box-shadow: none;
+  box-shadow: 0 4px 14px rgba(226, 35, 26, 0.08);
 }
 
 .ac-vehicle-card-header {
@@ -819,13 +823,14 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 700;
   color: var(--cx-text-brand);
   background: var(--cx-red-50);
   border: 1px solid var(--cx-red-200);
   padding: 2px 7px;
-  border-radius: var(--cx-radius-pill);
+  border-radius: 999px;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
@@ -842,7 +847,7 @@
 .ac-add-vehicle-card {
   background: var(--cx-ink-50);
   border: 2px dashed var(--cx-border-strong);
-  border-radius: var(--cx-radius-md);
+  border-radius: 12px;
   padding: 20px 16px;
   display: flex;
   flex-direction: column;
@@ -864,7 +869,7 @@
 .ac-add-vehicle-icon {
   width: 36px;
   height: 36px;
-  border-radius: var(--cx-radius-md);
+  border-radius: 50%;
   background: var(--cx-red-100);
   color: var(--cx-text-brand);
   display: grid;

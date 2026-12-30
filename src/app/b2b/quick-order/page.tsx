@@ -269,7 +269,7 @@ export default function QuickOrderPage() {
         <div style={{
           background: 'var(--cx-amber-50)',
           border: '1px solid var(--cx-amber-200)',
-          borderRadius: 'var(--cx-radius-lg)',
+          borderRadius: 14,
           padding: '14px 20px',
           marginBottom: 24,
           display: 'flex',
@@ -430,7 +430,7 @@ export default function QuickOrderPage() {
                             </span>
                           </div>
                           {p.discountLimitQty && p.discountLimitQty > 0 ? (
-                            <span style={{ fontSize: 10, color: 'var(--cx-text-warning)', background: 'var(--cx-amber-100)', padding: '1px 6px', borderRadius: 'var(--cx-radius-sm)', width: 'fit-content', marginTop: 2, fontWeight: 600 }}>
+                            <span style={{ fontSize: 10, color: 'var(--cx-text-warning)', background: 'var(--cx-amber-100)', padding: '1px 6px', borderRadius: 4, width: 'fit-content', marginTop: 2, fontWeight: 600 }}>
                               ⚡ Offer Cap: Max {p.discountLimitQty} units
                             </span>
                           ) : null}

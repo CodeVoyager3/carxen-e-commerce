@@ -1,64 +1,97 @@
-/* Entrance: the logo appears, a seam sews itself across the panel, then the
-   panel opens along that seam. */
 .sv-loader {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  overflow: hidden;
-}
-
-.sv-loader-half {
-  position: absolute;
-  inset: 0 0 50% 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 26px;
   background: var(--cx-ink-950);
-  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1) 0.08s;
-}
-
-.sv-loader-half + .sv-loader-half {
-  inset: calc(50% - 1px) 0 0 0;
-}
-
-.sv-loader-half img {
-  width: auto;
-  height: clamp(62px, 7.6vw, 104px);
-  animation: sv-loader-logo 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-
-.sv-loader-stitch {
-  position: absolute;
-  inset: calc(50% - 2px) 0 auto 0;
-  height: 3px;
-  background: var(--cx-seam);
-  animation: sv-loader-sew 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.12s both;
-  transition: opacity 0.12s linear;
+  color: var(--cx-on-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: var(--cx-font);
+  transition:
+    transform 0.85s cubic-bezier(0.76, 0, 0.24, 1),
+    border-radius 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
 }
 
 .sv-loader.is-exiting {
+  transform: translateY(-104%);
+  border-radius: 0 0 40px 40px;
   pointer-events: none;
 }
 
-.sv-loader.is-exiting .sv-loader-stitch {
+.sv-loader-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(320px, 52vw, 680px);
+  height: clamp(320px, 52vw, 680px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(226, 35, 26, 0.24) 0%,
+    rgba(226, 35, 26, 0.08) 38%,
+    rgba(14, 15, 18, 0) 72%
+  );
+  pointer-events: none;
+  transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+}
+
+.sv-loader-core {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(26px, 3.2vw, 40px);
+  padding: 0 24px;
+  width: 100%;
+  max-width: 380px;
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.sv-loader.is-exiting .sv-loader-core {
   opacity: 0;
+  transform: translateY(-22px) scale(0.96);
 }
 
-.sv-loader.is-exiting .sv-loader-half {
-  transform: translateY(-101%);
+.sv-loader-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.sv-loader.is-exiting .sv-loader-half + .sv-loader-half {
-  transform: translateY(101%);
+.sv-loader-mark img {
+  height: clamp(54px, 6.8vw, 84px);
+  width: auto;
+  max-width: 280px;
+  display: block;
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.55));
 }
 
-@keyframes sv-loader-logo {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
+.sv-loader-progress {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-@keyframes sv-loader-sew {
+.sv-loader-track {
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+}
+
+/* The contrast stitch sews itself across, then the curtain lifts. */
+.sv-loader-fill {
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--cx-brand) 0 14px, transparent 14px 20px);
+  animation: sv-loader-stitch 0.82s var(--cx-ease-in-out) both;
+}
+
+@keyframes sv-loader-stitch {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0); }
 }
@@ -67,3 +100,18 @@
 html[data-intro='seen'] .sv-loader {
   display: none;
 }
+
+.sv-loader-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sv-loader-tag {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--cx-on-dark-muted);
+}
+

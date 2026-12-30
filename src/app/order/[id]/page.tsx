@@ -323,7 +323,7 @@ function OrderTrackingContent() {
               style={{
                 background: 'linear-gradient(135deg, var(--cx-green-600) 0%, var(--cx-green-700) 100%)',
                 color: 'var(--cx-on-dark)',
-                borderRadius: 'var(--cx-radius-lg)',
+                borderRadius: '14px',
                 padding: '22px 26px',
                 marginBottom: '24px',
                 display: 'flex',
@@ -335,11 +335,11 @@ function OrderTrackingContent() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <div style={{ background: 'rgba(255, 255, 255,0.2)', padding: '12px', borderRadius: 'var(--cx-radius-md)', flexShrink: 0 }}>
+                <div style={{ background: 'rgba(255, 255, 255,0.2)', padding: '12px', borderRadius: '12px', flexShrink: 0 }}>
                   <CheckCircle2 size={30} color="var(--cx-on-dark)" />
                 </div>
                 <div>
-                  <h2 style={{ fontSize: '19px', fontWeight: 700, margin: '0 0 4px 0', color: 'var(--cx-on-dark)' }}>
+                  <h2 style={{ fontSize: '19px', fontWeight: 800, margin: '0 0 4px 0', color: 'var(--cx-on-dark)' }}>
                     Order Confirmed!
                   </h2>
                   <p style={{ margin: 0, fontSize: '13.5px', color: 'rgba(255, 255, 255,0.92)', lineHeight: 1.5 }}>
@@ -359,7 +359,7 @@ function OrderTrackingContent() {
                     fontWeight: 700,
                     fontSize: '13px',
                     padding: '9px 16px',
-                    borderRadius: 'var(--cx-radius-md)',
+                    borderRadius: '8px',
                     cursor: 'pointer',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -378,7 +378,7 @@ function OrderTrackingContent() {
                     fontWeight: 700,
                     fontSize: '13px',
                     padding: '9px 16px',
-                    borderRadius: 'var(--cx-radius-md)',
+                    borderRadius: '8px',
                     textDecoration: 'none',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -440,7 +440,7 @@ function OrderTrackingContent() {
               {/* Card 1: Interactive Live Tracking Timeline */}
               <div className="trk-card">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-                  <div style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--cx-text)', display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <div style={{ fontSize: 14.5, fontWeight: 800, color: 'var(--cx-text)', display: 'flex', alignItems: 'center', gap: 8 }}>
                     <Truck style={{ width: 18, height: 18, color: 'var(--cx-text-brand)' }} />
                     Live Shipment Timeline
                   </div>
@@ -507,7 +507,7 @@ function OrderTrackingContent() {
 
                     <div className="trk-carrier-box">
                       <div className="trk-carrier-meta">
-                        <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-muted)', }}>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--cx-text-muted)', textTransform: 'uppercase' }}>
                           Logistics Partner
                         </span>
                         <span className="trk-carrier-name">{carrier}</span>
@@ -577,7 +577,7 @@ function OrderTrackingContent() {
                               color: 'var(--cx-text-success)',
                               background: 'var(--cx-green-50)',
                               padding: '2px 6px',
-                              borderRadius: 'var(--cx-radius-sm)',
+                              borderRadius: 4,
                             }}
                           >
                             {paymentStatus}
