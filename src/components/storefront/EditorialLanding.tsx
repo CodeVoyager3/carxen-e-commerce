@@ -9,7 +9,7 @@ import { HERO_FRAMES } from '@/data/heroFrames';
 import { ProductCard } from '@/components/ProductCard';
 import { AddonSections } from '@/components/storefront/AddonSections';
 import { InstagramReelsSection } from '@/components/storefront/InstagramReelsSection';
-import { HeroGiftOffers } from '@/components/storefront/HeroGiftOffers';
+import { GiftButton, OffersDialog, useHeroOffers } from '@/components/storefront/HeroGiftOffers';
 import { Footer } from '@/components/Footer';
 import { CarFinderForm } from '@/components/storefront/CarFinderForm';
 import { HomeCategories } from '@/components/storefront/HomeCategories';
@@ -187,6 +187,7 @@ export function EditorialLanding() {
   } = useApp();
 
 
+  const gift = useHeroOffers(storefrontConfig?.heroOffers);
   const heroConfig = storefrontConfig?.hero as any;
   const highlightsConfig = (storefrontConfig as any)?.highlights;
   const addonsConfig = storefrontConfig?.addons;
@@ -623,6 +624,7 @@ export function EditorialLanding() {
                   </button>
                 </div>
               </div>
+              <GiftButton gift={gift} variant="hero" />
             </div>
           </div>
         </div>
@@ -642,7 +644,13 @@ export function EditorialLanding() {
         </div>
       </section>
 
-      <HeroGiftOffers config={storefrontConfig?.heroOffers} />
+      {gift.visible && (
+        <div className="cx-offer-row">
+          <div className="sv-wrap">
+            <GiftButton gift={gift} variant="row" />
+          </div>
+        </div>
+      )}
 
       {/* PROMOTIONAL ADD-ONS (From Veda Studio if enabled) */}
       <AddonSections addons={addonsConfig} />
@@ -1032,6 +1040,7 @@ export function EditorialLanding() {
 
     </main>
     <Footer />
+    {gift.openedFrom && <OffersDialog gift={gift} />}
 
       {/* CLEAN FIND YOUR CAR MODAL (Keeps Hero 100% pure & uncluttered!) */}
       {carModalOpen && (

@@ -49,6 +49,7 @@ export function useLandingMotion({ rootRef, heroSettled, slideCount, onSlide }: 
       gsap
         .timeline({ scrollTrigger: { trigger: intro, start: 'top top', end: 'bottom bottom', scrub: 0.6 } })
         .fromTo('.sv-cover-content', { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.24, ease: 'power2.out' }, 0)
+        .fromTo('.gift-btn--hero', { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -40, duration: 0.24, ease: 'power2.out' }, 0)
         .fromTo(
           '.sv-cover-mask',
           { width: '97.92vw', height: '96.5vh', borderRadius: '2.2vw' },
