@@ -279,7 +279,7 @@
   flex: 1 1 0;
   min-width: 0;
   overflow: hidden;
-  border-radius: var(--cx-radius-lg);
+  border-radius: var(--cx-radius-2xl);
   background: var(--cx-ink-950);
   color: var(--cx-white);
   transition: flex-grow 0.85s var(--cx-ease-out);

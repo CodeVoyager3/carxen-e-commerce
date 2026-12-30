@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { subscribeLenis } from '@/components/motion/lenis-store';
 
 const MOVING = '(prefers-reduced-motion: no-preference)';
+const DESKTOP = '(min-width: 992px) and (prefers-reduced-motion: no-preference)';
 
 /**
  * Scroll choreography for the landing page. `gsap.matchMedia` rebuilds each
@@ -25,16 +26,31 @@ export function useLandingMotion({ rootRef, heroSettled }: { rootRef: RefObject<
     };
   }, []);
 
-  // Hero: the film sinks and the headline leaves faster, so the page slides over it.
+  // Hero: the full-bleed film shrinks into a pill, its copy fades, and pill photos
+  // arrive around it. Desktop with motion only; phones and reduced motion keep a still frame.
   useEffect(() => {
     const root = rootRef.current;
     if (!heroSettled || !root) return;
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia(root);
-    mm.add(MOVING, () => {
-      const scrollTrigger = { trigger: '.hm-hero', start: 'top top', end: 'bottom top', scrub: true };
-      gsap.to('.hm-hero-media', { yPercent: 26, scale: 1.08, ease: 'none', scrollTrigger });
-      gsap.to('.hm-hero-copy', { yPercent: -22, ease: 'none', scrollTrigger });
+    mm.add(DESKTOP, () => {
+      const hero = root.querySelector('.hm-hero');
+      if (!hero) return;
+      gsap
+        .timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
+        })
+        .fromTo('.hm-hero-copy', { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.24, ease: 'power2.out' }, 0)
+        .fromTo(
+          '.hm-frame',
+          { width: '100vw', height: '100vh', borderRadius: '0px' },
+          { width: '24vw', height: '17vh', borderRadius: '999px', duration: 0.65, ease: 'power2.inOut' },
+          0.12,
+        )
+        .fromTo('.hm-row--top', { opacity: 0, x: '-9vw' }, { opacity: 1, x: '6vw', duration: 0.75 }, 0.25)
+        .fromTo('.hm-row--mid', { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power1.out' }, 0.32)
+        .fromTo('.hm-row--bot', { opacity: 0, x: '9vw' }, { opacity: 1, x: '-5vw', duration: 0.75 }, 0.25);
     });
     return () => mm.revert();
   }, [heroSettled, rootRef]);

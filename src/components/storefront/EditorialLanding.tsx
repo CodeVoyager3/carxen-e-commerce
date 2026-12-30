@@ -36,6 +36,24 @@ const CRAFT_IMAGES = ['/brand/seat-quilted.webp', '/brand/quilted-panel.webp', '
 
 const MAKES = Object.keys(INDIAN_VEHICLES_MASTER).slice(0, 12);
 
+// Stills for the pill photos that arrive around the hero film (public/brand).
+const PILL_IMAGES = [
+  '/brand/cockpit.webp',
+  '/brand/seat-quilted.webp',
+  '/brand/mat-ribbed.webp',
+  '/brand/steering-stitch.webp',
+  '/brand/seats-front.webp',
+  '/brand/armrest-stitch.webp',
+  '/brand/quilted-panel.webp',
+  '/brand/neck-pillow.webp',
+  '/brand/floor-mat.webp',
+  '/brand/cabin-console.webp',
+  '/brand/boot-organiser.webp',
+  '/brand/seat-bolster.webp',
+  '/brand/armrest.webp',
+  '/brand/lumbar.webp',
+];
+
 const DEFAULT_ADVANTAGES = [
   {
     id: 'adv-seats',
@@ -185,6 +203,18 @@ export function EditorialLanding() {
   const categoriesConfig = storefrontConfig?.featuredCategories;
   const reviewsConfig = storefrontConfig?.reviews;
   const supportConfig = storefrontConfig?.support;
+
+  // Pill photos: Storefront Studio picks first, then CarXen's own stills.
+  const mosaicSlots = useMemo(() => {
+    const custom = Array.isArray(heroConfig?.mosaicImages)
+      ? heroConfig.mosaicImages
+          .slice(0, 14)
+          .map((raw: unknown) => (typeof raw === 'string' ? normalizeHostedImageUrl(raw.trim()) : ''))
+          .filter(Boolean)
+      : [];
+    const pool = custom.length > 0 ? custom : PILL_IMAGES;
+    return Array.from({ length: 14 }, (_, idx) => pool[idx % pool.length]);
+  }, [heroConfig?.mosaicImages]);
 
   // Photos chosen in Storefront Studio win over the built-in stills.
   const craftImages = useMemo(() => {
@@ -511,51 +541,74 @@ export function EditorialLanding() {
       <LandingHeader onFindCar={() => setCarModalOpen(true)} />
 
       <section className="hm-hero cx-on-dark" ref={introRef} aria-label="Hero">
-        <div className="hm-hero-media" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={HERO_FRAMES[0]} alt="" fetchPriority="high" decoding="sync" />
-          {!prefersReducedMotion && (
-            <video
-              ref={videoRef}
-              key={heroVideoSrc}
-              src={heroVideoSrc}
-              poster={HERO_FRAMES[0]}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              disablePictureInPicture
-              disableRemotePlayback
-              onContextMenu={(e) => e.preventDefault()}
-              tabIndex={-1}
-            />
-          )}
-        </div>
+        <div className="hm-stage">
+          <div className="hm-frame">
+            <div className="hm-hero-media" aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={HERO_FRAMES[0]} alt="" fetchPriority="high" decoding="sync" />
+              {!prefersReducedMotion && (
+                <video
+                  ref={videoRef}
+                  key={heroVideoSrc}
+                  src={heroVideoSrc}
+                  poster={HERO_FRAMES[0]}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  disablePictureInPicture
+                  disableRemotePlayback
+                  onContextMenu={(e) => e.preventDefault()}
+                  tabIndex={-1}
+                />
+              )}
+            </div>
 
-        <div className="hm-hero-copy">
-          <h1 className="hm-hero-title">
-            {heroTitle.split(/\s+/).map((word: string, i: number) => (
-              <React.Fragment key={i}>
-                {i > 0 && ' '}
-                <span className="hm-word"><span style={{ '--i': i } as React.CSSProperties}>{word}</span></span>
-              </React.Fragment>
-            ))}
-          </h1>
-          <div className="hm-hero-foot">
-            <p>{heroSubtitle}</p>
-            <Magnet>
-              <Link href="/shop" className="cx-btn cx-btn--primary hm-hero-cta">
-                {heroPrimaryCta} <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            </Magnet>
+            <div className="hm-hero-copy">
+              <h1 className="hm-hero-title">
+                {heroTitle.split(/\s+/).map((word: string, i: number) => (
+                  <React.Fragment key={i}>
+                    {i > 0 && ' '}
+                    <span className="hm-word"><span style={{ '--i': i } as React.CSSProperties}>{word}</span></span>
+                  </React.Fragment>
+                ))}
+              </h1>
+              <div className="hm-hero-foot">
+                <p>{heroSubtitle}</p>
+                <Magnet>
+                  <Link href="/shop" className="cx-btn cx-btn--primary hm-hero-cta">
+                    {heroPrimaryCta} <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                </Magnet>
+              </div>
+            </div>
+          </div>
+
+          <div className="hm-rows" aria-hidden="true">
+            <div className="hm-row hm-row--top">
+              {mosaicSlots.slice(0, 5).map((src, i) => (
+                <div key={`t-${i}`} className="hm-pill" style={{ backgroundImage: `url(${src})` }} />
+              ))}
+            </div>
+            <div className="hm-row hm-row--mid">
+              <div className="hm-pill" style={{ backgroundImage: `url(${mosaicSlots[5]})` }} />
+              <div className="hm-pill" style={{ backgroundImage: `url(${mosaicSlots[6]})` }} />
+              <div className="hm-spacer" />
+              <div className="hm-pill" style={{ backgroundImage: `url(${mosaicSlots[7]})` }} />
+              <div className="hm-pill" style={{ backgroundImage: `url(${mosaicSlots[8]})` }} />
+            </div>
+            <div className="hm-row hm-row--bot">
+              {mosaicSlots.slice(9, 14).map((src, i) => (
+                <div key={`b-${i}`} className="hm-pill" style={{ backgroundImage: `url(${src})` }} />
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="hm-finder cx-on-dark" aria-labelledby="home-finder-title">
-        <span className="cx-seam hm-finder-seam" aria-hidden="true" />
-        <div className="sv-wrap hm-finder-row">
+      <section className="hm-finder" aria-labelledby="home-finder-title">
+        <div className="sv-wrap hm-finder-row cx-on-dark">
           <h2 id="home-finder-title">What do you drive?</h2>
           <CarFinderForm idPrefix="home" />
         </div>

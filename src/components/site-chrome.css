@@ -339,12 +339,12 @@ html body .cx-megamenu-card:hover {
 
 /* ---- Footer: full width, the logo does the talking ---- */
 html body .sv-ft-outer {
-  padding: 0;
+  padding: 12px clamp(10px, 1.4vw, 20px) 16px;
 }
 
 html body .sv-ft {
   border: 0;
-  border-radius: 0;
+  border-radius: var(--cx-radius-2xl);
   padding: 0 clamp(16px, 2.4vw, 36px) clamp(24px, 2.6vw, 36px);
 }
 

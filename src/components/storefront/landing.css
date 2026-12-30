@@ -10,17 +10,34 @@
   color: inherit;
 }
 
-/* ---- Hero ---- */
+/* ---- Hero: a film that becomes a pill, with photos that arrive around it ---- */
 .hm-hero {
   position: relative;
-  display: flex;
-  align-items: flex-end;
-  height: calc(100svh - 112px);
-  min-height: 460px;
-  max-height: 1100px;
-  overflow: hidden;
   background: var(--cx-ink-950);
   color: var(--cx-white);
+}
+
+.hm-stage {
+  position: relative;
+  height: 100svh;
+  min-height: 460px;
+  overflow: hidden;
+}
+
+/* Centred by `translate`, which the scroll morph does not touch. */
+.hm-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  translate: -50% -50%;
+  overflow: hidden;
+  isolation: isolate;
+  /* Keeps video clipped to a radius on Safari. */
+  transform: translateZ(0);
+  border-radius: 0;
+  background: var(--cx-ink-950);
 }
 
 .hm-hero-media,
@@ -41,8 +58,10 @@
 }
 
 .hm-hero-copy {
-  position: relative;
-  width: 100%;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 clamp(16px, 2.4vw, 36px) clamp(28px, 3.4vw, 52px);
@@ -101,22 +120,82 @@ html[data-intro='seen'] .hm-word > span {
   font-size: 17px;
 }
 
+/* Pill photos: hidden unless the scroll morph runs. */
+.hm-rows {
+  display: none;
+}
+
+.hm-row {
+  display: flex;
+  gap: 1.04vw;
+  width: max-content;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.hm-row--top,
+.hm-row--bot {
+  margin-left: -18vw;
+}
+
+.hm-row--mid {
+  width: 100%;
+  justify-content: center;
+  margin-left: 0;
+}
+
+.hm-spacer {
+  flex: none;
+  width: 24vw;
+  height: 17vh;
+}
+
+.hm-pill {
+  flex: none;
+  width: 24vw;
+  height: 17vh;
+  border-radius: 999px;
+  background: var(--cx-ink-900) center / cover no-repeat;
+}
+
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  /* Tall section: the stage sticks while the film shrinks. */
+  .hm-hero {
+    height: 230svh;
+  }
+
+  .hm-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .hm-rows {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.04vw;
+    pointer-events: none;
+  }
+}
+
 /* ---- Car finder: the bar the hero stands on ---- */
 .hm-finder {
   position: relative;
   z-index: 3;
-  background: var(--cx-ink-950);
-  color: var(--cx-white);
-}
-
-.hm-finder-seam {
-  transform-origin: left;
+  background: var(--cx-surface);
+  color: var(--cx-text);
 }
 
 .hm-finder-row {
   display: grid;
   gap: 18px;
-  padding-block: 26px 30px;
+  padding: 26px clamp(20px, 3vw, 44px) 30px;
+  border-radius: var(--cx-radius-2xl);
+  background: var(--cx-ink-950);
+  color: var(--cx-white);
 }
 
 .hm-finder h2 {
@@ -141,8 +220,8 @@ html[data-intro='seen'] .hm-word > span {
     grid-template-columns: auto 1fr;
     align-items: center;
     gap: clamp(28px, 4vw, 72px);
-    min-height: 110px;
-    padding-block: 14px;
+    min-height: 120px;
+    padding-block: 18px;
   }
 
   .hm-finder .cx-finder {
@@ -271,7 +350,7 @@ html[data-intro='seen'] .hm-word > span {
 .hm-craft-photo {
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  border-radius: var(--cx-radius-lg);
+  border-radius: var(--cx-radius-2xl);
 }
 
 .hm-craft-photo img {
@@ -434,10 +513,21 @@ html[data-intro='seen'] .hm-word > span {
 }
 
 @media (max-width: 991px) {
-  .hm-hero {
+  .hm-stage {
+    height: auto;
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .hm-frame {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
     height: 74svh;
     min-height: 400px;
     max-height: 760px;
+    border-radius: var(--cx-radius-2xl);
   }
 
   .hm-hero-foot {
@@ -486,7 +576,7 @@ html[data-intro='seen'] .hm-word > span {
 }
 
 @media (max-height: 480px) {
-  .hm-hero {
+  .hm-frame {
     height: 78svh;
     min-height: 250px;
   }
